@@ -60,13 +60,17 @@
     if (a) a.href = mailHref(out.value);
   }
 
+  document.getElementById("copyOut")?.addEventListener("input", () => {
+    const link = document.getElementById("copyMail");
+    if (link) link.href = mailHref(document.getElementById("copyOut").value);
+  });
+
   document.getElementById("copyForm")?.addEventListener("input", paint);
   document.getElementById("copyForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     paint();
   });
   document.getElementById("copyBtn")?.addEventListener("click", async () => {
-    paint();
     const t = document.getElementById("copyOut")?.value || "";
     try {
       await navigator.clipboard.writeText(t);
