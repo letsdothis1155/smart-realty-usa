@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SMART REALTY.US LLC — Louisville listing copy and Daily Cache Wiper</title>
-  <meta name="description" content="Louisville software company. $150 listing copy you still edit. Daily Cache Wiper waitlist while Play review finishes. Not a licensed brokerage. Not a CMA." />
+  <title>Louisville listing copy &amp; room layouts | Smart Realty</title>
+  <meta name="description" content="Get three headlines and an edited property description for $150. See a furnished room sample or request a quote for several properties." />
   <meta name="theme-color" content="#0a0c10" />
   <meta name="author" content="Andrew Iredale Jr" />
   <meta name="copyright" content="Copyright 2026 Andrew Iredale Jr. All rights reserved." />
@@ -13,13 +13,13 @@
   <link rel="canonical" href="https://smartrealty.us/" id="canonicalLink" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://smartrealty.us/" id="ogUrl" />
-  <meta property="og:title" content="SMART REALTY.US LLC — Louisville software, $150 listing copy" />
-  <meta property="og:description" content="Listing copy you still edit. Daily Cache Wiper waitlist. Not a licensed brokerage. Not a CMA." />
+  <meta property="og:title" content="Listing copy and room layouts | Smart Realty" />
+  <meta property="og:description" content="Get three headlines and an edited property description for $150. See a furnished room sample or request a quote for several properties." />
   <meta property="og:site_name" content="Smart Realty USA" />
   <meta property="og:image" content="https://smartrealty.us/images/hero-bg.jpg" id="ogImage" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SMART REALTY.US LLC — Louisville" />
-  <meta name="twitter:description" content="$150 listing copy. Daily Cache Wiper waitlist. Not a brokerage." />
+  <meta name="twitter:title" content="Listing copy and room layouts | Smart Realty" />
+  <meta name="twitter:description" content="Get three headlines and an edited property description for $150. See a furnished room sample or request a quote for several properties." />
   <meta name="twitter:image" content="https://smartrealty.us/images/hero-bg.jpg" id="twImage" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -58,7 +58,6 @@
     "alternateName": "Smart Realty USA",
     "url": "https://smartrealty.us",
     "email": "andrewiredale@smartrealty.us",
-    "telephone": "+1-502-539-1090",
     "foundingDate": "2026-08-03",
     "description": "Kentucky LLC. Listing copy and software from Louisville. Not a licensed brokerage.",
     "areaServed": ["Louisville, KY", "Kentuckiana"],
@@ -92,8 +91,90 @@
     }
   }
   </script>
+  <style>
+    @property --sr-neon-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 35deg;
+    }
+
+    .site-neon-edge {
+      position: fixed;
+      inset: 4px;
+      z-index: 30;
+      border: 1px solid rgba(61, 214, 198, 0.42);
+      border-radius: 18px;
+      box-shadow: inset 0 0 12px rgba(61, 214, 198, 0.16);
+      pointer-events: none;
+    }
+
+    @supports (mask-composite: exclude) {
+      .site-neon-edge::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        padding: 2px;
+        border-radius: inherit;
+        background: conic-gradient(
+          from var(--sr-neon-angle, 35deg),
+          transparent 0%,
+          #3dd6c6 15%,
+          #b6fff7 19%,
+          #5b8cff 31%,
+          transparent 47%,
+          transparent 64%,
+          #668dff 75%,
+          #3dd6c6 83%,
+          transparent 100%
+        );
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        animation: sr-neon-travel 14s linear infinite;
+      }
+    }
+
+    @keyframes sr-neon-travel {
+      to { --sr-neon-angle: 395deg; }
+    }
+
+    #heroPanel .hero-panel-media--copy {
+      isolation: isolate;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      padding: 0.8rem;
+      background: #151d29;
+    }
+
+    #heroPanel .hero-panel-photo {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      object-position: center 45%;
+    }
+
+    #heroPanel .hero-panel-media--copy::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, transparent 40%, rgba(11, 17, 28, 0.88));
+    }
+
+    @media (max-width: 640px) {
+      .site-neon-edge { inset: 2px; border-radius: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-neon-edge::after { animation: none; }
+    }
+
+    @media (forced-colors: active), print {
+      .site-neon-edge { display: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="site-neon-edge" aria-hidden="true"></div>
   <a class="skip-link" href="#home">Skip to content</a>
   <!-- Access gate — redirects to auth.html for full sign-in / create account -->
   <div class="gate" id="demoGate" hidden aria-hidden="true">
@@ -154,7 +235,6 @@
   <div class="top-bar">
     <div class="container top-bar-inner">
       <span class="top-pill"><span class="pulse-dot"></span> Louisville · Kentuckiana</span>
-      <a href="tel:+15025391090" class="top-link">📞 502-539-1090</a>
       <span class="top-sep">·</span>
       <span class="top-link hide-sm">Not a brokerage</span>
       <span class="top-sep">·</span>
@@ -237,7 +317,7 @@
           ♥ <span class="count-badge hidden" id="favCount">0</span>
         </button>
         <button class="btn btn-primary" id="openBlueBookBtn" type="button">Free Blue Book</button>
-        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
       </div>
@@ -267,53 +347,28 @@
         <div class="hero-content">
           <p class="eyebrow fade-up">Louisville · Kentuckiana · SMART REALTY.US LLC</p>
           <h1 class="fade-up delay-1">
-            Software from Louisville.
-            <span class="gradient-text">Copy you still edit.</span>
+            Listing copy for your
+            <span class="gradient-text">next property.</span>
           </h1>
           <div class="hero-sub fade-up delay-2">
-            <p>Listing copy is <strong>$150</strong>, paid on Stripe. You still edit every fact.</p>
-            <p><a href="apps/daily-cache-wiper/">Daily Cache Wiper</a> is <strong>$2/month</strong> after a 7-day trial, billed by Google Play. Demo homes below are not for sale.</p>
+            <p>Send Andrew the facts about one home. For <strong>$150</strong>, you get three headline options and one edited property description by email, ready for your review.</p>
           </div>
           <div class="hero-cta fade-up delay-3">
-            <a href="https://buy.stripe.com/7sY9AVdfx0edbKqfhTebu00" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Pay $150 with Stripe</a>
-            <a href="hire/" class="btn btn-outline btn-lg">Request a quote — no charge</a>
-            <a href="advertise/" class="btn btn-ghost btn-lg">Advertise</a>
+            <a href="services/room-copy-sample/#sample-copy" class="btn btn-outline btn-lg">See a sample listing</a>
+            <a href="https://buy.stripe.com/7sY9AVdfx0edbKqfhTebu00" class="btn btn-primary btn-lg" target="_blank" rel="noopener">Buy listing copy · $150</a>
           </div>
-          <p class="hero-sub fade-up delay-3"><a href="paid/">Already paid? Send the property facts.</a> Stripe does not collect them.</p>
-          <div class="hero-stats fade-up delay-4">
-            <div class="stat">
-              <strong>$150</strong>
-              <span>Listing copy pack</span>
-            </div>
-            <div class="stat">
-              <strong>$0</strong>
-              <span>Revenue to date</span>
-            </div>
-            <div class="stat">
-              <strong>KY</strong>
-              <span>Louisville LLC</span>
-            </div>
-            <div class="stat">
-              <strong>$2</strong>
-              <span>DCW Premium / mo on Play · $0 collected</span>
-            </div>
-          </div>
+          <p class="hero-sub fade-up delay-3"><a href="hire/?utm_source=homepage#request-title">Ask for a free quote</a> · <a href="paid/">Already paid? Send your property facts</a></p>
         </div>
 
-        <aside class="hero-panel fade-up delay-3" id="heroPanel" data-locked="copy" aria-label="Listing copy pack">
+        <aside class="hero-panel fade-up delay-3" id="heroPanel" data-locked="copy" aria-label="Multi-property listing copy">
           <div class="hero-panel-media hero-panel-media--copy">
-            <span class="hero-panel-badge">You still edit every fact</span>
+            <img src="images/listing-19.jpg" alt="" class="hero-panel-photo" decoding="async" />
+            <span class="hero-panel-badge">For agents &amp; property managers</span>
           </div>
-          <h3>Listing copy pack — $150</h3>
-          <p class="hero-panel-loc">Louisville / Kentuckiana. Draft headlines and a description. Not an appraisal. Not a brokerage listing.</p>
-          <div class="hero-panel-prices">
-            <div><span>Starting quote</span><strong>$150</strong></div>
-            <div class="offer"><span>Pay</span><strong>Stripe checkout</strong></div>
-          </div>
+          <h2>Several listings coming up?</h2>
+          <p class="hero-panel-loc">Request one quote for the group. Tell Andrew how many properties you have and when the first listing needs to go live.</p>
           <div class="hero-panel-actions">
-            <a class="btn btn-primary btn-sm" href="https://buy.stripe.com/7sY9AVdfx0edbKqfhTebu00" target="_blank" rel="noopener">Pay $150 with Stripe</a>
-            <a class="btn btn-outline btn-sm" href="hire/">Request a quote — no charge</a>
-            <a class="btn btn-ghost btn-sm" href="copy/">Try a free draft</a>
+            <a class="btn btn-outline" href="hire/?offer=multi-property&amp;utm_source=homepage#request-title">Get a multi-property quote</a>
           </div>
         </aside>
       </div>
@@ -400,16 +455,15 @@
           <p class="eyebrow">3D Room Simulator</p>
           <h2 id="roomSimTitle">See how a room could feel before you tour</h2>
           <p class="section-sub">
-            Open an eligible home and the listing photo maps onto an estimated room shell.
-            Place planning furniture, walk the space, and shop retailer links. This is a
-            visualization — not a LiDAR scan or a guaranteed layout of the property.
+            Explore rooms in 3D and compare the listing photos for that room when available.
+            Place furniture in an editable layout. Room dimensions and unseen surfaces are estimates.
           </p>
           <ul class="feature-list">
             <li>
               <span class="check">✓</span>
               <div>
-                <strong>Tied to a real listing photo</strong>
-                <p>Eligible cards and detail pages launch the simulator with that home’s context.</p>
+                <strong>Photos matched by room</strong>
+                <p>Listings open with their own room list and available room references.</p>
               </div>
             </li>
             <li>
@@ -428,14 +482,15 @@
             </li>
           </ul>
           <div class="hero-cta" style="margin-top:1.25rem">
-            <a class="btn btn-primary" href="room-builder/?listing=sr-019&amp;photo=images/listing-19.jpg">Open Louisville brownstone in 3D</a>
+            <a class="btn btn-primary" href="room-builder/?listing=sr-019">Open Louisville brownstone in 3D</a>
             <a class="btn btn-outline" href="room-builder/">Open sample room</a>
           </div>
+          <p><a href="services/room-copy-sample/#sample-layout">See a furnished layout sample</a> or <a href="hire/?offer=room-and-copy&amp;utm_source=homepage-rooms#request-title">request one with listing copy</a>.</p>
         </div>
         <aside class="room-sim-preview glass">
-          <img src="images/listing-19.jpg" alt="Louisville Highlands Brownstone — listing photo used as a 3D visualization backdrop" />
-          <p class="room-sim-preview-caption">Estimated 3D preview · listing photo on the back wall · not a scan</p>
-          <a class="btn btn-primary btn-block" href="room-builder/?listing=sr-019&amp;photo=images/listing-19.jpg">Visualize this home</a>
+          <img src="images/listing-19.jpg" alt="Stock exterior photo for the Louisville Highlands Brownstone demo" />
+          <p class="room-sim-preview-caption">Demo property · editable room estimates</p>
+          <a class="btn btn-primary btn-block" href="room-builder/?listing=sr-019">Visualize this home</a>
         </aside>
       </div>
     </section>
@@ -1084,7 +1139,7 @@
       <div class="container support-grid">
         <div>
           <p class="eyebrow">Owner-operated</p>
-          <h2>Talk to Andrew — email, phone, or the demo assistant</h2>
+          <h2>Talk to Andrew — phone, email, or the demo assistant</h2>
           <p class="section-sub">
             SMART REALTY.US LLC is one person in Louisville.
             Use the form for a reply. The chat is a demo helper, not a desk.
@@ -1194,6 +1249,7 @@
         <a href="buy/">Buy</a>
         <a href="sell/">Sell</a>
         <a href="hire/">Listing copy</a>
+        <a href="turnover-prices/">Turnover prices</a>
         <a href="#markets">Louisville</a>
       </div>
       <div>
@@ -1213,7 +1269,6 @@
         <a href="auth.html">Sign in</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
-        <p>502-539-1090</p>
         <p><a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a></p>
       </div>
     </div>
@@ -1358,7 +1413,7 @@
           <li><input type="checkbox" id="duns1" checked disabled /><label for="duns1"><strong>Legal name</strong> — SMART REALTY.US LLC</label></li>
           <li><input type="checkbox" id="duns2" checked disabled /><label for="duns2"><strong>Address</strong> — 2611 Harmony Rd, Louisville, KY 40299</label></li>
           <li><input type="checkbox" id="duns3" checked disabled /><label for="duns3"><strong>Mailing</strong> — same as physical</label></li>
-          <li><input type="checkbox" id="duns4" checked disabled /><label for="duns4"><strong>Owner</strong> — Andrew Iredale Jr, managing member · 502-539-1090 · andrewiredale@smartrealty.us</label></li>
+          <li><input type="checkbox" id="duns4" checked disabled /><label for="duns4"><strong>Owner</strong> — Andrew Iredale Jr, managing member · andrewiredale@smartrealty.us</label></li>
           <li><input type="checkbox" id="duns5" checked disabled /><label for="duns5"><strong>Entity</strong> — Kentucky member-managed LLC, started 2026, SOS 1614978.06, 1 employee</label></li>
           <li><input type="checkbox" id="duns6" checked disabled /><label for="duns6"><strong>Line of business</strong> — Software / digital technology; public real-estate demo; not a licensed brokerage</label></li>
           <li><input type="checkbox" id="duns7" /><label for="duns7"><strong>EIN</strong> — retrieve from IRS if already assigned; do not apply twice; do not publish on this site</label></li>
@@ -1423,7 +1478,6 @@
       </form>
       <div class="chat-phone-bar">
         Real inbox: <a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a>
-        · <a href="tel:+15025391090">502-539-1090</a>
       </div>
     </div>
   </div>
@@ -1459,6 +1513,6 @@
   <script src="js/smart-score.js?v=20260819t"></script>
   <script src="js/bitcoin.js?v=20260824h"></script>
   <script src="js/bluebook.js?v=20260824a"></script>
-  <script src="app.js?v=20261105a"></script>
+  <script src="app.js?v=20261127-nav"></script>
 </body>
 </html>

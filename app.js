@@ -1136,6 +1136,7 @@ function renderListings() {
           <button type="button" class="btn btn-primary" id="clearFiltersBtn">Clear filters</button>
           <button type="button" class="btn btn-ghost" data-search="Louisville">Try Louisville</button>
           <a class="btn btn-outline" href="new-listings/?q=${encodeURIComponent(searchState.query || "Louisville")}">Search live HUD listings</a>
+          ${/jeffersonville/i.test(searchedMarket) ? `<a class="btn btn-outline" href="homes/jeffersonville-in/">Jeffersonville page</a>` : ""}
         </div>
       </div>`;
     renderMap([]);
@@ -1246,12 +1247,21 @@ function updateSearchClearBtn() {
   btn.classList.toggle("hidden", !q.trim());
 }
 
+/** Demo catalog has no Jeffersonville listings; the old chip searched an empty set. */
+const CATALOG_CITY_LINKS = {
+  "Jeffersonville, IN": "homes/jeffersonville-in/",
+};
+
 function renderQuickCities() {
   const el = $("#quickCities");
   if (!el) return;
-  el.innerHTML = POPULAR_MARKETS.map(
-    (c) => `<button type="button" class="chip city-chip" data-search="${escapeAttr(c)}">${escapeHtml(c)}</button>`
-  ).join("");
+  el.innerHTML = POPULAR_MARKETS.map((c) => {
+    const href = CATALOG_CITY_LINKS[c];
+    if (href) {
+      return `<a class="chip city-chip" href="${escapeAttr(href)}">${escapeHtml(c)}</a>`;
+    }
+    return `<button type="button" class="chip city-chip" data-search="${escapeAttr(c)}">${escapeHtml(c)}</button>`;
+  }).join("");
 }
 
 function renderActiveFilters() {
@@ -2738,7 +2748,7 @@ const AGENT_REPLIES = [
   "House Blue Book on this demo is a transparent offer next to a fair-value estimate. No hidden fees in the UI.",
   "Bitcoin quotes use live Coinbase/CoinGecko prices. The pay button does not move real funds.",
   "Try-Before-Buy is a product idea on this demo: stay first, then apply eligible nights toward a purchase.",
-  "SMART REALTY.US LLC is owner-operated in Louisville. Phone 502-539-1090 · andrewiredale@smartrealty.us.",
+  "SMART REALTY.US LLC is owner-operated in Louisville. Email andrewiredale@smartrealty.us.",
   "This site runs on GitHub Pages, built solo by Andrew in Louisville. Free member access uses passwordless email magic links — we're in public demo now, ahead of full brokerage licensing.",
   "Want a Blue Book, a BTC quote, or a waitlist invite? I can point you to those sections — or email Andrew.",
 ];
@@ -2824,7 +2834,7 @@ function initChat() {
         reply =
           "Our free House Blue Book is like a Kelley Blue Book for homes — fair market value, comps, and our lowest transparent offer with no surprise fees.";
       } else if (lower.includes("phone") || lower.includes("call")) {
-        reply = "Call 502-539-1090 or email andrewiredale@smartrealty.us. This is an owner-operated Louisville LLC — not a 24/7 call center.";
+        reply = "Email andrewiredale@smartrealty.us. This is an owner-operated Louisville LLC — not a 24/7 call center.";
       } else if (lower.includes("security") || lower.includes("safe") || lower.includes("hack")) {
         reply =
           "The public site is static HTTPS on GitHub Pages + Cloudflare. The Bitcoin explorer is a read-only node. We do not run a 24/7 SOC or a live title vault.";
@@ -2868,26 +2878,46 @@ function initUI() {
     { passive: true }
   );
 
-  $("#menuToggle")?.addEventListener("click", () => {
-    $("#nav")?.classList.toggle("open");
-  });
-
-  $$("#nav a").forEach((link) => {
-    link.addEventListener("click", () => $("#nav")?.classList.remove("open"));
-  });
-
+  const menuBtn = $("#menuToggle");
+  const nav = $("#nav");
   const toolsBtn = $("#navToolsBtn");
   const toolsMenu = $("#navToolsMenu");
-  toolsBtn?.addEventListener("click", (e) => {
-    e.stopPropagation();
-    const open = toolsBtn.getAttribute("aria-expanded") === "true";
-    toolsBtn.setAttribute("aria-expanded", open ? "false" : "true");
-    if (toolsMenu) toolsMenu.hidden = open;
+  function setToolsOpen(open) {
+    toolsBtn?.setAttribute("aria-expanded", String(open));
+    if (toolsMenu) toolsMenu.hidden = !open;
+  }
+  function fitMenu() {
+    if (nav?.classList.contains("open")) {
+      nav.style.setProperty("--nav-top", nav.getBoundingClientRect().top + "px");
+    }
+  }
+  function setMenuOpen(open) {
+    nav?.classList.toggle("open", open);
+    menuBtn?.setAttribute("aria-expanded", String(open));
+    menuBtn?.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    if (open) fitMenu();
+    else setToolsOpen(false);
+  }
+  menuBtn?.addEventListener("click", () => setMenuOpen(!nav?.classList.contains("open")));
+  toolsBtn?.addEventListener("click", () => setToolsOpen(toolsMenu?.hidden));
+  document.addEventListener("click", (event) => {
+    if (menuBtn?.contains(event.target)) return;
+    if (!nav?.contains(event.target) || event.target.closest("a")) setMenuOpen(false);
   });
-  document.addEventListener("click", () => {
-    if (!toolsBtn || !toolsMenu) return;
-    toolsBtn.setAttribute("aria-expanded", "false");
-    toolsMenu.hidden = true;
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    if (toolsMenu && !toolsMenu.hidden) {
+      setToolsOpen(false);
+      toolsBtn?.focus();
+    } else if (nav?.classList.contains("open")) {
+      setMenuOpen(false);
+      menuBtn?.focus();
+    }
+  });
+  window.addEventListener("scroll", fitMenu, { passive: true });
+  window.addEventListener("resize", () => {
+    if (menuBtn && !menuBtn.getClientRects().length) setMenuOpen(false);
+    else fitMenu();
   });
 
   $$("#styleFilters .filter-btn").forEach((btn) => {
@@ -3079,8 +3109,6 @@ function getConfig() {
       siteUrl: "https://smartrealty.us",
       canonicalHost: "smartrealty.us",
       contactEmail: "andrewiredale@smartrealty.us",
-      phoneDisplay: "502-539-1090",
-      phoneTel: "+15025391090",
       isPrivateDemo: false,
       presenterMode: false,
     }
@@ -3105,15 +3133,6 @@ function applyDomainConfig() {
   $$("[data-contact-email-text]").forEach((el) => {
     el.textContent = email;
   });
-  const phoneDisplay = cfg.phoneDisplay || "502-539-1090";
-  const phoneTel = cfg.phoneTel || "+15025391090";
-  $$("[data-phone]").forEach((el) => {
-    el.textContent = phoneDisplay;
-  });
-  $$('a[href^="tel:"]').forEach((a) => {
-    a.href = `tel:${phoneTel}`;
-  });
-
   // Live-on footer line when not file://
   const liveLine = $("#liveOnLine");
   const liveLink = $("#liveOnLink");
@@ -3159,7 +3178,6 @@ function applyDomainConfig() {
       alternateName: cfg.siteName || "Smart Realty USA",
       url: siteUrl || "https://smartrealty.us",
       email,
-      telephone: cfg.phoneTel || "+1-502-539-1090",
       description: "Kentucky LLC. Listing copy and software from Louisville. Not a licensed brokerage.",
       areaServed: "US",
       numberOfEmployees: 1,
@@ -3227,7 +3245,7 @@ Suggested walkthrough (5–7 minutes):
   5. Open any home — see Blue Book stack + live ₿ price
   6. Try Free Blue Book on the form
   7. Optional: Simulate Bitcoin checkout or book a Try-Before-Buy stay
-  8. Email andrewiredale@smartrealty.us or call 502-539-1090
+  8. Email andrewiredale@smartrealty.us
 
 Official contact: ${cfg.contactEmail || "andrewiredale@smartrealty.us"}
 

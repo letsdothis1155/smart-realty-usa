@@ -6,12 +6,16 @@
   <meta name="copyright" content="Copyright 2026 Andrew Iredale Jr. All rights reserved. See /terms.html.">
   <title>3D Room · Shop This Room — SMART REALTY.US LLC</title>
   <meta name="description" content="Walk a property-inspired room, place planning models from Best Buy, IKEA, Wayfair, and Home Depot, and estimate the staged space before buying a home." />
-  <link rel="stylesheet" href="/room-builder/room-sim.css?v=20261106photo" />
+  <link rel="stylesheet" href="/room-builder/room-sim.css?v=20261106walk" />
   <script src="/domain-config.js"></script>
   <script src="/js/analytics.js"></script>
   <script src="/js/listings.js"></script>
 </head>
 <body class="room-sim">
+  <div id="srWalk" hidden>
+    <a class="sr-walk-back" id="srWalkBack" href="/new-listings/">← Back to the listing</a>
+    <div id="sr-3d-viewer" class="sr3d-fill"></div>
+  </div>
   <div class="sim-root">
     <canvas id="simCanvas" class="sim-canvas" aria-label="3D room canvas"></canvas>
     <div class="sim-fallback" id="simFallback" hidden>
@@ -170,14 +174,40 @@
         <p class="grand">PLANNING TOTAL — ~$0</p>
         <ol class="lines"></ol>
         <p class="sim-note">Place a piece to see its size in this room before you buy. Prices stay on the retailer’s page. Opening a store records the introduction for SMART REALTY.US LLC. That retailer pays a commission only when its program is connected and attributes a purchase. No retailer program is connected yet, and this site does not charge you.</p>
+        <p><a class="sim-back" href="/hire/?offer=room-and-copy&amp;utm_source=room-planner#request-title">Get a quote for listing copy and a furnished layout</a></p>
         <button type="button" class="sim-mode-btn" id="simSheetClose">Close</button>
       </div>
     </div>
   </div>
   <noscript><p class="sim-loading">JavaScript is required for the interactive 3D room.</p></noscript>
+  <script type="module" src="/js/sr-3d-viewer.js?v=20261106walk"></script>
   <script type="module">
     async function startRoomBuilder() {
-      const { bootRoomSim } = await import("/js/room-sim.js?v=20261106photo");
+      const params = new URLSearchParams(location.search);
+      const listingId = params.get("listing") || "";
+      if (listingId && params.get("mode") === "walk") {
+        const probe = await fetch(`/models/${encodeURIComponent(listingId)}/rooms.json`).catch(() => null);
+        if (probe?.ok) {
+          const walk = document.getElementById("srWalk");
+          const view = document.getElementById("sr-3d-viewer");
+          const back = document.getElementById("srWalkBack");
+          back.href = `/room-builder/?listing=${encodeURIComponent(listingId)}`;
+          back.textContent = "← Edit rooms";
+          view.dataset.listingId = listingId;
+          walk.hidden = false;
+          const root = document.querySelector(".sim-root");
+          if (root) root.hidden = true;
+          const go = () => window.SRU_3D && window.SRU_3D.mount(view);
+          if (!go()) window.addEventListener("sr-3d-ready", go, { once: true });
+          return;
+        }
+      }
+      if (listingId && params.get('engine') !== 'planning' && params.get('mode') !== 'walk') {
+        const { studioRoomTarget } = await import('/js/room-entry.mjs?v=6');
+        const target = studioRoomTarget(params);
+        if (target) { location.replace(target); return; }
+      }
+      const { bootRoomSim } = await import("/js/room-sim.js?v=photo3");
       await bootRoomSim();
     }
     startRoomBuilder().catch((error) => {

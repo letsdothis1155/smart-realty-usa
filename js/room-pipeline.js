@@ -1,3 +1,5 @@
+import { planListing } from "./sr-layout.mjs";
+
 /**
  * Room generation pipeline — modular so a listing photo can later
  * become an editable 3D room without rewriting the shop UI.
@@ -230,7 +232,16 @@ export function photoWallDistance(wallWidth, wallHeight, fovDeg = 50, aspect = 1
   return Math.min(height / 2 / tanV, width / 2 / tanH);
 }
 
-export function applyListedSize(room, listing, index = 0, total = 1) {
+export function applyListedSize(room, listing, index = 0, total = 1, plan = null) {
+  const id = room?.id?.replace(/^reference-/, "");
+  const planned = plan?.rooms.find(entry => entry.id === id);
+  if (planned && room.mode !== "vision" && room.mode !== "lidar") {
+    return {
+      ...room, width: planned.w, depth: planned.d, height: plan.heightM,
+      floorPolygon: undefined, sizeSource: planned.estimated ? "listed-sqft" : "listed-room",
+      listedSqft: plan.sqft,
+    };
+  }
   if (!room || room.mode === "vision" || room.mode === "lidar" || room.sizeSource === "listed-sqft") return room;
   const sized = listingRoomSize(listing, room.roomType || "other", index, total);
   if (sized.sizeSource !== "listed-sqft") return room;
@@ -240,6 +251,22 @@ export function applyListedSize(room, listing, index = 0, total = 1) {
     ...sized,
     label: `${room.label || "Room"} · about ${feet} from the listed ${sized.listedSqft.toLocaleString("en-US")} sqft`,
   };
+}
+
+export function propertyRoomModel(listing, photoUrls) {
+  if (!listing) return { rooms: [], plan: null };
+  let plan = null;
+  try { plan = planListing(listing); } catch { /* Partial listing data can still provide photos. */ }
+  const rooms = listPropertyRooms(listing, photoUrls);
+  const byType = new Map();
+  for (const room of rooms) {
+    const type = room.roomType;
+    const total = rooms.filter(entry => entry.roomType === type).length;
+    const index = byType.get(type) || 0;
+    byType.set(type, index + 1);
+    Object.assign(room, applyListedSize(room, listing, index, total, plan));
+  }
+  return { rooms, plan };
 }
 
 function photoStem(photoUrl) {
@@ -267,14 +294,15 @@ export function classifyRoomPhoto(photoUrl) {
   if ((exterior.test(stem) && !/(?:bed|bath|kit|living|dining)/.test(stem)) || /front_and_side|back_patio|outbuilding/.test(stem)) {
     return null;
   }
-  const numbered = stem.match(/^(?:bdr|br|bed|bedroom)_(\d{1,2})$/);
+  const numbered = stem.match(/^(?:bdr|br|bed|bedroom)_(\d{1,2})(?:_\d{1,2})?$/);
   if (numbered) return { id: `bedroom-${Number(numbered[1])}`, label: `Bedroom ${Number(numbered[1])}`, roomType: "bedroom" };
-  const numberedBath = stem.match(/^(?:ba|bath|bathroom)_(\d{1,2})$/);
+  const numberedBath = stem.match(/^(?:ba|bath|bathroom)_(\d{1,2})(?:_\d{1,2})?$/);
   if (numberedBath) return { id: `bathroom-${Number(numberedBath[1])}`, label: `Bathroom ${Number(numberedBath[1])}`, roomType: "bathroom" };
   const named = [
-    [/^(?:master|primary|mbr)_(?:bath|bathroom)$/, "primary-bathroom", "Primary bathroom", "bathroom"],
+    [/^(?:master|primary|mbr)_(?:bath|bathroom)(?:_\d+)?$/, "primary-bathroom", "Primary bathroom", "bathroom"],
     [/^(?:master|primary|mbr)(?:_bed(?:room)?)?(?:_\d+)?$/, "primary-bedroom", "Primary bedroom", "bedroom"],
-    [/^(?:hall|full|half)_(?:bath|bathroom)$/, "hall-bathroom", "Hall bathroom", "bathroom"],
+    [/^(?:hall|full)_(?:bath|bathroom)(?:_\d+)?$/, "hall-bathroom", "Hall bathroom", "bathroom"],
+    [/^half_(?:bath|bathroom)(?:_\d+)?$/, "half-bathroom", "Half bathroom", "bathroom"],
     [/^(?:bath|bathroom)$/, "bathroom-1", "Bathroom", "bathroom"],
     [/^(?:living_room|living|lr)(?:_\d+)?$/, "living", "Living room", "living"],
     [/^(?:kitchen|kit)(?:_\d+)?$/, "kitchen", "Kitchen", "kitchen"],
@@ -362,9 +390,18 @@ export function missingPlanningRooms(listing, rooms) {
     ["bedroom", "Bedroom", count(listing.beds)],
     ["bathroom", "Bathroom", count(listing.baths)],
   ]) {
-    const analyzed = rooms.filter((room) => (room.mode === "vision" || room.id.startsWith("reference-")) &&
-      (room.roomType === type || room.label?.toLowerCase().includes(type))).length;
-    for (let i = analyzed; i < total; i += 1) {
+    const matched = rooms.filter((room) => (room.mode === "vision" || room.id.startsWith("reference-")) &&
+      (room.roomType === type || room.label?.toLowerCase().includes(type)));
+    const numberedRoom = new RegExp(`(?:^|-)${type}-(\\d+)$`);
+    const namedNumbers = new Set(matched.map(room => Number(numberedRoom.exec(room.id)?.[1]))
+      .filter(number => number >= 1 && number <= total));
+    let unnumbered = matched.length - namedNumbers.size;
+    for (let i = 0; i < total; i += 1) {
+      if (namedNumbers.has(i + 1)) continue;
+      if (unnumbered > 0) {
+        unnumbered -= 1;
+        continue;
+      }
       const name = `${label}${total > 1 ? ` ${i + 1}` : ""}`;
       const sized = listingRoomSize(listing, type, i, total);
       const feet = `${Math.round(sized.width / M_PER_FT)}×${Math.round(sized.depth / M_PER_FT)} ft`;
