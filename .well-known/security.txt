@@ -1,0 +1,4 @@
+Contact: mailto:andrewiredale@smartrealty.us
+Expires: 2027-12-07T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://smartrealty.us/.well-known/security.txt

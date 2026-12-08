@@ -6,6 +6,9 @@
   <title>SMART REALTY.US LLC — Louisville listing copy and Daily Cache Wiper</title>
   <meta name="description" content="Louisville software company. $150 listing copy you still edit. Daily Cache Wiper waitlist while Play review finishes. Not a licensed brokerage. Not a CMA." />
   <meta name="theme-color" content="#0a0c10" />
+  <meta name="author" content="Andrew Iredale Jr" />
+  <meta name="copyright" content="Copyright 2026 Andrew Iredale Jr. All rights reserved." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="index, follow" id="metaRobots" />
   <link rel="canonical" href="https://smartrealty.us/" id="canonicalLink" />
   <meta property="og:type" content="website" />
@@ -23,8 +26,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <!-- Live map tiles (OpenStreetMap via Leaflet) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
-  <link rel="stylesheet" href="styles.css?v=20260829a" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏡</text></svg>" />
+  <link rel="stylesheet" href="styles.css?v=20261207rights" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <!-- Edit domain-config.js when going live on a custom domain -->
   <script src="domain-config.js?v=20260829a"></script>
   <script>
@@ -629,15 +632,19 @@
               <strong>Explore map</strong>
               <span class="map-sub" id="mapSub">Live OSM tiles · listing pins</span>
             </div>
-            <div class="map-layers" id="mapLayers">
-              <button type="button" class="map-layer-btn is-active" data-map-layer="streets">Streets</button>
-              <button type="button" class="map-layer-btn" data-map-layer="satellite">Satellite</button>
-              <button type="button" class="map-layer-btn" data-map-layer="earth3d">Earth 3D</button>
+            <div class="map-layers" id="mapLayers" role="group" aria-label="Map style">
+              <button type="button" class="map-layer-btn is-active" data-map-layer="streets" aria-pressed="true">Streets</button>
+              <button type="button" class="map-layer-btn" data-map-layer="satellite" aria-pressed="false">Satellite</button>
+              <button type="button" class="map-layer-btn" data-map-layer="earth3d" aria-pressed="false">Earth 3D</button>
             </div>
             <div class="map-canvas" id="mapCanvas">
               <!-- Leaflet map + pins -->
             </div>
             <div class="earth-host hidden" id="earthHost"></div>
+            <div class="earth-pick hidden" id="earthPick">
+              <div id="earthPickCard"></div>
+              <div id="earthPickRail" class="earth-pick-rail" role="listbox" aria-label="Homes on the 3D map"></div>
+            </div>
             <p class="map-footnote" id="mapFootnote">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · pins are demo coordinates</p>
           </aside>
         </div>
@@ -1033,41 +1040,40 @@
           <p class="eyebrow">How this site is hosted</p>
           <h2>Built to hold up, built to be honest</h2>
           <p class="section-sub">
-            The public site runs on GitHub Pages behind Cloudflare — fast,
-            static, and a small attack surface. We're not yet a licensed
-            brokerage, so no funds or member passwords are ever stored here.
+            The public site runs on GitHub Pages behind Cloudflare. It stores no card numbers and no passwords.
+            Original work on these pages is copyrighted.
           </p>
         </div>
         <div class="security-grid">
           <div class="sec-card glass">
-            <div class="sec-icon">🛡️</div>
+            <div class="sec-mark" aria-hidden="true">HTTPS</div>
             <h4>HTTPS on Cloudflare</h4>
             <p>The public pages ride HTTPS. No Bitcoin RPC or wallet keys are published.</p>
           </div>
           <div class="sec-card glass">
-            <div class="sec-icon">🔐</div>
-            <h4>Passwordless by design</h4>
-            <p>Email magic links replace passwords. Member records are protected by Supabase Row Level Security.</p>
+            <div class="sec-mark" aria-hidden="true">© 2026</div>
+            <h4>All rights reserved</h4>
+            <p>Andrew Iredale Jr owns the original writing, design, graphics, and software, including the 3D room builder. SMART REALTY.US LLC operates the site. Copying or reselling that work needs his written permission.</p>
           </div>
           <div class="sec-card glass">
-            <div class="sec-icon">₿</div>
+            <div class="sec-mark" aria-hidden="true">CARD</div>
+            <h4>Cards stay at Stripe</h4>
+            <p>The $150 listing-copy payment is processed by Stripe. This site does not see or store the card.</p>
+          </div>
+          <div class="sec-card glass">
+            <div class="sec-mark" aria-hidden="true">BTC</div>
             <h4>Own Bitcoin node</h4>
-            <p>mempool.smartrealty.us reads our Bitcoin Core node in Louisville. Read-only.</p>
+            <p>mempool.smartrealty.us reads our Bitcoin Core node in Louisville. Read-only. The on-site Bitcoin checkout is a demo and moves no funds.</p>
           </div>
           <div class="sec-card glass">
-            <div class="sec-icon">📜</div>
-            <h4>Demo checkout only</h4>
-            <p>BTC quotes are live market data. The deposit address and pay button do not move real funds.</p>
-          </div>
-          <div class="sec-card glass">
-            <div class="sec-icon">🏢</div>
+            <div class="sec-mark" aria-hidden="true">KY LLC</div>
             <h4>Kentucky LLC</h4>
-            <p>SMART REALTY.US LLC, filed 2026. Owned and operated by Andrew Iredale Jr.</p>
+            <p>SMART REALTY.US LLC, filed August 3, 2026. One member: Andrew Iredale Jr. The EIN is not published here.</p>
           </div>
           <div class="sec-card glass">
-            <div class="sec-icon">✅</div>
-            <h4>Licensing in progress</h4>
-            <p>Listings showcase the pricing model today. Closing a real transaction requires state brokerage licensing, which we're pursuing next.</p>
+            <div class="sec-mark" aria-hidden="true">TERMS</div>
+            <h4>Not a brokerage yet</h4>
+            <p>The catalog is a public demo. Closing a real transaction requires a state brokerage license. The <a href="terms.html#ownership">ownership terms</a> control reuse of this site.</p>
           </div>
         </div>
       </div>
@@ -1084,7 +1090,7 @@
             Use the form for a reply. The chat is a demo helper, not a desk.
           </p>
           <div class="support-channels">
-            <a href="tel:+18007627879" class="support-card glass">
+            <a href="tel:+15025391090" class="support-card glass">
               <span class="sc-icon">📞</span>
               <div>
                 <strong>Phone</strong>
@@ -1251,9 +1257,14 @@
       <a href="account.html">Account</a>
       <a href="auth.html">Sign in</a>
     </div>
+    <div class="container rights-block">
+      <p class="rights-kicker">Copyright</p>
+      <p class="rights-title">© 2026 Andrew Iredale Jr. All rights reserved.</p>
+      <p>The original writing, design, graphics, and software on this site, including the 3D room builder, belong to Andrew Iredale Jr. SMART REALTY.US LLC operates smartrealty.us. You may view it in a browser. Copying it, selling it, or using it to build a competing product needs his written permission. Map data, fonts, listing photos, product names, and third-party code such as Three.js stay with their owners.</p>
+      <p class="rights-links"><a href="terms.html#ownership">Ownership terms</a> · <a href="privacy.html">Privacy</a> · Louisville, KY · <a href="tel:+15025391090">502-539-1090</a> · <a href="mailto:andrewiredale@smartrealty.us" data-contact-email>andrewiredale@smartrealty.us</a></p>
+    </div>
     <div class="container footer-bottom">
-      <p>© 2026 Andrew Iredale Jr / SMART REALTY.US LLC · Louisville, KY · <strong>Public demo</strong> · All rights reserved. See <a href="terms.html">Terms</a>.</p>
-      <p>House Blue Book™ · Official contact: <a href="mailto:andrewiredale@smartrealty.us" data-contact-email>andrewiredale@smartrealty.us</a></p>
+      <p>House Blue Book™ · Public demo · Not a licensed brokerage.</p>
       <p>Public node: <a href="https://mempool.smartrealty.us" target="_blank" rel="noopener">explorer</a> · <a href="https://mempool.smartrealty.us/status" target="_blank" rel="noopener">status</a> · <a href="https://mempool.smartrealty.us/about" target="_blank" rel="noopener">about</a> · independent SmartRealtyNode</p>
       <p class="live-on hidden" id="liveOnLine">Live on <a href="#" id="liveOnLink" rel="noopener">—</a></p>
     </div>

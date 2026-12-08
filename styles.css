@@ -1911,14 +1911,79 @@ a.trust-item:focus-visible {
 .earth-host {
   position: relative;
   flex: 1;
-  min-height: 420px;
+  min-height: 320px;
 }
 .earth-host.hidden { display: none; }
-.earth-host .cesium-viewer,
+.earth-host .cesium-viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
 .earth-host .cesium-widget,
 .earth-host .cesium-widget canvas {
   width: 100%;
   height: 100%;
+}
+.earth-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.7rem 0.8rem 0.8rem;
+  border-top: 1px solid var(--border);
+  background: rgba(10, 12, 16, 0.94);
+}
+.earth-pick.hidden { display: none; }
+.earth-pick-kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.earth-pick-meta {
+  margin: 0.15rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+}
+.earth-pick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+.earth-pick-rail {
+  display: flex;
+  gap: 0.35rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+.earth-pick-chip {
+  flex: 0 0 auto;
+  min-height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  padding: 0.35rem 0.7rem;
+  font: 600 0.75rem/1.2 Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.earth-pick-chip.is-selected {
+  border-color: #e8c87a;
+  color: #e8c87a;
+}
+.earth-pick-chip:focus-visible,
+.map-layer-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+@media (max-width: 640px) {
+  .earth-host { min-height: 240px; }
+  .earth-pick-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .earth-pick-actions .btn,
+  .earth-pick-chip,
+  .map-layer-btn { min-height: 44px; }
 }
 
 /* Leaflet live tiles host */
@@ -1964,7 +2029,8 @@ a.trust-item:focus-visible {
   color: #0b7a4b;
   margin: 0.25rem 0 0.5rem;
 }
-.sru-popup-btn {
+.sru-popup-btn,
+.sru-popup-link {
   display: block;
   width: 100%;
   border: 0;
@@ -1975,6 +2041,14 @@ a.trust-item:focus-visible {
   font-weight: 700;
   font-size: 0.8rem;
   cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+.sru-popup-link {
+  margin-top: 0.35rem;
+  background: transparent;
+  color: #1a1a1a;
+  border: 1px solid #c8c8c8;
 }
 .leaflet-popup-content-wrapper {
   border-radius: 12px;
@@ -2810,6 +2884,62 @@ a.trust-item:focus-visible {
   margin-bottom: 0.85rem;
 }
 
+.sec-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3.4rem;
+  height: 1.65rem;
+  margin-bottom: 0.85rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 200, 122, 0.5);
+  color: #e8c87a;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.rights-block {
+  margin-top: 1.25rem;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid rgba(232, 200, 122, 0.35);
+  border-radius: var(--radius);
+  background: rgba(232, 200, 122, 0.06);
+}
+
+.rights-kicker {
+  margin: 0 0 0.2rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e8c87a;
+}
+
+.rights-title {
+  margin: 0 0 0.45rem;
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+
+.rights-block p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.rights-links {
+  margin-top: 0.65rem !important;
+  font-size: 0.8rem !important;
+}
+
+.rights-links a {
+  color: var(--accent);
+}
+
 .sec-card p {
   color: var(--text-muted);
   font-size: 0.9rem;
@@ -3003,6 +3133,13 @@ a.trust-item:focus-visible {
 
 .footer a:hover {
   color: var(--text);
+}
+
+.rights-links a,
+.footer-bottom a,
+.demo-banner a {
+  display: inline;
+  color: var(--accent);
 }
 
 .footer-bottom {
