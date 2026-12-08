@@ -765,6 +765,9 @@ function renderMap(filtered) {
   }
   const earthHost = document.getElementById("earthHost");
   if (earthHost) earthHost.classList.add("hidden");
+  document.getElementById("earthPick")?.classList.add("hidden");
+  const foot = document.getElementById("mapFootnote");
+  if (foot && sruMapFootDefault) foot.innerHTML = sruMapFootDefault;
   canvas.classList.remove("hidden");
 
   if (!filtered.length) {
@@ -812,6 +815,10 @@ let sruMapLayerMode = "streets";
 let sruStreetTiles = null;
 let sruSatTiles = null;
 let sruEarthView = null;
+let sruEarthListings = [];
+let sruEarthSelected = "";
+let sruEarthReq = 0;
+let sruMapFootDefault = "";
 
 function renderLeafletMap(filtered, canvas, sub) {
   // Ensure map host div
@@ -899,12 +906,14 @@ function renderLeafletMap(filtered, canvas, sub) {
     const btcAmt = btcForOffer(p.offer);
     const label = btcAmt ? `₿${btcAmt.toFixed(2)}` : formatUSD(p.offer);
     const marker = L.marker([lat, lng], { icon: priceIcon(label) });
+    const simHref = simulatorHrefFor(p);
     marker.bindPopup(
       `<div class="sru-popup">
         <strong>${escapeHtml(p.title)}</strong><br/>
         <span>${escapeHtml(p.location)}</span><br/>
         <span class="sru-popup-price">${formatUSD(p.offer)}</span>
-        <button type="button" class="sru-popup-btn" data-view="${p.id}">View home</button>
+        <button type="button" class="sru-popup-btn" data-view="${escapeHtml(p.id)}">View home</button>
+        ${simHref ? `<a class="sru-popup-link" href="${escapeHtml(simHref)}">Visualize this home</a>` : ""}
       </div>`,
       { maxWidth: 240 }
     );
@@ -941,42 +950,147 @@ function renderLeafletMap(filtered, canvas, sub) {
   }
 }
 
+function earthPins(listings) {
+  return listings.map((p) => {
+    const coords = getCoords(p);
+    return {
+      id: p.id,
+      lat: coords.lat,
+      lng: coords.lng,
+      title: p.title || "Home",
+      label: formatUSD(p.offer || p.listPrice || 0),
+    };
+  });
+}
+
+function renderEarthPick(listings) {
+  const wrap = document.getElementById("earthPick");
+  const card = document.getElementById("earthPickCard");
+  const rail = document.getElementById("earthPickRail");
+  if (!wrap || !card || !rail) return;
+  if (sruMapLayerMode !== "earth3d") {
+    wrap.classList.add("hidden");
+    return;
+  }
+  wrap.classList.remove("hidden");
+  if (!listings.length) {
+    card.innerHTML = `<p class="earth-pick-meta">No homes match these filters.</p>`;
+    rail.innerHTML = "";
+    return;
+  }
+  if (!listings.some((p) => p.id === sruEarthSelected)) sruEarthSelected = listings[0].id;
+  const selected = listings.find((p) => p.id === sruEarthSelected) || listings[0];
+  const sim = simulatorHrefFor(selected);
+  const price = formatUSD(selected.offer || selected.listPrice || 0);
+  card.innerHTML = `
+    <p class="earth-pick-kicker">${escapeHtml(listingStatusLabel(selected))}</p>
+    <strong>${escapeHtml(selected.title || "Home")}</strong>
+    <p class="earth-pick-meta">${escapeHtml(selected.location || "")} · ${price} · ${selected.beds ?? "—"} bd · ${selected.baths ?? "—"} ba</p>
+    <div class="earth-pick-actions">
+      <button type="button" class="btn btn-primary btn-sm" data-view="${escapeHtml(selected.id)}">View home</button>
+      ${sim ? `<a class="btn btn-outline btn-sm" href="${escapeHtml(sim)}">Visualize this home</a>` : ""}
+    </div>`;
+  rail.innerHTML = listings.map((p) => {
+    const on = p.id === selected.id;
+    const chipPrice = formatUSD(p.offer || p.listPrice || 0);
+    return `<button type="button" class="earth-pick-chip${on ? " is-selected" : ""}" role="option" aria-selected="${on ? "true" : "false"}" data-earth-select="${escapeHtml(p.id)}">${escapeHtml(p.title || "Home")} · ${chipPrice}</button>`;
+  }).join("");
+  const current = rail.querySelector(".is-selected");
+  if (current) {
+    const delta = current.getBoundingClientRect().left - rail.getBoundingClientRect().left;
+    if (delta < 0 || delta + current.offsetWidth > rail.clientWidth) {
+      rail.scrollLeft += delta - 8;
+    }
+  }
+}
+
 async function showEarth3d(filtered) {
   const canvas = $("#mapCanvas");
   const earthHost = document.getElementById("earthHost");
   const sub = $("#mapSub");
   const foot = document.getElementById("mapFootnote");
   if (!earthHost) return;
+  const req = ++sruEarthReq;
+  sruEarthListings = filtered;
   canvas.classList.add("hidden");
   earthHost.classList.remove("hidden");
-  const first = filtered[0];
-  const coords = first ? getCoords(first) : { lat: 38.194, lng: -85.564 };
+  if (foot && !sruMapFootDefault) sruMapFootDefault = foot.innerHTML;
+  renderEarthPick(filtered);
+  if (!filtered.length) {
+    if (sub) sub.textContent = "0 homes · Earth 3D";
+    if (sruEarthView) sruEarthView.setListings([]);
+    return;
+  }
+  if (sub && !sruEarthView) sub.textContent = "Loading Earth 3D…";
   try {
     const { initEarthOverhead } = await import("/js/earth-overhead.js");
+    if (req !== sruEarthReq || sruMapLayerMode !== "earth3d") return;
     if (!sruEarthView) {
       sruEarthView = await initEarthOverhead(earthHost, {
-        lat: coords.lat,
-        lng: coords.lng,
-        title: first ? first.title : "Louisville, KY",
-        height: 520,
-        pitch: -68,
+        height: 900,
+        pitch: -55,
+        onSelect(id) {
+          sruEarthSelected = id;
+          renderEarthPick(sruEarthListings);
+        },
       });
-    } else {
-      sruEarthView.flyTo(coords.lat, coords.lng, first ? first.title : "Listings");
     }
-    if (sub) sub.textContent = `${filtered.length} listing${filtered.length === 1 ? "" : "s"} · ${sruEarthView.credit}`;
+    if (req !== sruEarthReq || sruMapLayerMode !== "earth3d") return;
+    const result = sruEarthView.setListings(earthPins(filtered), { selectedId: sruEarthSelected });
+    if (result && result.selectedId) sruEarthSelected = result.selectedId;
+    renderEarthPick(filtered);
+    requestAnimationFrame(() => {
+      try {
+        sruEarthView?.viewer?.resize();
+      } catch {
+        /* globe already drawn */
+      }
+    });
+    if (sub) {
+      sub.textContent = `${filtered.length} home${filtered.length === 1 ? "" : "s"} · pick one on the globe`;
+    }
     if (foot) foot.textContent = sruEarthView.credit;
   } catch {
-    if (sub) sub.textContent = "Earth 3D failed to load";
+    if (req !== sruEarthReq || sruMapLayerMode !== "earth3d") return;
+    if (sub) sub.textContent = "Earth 3D failed to load. Streets and satellite still work.";
   }
 }
 
+function initEarthPick() {
+  const wrap = document.getElementById("earthPick");
+  if (!wrap || wrap.dataset.bound) return;
+  wrap.dataset.bound = "1";
+  wrap.addEventListener("click", (event) => {
+    const chip = event.target.closest("[data-earth-select]");
+    if (!chip || !sruEarthView) return;
+    sruEarthSelected = chip.getAttribute("data-earth-select") || "";
+    sruEarthView.select(sruEarthSelected);
+    renderEarthPick(sruEarthListings);
+    wrap.querySelector(".is-selected")?.focus();
+  });
+  wrap.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
+    if (!event.target.closest("[data-earth-select]")) return;
+    const chips = [...wrap.querySelectorAll("[data-earth-select]")];
+    const index = chips.findIndex((chip) => chip.getAttribute("data-earth-select") === sruEarthSelected);
+    const next = chips[index + (event.key === "ArrowRight" ? 1 : -1)];
+    if (!next) return;
+    event.preventDefault();
+    next.click();
+  });
+}
+
 function initMapLayers() {
+  initEarthPick();
   document.querySelectorAll("[data-map-layer]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-map-layer]").forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
+      document.querySelectorAll("[data-map-layer]").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
       sruMapLayerMode = btn.getAttribute("data-map-layer") || "streets";
+      if (sruMapLayerMode === "earth3d") setViewMode("split");
       if (sruLeafletMap && sruStreetTiles && sruSatTiles && sruMapLayerMode !== "earth3d") {
         if (sruMapLayerMode === "satellite") {
           if (sruLeafletMap.hasLayer(sruStreetTiles)) sruLeafletMap.removeLayer(sruStreetTiles);

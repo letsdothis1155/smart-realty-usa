@@ -184,6 +184,7 @@
 .g-footer a:hover { color: var(--text); }
 .g-footer-tag { color: var(--text-muted); margin: 0.75rem 0 0.5rem; }
 .g-footer-bottom { margin-top: 1.75rem; color: var(--text-dim); font-size: 0.8rem; }
+.g-footer-bottom a { display: inline; color: var(--accent); }
 .g-suggest { margin: 1rem 0 0; }
 .g-suggest-card {
   display: flex;
