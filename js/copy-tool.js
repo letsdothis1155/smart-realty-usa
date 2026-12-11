@@ -60,13 +60,39 @@
     if (a) a.href = mailHref(out.value);
   }
 
+  document.getElementById("copyOut")?.addEventListener("input", () => {
+    const link = document.getElementById("copyMail");
+    if (link) link.href = mailHref(document.getElementById("copyOut").value);
+  });
+
   document.getElementById("copyForm")?.addEventListener("input", paint);
   document.getElementById("copyForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     paint();
   });
+  document.getElementById("copyDownload")?.addEventListener("click", () => {
+    const text = document.getElementById("copyOut")?.value || "";
+    const message = document.getElementById("copyMsg");
+    try {
+      const file = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(file);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "smartrealty-listing-draft.txt";
+      document.body.appendChild(link);
+      try {
+        link.click();
+        if (message) message.textContent = "Download requested. Review every property fact before publishing.";
+      } finally {
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+    } catch {
+      if (message) message.textContent = "Download could not start. Copy the draft box manually.";
+    }
+  });
+
   document.getElementById("copyBtn")?.addEventListener("click", async () => {
-    paint();
     const t = document.getElementById("copyOut")?.value || "";
     try {
       await navigator.clipboard.writeText(t);
