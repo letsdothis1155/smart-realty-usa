@@ -422,6 +422,6 @@ if(bottom&&!bottom.querySelector(".guideNav")){const link=document.createElement
 if(!app.querySelector("#tax-exemptions")){const t=document.createElement("template");t.innerHTML=taxHTML;const details=t.content.firstElementChild;if(bottom)bottom.parentElement.appendChild(details);else app.appendChild(details);}
 if(location.hash==="#tax-exemptions"){const guide=app.querySelector("#tax-exemptions");if(guide){guide.open=true;requestAnimationFrame(()=>guide.scrollIntoView({block:"start"}));}}
 };
-const observer=new MutationObserver(enhance);observer.observe(document.documentElement,{childList:true,subtree:true});enhance();
+window.addEventListener("hashchange",enhance);const observer=new MutationObserver(enhance);observer.observe(document.documentElement,{childList:true,subtree:true});enhance();
 })();
 </script></body></html>
