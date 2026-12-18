@@ -17,13 +17,15 @@
     ? "Source: " + source + " | "
     : "";
   const copyQuote = {
+    detail: "Three headlines and an edited description for one property.",
     title: "Listing copy pack",
     intent: "services",
     note: "Listing copy pack | starting quote USD 150 | /hire/ | ",
     placeholder: "Property type, confirmed features, and where you plan to use the copy.",
-    nextStep: "Pay $150 with Stripe when you want the pack.",
+    nextStep: "Andrew will confirm the scope, $150 price and delivery date by email before sending a payment link.",
   };
   const roomQuote = {
+    detail: "Listing copy and a furnished layout image for one room. Andrew will quote both together.",
     title: "Listing copy + one-room visualization",
     intent: "other",
     note: "Quote: copy + one-room layout | /hire/ | ",
@@ -32,6 +34,7 @@
   };
   const batchQuote = {
     ...copyQuote,
+    detail: "Tell Andrew how many listings you need and when the first one is due.",
     title: "Multi-property listing copy",
     placeholder: "How many properties are you marketing, where are they, and when do you need the first description?",
     nextStep: "Andrew will confirm the batch price and delivery schedule by email.",
@@ -64,18 +67,35 @@
     fallback.href = "mailto:andrewiredale@smartrealty.us?subject=" + encodeURIComponent(quote.title + " quote") + "&body=" + encodeURIComponent(message);
   }
 
+  // Only fixed service and channel labels reach analytics. Never include the brief or reference.
+  const channels = new Set(["home", "nav", "copy-pack", "home-layout", "home-batch", "sample", "process", "planner", "demo", "room-planner", "room-studio", "services", "room-sample", "pricing", "buy", "sell", "error", "start", "copy", "paid"]);
+  function track(event) {
+    try {
+      window.SRU_ANALYTICS?.track(event, {
+        service: offers.has(serviceField.value) ? serviceField.value : "listing-copy",
+        source: channels.has(source) ? source : "other",
+      });
+    } catch { /* Inquiry delivery must work independently of analytics. */ }
+  }
+  let started = false;
+  track("quote_view");
+  fallback.addEventListener?.("click", () => track("quote_email_click"));
   const initial = selectedQuote();
+  const detail = document.getElementById("serviceDetail");
+  if (detail) detail.textContent = initial.detail;
   briefField.placeholder = initial.placeholder;
   if (sourceNote || initial !== copyQuote) updateEmail(requestBody(initial), initial);
 
   form.addEventListener("input", () => {
+    if (!started) { started = true; track("quote_start"); }
     const quote = selectedQuote();
+    if (detail) detail.textContent = quote.detail;
     briefField.placeholder = quote.placeholder;
     updateEmail(requestBody(quote), quote);
     if (completed) {
       completed = false;
       button.disabled = false;
-      button.textContent = "Request a quote — no charge";
+      button.textContent = "Send my request";
       status.textContent = "You changed your brief. Submitting again creates another request.";
     }
   });
@@ -87,6 +107,12 @@
     const quote = selectedQuote();
     const body = requestBody(quote);
     updateEmail(body, quote);
+    if (body.name.length < 2 || !value("hireBrief")) {
+      status.textContent = "Enter your name and a short property brief.";
+      status.focus();
+      return;
+    }
+    track("quote_submit");
     submitting = true;
     serviceField.disabled = true;
     button.disabled = true;
@@ -106,7 +132,7 @@
       if (!response.ok || !data || data.ok !== true || typeof data.id !== "string" || !data.id.trim()) {
         throw new Error(response.status === 429
           ? "Too many requests. Please wait before retrying or use the email link below."
-          : "We could not confirm receipt. Your brief is still here; use the email link below or try again.");
+          : "We could not confirm receipt. Your brief is still here. Use the email link below or try again.");
       }
       const reference = data.id.slice(0, 80);
       status.textContent = data.emailed === true
@@ -116,12 +142,15 @@
         body.note += " | Saved request reference: " + reference;
         updateEmail(body, quote);
       }
+      track(data.emailed === true ? "quote_notified" : "quote_saved_email_unconfirmed");
       completed = true;
       button.textContent = "Request saved — no charge";
     } catch (error) {
+      track("quote_receipt_unconfirmed");
       status.textContent = error.name === "AbortError"
-        ? "The request timed out; receipt is unconfirmed. Your brief is still here. Use the email link below before submitting again."
-        : error.message || "Receipt is unconfirmed. Use the email link below.";
+        ? "The request timed out. Your receipt is unconfirmed. Your brief is still here. Use the email link below before submitting again."
+        : error.message?.startsWith("Too many requests") ? error.message
+        : "We could not confirm receipt. Your brief is still here. Use the email link below or try again.";
       button.textContent = "Try request again";
     } finally {
       clearTimeout(timer);
@@ -131,4 +160,5 @@
       status.focus();
     }
   });
+  button.disabled = false;
 })();

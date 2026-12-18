@@ -39,7 +39,7 @@
       text || "",
       "",
       "I understand this is copywriting, not a brokerage listing, appraisal, or guaranteed sale.",
-      "I can pay securely by Stripe at https://buy.stripe.com/7sY9AVdfx0edbKqfhTebu00.",
+      "Please confirm scope, price and delivery date before sending payment instructions.",
     ]
       .filter((line, i, arr) => line !== "" || arr[i - 1] !== "")
       .join("\n");
@@ -82,34 +82,43 @@
     const msg = document.getElementById("copyMsg");
     const email = val("cEmail");
     const name = (email.split("@")[0] || "Copy client").replace(/[^\w.\- ]+/g, " ").trim() || "Copy client";
-    if (!email) {
+    if (!email || !document.getElementById("cEmail").reportValidity()) {
       if (msg) msg.textContent = "Enter your email so Andrew can quote the $150 pack.";
       document.getElementById("cEmail")?.focus();
       return;
     }
     const note = [
-      "Listing copy pack | starting quote USD 150 | /copy/",
+      "Listing copy pack | starting quote USD 150 | /hire/ | Source: workshop",
       "Address: " + (val("cAddr") || "(none)"),
       "City: " + (val("cCity") || "(none)"),
       "Type: " + (val("cType") || "(none)"),
       "Beds/baths/sqft: " + [val("cBeds"), val("cBaths"), val("cSqft")].join("/"),
       "Facts: " + (val("cFeats") || "(none)"),
     ].join(" | ").slice(0, 500);
+    const button = document.getElementById("copyHire");
+    if (button.disabled) return;
+    button.disabled = true;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
       const res = await fetch("/api/signup", {
         method: "POST",
+        signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name, email, intent: "services", note, website: "" }),
+        body: JSON.stringify({ name: name.length >= 2 ? name.slice(0, 80) : "Copy client", email, intent: "services", note, website: "" }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.ok !== true) throw new Error(data.error || "Could not save that request.");
+      if (!res.ok || data?.ok !== true || typeof data.id !== "string" || !data.id.trim()) throw new Error(data?.error || "Receipt is unconfirmed.");
       if (msg) {
-        msg.textContent = data.emailed
+        msg.textContent = data.emailed === true
           ? "Brief received. Andrew was notified. Pay with Stripe only after he confirms the job."
-          : "Brief saved. Email Andrew from the button next to this, then pay only after he confirms.";
+          : "Brief saved. Use the email link and include reference " + data.id + " so Andrew can follow up.";
       }
-    } catch (err) {
-      if (msg) msg.textContent = (err.message || "Could not send.") + " Use Email $150 job.";
+    } catch {
+      button.disabled = false;
+      if (msg) msg.textContent = "Receipt is unconfirmed. Use the email link to send your request.";
+    } finally {
+      clearTimeout(timer);
     }
   });
   paint();
