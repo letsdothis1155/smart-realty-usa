@@ -122,6 +122,113 @@ h1 span+span:after{content:"";display:inline-block;margin-left:.1em;height:.69em
  #hud{padding-top:10px}.bar{margin:8px auto}.sheet{padding:15px 20px}.sheet h2{font-size:26px;margin:6px 0}.sheet .button{height:36px;margin:8px 0 0}.racer{padding:4px}.flat{margin:4px 0 0;padding:6px}#results{margin:6px 0}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Workshop */
+.actions{gap:12px}
+.actions .button{min-width:0;gap:10px;font-size:clamp(13px,1.04vw,21px);padding:0 1.38em}
+#tune{background:#0a132bee;border:1px solid #76dcec8c;color:white;box-shadow:0 3px 16px #06081880}
+#tune:hover{background:#193c57}
+#tune svg{width:1.2em;stroke:var(--ice);stroke-width:1.8}
+#partCount{font:700 12px var(--mono);color:var(--ice)}
+#partCount:empty{display:none}
+@media(min-width:981px){.actions{gap:10px}.actions .button{padding:0 1.06em}}
+.cardTop .hasParts{margin-left:7px;margin-right:auto;font-size:10px;font-weight:bold;color:var(--ice);letter-spacing:0}
+#workshop{position:fixed;color:var(--paper);padding:0;background:#0c1221;box-shadow:0 32px 98px #000b;border:1px solid #445572;border-radius:16px;overflow:hidden;margin:auto;width:min(960px,94vw);height:min(740px,94dvh);max-width:none;max-height:none}
+#workshop::backdrop{background:#020615bd;backdrop-filter:blur(8px)}
+body:has(#workshop[open]){overflow:hidden}
+.shopFrame{display:flex;flex-direction:column;height:100%;isolation:isolate}
+.shopTop,.shopFoot{flex:none;gap:18px;padding:16px 24px;background:#10182b}
+.shopTop{border-bottom:1px solid var(--line)}
+.shopTop .small{color:var(--ice);font-size:10px;letter-spacing:.16em;margin-bottom:6px}
+.shopTop h2{font-size:26px}
+.shopBody{flex:1;min-height:0;display:grid;grid-template-columns:45% 55%;grid-template-rows:100%}
+.buildPane,.partPane{min-height:0;min-width:0;display:flex;flex-direction:column}
+.buildPane{overflow:auto;padding:20px 23px;background:radial-gradient(ellipse at 50% 29%,#1e355b 0%,#101b31 38%,#0b1222 70%);border-right:1px solid var(--line)}
+#buildCar{margin:2px auto 10px;width:100%;min-height:76px;max-height:180px;flex:1;object-fit:contain}
+#tuneCar{color:white;background:#0e192e;max-width:85%;border:1px solid #577698;border-radius:6px;padding:9px 10px;font-size:14px;font-weight:bold;cursor:pointer}
+#resetBuild{font-size:13px;color:var(--ice);font-weight:bold;padding:8px 0 8px 8px}
+#resetBuild:disabled{opacity:.38;cursor:default}
+#metrics{display:grid;gap:10px}
+.metric{display:grid;align-items:center;grid-template-columns:86px 1fr 94px;gap:12px;color:#bfcee8;font-size:13px}
+.metric strong{font:700 11px var(--mono);text-align:right;color:#fff;white-space:nowrap}
+.metric b,.loadout span,#feedback b{color:var(--ice)}
+.gauge{height:6px;overflow:hidden;border-radius:3px;background:#ffffff14}
+.gauge i,.gauge b{display:block;float:left;height:100%;background:#7b90b8}.gauge b{background:var(--ice)}
+.loadout{margin:22px 0 10px}.loadout .small{font-size:10.5px}
+#buildBest{color:#bacce7;letter-spacing:.01em}
+#installed{display:grid;gap:6px}
+#installed>*{display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:13px;background:#152c3d;color:#d5fbff;border-radius:6px;min-height:36px;border:1px solid #42d4ee40;padding:5px 10px}
+#installed button:hover{background:#1a4359}
+#installed em{font-size:18px;font-style:normal;color:var(--ice);line-height:1}
+#installed div{border:1px dashed #39445d;color:#8596b6;background:none;font:600 11px var(--mono)}
+.browse{padding:18px 20px 12px;gap:8px}.browse h3{font-size:16px}
+.browse span{font-size:12px;color:#89f5d0;font-weight:700}
+#partList{padding:1px 16px 12px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#456178 #0c1221;scrollbar-width:thin}
+.upgrade{width:100%;padding:12px 13px;margin-bottom:7px;display:flex;align-items:center;gap:9px;justify-content:space-between;text-align:left;border-radius:8px;background:linear-gradient(110deg,#142035,#111a2e);border:1px solid #26334d}
+.upgrade:hover,.upgrade:focus-visible{background:#1c2e46;border-color:#5c7eac}
+.upgrade.equipped{border-color:#36e8ff78;background:#0b2535}
+.upgrade.featured{border-color:#f8ac58}
+.upgrade small{display:block;color:#a9bad7;font:600 10px var(--mono);text-transform:uppercase;letter-spacing:.05em}.upgrade.featured small{color:#ffd087}
+.upgrade strong{display:block;font-size:15px;margin:4px 0}
+.upgrade .gain{display:block;color:#56e7ff;font-weight:bold;font-size:12px}
+.upgrade .gain .replaceNote{color:#f8c287;font-weight:400;display:block;margin-top:4px}
+.fitAction{font-size:12px;background:#213e56;color:#84f6ff;border-radius:5px;padding:10px;min-width:71px;text-align:center;font-weight:bold}
+.equipped .fitAction{background:#123e48;color:#c2f8ff}
+.shopFoot{border-top:1px solid var(--line)}
+#feedback{color:#c9d7ef;line-height:1.4;font-size:13px}
+.shopFoot .button{min-width:0;padding:0 24px;height:48px;white-space:nowrap;font-size:15px;gap:14px}
+@media(min-width:701px) and (max-width:980px){
+ .actions .button{padding:0 12px;font-size:12px;gap:7px}
+ #tune svg{display:none}.buildPane{padding:16px}.metric{grid-template-columns:84px 1fr 90px;gap:6px}
+}
+@media(max-width:700px),(max-height:525px){
+ #workshop{border-radius:0;border:0;width:100%;height:100dvh}
+ .shopTop{padding:9px 15px}.shopTop .small{display:none}.shopTop h2{font-size:21px}
+ .shopBody{display:block;overflow:auto;overscroll-behavior:contain}
+ .buildPane{display:grid;grid-template-columns:36% 64%;gap:8px 0;padding:10px 14px;border:0;border-bottom:1px solid var(--line);overflow:visible}
+ .buildPane>.row,#installed{grid-column:span 2}
+ #buildCar{align-self:center;margin:0;min-height:0}
+ #tuneCar{font-size:13px;padding:7px}
+ .loadout{margin:4px 0 0}.loadout .small{font-size:10px}
+ #metrics{gap:6px}.metric{grid-template-columns:69px 1fr 80px;font-size:11px;gap:5px}.metric strong{font-size:10px}.gauge{height:4px}
+ #installed{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #installed>*{font-size:10px;gap:3px;min-height:33px;padding:4px 6px;text-align:left}
+ #installed div{font-size:10px}
+ .browse{padding:12px 14px 10px}.browse h3{font-size:14px}
+ #partList{padding:0 12px;overflow:visible}
+ .upgrade{padding:10px}.upgrade strong{font-size:14px}.upgrade small{font-size:9px}
+ .fitAction{min-width:60px;padding:9px 6px}
+ .shopFoot{padding:10px 15px max(10px,env(safe-area-inset-bottom));gap:12px}
+ #feedback{font-size:11px}.shopFoot .button{height:43px;padding:0 13px;font-size:12px;gap:6px}
+}
+@media(max-height:525px) and (orientation:landscape){
+ .actions .button{font-size:11px;padding:0 11px;gap:5px}#tune svg,.actions #go svg{display:none}
+ .buildPane{grid-template-columns:29% 71%}#buildCar{max-height:85px}.shopTop,.shopFoot{padding:6px 16px}
+}
+@media(max-width:700px) and (orientation:portrait),(max-aspect-ratio:1/1){
+ .actions .button{padding:0 5px;gap:6px;font-size:clamp(11px,3.1vw,16px)}
+ .actions{gap:9px}.actions #tune{width:91%}
+}
+
+#cityMap{margin:auto;padding:0;max-width:none;max-height:none;border:1px solid #4d6287;background:#0d192e;border-radius:15px;width:min(1220px,96vw);height:min(900px,94dvh);overflow:hidden;color:white}
+#cityMap[open]{display:flex;flex-direction:column}
+#cityMap::backdrop{background:#030515dc;backdrop-filter:blur(7px)}
+#board{min-height:0;flex:1;width:100%;touch-action:none;cursor:grab}
+#board:active{cursor:grabbing}
+#cityMap .shopTop{flex:none}
+#cityMap .shopTop h2{font-size:clamp(16px,2.1vw,26px)}
+#cityMap .shopFoot{font-size:12px;color:#bacce5;gap:9px}
+#cityMap .shopFoot a{color:var(--ice)}
+#cityMap .tools{gap:5px}
+#cityMap .tools button{width:36px;height:34px}
+#mapReset{font-size:20px}
+#openMap{font-size:13px;font-weight:bold;min-width:78px;padding:0 12px;color:var(--ice);gap:6px}
+#street{position:absolute;left:4%;top:clamp(86px,14vh,160px);background:#070f25c9;padding:7px 12px;border-left:3px solid var(--ice);font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+#street.warn{border-color:#ffaa43;color:#ffdc95}
+#minimap{position:absolute;width:clamp(132px,16vw,220px);height:auto;top:calc(clamp(86px,14vh,160px) + 36px);left:4%;border-radius:7px;background:#061026aa}
+@media(max-width:760px){#openMap{font-size:12px;min-width:52px;padding:0 7px}.tools{gap:6px}#openMap svg,.logo small{display:none}.logo{font-size:clamp(13px,3.8vw,17px)}.store span{display:none}.store{padding:0 8px;gap:4px}.tools .icon{width:33px}.store svg{width:13px}.store,.tools .icon{height:34px}#cityMap .shopFoot{font-size:10px}}
+@media(max-width:600px){#minimap{width:100px;top:113px}#street{top:80px;font-size:10px}#tip{top:21.5%;font-size:10px}}
+@media(max-height:550px){#minimap{display:none}#street{top:65px;font-size:10px}#tip{top:25%}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -135,14 +242,14 @@ h1 span+span:after{content:"";display:inline-block;margin-left:.1em;height:.69em
  <canvas id="sky" aria-hidden="true"></canvas>
  <header>
   <div class="logo">SPEED<b>PARTS</b><small>Arcade</small></div>
-  <div class="tools"><button class="icon audio" aria-label="Turn sound on"></button><a class="store" href="../"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><div><span>Back to </span>Store</div></a></div>
+  <div class="tools"><button id="openMap" class="store" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>3D Map</button><button class="icon audio" aria-label="Turn sound on"></button><a class="store" href="../"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><div><span>Back to </span>Store</div></a></div>
  </header>
  <section id="hero">
   <canvas id="car" aria-label="3D car preview. Drag sideways to turn the car."></canvas>
   <div class="intro">
-   <div class="tag"><i class="flag"></i>Tokyo Bay<i></i><span>3.2 km</span><i></i>6 cars</div>
+   <div class="tag"><i class="flag"></i>Louisville, KY<i></i><span>3.29 km</span><i></i>6 cars</div>
    <h1><span>Midnight</span> <span>Sprint</span></h1>
-   <div class="left actions"><button id="go" class="button">Start race<svg><use href="#fast"/></svg></button><span class="keys"><kbd class="key">ENTER</kbd></span></div>
+   <div class="left actions"><button id="go" class="button">Start race<svg><use href="#fast"/></svg></button><button id="tune" class="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 12h2m4 0h10M4 18h9m4 0h3"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Tune car <span id="partCount"></span></button></div>
    <div id="record" class="left"><svg viewBox="0 0 24 24"><path d="M7 4h10v7a5 5 0 0 1-10 0ZM7 6H3q0 7 4 6m10 0q4 1 4-6h-4m-5 10v4m-4 0h8"/></svg>Best time<strong id="best"></strong></div>
   </div>
   <div id="modelLabel" aria-live="polite"><strong id="name"></strong><div id="spec" class="mono"></div></div>
@@ -154,21 +261,55 @@ h1 span+span:after{content:"";display:inline-block;margin-left:.1em;height:.69em
   <p class="touchHelp">Auto throttle · Steer onto blue strips to recharge boost</p>
  </section>
 </main>
-<section id="race" hidden aria-label="Tokyo Bay race">
+<dialog id="cityMap" aria-labelledby="cityTitle">
+ <div class="row shopTop"><div><div class="small">Louisville, KY · 3.29 km circuit</div><h2 id="cityTitle">Downtown Louisville</h2></div>
+ <button class="icon" id="closeMap" aria-label="Close map">✕</button></div>
+ <canvas id="board" tabindex="0" aria-label="3D route map. Drag or use arrow keys to turn and tilt."></canvas>
+ <div class="row shopFoot"><div>Drag to rotate and tilt · Course in cyan<br>Mapping Data Source: <a href="https://www.lojic.org/data/liability-statement" target="_blank" rel="noopener noreferrer">LOJIC ↗</a> · Simplified for racing</div>
+ <div class="tools"><button id="mapOut" class="icon" aria-label="Zoom out">−</button><button id="mapIn" class="icon" aria-label="Zoom in">+</button><button id="mapReset" class="icon" aria-label="Reset map">↺</button></div></div>
+</dialog><dialog id="workshop" aria-labelledby="workshopTitle">
+ <div class="shopFrame">
+  <div class="shopTop row">
+   <div><div class="small">SpeedParts / Arcade</div><h2 id="workshopTitle">Tune car</h2></div>
+   <button id="doneTuning" class="icon" aria-label="Back to garage"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+  </div>
+  <div class="shopBody">
+   <section class="buildPane">
+    <div class="row">
+     <select id="tuneCar" aria-label="Choose car to upgrade"></select>
+     <button id="resetBuild" type="button">Reset</button>
+    </div>
+    <canvas id="buildCar" width="850" height="350" aria-label="Car with your upgrades"></canvas>
+    <div id="metrics"></div>
+    <div class="row loadout"><strong class="small">Installed <span id="totalParts"></span></strong><span class="small" id="buildBest"></span></div>
+    <div id="installed"></div>
+   </section>
+   <section class="partPane">
+    <div class="row browse"><h3 id="fits"></h3><span>Free in game</span></div>
+    <div id="partList" role="region" aria-label="Available upgrades" tabindex="0"></div>
+   </section>
+  </div>
+  <div class="row shopFoot">
+   <div id="feedback" role="status" aria-live="polite"></div>
+   <button id="tunedRace" class="button">Start race<svg><use href="#fast"/></svg></button>
+  </div>
+ </div>
+</dialog>
+<section id="race" hidden aria-label="Downtown Louisville race">
  <canvas id="track"></canvas>
  <div id="hud">
   <div class="hudBar">
    <div><div class="mono">Position</div><div class="bigNum"><span id="rank">6</span><small> / 6</small></div></div>
-   <div class="route"><div class="elapsed" id="clock">0:00.00</div><div class="bar" id="progress"><i id="fill"></i></div><div class="mono" id="distance">3.2 km left</div></div>
+   <div class="route"><div class="elapsed" id="clock">0:00.00</div><div class="bar" id="progress"><i id="fill"></i></div><div class="mono" id="distance">3.29 km left</div></div>
    <div class="tools"><button class="icon audio" aria-label="Turn sound on"></button><button class="icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></svg></button></div>
   </div>
-  <div class="ride"><div><div class="speed" id="velocity">0</div><b class="small">KM/H</b></div><div><b class="small" id="boostText">Boost</b><div id="nitro"><div id="fuel"></div></div></div></div>
+  <div id="street"></div><canvas id="minimap" width="432" height="136" aria-label="Downtown race positions"></canvas><div class="ride"><div><div class="speed" id="velocity">0</div><b class="small">KM/H</b></div><div><b class="small" id="boostText">Boost</b><div id="nitro"><div id="fuel"></div></div></div></div>
   <div class="pedals"><button data-act="l" aria-label="Steer left"><svg><use href="#back"/></svg></button><button data-act="r" aria-label="Steer right"><svg><use href="#next"/></svg></button><button class="brake" data-act="b">Brake</button><button class="boost" data-act="n">Boost</button></div>
  </div>
  <div id="countdown" aria-live="polite"></div><div id="tip">Auto throttle · Cross blue strips to refill boost</div><div id="flash"></div>
  <div id="overlay" hidden>
   <div class="sheet" role="dialog" aria-labelledby="title">
-   <div class="tag"><i class="flag"></i>Tokyo Bay · 3.2 km</div><h2 id="title"></h2><p id="report"></p><div id="results"></div>
+   <div class="tag"><i class="flag"></i>Louisville · 3.29 km</div><h2 id="title"></h2><p id="report"></p><div id="results"></div>
    <button id="primary" class="button">Resume</button>
    <div class="row"><button id="retry" class="flat">Restart</button><button id="return" class="flat">Change car</button></div>
   </div>
@@ -197,6 +338,106 @@ const requested=new URLSearchParams(location.search).get('car');
 const savedCar=clamp(parseInt(read('car','0'))||0,0,5);
 let choice=cars.find(c=>c.code===requested)?.id??savedCar,mode='garage',angle=.68;
 if(location.protocol==='file:')document.querySelector('.store').href='SpeedParts-Afterdark.html';
+
+// Catalog IDs are the same as the store's SP-3140 ... SP-3151.
+const stockParts=[["Vertex","T60 Ball Bearing Turbo",[0,1,2,5]],["Apex Line","Street Pro Coilovers",[0,1,2,3,4,5]],["Redline","GT Big Brake Kit",[0,1,3,5]],["Kairo","Titanium Exhaust Tip",[0,1,2,3,4,5]],["Apex Line","Six-Spoke Forged Wheel",[0,1,2,5]],["Kairo","Carbon Intake Kit",[0,1,3,4,5]],["Vertex","Front Mount Intercooler",[0,1,2,5]],["Apex Line","Sport Lowering Springs",[1,2,3,4,5]],["Redline","Sport Brake Pads",[0,1,2,3,4,5]],["Kairo","Stainless Header",[3,4]],["Apex Line","Multi-Spoke Wheel",[0,1,2,3,5]],["Kairo","Panel Air Filter",[0,1,2,3,4,5]]];
+// Arcade effects expressed in km/h and percent changes
+const upgrades=[
+ ['Turbo',{speed:18}],['Suspension',{turn:18}],['Brakes',{brake:30}],
+ ['Exhaust',{boost:8}],['Wheels',{launch:10}],['Intake',{launch:14}],
+ ['Cooling',{boost:25}],['Suspension',{turn:12,launch:4}],['Brakes',{brake:20}],
+ ['Exhaust',{speed:14}],['Wheels',{turn:10}],['Intake',{launch:7,speed:4}]
+].map(([slot,fx],id)=>{
+ const [brand,name,fit]=stockParts[id];return {slot,fx,id,brand,name,fit,sku:'SP-'+(3140+id)}
+});
+const metrics={speed:'Top speed',launch:'Launch',turn:'Steering',brake:'Braking',boost:'Boost time'};
+const garageKey=id=>'parts.'+cars[id].code;
+const builds=cars.map(c=>{
+ const items=[];
+ try{
+  const list=JSON.parse(read(garageKey(c.id),'[]'));
+  if(Array.isArray(list))for(const part of list){
+   if(!Number.isInteger(part)||!upgrades[part]?.fit.includes(c.id))continue;
+   if(!items.some(v=>upgrades[v].slot===upgrades[part].slot))items.push(part);
+   if(items.length===3)break
+  }
+ }catch{}
+ return items
+});
+const featured=upgrades.find(p=>p.sku===new URLSearchParams(location.search).get('part'));
+if(featured&&!requested&&!featured.fit.includes(choice))choice=featured.fit[0];
+function specs(c){
+ const delta={speed:0,launch:0,turn:0,brake:0,boost:0},ids=builds[c.id];
+ for(const i of ids)for(const [key,value] of Object.entries(upgrades[i].fx))delta[key]+=value;
+ return {...c,delta,top:c.top+delta.speed/3.6,turn:c.turn*(1+delta.turn/100),launch:c.launch*(1+delta.launch/100),
+  brake:34*(1+delta.brake/100),drain:20/(1+delta.boost/100),record:'best.lou.'+c.code+'.'+(ids.slice().sort((a,b)=>a-b).join('-')||'stock')}
+}
+function bonusText(p){
+ return Object.keys(p.fx).map(k=>'+'+p.fx[k]+(k==='speed'?' km/h':'%')+' '+metrics[k].toLowerCase()).join(' · ')
+}
+function equip(id){
+ const parts=builds[choice],p=upgrades[id];
+ if(!p?.fit.includes(choice))return;
+ const idx=parts.findIndex(k=>upgrades[k].slot===p.slot);
+ if(parts.includes(id)){parts.splice(idx,1);refreshTune(p.name+' removed.')}
+ else if(idx!==-1){parts[idx]=id;refreshTune(p.name+' fitted. '+bonusText(p))}
+ else if(parts.length===3){$('feedback').textContent='Three slots filled. Remove an installed part to make room.'}
+ else{parts.push(id);refreshTune(p.name+' fitted. '+bonusText(p))}
+}
+function refreshTune(message){
+ const parts=builds[choice],c=cars[choice],stats=specs(c);
+ save(garageKey(choice),JSON.stringify(parts));meshes[choice]=model(c);
+ images.clear();drawCard(choice);choose(choice);
+ const g=$('buildCar').getContext('2d');g.clearRect(0,0,850,350);
+ drawAuto(g,render(choice,.59,.14,180),424,349,871);
+ $('tuneCar').value=c.code;
+ $('resetBuild').disabled=!parts.length;
+ $('metrics').innerHTML=Object.keys(metrics).map(k=>{
+  const extra=stats.delta[k],value=k==='speed'?round(c.top*3.6):100,limit=k==='speed'?295:145;
+  return '<div class="metric"><span>'+metrics[k]+'</span><div class="gauge"><i style="width:'+100*value/limit+'%"></i><b style="width:'+100*extra/limit+'%"></b></div><strong>'+ (k==='speed'?value+' km/h':'100%')+(extra?' <b>+'+extra+(k==='speed'?'':'%')+'</b>':'')+'</strong></div>'
+ }).join('');
+ $('totalParts').textContent=parts.length+' / 3';
+ const best=+read(stats.record,0);$('buildBest').textContent=best?'Best '+clock(best):'No time yet';
+ $('installed').replaceChildren();
+ for(let i=0;i<3;i++){
+  const p=upgrades[parts[i]],b=document.createElement(p?'button':'div');
+  if(p){b.innerHTML=p.name+'<em>×</em>';b.setAttribute('aria-label','Remove '+p.name);b.onclick=()=>equip(p.id)}
+  else b.textContent='Slot 0'+(i+1);
+  $('installed').append(b)
+ }
+ const matches=upgrades.filter(p=>p.fit.includes(choice)).sort((a,b)=>Number(b===featured)-Number(a===featured));
+ $('fits').textContent=matches.length+' parts for '+c.code;
+ const list=$('partList'),scroll=list.scrollTop,past=document.activeElement?.dataset.part;
+ list.replaceChildren();
+ for(const p of matches){
+  const b=document.createElement('button'),on=parts.includes(p.id),old=upgrades[parts.find(k=>upgrades[k].slot===p.slot)];
+  b.className='upgrade'+(on?' equipped':p===featured?' featured':'');b.dataset.part=p.id;
+  b.setAttribute('aria-pressed',on);b.onclick=()=>equip(p.id);
+  b.innerHTML='<span><small>'+(p===featured?'From store · ':'')+p.brand+' / '+p.slot+'</small><strong>'+p.name+'</strong><span class="gain">'+bonusText(p)+
+   (!on&&old?'<span class="replaceNote">Replaces '+old.name+'</span>':'')+'</span></span><span class="fitAction">'+(on?'Remove':old?'Swap':'Install')+'</span>';
+  list.append(b)
+ }
+ if(past)list.querySelector('[data-part="'+past+'"]')?.focus({preventScroll:true});
+ list.scrollTop=scroll;
+ $('feedback').textContent=message||(featured&&!matches.includes(featured)?featured.name+' fits '+featured.fit.map(i=>cars[i].code).join(', ')+'. Switch cars above to try it.':'Fit up to three upgrades. Changes save automatically on this device.')
+}
+function openWorkshop(){
+ $('workshop').showModal();refreshTune();$('partList').scrollTop=0;document.querySelector('.shopBody').scrollTop=0
+}
+function initWorkshop(){
+ for(const car of cars)$('tuneCar').add(new Option(car.make+' '+car.name+' '+car.code,car.code));
+ $('tuneCar').onchange=e=>{choice=cars.find(c=>c.code===e.target.value).id;refreshTune();$('partList').scrollTop=0};
+ $('tune').onclick=openWorkshop;$('doneTuning').onclick=()=>$('workshop').close();
+ $('resetBuild').onclick=()=>{builds[choice]=[];refreshTune('Stock setup restored.')};
+ $('tunedRace').onclick=()=>{$('workshop').close();start()};
+ if(featured||new URLSearchParams(location.search).get('view')==='tune')openWorkshop();else if(new URLSearchParams(location.search).get('view')==='map')$('openMap').click()
+}
+function drawCard(id){
+ const el=$('grid').children[id],g=el.querySelector('canvas').getContext('2d'),img=render(id,-.16,.084,97);
+ g.clearRect(0,0,480,176);drawAuto(g,img,240,174,445*img.height/Math.max(img.height,188));
+ el.querySelector('.hasParts').textContent=builds[id].length?'+'+builds[id].length:''
+}
+
 function grad(g,x,y,X,Y,stops){
  const bg=g.createLinearGradient(x,y,X,Y);stops.forEach(([p,c])=>bg.addColorStop(p,c));return bg
 }
@@ -237,7 +478,7 @@ function model(car){
  const width=x=>W-(x< -L+.32?.079*pow(1-(x+L)/.32,2):x>L-.47?.12*pow(1-(L-x)/.47,2):0);
  const at=x=>belt-(x>fw?(roundBody?.174:.098)*pow((x-fw)/(L-fw),1.5):x<rw?.033*(rw-x):0);
  const stations=[-L,-L+.06,-L+.15,-L+.29,rw,back,0,front,fw,L-.47,L-.31,L-.16,L-.07,L];
- const R=hatch?.298:.329, arch=R+.043,cy=R+.012;
+ const R=builds[id].some(i=>i===4||i===10)?.342:hatch?.298:.329, arch=R+.043,cy=R+.012;
  for(const ax of [r,f])for(let i=0;i<=22;i++)stations.push(ax+arch*cos(i*PI/22));
  const X=[...new Set(stations)].sort((a,b)=>a-b);
  function section(x,s){
@@ -334,7 +575,7 @@ function model(car){
      face(black,tire(a,arch,out),tire(b,arch,out),tire(b,arch,z0),tire(a,arch,z0))
     }
    }
-   const rim=R*.747,metal=sedan?[227,162,71]:id===1?[205,178,133]:silver;
+   const rim=R*.747,metal=builds[id].includes(4)?[96,108,128]:builds[id].includes(10)?[230,153,80]:sedan?[227,162,71]:id===1?[205,178,133]:silver;
    disc(ax,cy,z,R,a=>tint(tyre,1.2+.38*sin(a)),0,36);
    disc(ax,cy,z+s*.002,R*.937,[33,37,48],0,36,R*.925);
    disc(ax,cy,z+s*.004,rim,a=>tint(metal,.64+.34*cos(2*a)),0,36,rim*.89);
@@ -342,7 +583,7 @@ function model(car){
    disc(ax,cy,z+s*.008,rim*.763,[58,65,82]);
    disc(ax,cy,z+s*.01,rim*.65,[31,37,55],0,28,rim*.6);
    box(ax-.111,cy,z+s*.014,.065,.176,.006,[244,43,51]);
-   const spokes=[6,10,5,7,6,10][id];
+   const spokes=builds[id].includes(4)?6:builds[id].includes(10)?12:[6,10,5,7,6,10][id];
    for(let t=0;t<spokes;t++){
     const a=TAU*t/spokes+.21,Z=z+s*.021;
     face(tint(metal,.75+.18*sin(a)),tire(a-.47,.044,Z),tire(a+.47,.044,Z),tire(a+.12,rim*.96,Z),tire(a-.095,rim*.96,Z));
@@ -401,7 +642,7 @@ function model(car){
   }
   lamps.push([[x-.03,y,s*.597],'#ff1432',.205,-1]);
   if(s===1||sedan||id===2){
-   disc(-L-.095,.195,s*.607,.086,silver,1);
+   disc(-L-.095,.195,s*.607,builds[id].includes(3)?.104:.086,builds[id].includes(3)?[58,165,255]:silver,1);
    disc(-L-.104,.195,s*.607,.07,black,1)
   }
  }
@@ -497,37 +738,28 @@ function background(c,w,h,base,scale,menu){
 
 
  const colors=['#ff799c','#68cdff','#99a7ff','#ffd5a6','#ff62cd','#38edff'];
- for(let layer=0;layer<3;layer++){
-  for(let x=-20;x<w;){
-   const W=S*(.012+rand()*.044+layer*.006),height=S*(.026+rand()*.152+layer*.005)*(abs(mx-x)<R*1.09?.54:1)*(layer===2?.68:1),
-   Y=base-height,k=floor(rand()*6),color=colors[k],body=['#3a3374','#191e55','#0e1437'][layer];
-   rect(x,Y,W,height,body);rect(x+W*.79,Y,W*.21,height,'#0a102955');
-   if(rand()>.5)rect(x+W*.2,Y-S*.006,W*.56,S*.008,body);
-   if(rand()>.63){rect(x+W*.23,Y-S*.02,1,S*.02,body);dot(g,x+W*.23,Y-S*.02,1.1,'#ff6aa5')}
-   let dx=S*.0058,dy=S*.0067;
-   for(let j=Y+S*.006;j<base;j+=dy){
-    if(rand()<.32)continue;
-    for(let i=x+2;i<x+W-dx;i+=dx)if(rand()>.5)rect(i,j,dx*.53,dy*.37,colors[rand()<.75?k:floor(rand()*6)]+(layer?'b7':'66'))
-   }
-   if(rand()>.56){
-    rect(x+W*.07,Y+1,W*.8,max(1,S*.0016),color);glow(g,x+W/2,Y,W*.81,color+'42',S*.016);
-    if(rand()>.52)rect(x+1,Y,2,height,color+'bf')
-   }
-   x+=W+1
+ // Southern bank skyline seen from the Ohio River.
+ const sx=S*.00156,mid=menu?w*.645:w*.61;
+ for(const building of blocks.slice().sort((a,b)=>b.y-a.y)){
+  if(building.y>607)continue;
+  const X=mid+(548-building.x)*sx,W=max(2,building.rad*1.31*sx);
+  const Y=base-building.height*sx*1.18;
+  if(X+W<0||X-W>w)continue;
+  const color=colors[building.id%6];
+  rect(X-W/2,Y,W,base-Y,building.y>315?'#3a3374':building.y>32?'#191e55':'#101637');
+  rect(X+W*.26,Y,W*.24,base-Y,'#090f2b77');
+  const step=max(2,sx*4.4);
+  for(let y=Y+step;y<base;y+=step)for(let x=X-W*.45;x<X+W*.42;x+=step)if(rand()>.6)rect(x,y,step*.51,step*.39,color+'a4');
+  if(building.height>55){
+   rect(X-W/2,Y,W,1.6,color);glow(g,X,Y,W*.66,color+'62',step*2);
+   dot(g,X,Y-1,1.5,'#ff72b8')
+  }
+  if(isTower(building)){
+   const rr=13*sx;
+   dot(g,X,Y-rr*.22,rr,'#c6ddff');glow(g,X,Y-rr*.24,rr*2.5,'#aadeff91');
+   rect(X-rr,Y,rr*2,rr,'#414878')
   }
  }
- // Illuminated lattice tower
- const tx=menu?w*.902:w*.77;
- g.save();g.translate(tx,base);g.scale(S/600,S/600);
- for(let s of [-1,1]){
-  line(g,s*23,0,s*7,-85,'#ffa089',3);line(g,s*7,-85,0,-175,'#ff7696',2);
-  for(let j=0;j<14;j++){
-   const rr=i=>i<8?23-2*i:7-(i-8)*.8;
-   line(g,s*rr(j),-j*10,-s*rr(j+1),-j*10-10,'#f97994',1.25)
-  }
- }
- for(let j=0;j<2;j++){rect(-12+j*5,-95-j*43,24-j*10,7,'#ffddc2');glow(g,0,-93-j*43,24,'#ff444faa')}
- dot(g,0,-176,2.4,'#ffedf4');glow(g,0,-176,15,'#ff227acc');g.restore();
  if(!menu)return;
  // Tarmac, light spill, guard rail and perspective deck seams
  rect(0,base,w,h-base,grad(g,0,base,0,h,[[0,'#384481'],[.17,'#19295a'],[.53,'#0e1634'],[1,'#060915']]));
@@ -584,19 +816,18 @@ function choose(id){
  choice=(id+cars.length)%cars.length;
  const c=cars[choice];save('car',choice);angle=.68;
  $('name').innerHTML=c.make+' '+c.name+' <em>'+c.code+'</em>';
- $('spec').textContent=c.year+'  /  '+c.engine+'  /  '+round(c.top*3.6)+' km/h';
+ $('spec').textContent=c.year+'  /  '+c.engine+'  /  '+round(specs(c).top*3.6)+' km/h';
  $('number').textContent='0'+(choice+1);
  for(const [i,el] of Array.from($('grid').children).entries())el.setAttribute('aria-pressed',i===choice);
- const b=+read('best.'+c.code,0);$('best').textContent=b?clock(b):'–:––.––';
+ $('partCount').textContent=builds[choice].length||'';
+ const b=+read(specs(c).record,0);$('best').textContent=b?clock(b):'–:––.––';
  if(heroW)preview()
 }
 function buildGrid(){
  for(const c of cars){
   const el=document.createElement('button');el.className='card';el.style.setProperty('--paint',c.id?c.paint:'#a4bfef');el.setAttribute('aria-label',c.make+' '+c.name+' '+c.code);
-  el.innerHTML='<div class="cardTop">'+c.code+'<i></i></div><canvas width="480" height="176"></canvas><div class="cardTitle">'+c.name+'<small>'+c.year+'</small></div>';
-  const g=el.querySelector('canvas').getContext('2d'),img=render(c.id,-.16,.084,97);
-  drawAuto(g,img,240,174,445*img.height/Math.max(img.height,188));
-  el.onclick=()=>choose(c.id);$('grid').append(el)
+  el.innerHTML='<div class="cardTop">'+c.code+'<span class="hasParts"></span><i></i></div><canvas width="480" height="176"></canvas><div class="cardTitle">'+c.name+'<small>'+c.year+'</small></div>';
+  el.onclick=()=>choose(c.id);$('grid').append(el);drawCard(c.id)
  }
  $('prev').onclick=()=>choose(choice-1);$('nextCar').onclick=()=>choose(choice+1);choose(choice)
 }
@@ -635,13 +866,132 @@ function tone(f,dur,f2=f){
 function hush(){if(volume){volume.gain.cancelScheduledValues(ac.currentTime);volume.gain.value=0}}
 
 
-// The course uses distance along the road and lateral position, both in metres.
-const finish=3200,lanes=[-5.55,-1.85,1.85,5.55],edge=7.9,keys=new Set(),touches=new Map();
-const bend=s=>24*sin(s/128)-17*sin(s/96)+13*cos(s/78);
-const heading=s=>.1875*cos(s/128)-17/96*cos(s/96)-13/78*sin(s/78);
-const rise=s=>2.7*sin(s/130)-1.55*cos(s/79);
-const slope=s=>2.7/130*cos(s/130)+1.55/79*sin(s/79);
-const strips=[2,0,1,3,2,1,0,2,3,1,0,2,1,3,2,0,1,2,3,1].map((lane,i)=>({s:104+i*156,x:lanes[lane]}));
+
+// Downtown grid in metres. Origin: W Main and S 8th. Positive Y follows
+// 8th south. Footprints, estimated heights, roads and river from LOJIC.
+const [footprints,lines,bank]=[[[6,-395,211,-399,211,-399,206,-424,206,-424,174,-396,174],[6,-398,69,-430,66,-430,53,-414,53,-414,46,-398,46,-398,49],[10,-370,287,-378,281,-368,263,-360,270,-362,274],[10,-367,257,-369,256,-371,259,-387,250,-385,247,-387,246,-383,240,-365,250,-365,252],[9,-406,38,-398,38,-398,45,-413,45,-413,13,-405,13],[6,-223,802,-258,800,-258,792,-223,792],[4,-260,718,-260,724,-263,723,-263,731,-270,731,-270,716,-263,716,-263,719],[12,-335,281,-339,291,-358,280,-351,272],[10,-327,260,-344,250,-342,244,-340,241,-332,245,-322,251,-322,254],[10,-245,280,-251,272,-232,261,-228,271,-231,273],[11,-245,194,-276,194,-276,172,-245,172,-245,175],[5,-257,127,-269,127,-269,133,-277,133,-277,117,-257,118],[19,-235,105,-283,105,-283,81,-235,81],[9,-303,-131,-301,-131,-301,-123,-313,-123,-313,-131,-306,-131,-308,-132,-307,-138,-301,-138],[10,-220,290,-230,273,-228,269,-222,266,-212,282,-214,286],[10,-205,240,-202,246,-221,257,-225,247,-209,238,-208,240],[10,-198,272,-207,256,-205,253,-199,250,-188,269],[40,-46,516,-45,514,-42,516,-43,519,-37,513,-27,523,-52,548,-54,546,-57,548,-59,555,-71,567,-77,561,-89,573,-99,563,-92,555,-96,552,-96,539,-88,531,-83,536,-74,527,-69,531,-63,525,-71,518,-70,516,-68,515,-60,523,-62,516,-55,508],[15,-105,78,-73,78,-73,70,-60,69,-60,23,-47,21,-47,14,-9,14,-9,84,-41,83,-41,110,-54,110,-57,103,-128,102,-137,93,-137,80,-128,71,-105,71],[25,-49,221,-54,221,-54,229,-92,229,-92,169,-54,169,-54,214,-49,214],[16,-89,78,-105,78,-105,13,-89,14],[10,96,637,106,637,106,662,31,662,31,646,29,646,29,643,31,643,31,632,96,632],[13,37,188,33,188,33,203,15,203,15,173,33,173,33,184,37,184],[9,120,550,129,551,128,560,101,559,102,550,119,547],[19,137,142,97,142,97,82,137,82],[20,71,69,64,69,64,13,71,13],[18,84,69,78,69,78,13,84,13],[17,182,113,155,115,155,107,182,107],[20,256,257,252,257,251,297,247,297,247,299,243,299,243,296,198,298,198,272,211,272,211,266,224,266,224,263,214,263,214,238,254,239,254,246,256,246],[23,167,-52,155,-51,155,-69,167,-69],[22,206,-13,199,-13,199,-69,206,-69],[24,326,50,318,50,318,14,326,14],[27,341,-91,351,-93,361,-83,378,-97,382,-98,385,-95,409,-96,410,-77,414,-78,415,-68,409,-68,410,-42,414,-38,415,-15,391,-40,384,-37,381,-42,369,-38,370,-30,364,-28,357,-20,353,-28,341,-16,302,-16,303,-32,310,-32,310,-61,302,-61,305,-78,311,-78,310,-90,331,-90,331,-87,338,-96],[11,430,514,430,523,429,525,416,526,399,525,399,514,407,514],[42,355,142,356,100,391,100,391,141],[20,350,69,342,69,342,14,350,14],[24,334,69,326,69,326,14,334,14],[64,485,669,448,669,448,623,485,623],[23,372,69,366,69,366,14,372,14],[73,372,14,377,14,377,69,372,69],[11,424,110,408,110,408,98,424,98],[65,496,298,448,298,448,236,496,236],[24,636,703,629,703,629,709,670,709,670,716,694,716,694,733,594,732,594,687,636,686],[21,704,606,681,606,681,557,704,556],[9,722,554,670,554,661,546,661,462,722,462],[32,688,453,663,453,664,408,688,408],[26,659,142,659,84,666,79,666,142],[11,708,143,701,142,701,119,708,119,708,123],[70,770,27,776,27,776,22,788,22,788,45,791,45,791,53,788,53,788,75,777,75,777,70,759,70,759,75,745,75,745,22,760,22,760,28,763,28,763,19,770,19],[16,913,639,904,639,904,664,887,664,887,625,909,624,909,633,913,633],[7,939,326,961,326,961,384,939,383],[14,962,240,966,240,966,292,963,292,963,299,927,299,928,241,931,241,931,235,962,235],[6,901,174,908,174,908,168,911,168,911,173,936,174,936,178,941,178,941,188,936,188,936,197,925,197,925,201,901,201,901,188],[15,932,63,925,63,925,14,932,14],[11,1015,102,1015,109,983,109,983,102,993,102],[52,1187,746,1187,777,1210,777,1210,761,1213,759,1213,754,1215,752,1227,752,1229,745,1242,744,1249,747,1250,848,1248,851,1223,851,1221,846,1201,846,1201,826,1197,826,1197,833,1188,833,1188,817,1176,819,1174,808,1135,808,1135,803,1124,803,1124,781,1134,781,1134,776,1131,776,1131,769,1126,769,1126,753,1131,754,1131,747,1174,746],[27,1313,719,1268,719,1268,715,1240,715,1239,690,1236,690,1236,682,1266,681,1266,685,1272,685,1272,683,1313,684,1313,698],[17,1201,241,1201,244,1205,244,1205,298,1179,299,1177,297,1178,245,1179,242,1183,241],[12,1161,39,1161,76,1145,76,1145,39,1153,39],[31,1330,-186,1334,-186,1333,-180,1336,-180,1336,-147,1318,-147,1318,-137,1306,-137,1310,-135,1310,-127,1323,-127,1329,-122,1331,-109,1324,-100,1316,-98,1310,-100,1310,-95,1271,-95,1271,-93,1267,-95,1178,-95,1178,-98,1181,-99,1181,-132,1201,-132,1201,-136,1192,-135,1185,-139,1181,-145,1181,-155,1186,-162,1193,-165,1201,-163,1201,-168,1285,-168,1285,-135,1288,-135,1288,-132,1294,-132,1294,-135,1297,-135,1295,-137,1287,-137,1286,-172,1264,-172,1264,-175,1270,-177,1268,-183,1258,-181,1255,-195,1291,-202,1292,-197,1297,-198,1297,-194,1307,-196,1309,-192,1315,-195,1315,-206,1328,-206,1329,-199],[21,1211,-24,1203,-26,1203,-24,1197,-24,1196,-50,1192,-50,1193,-55,1212,-55],[14,1327,261,1328,287,1283,286,1283,262,1302,260],[7,1307,173,1315,173,1314,169,1339,169,1339,213,1319,213,1319,201,1306,202,1306,198,1298,198,1298,173,1305,173,1305,170,1307,170],[12,1291,48,1283,48,1283,14,1291,14],[17,1275,-35,1258,-35,1258,-48,1260,-48,1259,-74,1274,-76,1274,-74],[12,1452,137,1446,137,1445,76,1452,76],[21,1599,627,1599,641,1603,641,1603,636,1608,636,1608,645,1593,644,1593,646,1613,648,1613,670,1608,670,1608,712,1603,712,1603,707,1596,707,1596,718,1542,718,1542,627],[35,1686,811,1689,811,1689,822,1686,822,1665,843,1665,846,1652,846,1652,843,1631,822,1627,822,1628,811,1630,811,1630,767,1627,767,1627,757,1684,756,1684,768,1677,775,1677,803],[12,1561,142,1545,142,1545,119,1561,119],[12,1736,548,1740,548,1740,595,1718,597,1716,586,1721,586,1722,568,1720,568,1721,557,1716,557,1716,550,1718,550,1718,546,1736,546],[9,1760,588,1760,601,1754,601,1753,598,1750,598,1750,601,1743,601,1743,588,1747,588],[12,1783,599,1764,599,1763,586,1784,586,1784,589],[29,1777,393,1776,421,1773,421,1774,447,1772,449,1750,449,1751,421,1747,421,1747,408,1751,408,1751,405,1747,405,1747,395],[9,1828,599,1807,599,1807,588,1828,588],[9,1873,774,1867,774,1867,779,1860,779,1860,774,1853,774,1852,746,1873,746,1873,749],[9,1844,600,1832,599,1832,588,1845,588],[9,1812,555,1803,555,1803,543,1812,543],[9,1820,528,1811,528,1811,518,1820,518],[15,1873,365,1873,450,1854,449,1854,366],[10,1936,327,1936,339,1923,339,1923,328,1925,327],[12,1959,327,1960,341,1938,341,1939,327,1945,326],[7,1912,141,1902,141,1902,111,1912,111,1912,124],[9,-493,601,-493,590,-454,590,-454,602],[9,-365,519,-365,530,-390,530,-390,520],[9,-320,547,-306,548,-306,572,-319,572],[9,-339,226,-372,226,-372,221,-378,221,-378,226,-395,226,-396,172,-378,172,-378,174,-372,175,-372,172,-339,172,-339,206],[9,-456,-203,-453,-208,-461,-212,-459,-217,-443,-209,-447,-199],[9,-256,475,-256,477,-174,477,-174,479,-159,479,-159,531,-178,530,-178,495,-276,496,-280,490,-280,476,-272,477],[9,-303,380,-316,381,-316,353,-303,354,-303,361],[9,1217,806,1209,806,1209,815,1200,819,1200,805,1217,803],[9,1338,144,1301,144,1300,123,1316,122,1317,80,1338,80],[9,1603,742,1606,775,1589,778,1535,777,1535,766,1539,765,1539,754,1536,754,1537,744,1541,743,1542,740,1568,744],[9,1668,-201,1659,-206,1662,-213,1673,-207],[9,1715,-173,1695,-200,1699,-204,1721,-176],[12,-327,693,-327,704,-401,704,-401,693,-392,693],[10,-454,291,-466,291,-465,281,-454,281],[12,-339,206,-304,206,-304,224,-339,222],[10,-266,286,-269,286,-269,288,-276,288,-276,266,-266,267,-266,282],[12,-186,673,-185,694,-186,699,-196,699,-197,673,-191,672],[8,-271,74,-283,74,-283,59,-271,59],[10,-54,712,-31,711,-31,727,-56,728,-56,719,-77,720,-77,726,-101,727,-102,711,-79,711,-79,704,-54,703],[62,-36,634,-34,648,-37,647,-37,650,-83,650,-85,648,-83,634,-56,635],[13,-155,62,-169,62,-169,14,-155,14],[6,-32,752,-44,752,-46,740,-32,740,-32,746],[5,35,517,18,517,18,506,34,506,35,515],[23,-19,218,-9,218,-10,231,-47,231,-47,218,-19,215],[13,88,453,57,460,53,437,88,430,87,422,102,421,103,424,107,423,108,425,124,422,129,444,94,452,95,456,90,457],[18,78,69,71,69,71,13,78,13],[18,185,107,155,107,155,99,185,100],[25,278,649,251,649,251,645,244,645,244,636,251,636,251,623,278,624],[18,186,100,155,99,155,93,186,93],[23,167,-13,155,-13,155,-51,167,-52],[22,360,690,363,690,363,698,360,698,360,710,335,710,335,717,323,717,323,711,305,711,305,699,302,699,304,674,360,674],[22,192,-13,185,-13,185,-69,192,-69],[22,206,-69,213,-69,212,-13,206,-13],[24,334,411,334,408,363,408,363,444,355,444,355,422,337,422,337,425,330,425,330,444,301,444,301,408,331,408,331,411],[19,351,445,338,445,338,426,351,426,351,436],[20,301,142,301,113,310,113,310,142],[10,401,725,399,716,429,716,429,726],[15,334,98,330,98,332,99,332,106,330,112,301,112,301,93,334,94],[37,430,207,387,207,387,170,430,170,430,201],[23,510,668,488,669,487,623,510,623],[34,576,705,514,704,514,689,576,690],[48,514,689,514,680,517,680,517,676,512,673,514,663,514,665,532,665,532,624,576,623,576,690],[11,532,665,514,665,514,624,532,624],[26,488,230,479,230,479,233,448,233,448,174,488,174],[32,641,172,641,169,670,169,670,172,691,172,691,170,704,170,704,167,805,170,805,167,823,167,824,172,834,168,848,169,856,175,860,184,859,290,852,299,846,302,835,302,828,298,827,300,814,300,814,302,813,300,796,300,795,302,795,300,778,300,776,302,776,300,759,300,758,302,758,300,758,306,741,308,602,307,599,300,591,297,591,272,594,271,594,261,591,260,591,217,594,216,594,206,591,205,591,171,593,169,613,169,613,171,619,170,619,172],[13,710,569,710,556,722,556,722,569],[31,688,446,688,408,710,407,710,409,716,409,716,407,723,407,723,414,721,415,721,420,723,420,722,446],[11,941,777,888,777,888,693,941,693,941,720],[8,918,383,910,383,910,390,903,390,903,368,918,368],[9,895,270,907,270,907,266,911,266,911,270,922,270,922,266,924,266,927,270,927,296,922,296,922,298,901,296,901,298,891,298,887,294,889,270,893,270,893,267,895,267],[11,1008,435,1005,435,1005,442,986,442,986,412,1005,412,1005,419,1008,419,1008,422],[6,932,14,938,14,938,79,932,79,932,63],[25,920,-13,913,-13,912,-76,919,-76],[26,935,-13,927,-13,927,-76,935,-76],[22,961,-13,953,-13,952,-76,962,-76],[65,1121,-14,1033,-13,1033,-75,1121,-76],[30,1178,676,1178,672,1188,675,1188,672,1198,672,1198,682,1171,682,1171,672,1173,672,1173,676],[10,1114,69,1129,69,1129,76,1098,76,1099,67,1114,67],[22,1338,600,1335,603,1226,604,1221,598,1221,593,1225,591,1223,590,1226,587,1230,587,1230,584,1295,546,1333,546,1337,549],[7,1298,443,1306,455,1235,497,1231,493,1224,493,1224,459,1236,460,1235,454,1268,434,1299,434],[11,1153,39,1153,20,1161,21,1161,39],[6,1328,640,1328,645,1308,645,1308,648,1300,649,1301,653,1307,652,1307,655,1301,655,1298,652,1299,647,1304,646,1301,645,1301,631,1328,631,1328,636,1331,636,1331,639],[4,1147,-227,1146,-244,1152,-242,1152,-229],[18,1382,800,1386,800,1386,830,1367,848,1357,838,1357,800,1362,800,1361,795,1382,796],[25,1413,791,1410,791,1410,793,1414,793,1414,804,1422,804,1421,822,1396,822,1396,804,1403,804,1403,793,1407,794,1407,790,1404,790,1404,783,1413,783],[8,1275,70,1270,71,1270,14,1275,14],[7,1283,48,1275,48,1275,14,1283,14],[18,1415,657,1415,627,1516,627,1516,657,1437,657],[21,1499,239,1508,239,1508,241,1521,241,1522,298,1518,300,1441,299,1441,246,1437,246,1437,236,1448,236,1448,238,1455,238,1455,241,1498,241],[13,1422,138,1415,138,1415,86,1421,86],[34,1593,847,1565,847,1565,844,1556,844,1542,829,1539,829,1539,786,1567,786,1567,813,1573,820,1593,820,1593,831],[15,1440,137,1434,137,1434,76,1439,76],[14,1446,137,1440,137,1439,76,1445,76],[6,1462,-54,1426,-54,1425,-75,1462,-75,1462,-56],[12,1665,391,1665,410,1678,411,1678,419,1672,419,1671,450,1626,450,1626,446,1629,445,1629,419,1625,419,1625,413,1629,413,1629,410,1617,412,1617,410,1601,410,1601,392],[6,1568,93,1537,93,1536,84,1565,84,1565,80,1568,80],[14,1760,473,1760,484,1732,482,1732,520,1736,520,1736,518,1760,518,1760,529,1716,529,1715,473,1735,473],[12,1793,492,1791,513,1778,511,1780,493,1784,492],[13,1747,87,1744,87,1745,109,1715,109,1715,80,1746,80],[18,1687,-204,1661,-220,1669,-233,1695,-217],[4,1867,796,1868,780,1871,780,1871,796],[12,1907,590,1919,589,1919,599,1896,598,1896,581,1907,581,1907,588],[4,1874,293,1872,292,1872,299,1853,296,1853,275,1850,275,1850,259,1852,259,1853,240,1872,240,1874,255],[10,1970,599,1942,599,1942,587,1970,587],[4,1933,224,1925,224,1926,217,1934,217],[12,1986,202,1980,202,1980,199,1975,199,1973,169,1985,169,1986,185],[9,-486,519,-485,531,-509,531,-510,520],[9,-462,551,-451,549,-450,580,-462,580],[9,-568,-207,-572,-211,-571,-219,-568,-221,-560,-220,-558,-217,-559,-210],[9,-392,601,-392,590,-352,591,-352,602],[9,-384,475,-384,478,-381,478,-382,488,-405,489,-405,478,-395,478,-396,475,-391,477],[9,-355,400,-336,398,-335,411,-351,413,-351,411,-363,411,-362,398,-355,398],[9,638,822,636,810,629,810,629,808,638,808,636,783,625,785,636,782,635,776,620,778,619,773,607,772,644,771,644,777,639,777,640,820],[9,1621,514,1625,524,1610,528,1607,531,1603,521],[9,1923,181,1914,181,1914,171,1923,171],[9,1988,-52,1998,-54,1998,-52,2014,-53,2014,-51,2018,-51,2019,-54,2026,-54,2030,-50,2028,-50,2030,-42,2028,-42,2028,-38,2030,-37,2026,-34,2002,-33,2002,-35,1998,-35,1998,-33,1992,-33,1992,-35,1988,-35,1988,-33,1984,-33,1981,-37,1983,-42,1980,-42,1980,-46,1983,-46,1983,-50,1981,-50,1984,-54,1988,-54],[9,-482,665,-482,673,-503,674,-503,665,-501,665],[6,-488,689,-497,689,-497,678,-488,678,-488,680],[9,-363,633,-363,641,-402,645,-403,636,-394,635],[12,-410,559,-412,604,-427,604,-428,560],[8,-496,-14,-511,-14,-512,-48,-496,-48],[12,-370,140,-385,140,-385,111,-370,112],[6,-413,45,-421,45,-421,13,-413,13],[12,-405,13,-397,13,-397,28,-406,28],[9,-230,629,-230,638,-289,638,-289,629,-280,629],[15,-309,14,-309,32,-316,32,-316,43,-357,44,-357,39,-352,39,-352,14,-345,13],[10,-244,291,-266,291,-264,280,-245,281],[27,-61,14,-60,69,-73,70,-73,14],[6,42,584,32,584,32,556,42,556,42,581],[22,77,378,70,380,76,386,76,395,71,400,44,400,40,396,40,386,44,382,40,378,38,378,38,383,28,384,28,392,20,392,20,375,17,375,16,362,25,362,25,356,17,356,17,342,25,342,25,334,39,334,39,343,43,343,49,337,68,337,78,347],[21,64,69,57,69,57,13,64,13],[19,92,69,84,69,84,13,92,13],[14,262,483,254,483,254,485,279,484,279,537,266,536,266,541,262,541,262,535,222,536,222,484,246,484,246,482,239,483,239,479,262,478],[25,362,777,302,777,302,747,362,747,362,767],[21,179,-13,173,-13,173,-69,179,-69],[22,185,-13,179,-13,178,-68,185,-69],[23,259,-13,252,-13,252,-69,259,-69],[42,424,353,417,353,417,357,383,357,383,353,377,353,377,325,424,326,424,347],[5,333,-113,328,-113,329,-169,333,-168,333,-115],[18,575,787,513,787,513,781,575,781],[18,449,512,449,476,523,476,523,511],[17,429,142,397,142,400,82,429,82],[32,559,384,553,384,553,365,559,365],[63,554,-58,546,-59,546,-52,560,-51,560,-42,546,-42,546,-27,507,-27,507,-92,546,-92,546,-69,554,-68],[20,740,796,740,747,805,747,804,796],[86,718,-63,719,-21,642,-23,642,-21,601,-21,601,-55,606,-55,606,-62,641,-63],[23,691,46,683,46,683,57,678,58,679,61,683,61,684,65,678,63,669,74,647,74,647,13,691,14],[17,722,-114,723,-53,718,-53,718,-63,641,-63,639,-114,643,-114],[13,722,112,701,112,701,106,722,106],[38,772,122,759,122,759,143,739,143,739,106,772,105],[50,862,-240,860,-86,850,-86,850,-77,841,-77,841,-50,801,-58,741,-64,739,-231,799,-232,799,-241,849,-240],[19,837,142,837,109,853,109,853,142],[17,1012,681,1014,681,1014,693,1003,693,1003,696,1009,696,1009,699,1011,699,1010,727,1009,730,1003,730,1003,733,1014,733,1015,787,954,787,953,758,983,758,983,745,953,745,953,702,983,702,983,684,953,684,955,625,1013,625],[4,853,-44,849,-44,849,-65,854,-65],[5,901,188,889,188,888,173,901,174],[25,913,-13,904,-13,904,-76,912,-76],[23,904,-60,898,-60,900,-54,886,-54,886,-76,904,-76],[6,1011,360,994,360,994,349,1011,349],[6,1061,-277,1061,-271,1073,-268,1081,-258,1083,-249,1088,-248,1089,-195,904,-195,905,-249,911,-249,914,-262,927,-271,932,-271,932,-277],[19,983,78,978,78,978,46,983,46],[10,993,102,993,95,1015,95,1015,102],[14,970,-76,979,-76,979,-13,970,-13],[8,1063,217,1049,218,1049,211,1034,211,1033,202,1063,203],[9,1087,197,1076,197,1076,185,1069,185,1069,172,1087,172],[7,1069,185,1058,185,1058,172,1069,172],[11,1161,112,1122,112,1122,91,1130,91,1130,82,1135,80,1161,80],[32,1135,-14,1121,-14,1121,-76,1135,-76],[28,1135,-76,1161,-76,1161,-14,1135,-14],[23,1339,781,1294,783,1294,781,1265,781,1265,746,1339,746],[20,1179,142,1179,80,1212,80,1212,143],[9,1192,-50,1181,-52,1181,-65,1191,-65,1191,-55,1193,-55],[4,1139,-274,1134,-291,1140,-291,1144,-279],[16,1296,119,1289,119,1289,143,1252,143,1252,88,1258,88,1258,94,1264,94,1264,82,1294,82,1296,84],[11,1339,59,1323,59,1323,44,1302,45,1302,14,1340,14],[22,1396,96,1384,96,1383,76,1396,76,1396,91],[13,1415,138,1396,138,1396,91,1415,91],[13,1451,35,1459,32,1462,35,1462,42,1459,47,1462,50,1462,56,1459,59,1450,56,1448,59,1442,57,1444,45,1442,35,1444,32,1448,32],[45,1596,565,1599,564,1600,567,1606,565,1604,560,1608,559,1614,575,1610,576,1608,571,1601,573,1602,576,1600,577,1604,587,1578,596,1575,585,1572,586,1569,576,1571,574,1570,572,1567,573,1565,566,1593,555],[5,1573,405,1574,449,1553,450,1553,445,1551,445,1551,406,1554,405],[18,1744,361,1719,361,1720,342,1721,338,1725,338,1725,332,1744,332],[13,1794,489,1779,488,1779,476,1794,476],[15,1809,351,1800,351,1800,348,1758,348,1758,351,1748,351,1748,332,1809,332],[12,1866,595,1868,595,1868,598,1849,599,1849,587,1858,588,1857,576,1867,576,1868,584],[6,1874,490,1864,490,1864,484,1861,484,1861,472,1874,472],[12,1919,328,1919,337,1907,336,1907,346,1895,346,1895,329],[11,1998,599,1970,599,1970,587,1998,587],[22,1955,108,1958,108,1958,135,1940,135,1940,124,1937,123,1937,120,1939,120,1939,108,1942,108,1942,100,1955,101],[9,1990,-77,1990,-75,2026,-75,2026,-77,2030,-75,2053,-75,2054,-47,2051,-48,2051,-21,2054,-21,2053,-15,1960,-15,1960,-69,1968,-70,1971,-77,1975,-77,1975,-75],[11,1964,-98,1957,-98,1957,-121,1963,-121,1964,-102],[10,-533,797,-531,787,-533,787,-533,779,-548,779,-548,771,-553,771,-553,749,-548,749,-548,746,-531,746,-531,770,-518,770,-518,762,-508,762,-508,765,-501,765,-501,762,-491,762,-491,770,-481,771,-481,762,-468,762,-468,774,-484,774,-485,778,-476,778,-478,790,-476,790,-476,807,-478,809,-476,809,-476,818,-485,818,-485,827,-493,827,-493,834,-503,834,-503,827,-506,827,-506,834,-516,834,-516,827,-524,827,-524,818,-529,818],[6,-545,-63,-545,-47,-576,-47,-576,-62,-567,-63],[9,-298,780,-300,791,-351,780,-348,769,-321,777],[7,-480,-48,-471,-48,-471,-14,-479,-14],[10,-386,251,-390,260,-409,249,-403,241],[10,-316,269,-327,287,-333,284,-335,280,-325,265],[10,-347,261,-365,251,-361,241,-344,250,-344,256],[10,-189,280,-208,291,-212,281,-197,272,-195,273],[48,-101,202,-102,228,-127,228,-128,202,-124,202,-124,197,-132,197,-132,183,-135,183,-135,173,-108,173,-108,190,-103,190],[18,-117,47,-117,51,-105,51,-105,70,-114,70,-114,62,-137,62,-137,47,-131,47],[63,77,342,80,342,80,338,77,338,78,329,83,329,84,336,104,327,117,326,117,332,128,332,128,337,134,337,134,358,137,359,137,372,132,372,132,380,127,380,127,372,105,376,87,371,87,382,81,380,81,375,77,375],[30,42,60,9,60,9,13,41,13],[29,126,171,126,173,133,173,133,227,68,227,68,173,118,173],[23,105,69,99,69,99,13,105,13],[18,155,93,155,86,186,86,186,93],[33,252,257,256,257,255,240,281,242,282,274,279,294,272,294,272,298,251,297],[28,283,142,237,143,237,122,283,122,283,124],[42,327,215,327,207,341,207,341,232,302,232,302,207,315,207,315,215],[26,267,-13,259,-13,259,-69,267,-69],[29,430,526,430,552,382,552,382,526,406,526],[27,374,246,395,247,399,262,395,274,374,274,374,282,357,282,357,274,336,274,332,259,334,252,336,252,336,246,357,246,357,240,374,240],[11,407,514,407,505,427,505,427,514],[123,429,70,399,73,399,81,379,81,379,15,429,15],[14,575,824,513,823,513,800,575,799],[12,513,519,513,531,455,530,453,522,455,522,455,519,462,519],[29,653,512,647,512,647,519,654,519,653,536,637,536,637,532,619,532,619,536,597,536,597,496,619,495,619,500,639,500,638,496,652,495],[12,710,569,722,569,722,581,704,581,704,604,704,556,710,556],[16,683,326,725,325,725,345,722,345,722,389,683,389],[15,637,45,626,45,626,13,637,13],[56,670,-178,670,-172,638,-171,641,-63,601,-63,601,-71,604,-71,603,-139,601,-142,603,-210,634,-210,634,-217,679,-218,679,-214,687,-214,687,-205,680,-205,678,-196],[55,782,729,740,729,740,704,782,704,782,727],[16,783,680,771,680,771,642,759,637,759,642,754,642,756,665,751,666,757,666,758,691,762,691,764,696,763,699,740,699,741,624,783,625],[25,683,46,691,46,691,14,709,14,709,46,722,46,722,83,691,84,691,78,684,78,684,65],[31,643,-114,643,-166,638,-166,638,-169,671,-169,670,-178,678,-196,689,-196,689,-152,721,-152,721,-114,713,-114],[22,1009,809,999,809,999,811,995,811,994,808,991,809,988,806,958,806,958,791,1009,790,1011,792,1009,796,1010,805],[7,903,352,888,352,887,327,903,327],[11,998,733,987,733,987,723,998,723],[11,1001,542,1001,545,1003,541,1007,542,1009,544,1007,549,1009,550,1008,560,1004,560,1004,558,967,558,967,534,981,538,981,542],[9,939,383,918,383,919,326,939,326],[22,904,-36,900,-37,900,-58,898,-60,904,-60],[23,1015,236,1015,277,1011,277,1011,279,991,279,991,282,985,285,984,299,970,299,970,268,991,268,971,267,971,264,968,264,971,236],[8,980,171,988,173,988,171,1014,171,1014,190,998,189,998,197,989,197,989,199,964,196,963,170,979,170,979,173],[26,927,-13,920,-13,919,-76,927,-76],[16,997,143,990,143,990,112,997,112,997,123],[34,1071,439,1041,440,1040,417,1071,416],[21,1009,143,1003,143,1002,115,1009,115],[13,999,44,991,44,990,13,998,13],[29,999,46,998,13,1007,13,1007,46],[19,1182,633,1230,631,1230,633,1239,633,1255,632,1256,625,1291,625,1292,677,1257,678,1254,672,1232,672,1232,682,1221,682,1221,685,1215,685,1217,724,1215,727,1191,728,1191,723,1182,724,1179,720,1173,719,1170,712,1153,713,1150,710,1150,715,1146,720,1141,720,1138,723,1138,741,1130,741,1129,749,1124,750,1120,746,1120,726,1122,723,1120,722,1119,704,1140,666,1146,666,1146,669,1150,669,1151,662,1148,661,1148,656,1150,651,1168,650,1168,626,1181,625,1183,629],[7,1058,185,1035,185,1035,172,1058,172],[6,1051,-216,1034,-216,1034,-223,1051,-224],[24,1114,67,1099,67,1098,13,1114,13],[5,1193,200,1181,200,1181,173,1193,173,1193,175],[6,1243,173,1264,173,1264,170,1273,170,1273,205,1267,209,1246,209,1240,205,1234,206,1231,203,1201,202,1201,175,1222,175,1222,173,1231,173,1231,170,1243,170],[39,1437,657,1437,668,1440,668,1440,701,1458,701,1458,697,1506,697,1508,724,1506,724,1506,740,1458,740,1456,713,1437,713,1437,716,1429,716,1428,710,1415,710,1415,716,1411,716,1406,721,1387,721,1387,724,1384,724,1384,712,1382,712,1382,719,1367,719,1366,632,1382,632,1382,635,1389,635,1388,625,1390,623,1393,626,1404,625,1411,634,1411,671,1415,671,1415,667,1419,668,1419,662,1429,662,1429,657],[6,1294,215,1274,215,1274,173,1294,173],[6,1328,176,1322,177,1322,182,1314,182,1316,172,1326,172],[14,1428,137,1422,138,1421,86,1427,86],[26,1446,14,1456,14,1462,11,1465,14,1472,12,1476,14,1482,11,1485,14,1493,14,1498,11,1501,14,1516,14,1518,16,1518,35,1521,40,1518,43,1518,54,1521,59,1518,62,1518,70,1431,70,1432,14,1444,11],[13,1500,56,1497,59,1487,56,1482,59,1480,47,1483,43,1480,35,1483,32,1497,32,1500,37,1497,43,1500,46],[15,1571,33,1552,31,1552,63,1558,63,1558,67,1552,67,1552,76,1539,76,1539,29,1541,27,1539,27,1539,14,1571,14],[18,1746,403,1743,403,1743,407,1731,407,1730,410,1726,410,1726,433,1731,433,1730,436,1735,436,1735,440,1737,439,1737,450,1714,450,1715,393,1746,393],[9,1804,588,1804,601,1795,598,1794,601,1788,601,1788,588,1792,588],[10,1794,515,1794,527,1777,527,1778,515],[16,1833,427,1829,427,1829,434,1834,436,1834,449,1818,449,1818,426,1825,426,1823,409,1812,409,1812,426,1787,426,1787,406,1780,406,1778,391,1824,391,1824,395,1835,395,1835,398],[15,1869,324,1869,346,1815,346,1816,325,1838,326],[13,1875,526,1858,526,1858,507,1875,507],[23,2050,624,2050,674,2011,674,2011,726,1960,726,1959,627,1976,627,1976,623],[9,1977,449,1961,448,1961,437,1977,437],[9,1970,381,1956,381,1956,369,1969,369],[7,1954,-98,1940,-98,1940,-115,1954,-115],[9,-484,631,-484,639,-557,641,-557,631,-547,631],[14,-547,252,-544,250,-544,255,-519,255,-519,289,-572,290,-570,261,-572,261,-572,252,-567,252],[8,-541,107,-554,107,-554,110,-557,110,-557,107,-576,107,-576,77,-561,77,-561,35,-543,35,-543,73],[6,-480,46,-487,46,-489,58,-504,57,-506,39,-504,39,-504,13,-479,14,-479,17],[13,-326,805,-326,823,-331,823,-331,845,-350,845,-352,805,-349,805],[11,-478,-91,-448,-91,-448,-64,-453,-64,-453,-73,-485,-74,-488,-102,-478,-102],[9,-300,629,-299,638,-358,643,-359,634,-349,634],[10,-408,284,-408,262,-398,264,-398,282],[9,-292,689,-302,689,-302,658,-291,658],[11,-301,108,-330,108,-330,96,-301,96],[13,-235,-14,-273,-14,-272,-47,-260,-47,-260,-70,-271,-70,-271,-78,-260,-78,-257,-74,-239,-74,-236,-55],[18,-124,47,-131,47,-131,13,-124,13],[16,-117,47,-124,47,-124,13,-117,13],[24,-64,-75,-63,-68,-57,-68,-57,-75,-49,-75,-48,-68,-41,-68,-41,-59,-6,-59,-6,-12,-138,-13,-139,-75,-106,-76,-106,-74],[10,78,741,78,737,83,737,83,741,108,741,108,749,113,749,113,754,108,754,107,759,108,825,112,825,112,834,108,834,108,843,39,843,39,834,34,834,34,825,39,825,38,757,33,757,33,748,39,748,39,741],[6,28,583,14,583,14,575,28,574,28,578],[26,73,246,73,240,136,240,133,257,133,279,136,279,136,285,133,285,133,294,73,293,73,278,70,278,68,289,61,292,62,298,9,297,10,239,70,240,70,245],[6,61,375,50,375,48,378,40,369,40,353,61,352],[14,130,539,103,539,103,535,100,535,100,530,103,530,103,520,129,520,129,522],[27,50,73,41,73,41,13,50,13],[21,99,69,92,69,92,13,99,13],[21,198,296,196,298,157,298,157,280,154,280,154,256,157,256,157,237,196,237,196,244,201,244,201,264,198,264,198,272],[23,121,13,138,13,137,75,122,75,121,69],[24,275,117,221,117,219,77,221,63,275,63,275,71,284,81,278,85,275,91,275,99],[15,429,851,414,851,414,811,387,811,387,796,429,796,430,817],[23,358,69,350,69,350,14,358,14],[40,447,607,447,574,487,574,487,606],[115,575,602,538,603,537,561,575,562],[23,581,455,575,455,575,462,579,462,581,465,582,480,596,480,596,458,598,458,598,454,631,454,631,458,651,458,652,495,638,496,639,500,619,500,619,495,597,496,597,536,619,536,619,532,637,532,637,536,653,536,652,552,596,553,596,550,574,551,575,562,526,562,526,518,529,518,529,511,524,511,523,412,566,412,575,421,575,452,581,452],[27,488,-40,449,-40,449,-79,488,-78,488,-58],[112,596,454,596,417,634,416,634,412,640,412,641,451,631,451,631,454],[18,545,119,534,118,534,107,546,107],[22,722,604,704,604,704,581,722,581],[44,759,340,759,328,786,328,786,340,788,340,788,327,795,327,795,332,801,332,801,328,858,328,858,389,739,390,739,372,743,372,743,327,757,327,757,340],[26,830,645,824,645,822,671,788,670,787,630,824,630,824,639,830,639,830,641],[14,715,143,708,143,708,123,715,123],[13,715,121,724,121,723,143,715,143],[6,912,688,888,688,886,674,888,674,888,668,912,669],[17,929,587,929,605,898,605,899,596,889,596,889,585,899,584,899,587,902,587],[18,893,513,893,497,919,497,919,485,889,486,889,465,923,466,923,464,950,463,950,482,940,482,940,487,934,488,934,496,927,496,927,514],[6,952,606,937,606,935,579,937,579,937,567,952,567],[21,980,584,980,582,1009,583,1009,600,967,600,967,584,972,584],[26,900,-37,904,-36,904,-13,886,-13,886,-54,900,-54],[29,966,-156,966,-151,973,-151,973,-147,985,-147,984,-90,887,-91,887,-147,936,-147,936,-156,949,-154],[16,978,75,960,75,961,36,956,36,954,14,978,14,978,65],[20,1003,143,997,143,997,123,1003,123],[5,1187,440,1211,439,1211,458,1174,459,1173,435,1177,435,1177,423,1186,423,1186,431],[15,1129,69,1114,69,1114,13,1129,13],[16,1196,-50,1197,-14,1180,-13,1180,-50,1190,-50],[15,1331,703,1331,687,1335,687,1335,703,1333,703],[23,1424,766,1388,766,1388,781,1392,781,1392,789,1357,790,1357,763,1360,763,1360,746,1424,745],[21,1275,-14,1237,-14,1237,-22,1242,-22,1242,-32,1275,-35],[17,1275,-38,1274,-74,1290,-74,1290,-71,1293,-71,1293,-62,1290,-62,1290,-38],[28,1475,797,1460,797,1463,804,1460,804,1460,807,1465,808,1465,815,1469,816,1470,839,1451,840,1437,825,1437,807,1451,807,1448,800,1451,800,1451,797,1447,797,1447,789,1443,789,1442,760,1451,760,1460,764,1475,779,1475,788],[41,1400,173,1400,176,1428,176,1428,215,1362,216,1360,214,1360,198,1364,198,1364,193,1361,193,1360,175],[16,1368,138,1357,138,1357,101,1364,101,1363,104,1368,104,1368,124],[17,1458,76,1519,76,1519,137,1458,137],[4,1563,216,1555,218,1555,227,1537,227,1537,172,1556,172,1557,209,1563,209],[5,1662,196,1650,197,1651,172,1665,172,1665,181],[6,1701,-158,1676,-189,1686,-197,1711,-165],[9,1842,544,1842,555,1829,555,1829,545,1832,544],[9,1827,555,1813,555,1813,544,1827,544],[39,1952,633,1952,705,1899,705,1898,696,1904,694,1900,690,1898,692,1895,688,1915,668,1895,649,1903,644,1903,641,1898,641,1898,635,1908,633],[12,1940,597,1921,599,1920,586,1941,584],[13,1910,276,1904,276,1905,281,1912,281,1912,299,1893,299,1893,263,1898,263,1899,271,1911,270],[5,1952,529,1945,529,1945,502,1952,502,1952,527],[14,1909,14,1909,16,1933,16,1933,14,1938,14,1938,16,1962,16,1962,14,2053,14,2053,76,2026,76,2026,45,2016,43,2016,76,1973,76,1972,35,1967,38,1967,35,1937,35,1937,31,1920,31,1919,46,1915,46,1915,37,1910,37,1910,46,1893,46,1893,17,1898,14],[12,1972,329,1983,330,1982,341,1961,339,1962,326,1971,326],[4,1930,-95,1925,-95,1925,-108,1930,-108],[14,2018,-119,1975,-120,1975,-113,1966,-113,1966,-135,2018,-134],[4,-558,367,-561,361,-558,357,-555,357,-551,360,-551,364],[6,-567,-63,-567,-76,-545,-76,-545,-63],[6,-479,-14,-496,-14,-496,-48,-480,-48],[10,-377,291,-399,291,-397,280,-378,281],[6,-223,705,-254,705,-254,695,-223,695,-223,699],[5,-317,204,-331,204,-331,174,-317,174,-317,176],[10,-330,108,-359,108,-358,46,-330,47,-330,85],[12,-186,813,-197,813,-197,786,-186,788],[12,-202,734,-213,734,-213,713,-202,713],[10,-262,263,-273,265,-273,243,-262,244,-262,246],[10,-243,244,-262,245,-264,235,-242,234,-242,240],[9,-56,771,-56,765,-31,765,-31,781,-54,781,-54,788,-79,789,-79,781,-102,781,-102,765,-77,765,-77,771,-65,771],[40,-121,110,-116,110,-116,114,-69,114,-69,110,-65,110,-65,142,-121,142],[16,-131,47,-137,47,-137,13,-131,13],[16,-73,78,-89,78,-89,14,-73,14],[6,57,597,44,597,44,586,57,586],[15,129,593,72,598,72,590,76,583,124,583,125,586],[27,263,800,274,814,274,824,271,825,268,838,263,843,255,843,255,840,183,839,183,843,176,843,170,837,170,830,168,830,168,812,170,812,170,805,176,800],[11,57,143,57,113,64,113,64,143],[21,57,69,50,69,50,13,57,13],[5,224,745,215,745,215,733,224,733,224,737],[5,185,439,163,439,163,425,185,425],[56,362,849,302,849,301,781,332,781,332,799,338,799,338,805,361,805,361,810],[22,199,-13,192,-13,192,-69,199,-69],[19,277,-180,276,-156,284,-156,283,-112,259,-111,259,-85,208,-86,208,-115,205,-115,203,-124,208,-124,209,-161,217,-170,245,-173,246,-177],[27,244,-13,238,-13,238,-69,245,-69],[27,274,-13,267,-13,267,-69,274,-69],[28,274,-69,283,-69,283,-13,274,-13],[28,430,464,416,464,416,468,405,468,405,464,381,462,382,408,422,408,422,413,428,413,428,447,430,447],[12,429,500,405,499,405,478,430,479],[33,377,215,382,215,382,213,387,213,387,208,430,208,430,235,356,236,354,213,360,213,360,208,377,210],[9,-385,550,-367,550,-367,560,-385,560],[9,-335,382,-338,382,-338,384,-345,382,-345,384,-350,384,-352,382,-352,384,-357,384,-357,382,-360,382,-360,370,-335,370],[9,-267,454,-280,456,-282,451,-282,444,-280,444,-281,430,-267,432,-266,435],[9,-230,445,-212,445,-212,453,-230,452],[9,-7,301,-22,298,-22,301,-35,301,-35,298,-46,298,-49,277,-25,278,-25,237,-9,237],[9,199,143,182,143,182,146,153,145,153,135,155,135,154,116,188,116,189,101,195,101,195,96,199,95],[9,803,409,804,414,854,414,856,486,852,505,855,505,854,547,742,547,743,411,779,411],[9,-536,560,-536,549,-519,549,-519,560],[9,-462,500,-450,500,-449,526,-451,526,-451,531,-461,529],[9,-415,479,-415,477,-411,477,-412,501,-426,501,-426,478],[9,-418,140,-430,140,-430,112,-418,112],[9,-348,489,-349,478,-325,477,-325,488],[9,-317,513,-304,512,-304,529,-316,530],[9,-318,481,-306,479,-306,504,-318,503],[9,-304,347,-316,347,-316,330,-304,328],[9,-160,455,-179,458,-179,402,-160,404],[9,187,118,189,126,172,126,172,119],[9,1171,487,1162,484,1165,478,1173,482],[9,1299,77,1283,77,1283,61,1287,61,1287,69,1299,69,1299,71],[9,-558,500,-572,500,-572,477,-557,477],[9,-490,489,-490,477,-472,477,-472,489],[9,-462,494,-462,477,-451,477,-451,494],[9,-396,443,-396,454,-428,453,-426,443],[9,-363,550,-345,549,-344,560,-363,560],[9,-374,489,-374,477,-357,477,-357,489],[9,-366,384,-386,382,-386,384,-392,384,-394,382,-394,370,-366,370],[9,-341,441,-329,440,-327,453,-332,453,-332,455,-353,454,-352,440,-345,439],[9,-304,401,-304,419,-317,419,-317,402,-312,401],[9,-280,401,-264,402,-266,425,-280,426],[9,616,822,616,778,609,778,606,773,618,774,624,808,619,810,620,819,625,819,626,822],[9,941,143,886,143,886,80,907,80,907,122,941,122],[9,994,-44,997,-44,997,-69,1000,-70,1000,-77,1014,-78,1014,-10,1002,-9,1002,-12,981,-12,983,-76,994,-76],[9,1552,-139,1548,-152,1555,-154,1559,-141],[9,-572,505,-558,507,-558,529,-572,531],[9,-413,354,-427,356,-427,330,-413,331],[9,-395,330,-393,328,-381,328,-383,342,-405,342,-407,329,-395,327],[23,342,69,334,69,334,14,342,14],[34,517,532,517,558,512,558,512,560,454,559,454,549,451,548,452,541,455,542,455,532,512,532],[19,575,799,516,799,516,788,513,788,575,787],[19,575,751,513,751,513,743,575,743],[22,513,735,513,728,575,728,575,737],[30,544,338,544,325,576,326,576,389,504,389,504,325,516,325,516,338],[19,640,820,639,777,644,777,644,771,614,771,606,772,606,776,616,778,616,820,594,820,594,749,664,749,664,820],[65,664,606,594,605,595,557,664,557],[23,566,138,514,138,514,86,566,86,566,96],[11,723,677,722,715,673,715,673,685,676,685,676,679],[45,681,606,664,606,664,557,681,557],[18,635,55,636,79,655,79,655,142,617,142,617,139,613,139,613,142,610,143,594,143,594,56,606,54],[8,613,32,594,32,594,14,606,14,606,26,613,27],[23,722,453,688,453,688,446,722,446],[7,786,729,786,680,831,680,831,729],[12,701,142,683,142,683,136,690,136,690,120,701,120],[30,927,827,930,827,930,834,927,836,927,842,900,842,900,839,897,839,898,831,889,831,889,825,898,825,894,824,893,815,893,799,896,799,896,793,927,793],[9,1006,479,969,479,969,465,1006,465,1008,467],[25,1160,347,1113,348,1113,352,1125,352,1125,349,1135,348,1135,352,1159,352,1158,374,1147,391,1103,391,1103,385,1106,385,1106,377,1087,377,1087,363,1048,363,1047,346,1093,346,1095,345,1094,329,1160,329],[30,1015,70,983,70,983,54,1015,54],[25,1015,46,1015,54,983,54,983,46,999,46],[7,1087,172,1096,170,1096,172,1112,172,1113,208,1087,208,1087,197],[35,1272,795,1277,795,1277,790,1285,790,1286,795,1288,793,1296,794,1296,797,1303,797,1303,794,1308,793,1314,795,1314,790,1322,790,1322,795,1327,795,1327,790,1338,792,1338,801,1334,801,1334,805,1338,805,1338,813,1334,813,1334,822,1338,822,1338,830,1334,830,1334,834,1338,834,1338,842,1334,845,1327,845,1327,841,1322,841,1322,845,1314,845,1308,841,1308,849,1306,850,1289,850,1288,841,1286,841,1286,846,1277,846,1277,841,1272,840,1272,846,1261,843,1261,834,1265,834,1265,830,1261,831,1261,822,1265,822,1265,813,1261,813,1261,805,1265,805,1265,801,1261,801,1261,793,1265,793,1265,790,1272,790],[11,1232,77,1228,77,1228,74,1222,74,1222,77,1193,77,1193,14,1222,14,1222,41,1232,41],[4,1120,-357,1118,-375,1124,-372,1126,-360],[46,1302,443,1302,411,1333,411,1333,442],[16,1291,14,1299,14,1299,47,1291,48],[23,1396,141,1380,141,1379,98,1396,96],[12,1458,137,1452,137,1452,76,1458,76],[21,1601,142,1584,142,1584,94,1601,94,1601,102],[17,1700,110,1702,110,1701,143,1667,142,1668,101,1700,102],[11,1751,557,1751,546,1773,546,1773,557],[8,1790,556,1776,556,1776,545,1790,545],[9,1828,487,1813,487,1813,476,1829,476],[12,1867,566,1854,566,1851,545,1864,546,1864,556,1867,556],[15,1937,546,1937,544,1968,545,1968,543,1982,543,1982,546,1985,546,1984,561,1967,561,1967,564,1898,564,1896,546,1905,547,1905,544,1908,545],[9,1979,380,1970,380,1970,370,1979,370],[11,1982,238,1982,252,1987,251,1986,294,1967,294,1967,298,1948,296,1948,275,1949,272,1954,273,1954,250,1948,250,1948,245,1954,245,1954,240,1968,238],[7,1925,141,1912,141,1912,81,1925,81],[11,1995,80,1995,84,1989,84,1989,142,1963,142,1962,82],[6,-508,224,-527,224,-526,230,-532,229,-532,224,-572,224,-574,171,-531,171,-531,193,-508,193],[10,-477,286,-477,264,-466,266,-466,284],[10,-454,268,-464,267,-464,248,-454,246],[8,-450,229,-457,229,-457,221,-462,221,-462,172,-450,172,-450,215],[6,-273,726,-314,724,-314,715,-273,716,-273,721],[15,-301,-14,-333,-14,-333,-18,-365,-18,-365,-14,-409,-14,-409,-16,-406,-16,-406,-54,-429,-54,-430,-78,-370,-77,-370,-87,-389,-95,-384,-104,-378,-99,-370,-99,-370,-113,-301,-113],[9,-267,787,-277,787,-277,745,-267,745,-267,751],[12,-370,43,-377,43,-377,39,-384,39,-384,14,-370,14],[12,-202,777,-213,777,-213,745,-202,745,-202,752],[7,-301,93,-330,93,-330,85,-301,85],[6,-330,85,-330,78,-301,77,-301,85],[12,-202,673,-212,673,-213,631,-203,631,-202,640],[6,-235,43,-266,43,-266,36,-283,35,-283,18,-276,18,-276,22,-235,22,-235,25],[16,-111,51,-117,51,-117,13,-111,13],[19,-105,51,-111,51,-111,13,-105,13],[32,265,347,283,347,283,380,232,380,230,383,224,383,224,380,155,380,155,354,167,354,167,326,265,327],[24,121,69,105,69,105,13,121,13],[22,173,-13,167,-13,167,-69,173,-69],[23,355,452,361,448,357,462,361,462,361,489,307,489,307,484,302,477,302,459,307,457,310,450,316,447,346,447,353,450],[25,252,-13,244,-13,245,-69,252,-69],[26,246,-160,220,-161,223,-163,246,-163],[13,430,679,401,676,401,679,381,679,381,671,430,671],[130,429,389,371,389,371,358,429,358],[4,328,-117,323,-117,323,-126,315,-126,317,-145,323,-145,322,-151,317,-151,317,-164,322,-164,322,-168,328,-168],[23,366,69,358,69,358,14,366,14],[18,575,781,513,781,513,758,575,757],[18,575,757,513,758,513,751,575,751],[8,466,389,450,389,448,387,448,377,466,378],[13,467,350,448,349,448,325,468,326,468,332],[32,532,298,496,298,496,233,488,233,488,174,532,174],[163,491,41,483,41,483,93,455,93,455,79,451,79,451,45,455,45,455,28,491,29],[51,556,-99,494,-100,494,-211,556,-211,556,-104],[19,670,809,673,809,673,803,678,803,678,788,672,788,671,791,670,756,675,756,675,750,716,750,717,752,720,750,721,755,718,756,721,757,721,782,717,782,717,788,690,788,690,801,696,804,696,806,692,806,693,810,697,810,696,816,706,828,722,836,722,851,670,851],[21,512,-225,503,-225,504,-229,495,-229,495,-233,512,-233],[26,647,74,637,74,637,13,647,13],[27,666,79,682,78,682,142,666,142],[18,842,606,816,607,816,586,834,586,834,589,842,589],[17,835,142,767,142,766,123,774,123,774,103,835,103,835,109],[18,909,529,916,528,916,531,926,531,926,523,950,526,949,544,916,542,916,545,888,544,888,531,892,531,892,525,909,525],[14,930,514,930,522,896,522,896,513,927,514],[10,976,410,977,462,961,462,961,458,888,458,885,434,891,428,902,430,901,449,930,449,930,446,933,446,933,450,961,450,961,446,967,447,967,423,963,423,963,420,951,420,951,410],[8,918,368,903,368,903,390,886,390,886,353,918,353],[31,856,15,856,84,813,84,813,28,811,28,811,20,814,20,814,14,843,15],[14,925,54,919,54,919,14,925,14],[21,1009,112,1015,112,1015,142,1009,143],[14,1015,78,983,78,983,70,1015,70],[24,1109,243,1139,243,1136,260,1140,260,1142,285,1117,285,1117,296,1106,296,1106,285,1081,285,1081,279,1071,279,1071,258,1100,258,1100,243,1109,240],[16,1014,-91,988,-91,988,-129,1015,-129],[19,1099,73,1091,73,1091,14,1098,13],[4,1120,-239,1116,-243,1116,-249,1120,-253,1127,-253,1130,-250,1130,-242,1125,-239],[16,1119,-398,1100,-394,1101,-391,1088,-388,1083,-418,1090,-419,1089,-422,1114,-427],[8,1243,77,1232,77,1233,14,1243,14],[27,1212,-76,1242,-73,1242,-37,1236,-36,1236,-12,1211,-12,1211,-24],[9,1270,76,1259,76,1259,55,1243,55,1243,14,1270,14],[42,1514,-14,1473,-14,1473,-55,1514,-54],[53,1661,567,1670,563,1678,584,1659,594,1657,592,1648,595,1641,574,1660,565],[16,1689,362,1667,362,1667,366,1697,366,1697,373,1690,375,1690,405,1669,405,1669,386,1617,386,1617,369,1649,369,1650,367,1628,367,1628,363,1624,363,1624,355,1627,355,1627,352,1634,352,1634,347,1651,346,1651,339,1689,340],[7,1616,195,1618,195,1618,220,1611,218,1611,222,1604,222,1602,220,1602,190,1616,190],[35,1719,768,1718,756,1763,756,1771,749,1778,756,1838,756,1838,778,1835,778,1826,788,1826,801,1817,810,1814,810,1814,842,1743,841,1743,821,1747,821,1746,793,1740,792,1740,787,1744,787,1724,768],[21,1804,690,1807,686,1810,690,1809,695,1800,705,1795,700,1789,705,1781,696,1778,699,1783,701,1783,713,1780,713,1759,734,1759,737,1752,737,1753,749,1744,749,1743,729,1727,713,1727,702,1737,691,1726,680,1726,662,1747,662,1749,678,1759,678,1771,692,1774,689,1754,670,1773,651,1783,662,1779,665],[9,1801,555,1793,555,1793,543,1801,543],[9,1835,529,1821,529,1821,517,1835,517],[9,1847,473,1847,486,1838,488,1831,486,1831,475,1840,476],[13,1944,258,1897,258,1897,245,1926,245,1926,239,1944,239],[23,1925,213,1896,213,1896,175,1912,175,1912,201,1925,201,1925,208],[9,2000,449,1979,449,1979,438,2000,438],[15,1954,-73,1954,-67,1957,-67,1956,-18,1932,-18,1932,-14,1901,-14,1901,-24,1916,-24,1916,-71],[9,-506,664,-506,673,-546,673,-546,681,-557,681,-557,672,-547,673,-547,665,-537,665],[7,-559,141,-559,123,-547,123,-547,140],[6,-515,-81,-515,-112,-503,-112,-502,-82],[12,-333,754,-344,754,-344,712,-333,712,-333,716],[7,-421,45,-429,45,-429,13,-421,13],[8,-448,-14,-456,-14,-456,-47,-448,-47],[11,-301,62,-330,62,-330,47,-301,47],[8,-163,359,-163,366,-165,366,-165,369,-178,369,-175,386,-211,386,-211,359,-203,359],[10,-241,256,-244,247,-227,236,-223,246,-234,252],[25,-121,142,-137,142,-137,110,-121,110],[27,-8,163,-9,206,-44,207,-44,203,-47,203,-48,185,-44,185,-44,170,-30,169,-30,181,-28,181,-28,165,-21,165,-21,163],[4,-36,142,-41,142,-41,116,-36,116],[6,86,710,50,710,50,686,86,686],[23,79,-43,79,-53,99,-53,99,-45,121,-45,121,-14,9,-13,8,-68,61,-69,61,-64,76,-64,76,-43],[11,198,640,199,667,179,667,179,686,156,686,155,631,176,631,177,641],[10,79,142,65,142,65,110,79,110],[26,268,408,268,412,278,412,283,434,281,446,276,447,276,453,268,453,268,457,206,457,206,423,201,422,201,415,206,415,206,408,229,408],[36,246,58,214,58,214,37,209,37,209,77,194,77,194,65,171,65,172,79,174,80,155,81,155,14,246,14],[29,363,606,301,606,301,493,363,493],[29,284,56,273,56,273,53,262,52,262,56,252,56,252,13,284,13],[15,387,206,302,206,302,170,387,170],[16,502,777,449,777,448,672,502,672,502,774],[18,509,565,509,560,516,560,517,574,455,573,455,561,468,561,471,562,471,566],[21,575,743,513,743,513,735,575,737],[12,479,223,473,223,473,213,479,213],[17,481,203,473,203,476,194,480,194],[20,510,142,480,142,480,105,484,105,484,101,487,101,487,82,510,82],[37,483,41,491,41,491,19,565,19,565,80,492,80,492,77,483,77],[39,694,670,653,671,653,679,594,679,594,625,694,625],[34,559,355,553,355,553,330,559,330],[148,532,174,575,174,575,217,532,217],[43,683,389,625,389,619,386,616,389,594,389,594,374,599,369,595,369,595,360,599,360,603,352,595,344,594,326,613,326,618,332,622,333,625,326,683,326],[28,710,42,710,14,723,14,723,42],[25,722,-161,710,-161,710,-164,693,-164,693,-213,703,-213,702,-210,722,-210],[7,990,375,979,375,978,353,980,353,980,349,990,349],[18,944,-13,935,-13,935,-76,944,-76],[18,953,-13,944,-13,944,-76,952,-76],[16,970,-13,961,-13,962,-76,970,-76],[12,991,44,983,44,983,13,990,13],[20,1085,77,1033,77,1033,22,1031,15,1085,15],[8,1073,143,1060,143,1060,118,1073,118,1073,132],[19,1055,-392,1061,-395,1063,-389,1066,-391,1067,-388,1065,-387,1066,-382,1053,-376,1045,-393,1053,-397],[14,1145,76,1129,76,1129,13,1145,13],[14,1153,39,1145,39,1145,13,1153,13,1153,20],[28,1333,707,1330,707,1329,716,1331,717,1316,717,1316,719,1313,719,1313,698,1331,697],[11,1192,-144,1189,-148,1189,-153,1193,-156,1201,-154,1201,-146,1197,-144],[21,1376,530,1384,531,1381,558,1384,559,1382,572,1417,572,1422,574,1422,581,1418,581,1418,587,1400,587,1402,601,1389,601,1391,586,1374,587,1374,581,1365,581,1362,566,1362,530,1369,530,1369,526,1376,528],[25,1275,-38,1297,-38,1297,-50,1315,-51,1315,-76,1339,-76,1340,-27,1315,-27,1315,-14,1275,-14],[25,1384,98,1357,98,1357,76,1383,76],[10,1311,-109,1310,-116,1315,-120,1320,-119,1323,-113,1318,-107],[27,1516,758,1517,789,1516,796,1512,796,1512,804,1508,804,1508,807,1511,807,1511,812,1508,812,1508,815,1511,815,1512,822,1515,823,1516,847,1505,846,1500,848,1484,833,1484,815,1498,815,1496,807,1498,807,1498,804,1484,804,1484,786,1502,768,1497,760,1500,762,1506,756,1506,750,1509,750],[14,1389,-14,1358,-14,1358,-46,1362,-46,1362,-52,1389,-52],[13,1434,137,1428,137,1427,76,1434,76],[11,1454,-38,1451,-38,1452,-13,1438,-13,1435,-25,1405,-25,1405,-52,1453,-52,1454,-40],[33,1582,528,1575,524,1572,525,1557,475,1592,475,1594,479,1603,476,1614,505,1653,491,1657,501,1665,498,1676,527,1667,533,1655,502,1621,514],[14,1682,644,1682,640,1692,641,1692,657,1689,657,1689,682,1694,682,1694,727,1684,727,1684,733,1677,731,1677,733,1640,733,1640,730,1634,730,1634,727,1631,727,1631,720,1634,720,1634,650,1637,650,1637,644,1642,644],[18,1556,-120,1569,-127,1598,-70,1609,-61,1625,-58,1642,-65,1669,-96,1681,-87,1717,-130,1725,-123,1687,-79,1695,-72,1696,-22,1549,-22,1549,-25,1536,-25,1536,-65,1549,-65,1549,-106,1543,-114,1545,-114,1543,-117,1545,-117,1541,-124,1551,-129,1554,-122],[11,1641,142,1627,142,1629,108,1632,108,1634,115,1634,80,1641,80],[15,1820,295,1812,295,1812,293,1769,293,1769,295,1760,295,1760,276,1821,277],[15,1754,26,1751,26,1751,29,1745,29,1745,26,1732,26,1732,55,1746,55,1745,52,1753,52,1753,59,1746,60,1746,75,1715,75,1715,14,1753,14],[17,1875,231,1827,231,1827,218,1823,219,1823,212,1827,212,1827,201,1862,201,1862,169,1875,169,1875,197],[14,1936,519,1938,529,1923,529,1923,521,1926,521,1927,503,1938,503],[9,1978,475,1978,486,1962,486,1962,475,1971,476],[10,1946,203,1937,203,1939,175,1948,175],[9,1937,191,1928,190,1928,185,1931,185,1931,169,1937,170],[9,1988,381,1981,381,1980,369,1989,369],[8,1957,204,1950,204,1949,170,1956,170],[12,1972,207,1968,207,1968,204,1960,204,1960,200,1958,200,1958,175,1972,175],[4,1969,-207,1957,-207,1957,-211,1972,-211],[9,-520,590,-503,590,-503,602,-520,602],[9,-537,520,-516,520,-515,530,-537,531],[9,-549,489,-549,477,-531,477,-531,489],[9,-415,364,-417,373,-415,373,-415,381,-428,380,-428,363],[9,-362,440,-360,453,-386,453,-384,440,-374,441],[9,-352,329,-353,342,-376,342,-378,329,-364,329],[9,-355,209,-379,211,-379,186,-372,185,-372,189,-356,189],[9,-334,327,-323,329,-324,342,-347,342,-349,329,-336,328,-335,330],[9,1157,466,1154,460,1162,455,1165,460],[9,-569,590,-530,589,-530,601,-569,601],[9,-486,559,-504,560,-504,549,-486,549],[9,-523,489,-523,477,-500,477,-500,489],[9,-524,444,-524,430,-531,432,-533,430,-533,410,-516,410,-516,406,-503,406,-501,431,-496,431,-496,444],[9,-413,530,-426,531,-428,527,-428,520,-425,518,-427,518,-427,506,-413,507,-412,511],[9,-416,409,-413,409,-413,427,-416,427,-416,433,-427,433,-427,406,-425,406,-425,403,-416,403],[9,-346,601,-346,589,-307,590,-307,602],[9,-340,520,-340,531,-361,531,-361,520],[9,-383,400,-383,398,-377,400,-377,398,-372,398,-372,400,-369,400,-369,411,-372,411,-372,413,-388,413,-388,411,-393,411,-393,400,-385,398],[9,-305,425,-304,449,-320,448,-318,437,-320,437,-320,425],[9,-246,439,-238,439,-237,450,-245,450],[9,1855,781,1862,781,1862,795,1855,795]],[[10,-584,464,-733,465],[10,-584,234,-732,233],[10,-292,860,-293,937],[10,-584,464,-584,539],[10,-319,739,-294,738,-289,744,-287,819,-293,838,-292,860],[10,-292,539,-294,613],[10,-292,462,-292,539],[10,-131,539,-292,539],[10,-364,0,-364,154],[16,-146,-1,-292,0],[10,-314,-147,-438,-149],[16,147,911,147,860],[16,1,438,79,407,96,402,146,399],[16,373,615,293,615],[16,-219,-9,-212,40,-210,69,-200,117],[16,-131,311,-210,311],[16,-199,0,-195,-12,-191,-49,-180,-78,-167,-93,-150,-103,-139,-106,-122,-104],[10,1,234,1,311],[16,147,312,1,311],[10,147,231,140,235,1,234],[16,146,78,147,0],[16,-280,-151,-265,-151,-255,-146,-224,-136,-168,-123,-130,-119,-84,-117,-76,-116,-68,-112],[16,372,860,439,860],[16,731,615,731,739],[16,292,398,292,467],[16,523,615,439,614],[16,439,398,585,398],[16,732,456,731,615],[5,440,236,299,236,293,231],[16,1024,872,1065,932,1077,956,1090,1006,1109,1095],[16,1120,861,1349,859],[16,1023,398,1025,469],[16,1170,312,1024,312],[16,1283,363,1254,353,1203,324,1170,312],[16,1162,398,1349,396],[16,867,0,870,12,871,156],[10,1024,-83,1170,-84],[10,1349,614,1349,736],[16,1271,310,1283,312,1349,311],[10,1349,232,1349,290],[16,1477,612,1461,599,1456,589,1456,555,1459,534],[16,1529,614,1477,612],[16,1614,462,1706,462],[16,1528,156,1707,157],[16,1815,-28,1813,12,1802,53,1791,83,1770,126,1750,156,1724,190,1667,242,1643,259,1549,317],[16,1102,-186,1136,-187,1170,-191],[16,1349,0,1170,1],[10,1349,0,1348,-86],[10,1348,-86,1348,-229],[16,1885,614,1707,614],[10,1911,537,2063,537],[16,1706,462,1706,386],[10,1885,462,1885,537],[16,1770,462,1885,462],[10,1885,155,1885,233],[10,1885,233,2062,233],[16,1885,0,1706,0],[16,1861,-720,1834,-759,1489,-1310],[16,1911,-573,1905,-600,1890,-650,1861,-720],[16,-584,614,-708,614],[10,-584,391,-733,392],[16,-1628,-872,-1513,-789,-1436,-744,-1382,-723,-1326,-705,-1163,-662,-1126,-650,-1069,-624,-1032,-603,-991,-574,-804,-420,-705,-354,-663,-330,-595,-295,-443,-230,-280,-151],[10,-438,463,-438,540],[10,-131,462,-292,462],[10,-438,0,-438,155],[10,-438,0,-438,-149],[10,-292,234,-292,311],[10,-292,155,-292,234],[16,-200,117,-200,131,-208,145,-218,150,-244,152,-248,155],[16,147,860,147,614],[10,0,614,0,701],[10,1,311,1,438],[16,146,399,292,398],[16,-219,-9,-226,37,-226,78,-223,104,-213,147,-180,236],[16,-200,117,-173,156],[10,1,234,-145,234],[10,0,0,0,78],[16,147,231,147,156],[16,147,156,146,78],[16,147,0,0,0],[16,148,-73,152,-140,155,-154,160,-161],[10,148,-73,295,-73],[16,293,-197,160,-161],[16,439,860,586,860],[10,731,739,721,741,585,741],[16,439,398,439,312],[16,870,615,731,615],[10,293,0,293,-61,295,-73],[16,878,860,878,1168],[16,871,736,878,860],[16,871,399,870,615],[16,871,399,1023,398],[16,1024,312,869,312],[16,1162,398,1168,377,1170,312],[16,1170,312,1171,233],[16,1024,0,867,0],[16,867,0,859,-20,870,-93,878,-224,882,-358,922,-1285],[16,1405,-357,1103,-344,1045,-344],[10,1349,736,1349,859],[10,1349,736,1457,736],[16,1529,614,1529,858],[16,1707,858,1707,614],[16,1707,614,1529,614],[16,1171,233,1171,156],[10,1349,290,1349,311],[16,1549,317,1523,324,1479,350,1445,359,1406,363,1283,363],[16,1528,462,1614,462],[16,1449,415,1544,358,1692,263,1737,223,1762,195,1782,168,1813,112,1836,52,1848,0,1914,-416,1919,-457,1920,-495,1917,-543,1911,-573],[10,1349,0,1349,156],[10,1348,-86,1527,-85],[16,1527,-85,1528,-255],[10,1789,736,1885,736],[16,1707,311,1707,157],[16,1706,462,1770,462],[16,1707,157,1706,0],[16,1707,157,1885,155],[16,1811,-256,1826,-193,1829,-133,1823,-72,1815,-28],[10,1885,0,1885,77],[16,1813,-528,1797,-507,1779,-467,1774,-446,1771,-417,1775,-380,1811,-256],[10,1885,0,1885,-34,1887,-51,1891,-67,1902,-88],[10,1902,-88,1912,-85,2062,-85],[10,1970,-195,2062,-197],[16,1857,36,1860,0,1887,-156,1896,-187,1914,-224,1929,-248,1951,-275,1982,-321,2050,-414],[16,1431,-1301,1765,-725,1775,-703],[16,1775,-703,1785,-641,1783,-577,1778,-532,1769,-505,1757,-482,1740,-461,1716,-438,1661,-406,1612,-381,1602,-373],[10,-584,539,-734,540],[16,-584,155,-731,155],[16,-131,859,0,859],[10,-584,539,-584,614],[16,-560,614,-584,614],[10,-294,651,-339,653,-341,655,-342,675,-376,675],[10,-292,462,-438,463],[10,-248,679,-274,679,-276,676,-276,661,-278,657,-290,651,-294,651],[10,-170,817,-267,818],[16,-170,614,-294,613],[16,-170,859,-131,859],[10,-584,234,-584,311],[10,-584,-1,-584,155],[10,-438,234,-438,311],[16,-364,0,-438,0],[10,-292,398,-438,399],[10,-292,234,-438,234],[16,-292,0,-364,0],[10,0,859,0,1006],[10,1,438,0,614],[10,292,467,147,467],[16,-180,236,-131,311],[16,-145,234,-135,260,-131,311],[16,-173,156,-144,155],[16,0,0,0,-80],[16,-68,-112,-2,-125,64,-142,113,-157,276,-201,338,-213,380,-219,610,-238,675,-247,738,-260,891,-298,952,-311,1016,-322,1111,-329,1227,-334,1339,-335,1393,-333],[16,372,398,439,398],[10,523,515,523,615],[16,731,615,586,615],[10,732,456,675,456],[16,293,156,439,156],[16,439,156,439,0],[16,439,0,293,0],[10,439,0,437,-9,437,-98],[16,733,-234,709,-230,694,-230,656,-238,579,-231],[16,1024,872,1024,1006],[16,878,860,1023,860],[16,1025,469,1047,510,1059,539,1073,584,1079,615,1082,650,1079,695,1070,751,1070,762,1074,772],[16,1120,861,1115,865,1135,1014,1135,1030,1129,1045],[16,1023,860,1120,861],[16,1110,615,1112,513,1116,494,1122,475,1162,398],[16,1283,363,1271,365,1197,362,1190,358,1181,349,1170,312],[10,867,0,874,-83],[16,1349,311,1529,311],[16,1549,317,1369,437,1355,454],[10,1614,462,1620,482,1625,486,1659,475,1673,481,1691,532,1691,539,1599,571],[10,1170,-84,1170,-191],[10,1885,736,1885,858],[16,2063,613,1885,614],[10,1770,462,1771,537],[16,1707,311,1885,311],[10,1885,389,1911,389],[10,1885,77,1885,155],[16,1885,311,2062,312],[16,1857,36,1865,25,1881,-50,1895,-96,1934,-199],[16,1934,-199,1941,-247,1941,-270,1936,-302,1930,-320,1918,-345,1900,-369,1883,-386,1870,-396,1841,-413,1833,-417,1803,-425,1778,-428,1748,-426,1715,-418,1602,-373],[10,-595,656,-708,657],[16,-702,859,-438,859],[16,-390,-225,-599,-313,-678,-354,-769,-412,-816,-447,-983,-587,-1001,-597,-1022,-613,-1055,-632,-1152,-673,-1342,-724,-1391,-740,-1425,-754,-1462,-774,-1499,-797,-1647,-906,-1668,-923,-1706,-959,-1754,-1016,-1824,-1124,-1864,-1193],[10,-438,859,-438,1006],[10,-485,652,-560,651,-560,614],[10,-438,540,-438,614],[10,-438,540,-584,539],[16,-292,860,-170,859],[10,-584,155,-584,234],[10,-438,311,-438,399],[10,-438,234,-584,234],[10,-584,-1,-585,-149],[16,-131,311,-131,462],[16,-131,462,-105,464,-65,460,-40,454,1,438],[16,146,399,147,312],[16,293,615,147,614],[16,-280,-151,-277,-141,-250,-118,-234,-94,-228,-75,-219,-9],[16,-173,156,-173,142,-182,115,-187,92,-199,0],[16,-146,-1,-164,-23,-167,-30,-169,-36,-169,-53,-167,-62,-153,-86,-141,-95,-122,-104],[16,0,0,-146,-1],[16,0,156,147,156],[10,293,231,147,231],[16,147,156,293,156],[16,293,0,147,0],[16,1045,-344,956,-328,740,-274,667,-259,357,-231,275,-215,36,-155,3,-150],[10,585,741,586,860],[16,586,860,731,860],[16,293,312,292,398],[10,372,398,373,615],[16,292,398,372,398],[16,584,156,731,156],[16,1024,615,1023,860],[16,1120,861,1111,829,1110,819,1110,737],[16,1129,1045,1120,1019,1114,983,1091,814,1093,761,1099,729,1107,701,1129,654,1160,609,1178,590,1198,573,1220,558,1332,490],[16,1355,454,1212,544,1171,576,1144,604,1127,626,1113,650,1096,686,1088,711,1074,772],[16,732,399,871,399],[16,1024,312,1023,398],[16,732,-1,733,-234],[16,867,0,786,0],[10,874,-83,879,-185],[10,874,-83,1024,-83],[10,879,-185,1024,-185],[10,1349,859,1349,932],[10,1171,233,1349,232],[16,1493,460,1512,495,1517,527,1517,574,1514,585,1507,595,1496,600,1483,600,1468,589,1462,570,1459,534],[16,1449,415,1529,377,1653,308,1700,276,1742,240],[10,1170,1,1170,-84],[16,1602,-373,1555,-359,1506,-352,1437,-353,1405,-357],[16,1707,614,1707,536],[10,1706,386,1837,387],[10,1885,311,1885,389],[16,1885,462,1918,462],[10,1885,233,1885,311],[10,1911,389,1916,425,1918,462],[10,1885,77,2062,78],[10,1902,-88,1934,-141],[16,1554,-344,1617,-349,1641,-347,1664,-343,1723,-328,1757,-322,1781,-320,1818,-321,1868,-332,1903,-345,1923,-357,1949,-380,1970,-410,1976,-424,1987,-466,1986,-492,1982,-519,1973,-545,1962,-565,1861,-720],[10,-438,463,-584,464],[10,-294,613,-294,651],[10,-292,398,-292,462],[10,-438,155,-438,234],[16,-438,155,-584,155],[10,-292,311,-292,398],[16,-292,311,-438,311],[10,-292,0,-292,155],[16,-248,155,-292,155],[10,-292,0,-292,-133,-293,-138,-298,-144,-304,-147,-314,-147],[10,-585,-149,-728,-150],[16,0,859,147,860],[16,293,860,292,912],[16,-131,539,-131,614],[16,-131,462,-131,539],[16,0,614,-131,614],[16,147,614,147,467],[10,0,78,0,156],[16,3,-150,-7,-159,-55,-157,-93,-158,-117,-153,-133,-146,-157,-128,-182,-96,-203,-58,-219,-9],[10,373,615,372,860],[16,440,516,439,398],[10,586,615,585,741],[16,439,312,440,236],[16,439,156,584,156],[10,582,0,584,10,584,156],[16,579,-231,431,-219,293,-197],[16,1023,860,1024,872],[16,1074,772,1079,851,1101,1006,1108,1063,1109,1095],[16,1349,614,1110,615],[16,732,-1,731,156],[16,1024,0,1024,-83],[10,1024,-185,1102,-186],[16,1024,156,1171,156],[16,1170,1,1024,0],[16,882,-276,896,-285,919,-294,944,-299,1030,-312,1086,-315,1325,-324,1601,-311,1650,-314],[16,1349,859,1529,858],[16,1707,858,1885,858],[10,1349,396,1349,614],[10,1349,311,1349,396],[16,1433,614,1349,614],[16,1332,490,1339,490,1357,484,1376,482,1387,483,1412,492,1428,506,1440,523,1444,533,1447,555,1447,600,1441,609,1433,614],[16,1332,490,1349,477,1449,415],[16,1349,156,1528,156],[16,1874,-494,1883,-437,1883,-386,1846,-98,1823,35,1811,72,1790,120,1768,156,1732,201,1696,237,1670,257,1640,278,1355,454],[16,1171,156,1170,1],[16,1171,156,1349,156],[16,1348,-229,1473,-254,1528,-255],[16,1393,-333,1402,-327,1412,-326,1602,-318,1650,-314],[10,1885,614,1885,736],[10,1885,537,1911,537],[16,1918,462,2063,462],[16,1554,-344,1583,-354,1638,-368,1672,-369,1700,-365,1732,-352,1758,-335,1786,-304,1811,-256],[16,2063,1,1885,0],[10,1934,-141,2062,-141],[16,1650,-314,1772,-307,1821,-308,1862,-314,1903,-326,1959,-352,1996,-379,2017,-399,2035,-420,2102,-523,2145,-584,2171,-611,2211,-645,2248,-667,2281,-682],[16,-584,311,-734,311],[16,-584,-1,-731,-1],[16,-438,859,-292,860],[16,-294,613,-438,614],[10,-170,817,-170,859],[10,-584,391,-584,464],[16,-438,311,-584,311],[16,-199,0,-204,-12,-225,-145,-232,-166,-240,-179,-261,-202,-285,-216,-294,-219,-318,-224,-345,-223,-375,-226,-390,-225],[16,293,615,293,860],[10,146,78,0,78],[16,293,312,147,312],[16,439,1188,439,860],[16,439,614,373,615],[16,585,312,439,312],[10,584,156,586,249,585,312],[16,732,399,732,456],[16,585,398,732,399],[16,293,231,293,312],[16,293,156,293,231],[16,293,0,293,156],[10,582,0,580,-8,579,-231],[16,1110,737,1110,615],[16,869,312,731,312],[16,1024,615,870,615],[16,1023,398,1162,398],[5,783,-71,786,0],[16,731,156,871,156],[16,1707,931,1707,858],[16,1349,396,1367,396,1386,402,1483,453,1493,460],[16,1528,462,1529,535,1527,548,1527,580,1529,614],[16,1528,156,1529,311],[16,1529,311,1707,311],[16,1459,534,1459,506,1467,474,1478,448,1496,422,1511,408,1535,391,1633,336,1682,303,1731,255,1742,240],[16,1102,-186,1103,-245],[16,1527,1,1349,0],[16,1706,0,1527,1],[16,1528,-255,1528,-372,1535,-398,1555,-428,1579,-443,1649,-470,1673,-484,1834,-621,1878,-653,1905,-668,1939,-682,2170,-749,2210,-767,2230,-781],[10,1885,537,1885,614],[10,1707,536,1771,537],[10,1885,389,1885,462],[16,1742,240,1767,214,1791,183,1814,146,1844,80,1857,36],[10,1934,-141,1970,-195],[16,2104,-636,2080,-630,2045,-627,1997,-633,1964,-643,1922,-666,1861,-720],[16,2185,-665,2177,-654,2154,-641,2071,-603,2049,-597,2027,-594,1944,-592,1920,-588,1886,-578,1865,-568,1846,-556,1813,-528],[16,2353,-756,2190,-700,2019,-654,1956,-634,1917,-616,1869,-583,1842,-560,1813,-528],[16,-131,859,-131,1005],[16,-438,614,-560,614],[10,-438,399,-438,463],[10,-292,539,-438,540],[10,-170,614,-170,817],[10,-584,311,-584,391],[16,147,467,146,399],[10,-146,-1,-146,146,-144,155],[16,138,-105,126,-91,117,-86,105,-83,9,-85,0,-80],[10,0,-80,-9,-82,-34,-82,-142,-80,-144,-78],[16,160,-161,147,-156,144,-145,142,-116,138,-105],[10,372,860,372,936],[16,439,860,439,614],[16,731,860,731,1175],[10,871,736,741,737,731,739],[10,585,398,586,579],[16,731,312,585,312],[16,440,236,439,156],[16,870,615,871,736],[16,731,312,732,399],[16,731,156,731,312],[16,869,312,871,399],[16,871,156,869,312],[16,1025,469,1024,615],[16,1110,615,1024,615],[16,1045,-344,988,-350,956,-348,891,-333,765,-298,750,-291,742,-283,733,-234],[16,1103,-245,1094,-270,1084,-285,1075,-292,1055,-300,1024,-301,999,-299,928,-287,882,-276],[16,1103,-245,1106,-264,1103,-290,1098,-302,1091,-311,1075,-323,1061,-329,1033,-333,837,-292,828,-282,812,-269,788,-258,742,-245,733,-234],[16,1529,858,1707,858],[10,1271,310,1272,290,1349,290],[16,1477,612,1463,615,1433,614],[16,1529,311,1528,462],[16,1170,-191,1348,-229],[16,1527,1,1527,-85],[16,1528,-255,1644,-255,1708,-260,1899,-288,1937,-297,1976,-312,2048,-353],[16,1707,536,1706,462],[10,1771,537,1885,537],[10,1918,462,1917,498,1911,537],[10,1911,389,2062,388],[16,1885,155,2062,155],[16,1874,-494,1867,-476,1864,-444,1858,-420,1817,-302,1805,-257,1802,-228,1802,-189,1811,-96,1815,-28],[16,1934,-199,1959,-265,1965,-296,1966,-314,1964,-339,1948,-413,1927,-527,1923,-540,1921,-559,1911,-573],[16,1775,-703,1794,-658,1799,-641,1804,-608,1805,-540,1809,-512,1817,-486,1831,-458,1845,-439,1879,-408,1916,-388,1939,-382,1964,-378,1996,-379,2025,-384,2057,-398,2090,-421,2105,-435,2110,-443],[16,1775,-703,1817,-641,1845,-586,1862,-542,1874,-494],[10,-438,614,-438,660,-441,669,-446,674,-450,686,-449,745,-439,778,-438,859],[16,-131,614,-131,859],[16,-131,614,-170,614],[16,-438,0,-584,-1],[16,-364,154,-438,155],[16,-292,155,-364,154],[16,-210,311,-292,311],[16,-173,156,-248,155],[10,-438,-149,-585,-149],[16,3,-150,-5,-144,-18,-141,-74,-135,-129,-136,-200,-147,-249,-161,-298,-180,-361,-208,-388,-222,-390,-225],[10,0,701,0,859],[16,147,860,293,860],[16,293,860,372,860],[10,0,701,-13,701,-17,703,-19,707,-19,782],[16,147,614,0,614],[16,292,467,293,615],[16,-180,236,-167,280,-169,293,-173,299,-183,305,-210,311],[16,-173,156,-145,234],[10,-146,-1,-146,-75,-144,-78],[16,1,311,-131,311],[10,0,156,1,234],[16,-144,155,0,156],[16,147,312,147,231],[16,147,0,148,-73],[16,-122,-104,-87,-103,-76,-105,-68,-112],[10,586,860,585,1181],[16,731,739,731,860],[16,731,860,878,860],[16,439,614,440,516],[5,523,515,440,516],[16,586,615,523,615],[10,585,312,585,398],[10,295,-73,293,-197],[16,439,312,293,312],[16,582,0,439,0],[16,732,-1,582,0],[16,1171,1006,1170,984,1165,966,1141,927,1136,914,1129,875,1120,861],[10,1110,737,1349,736],[16,1024,156,1024,312],[16,1271,310,1254,308,1188,307,1178,308,1170,312],[16,786,0,732,-1],[10,879,-185,882,-276],[16,871,156,1024,156],[16,1024,0,1024,156],[16,1024,-83,1024,-185],[16,882,-276,733,-234],[16,1529,858,1529,931],[10,1349,156,1349,232],[16,1493,460,1499,459,1528,462],[16,1527,1,1528,156],[10,1170,-84,1348,-86],[16,1393,-333,1401,-335,1439,-334,1494,-336,1554,-344],[16,2578,-855,2187,-718,2119,-698,1980,-663,1940,-649,1905,-631,1860,-600,1671,-437,1628,-407,1573,-380,1532,-368,1497,-363,1405,-357],[10,1885,736,2064,736],[16,1706,386,1707,311]],[-800,-516,-720,-473,-680,-424,-640,-416,-520,-343,-480,-338,-360,-256,-280,-235,-240,-203,-120,-176,-40,-176,240,-210,360,-240,520,-262,680,-305,840,-331,1160,-474,1240,-519,1320,-543,1360,-474,1400,-439,1440,-439,1480,-582,1560,-619,1600,-616,1720,-676]];
+const landmarks=[
+ [554,195,164,'400 West Market'],[470,60,163,'National City Tower'],
+ [800,-142,43,'KFC Yum! Center'],[270,272,41,'City Hall'],
+ [-66,30,27,'Slugger Museum'],[1610,-62,19,'Slugger Field'],
+ [246,-126,27,'Muhammad Ali Center'],[580,484,30,'Fourth Street Live!'],
+ [728,228,31,'Convention Center'],[402,48,120,'Humana Building']
+];
+const blocks=footprints.map(([height,...v],id)=>{
+ let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
+ for(let i=0;i<v.length;i+=2){left=min(left,v[i]);right=max(right,v[i]);top=min(top,v[i+1]);bottom=max(bottom,v[i+1])}
+ return {height,v,id,x:(left+right)/2,y:(top+bottom)/2,rad:Math.hypot(right-left,bottom-top)/2}
+});
+const lanes=[-5.55,-1.85,1.85,5.55],edge=7.9,keys=new Set(),touches=new Map();
+const corners=[],legs=[],radius=17,arc=PI*radius/2;
+let finish=0;
+function segment(x,y,a,length,street,turn=false){
+ legs.push({x,y,a,length,street,turn,start:finish});
+ if(turn)corners.push(finish);finish+=length
+}
+segment(1170,0,PI,1153,'Main St');
+segment(17,0,PI,arc,'8th St',true);
+segment(0,17,PI/2,277,'8th St');
+segment(0,294,PI/2,arc,'Jefferson St',true);
+segment(17,311,0,1315,'Jefferson St');
+segment(1332,311,0,arc,'Floyd St',true);
+segment(1349,294,-PI/2,277,'Floyd St');
+segment(1349,17,-PI/2,arc,'Main St',true);
+segment(1332,0,-PI,162,'Main St');
+function route(s,dx=0){
+ s=(s%finish+finish)%finish;
+ const q=legs.find(k=>s<k.start+k.length)||legs[0],d=s-q.start,a=q.a-(q.turn?d/radius:0);
+ const x=q.x+(q.turn?radius*(sin(q.a)-sin(a)):d*cos(a));
+ const y=q.y+(q.turn?radius*(cos(a)-cos(q.a)):d*sin(a));
+ return {x:x-sin(a)*dx,y:y+cos(a)*dx,a,street:q.street,turn:q.turn}
+}
+function cornerDistance(s){return min(...corners.map(k=>max(0,abs(k+arc/2-s)-arc/2)))}
+function speedLimit(s,braking=34){
+ const d=cornerDistance(s);
+ return d>105?115:sqrt(20*20+2*braking*d)
+}
+const strips=[2,0,1,3,2,1,0,2,3,1,0,2,1,3,2,0,1,2,3,1,0].map((lane,i)=>({s:104+i*154,x:lanes[lane]})).filter(p=>cornerDistance(p.s)>41&&p.s<finish-38);
+const roads=lines.map(([width,...v])=>({width,v}));
+const palette=['#5e83af','#777ca2','#6c96b9','#85727e','#8b7797','#7789b5','#577a9b','#937182'];
+const isTower=b=>b.height===148&&abs(b.x-554)<9;
+function forEdge(b,fn){
+ const v=b.v;for(let i=0,j=v.length-2;i<v.length;j=i,i+=2)fn(v[j],v[j+1],v[i],v[i+1])
+}
+const mapBox=$('cityMap'),board=$('board');
+let mapAngle=-.4,tilt=.69,zoom=1,mapGrab=null,mapRaf=0;
+function cityMap(){
+ const w=board.clientWidth,h=board.clientHeight,dpr=min(devicePixelRatio||1,2);
+ if(!w||!h)return;
+ board.width=round(w*dpr);board.height=round(h*dpr);
+ const g=board.getContext('2d');g.scale(dpr,dpr);
+ const u=cos(mapAngle),v=sin(mapAngle),a=cos(tilt),b=sin(tilt);
+ const scale=min(w/(1540*abs(u)+596*abs(v)),h/(340+b*(1450*abs(v)+590*abs(u))))*zoom*.93;
+ function at(x,y,z=0){
+  x-=634;y-=97;
+  return [w/2+scale*(x*u-y*v),h*.54+scale*((y*u+x*v)*b-z*a)]
+ }
+ function fillShape(list,z,color){
+  g.beginPath();for(let j=0;j<list.length;j+=2)g.lineTo(...at(list[j],list[j+1],z));g.closePath();g.fillStyle=color;g.fill()
+ }
+ g.fillStyle='#101c36';g.fillRect(0,0,w,h);
+ for(let i=-1600;i<2400;i+=80){
+  line(g,...at(i,-1300),...at(i,1500),'#20314c',.6);
+  line(g,...at(-1500,i),...at(2600,i),'#20314c',.6)
+ }
+ fillShape([...bank,3000,-1800,-1600,-1800],0,'#125483');
+ for(const {width,v} of roads){
+  g.beginPath();for(let j=0;j<v.length;j+=2)g.lineTo(...at(v[j],v[j+1]));g.strokeStyle='#2c3f5f';g.lineWidth=max(1,width*scale);g.stroke()
+ }
+ const order=blocks.slice().sort((p,q)=>(p.x-q.x)*v+(p.y-q.y)*u);
+ for(const o of order){
+  const [X,Y]=at(o.x,o.y),r=scale*o.rad;
+  if(X+r<0||X-r>w||Y+r<0||Y-r-o.height*scale>h)continue;
+  forEdge(o,(x,y,X,Y)=>{
+   const n=(Y-y)*v-(X-x)*u;if(n<=0)return;
+   poly(g,n/Math.hypot(X-x,Y-y)>.7?'#394f7a':'#243657',...at(x,y),...at(X,Y),...at(X,Y,o.height),...at(x,y,o.height))
+  });
+  fillShape(o.v,o.height,palette[o.id%8]);g.strokeStyle='#91aada8c';g.lineWidth=.7;g.stroke();
+  if(isTower(o)){const [x,y]=at(o.x,o.y,o.height);dot(g,x,y,14*scale,'#a9d4fa')}
+ }
+ g.beginPath();
+ for(let j=0;j<=finish;j+=3){const p=route(j);g.lineTo(...at(p.x,p.y,1))}
+ g.closePath();g.strokeStyle='#01486f';g.lineWidth=max(scale*15,5);g.stroke();g.strokeStyle='#42fdff';g.lineWidth=max(scale*7,2);g.stroke();
+ dot(g,...at(1170,0,3),6,'#ff386e');dot(g,...at(1170,0,3),3,'white');
+ const used=[];g.font='bold '+(w<540?10:12)+'px Arial';g.textAlign='center';
+ for(const [X,Y,Z,txt] of [[1170,0,0,'Start / Finish'],...landmarks]){
+  const [x,y]=at(X,Y,Z),W=g.measureText(txt).width+16;
+  if(x<W/2||x>w-W/2||y<25||y>h)continue;
+  let j=0;
+  while(j<4&&used.some(([xx,yy,ww])=>abs(xx-x)<(ww+W)/2+4&&abs(yy-y+j*24)<23))j++;
+  if(j>=4||y-j*24<39)continue;
+  used.push([x,y-j*24,W]);
+  line(g,x,y,x,y-17-j*24,'#c2d6f4',1);g.fillStyle='#030916ed';g.fillRect(x-W/2,y-37-j*24,W,21);
+  g.fillStyle='#ecfaff';g.fillText(txt,x,y-23-j*24)
+ }
+}
+
+function redrawMap(){
+ if(!mapRaf)mapRaf=requestAnimationFrame(()=>{mapRaf=0;cityMap()})
+}
+function scaleMap(factor){zoom=clamp(zoom*factor,.58,4);redrawMap()}
+function defaultMap(){mapAngle=-.4;tilt=.69;zoom=1;redrawMap()}
+$('openMap').onclick=()=>{mapBox.showModal();defaultMap()};
+$('closeMap').onclick=()=>mapBox.close();
+$('mapIn').onclick=()=>scaleMap(1.25);$('mapOut').onclick=()=>scaleMap(.8);$('mapReset').onclick=defaultMap;
+board.onpointerdown=e=>{mapGrab=[e.clientX,e.clientY,mapAngle,tilt];board.setPointerCapture(e.pointerId)};
+board.onlostpointercapture=()=>mapGrab=null;
+board.onpointermove=e=>{
+ if(!mapGrab)return;
+ mapAngle=mapGrab[2]+4*(e.clientX-mapGrab[0])/board.clientWidth;
+ tilt=clamp(mapGrab[3]+(e.clientY-mapGrab[1])*3/board.clientHeight,.18,1.55);redrawMap()
+};
+board.onwheel=e=>{e.preventDefault();scaleMap(e.deltaY<0?1.09:1/1.09)};
+board.onkeydown=e=>{
+ if(e.key.startsWith('Arrow')){
+  e.preventDefault();mapAngle+=(e.key==='ArrowRight')*.15-(e.key==='ArrowLeft')*.15;
+  tilt=clamp(tilt+(e.key==='ArrowUp')*.1-(e.key==='ArrowDown')*.1,.18,1.55);redrawMap()
+ }
+};
 let field,me,time,count,shake,boosting,nitroLock,impact,notice,boostView,rank,previous,frameId,elapsed,phase;
 const mutedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const pins=cars.map((c,i)=>{
@@ -653,6 +1003,7 @@ let viewW,viewH,landscape,skyline,skylineH;
 const images=new Map();
 function rearImage(id,rotation,player){
  const index=round(rotation*18),key=id+'/'+index+'/'+player;
+ if(images.size>68)images.delete(images.keys().next().value);
  if(!images.has(key))images.set(key,render(id,PI/2+index/18,player?.247:.143,player?212:94));
  return images.get(key)
 }
@@ -676,7 +1027,7 @@ function start(){
  count=3;rank=6;phase=3;
  const slots=[[1,0],[3,5],[0,10],[2,15],[1,24],[3,31]];
  field=cars.map((_,i)=>{
-  const c=cars[(i+choice)%6],x=lanes[slots[i][0]];
+  const c=i?cars[(i+choice)%6]:specs(cars[choice]),x=lanes[slots[i][0]];
   return {c,x,home:x,s:slots[i][1],v:0,dx:0,fuel:65,place:i,done:0,pace:[0,64,66.2,67.1,69.9,71.15][i]}
  });
  me=field[0];strips.forEach(p=>p.used=false);
@@ -705,16 +1056,17 @@ function drive(dt){
  if(notice>0){notice-=dt;if(notice<=0)$('flash').textContent=''}
  const {top,launch,turn}=me.c,steer=+hold('r')- +hold('l'),brake=hold('b');
  if(!hold('n')||me.fuel>=12)nitroLock=false;
- const active=hold('n')&&!nitroLock&&!brake&&me.fuel>0;
+ const active=hold('n')&&!nitroLock&&!brake&&me.fuel>0&&cornerDistance(me.s)>55;
  if(active&&!boosting)tone(195,.38,730);
  boosting=active;boostView=mix(boostView,+active,dt*4);
- me.fuel=clamp(me.fuel+(boosting?-20:1.4)*dt,0,100);if(me.fuel<=0)nitroLock=true;
+ me.fuel=clamp(me.fuel+(boosting?-me.c.drain:1.4)*dt,0,100);if(me.fuel<=0)nitroLock=true;
  const target=top+(boosting?21:0);
- if(brake)me.v=max(0,me.v-34*dt);
+ if(brake)me.v=max(0,me.v-me.c.brake*dt);
  else if(me.v>target)me.v=max(target,me.v-10*dt);
  else me.v=min(target,me.v+dt*(launch*(1-.53*min(1,me.v/top))+(boosting?20:0)));
- const curve=(heading(me.s+2)-heading(me.s-2))*.25;
- me.dx=mix(me.dx,turn*steer*clamp(me.v/19)-.19*curve*me.v*me.v,1-Math.exp(-9.5*dt));
+ me.v=min(me.v,speedLimit(me.s,me.c.brake));
+ const curve=route(me.s).turn?-1/radius:0;
+ me.dx=mix(me.dx,turn*steer*clamp(me.v/19)-.088*curve*me.v*me.v,1-Math.exp(-9.5*dt));
  me.x+=me.dx*dt;
  if(abs(me.x)>edge-1.06){
   const side=Math.sign(me.x);
@@ -729,7 +1081,7 @@ function drive(dt){
   a.x=a.home+sin(time*.75+i)*.49*min(time*.5,1);
   a.dx=(a.x-ox)/dt;
   a.v+=clamp(goal-a.v,-6*dt,(14.2+i*.27)*(1-.52*min(1,a.v/a.pace))*dt);
-  a.s+=a.v*dt;
+  a.v=min(a.v,speedLimit(a.s));a.s+=a.v*dt;
   if(a.s>=finish&&!a.done)a.done=time-(a.s-finish)/a.v;
   const gap=a.s-me.s,across=me.x-a.x;
   if(abs(gap)<4.17&&abs(across)<1.87&&impact<=0&&me.s<finish&&!a.done){
@@ -751,51 +1103,149 @@ function drive(dt){
 }
 
 
-function road(s){
- const delta=s-me.s,depth=delta+camera.back;
- const k=camera.f/max(.4,depth),x=bend(s)-camera.x-delta*camera.dir,y=rise(s)-camera.y-delta*camera.slope;
- return {x:viewW/2+k*x,y:camera.horizon-k*y,k,s}
+
+// The camera looks down the road's tangent. Clip each wall against the near
+// and side planes in view space, then project both ends at their own depths.
+function view(x,y){
+ const X=x-camera.x,Y=y-camera.y;
+ return {u:-camera.sn*X+camera.cs*Y,z:camera.cs*X+camera.sn*Y}
+}
+function project(x,y,h=0){
+ const {u,z}=view(x,y),k=camera.f/max(z,.32);
+ return {x:viewW/2+u*k,y:camera.horizon+(camera.eye-h)*k,z,k}
+}
+function road(s,side=0,h=0){
+ const p=route(s,side);
+ return {...project(p.x,p.y,h),a:p.a,s}
 }
 function ribbon(g,a,b,x1,x2,y1,y2,color){
- poly(g,color,a.x+a.k*x1,a.y-y1*a.k,b.x+b.k*x1,b.y-y1*b.k,b.x+b.k*x2,b.y-y2*b.k,a.x+a.k*x2,a.y-y2*a.k)
-}
-function roadSegment(g,a,b,i){
- const l=a.y,t=b.y;
- poly(g,i%2?'#242942':'#242941',a.x-a.k*edge,l+.9,b.x-b.k*edge,t,b.x+b.k*edge,t,a.x+a.k*edge,l+.9);
- for(let side of [-1,1]){
-  ribbon(g,a,b,side*7.12,side*edge,0,0,'#191e35');
-  ribbon(g,a,b,side*7.04,side*7.15,0,0,'#f8d492');
-  ribbon(g,a,b,side*7.36,side*7.4,0,0,'#81706d');
-  for(const v of [1.85,5.55])ribbon(g,a,b,side*(v-.55),side*(v+.55),0,0,'#13142b26');
-  if(i%3===0)ribbon(g,a,b,side*3.65,side*3.77,0,0,'#c6d7ef')
+ function pt(q,d,H){
+  const p=project(q.xd-q.sy*d,q.yd+q.cx*d,H);
+  return [p.x,p.y]
  }
- if(i%3===0)ribbon(g,a,b,-.06,.06,0,0,'#c6d7ef');
- if(i%8===0&&a.k>9)line(g,a.x-edge*a.k,l,a.x+edge*a.k,l,'#080f2777',max(1,a.k*.014))
+ poly(g,color,...pt(a,x1,y1),...pt(b,x1,y1),...pt(b,x2,y2),...pt(a,x2,y2))
 }
-function rail(g,a,b,i){
- for(const side of [-1,1]){
-  const x=side*edge,band=side<0?'#ff3388':'#2ceeff';
-  ribbon(g,a,b,x,x,0,1.01,i%2?'#364368':'#304064');
-  ribbon(g,a,b,x,x,.09,.31,'#131d39');ribbon(g,a,b,x,x,.72,.86,'#121937');
-  ribbon(g,a,b,x,x,.94,1.01,'#94aad5');ribbon(g,a,b,x,x,.39,.58,band+'67');
-  ribbon(g,a,b,x,x,.436,.497,band);ribbon(g,a,b,x,x,.24,.32,'#0d172e');
-  if(i%2===0)ribbon(g,a,b,x,x,.77,.819,'#c6e4ff');
-  ribbon(g,a,b,x,x+side*.47,1.01,1.01,'#536282');
-  if(a.k>8){
-   let X=a.x+a.k*x;line(g,X,a.y,X,a.y-a.k,'#13182c',a.k*.045);
-   if(i%3===0)glow(g,X,a.y-a.k*.48,a.k*1.3,band+'66',a.k*.84)
+function lanePoint(s){
+ const r=route(s);
+ return {...project(r.x,r.y),s,xd:r.x,yd:r.y,cx:cos(r.a),sy:sin(r.a)}
+}
+function clipWall(x,y,X,Y){
+ const a=view(x,y),b=view(X,Y),dx=b.u-a.u,dz=b.z-a.z,tan=viewW/(2*camera.f)+.012;
+ let first=0,last=1;
+ for(const [q,r] of [[a.z-.68,b.z-.68],[a.u+a.z*tan,b.u+b.z*tan],[a.z*tan-a.u,b.z*tan-b.u]]){
+  if(q<0&&r<0)return null;
+  if(q<0)first=max(first,q/(q-r));
+  else if(r<0)last=min(last,q/(q-r))
+ }
+ if(first>=last)return null;
+ const point=t=>{
+  const z=a.z+t*dz,k=camera.f/z;
+  return {x:viewW/2+(a.u+t*dx)*k,k,z,t}
+ };
+ return [point(first),point(last)]
+}
+const buildingColors=['#283758','#394065','#29325b','#514058','#272f4f','#304671','#273e64','#4b3653'];
+const windowColors=['#6d98d8','#cbb6ec','#71caf6','#ffba93','#fc87b6','#a7d7ff'];
+
+function signTexture(name,accent){
+ const img=canvas(740,112),g=img.getContext('2d');
+ g.fillStyle='#071128';g.fillRect(0,0,740,112);
+ g.fillStyle=accent;g.fillRect(0,0,740,5);g.fillRect(0,107,740,5);
+ g.textAlign='center';g.font='900 64px Apex,Arial';g.fillText(name,370,78,689);
+ return img
+}
+const marquees=[
+ [842,-48,742,-62,19,10,signTexture('KFC YUM! CENTER','#ff6388')],
+ [904,-12,886,-12,9,3.5,signTexture('WHISKEY ROW','#ffd892')],
+ [429,14.6,379,14.6,13,5.5,signTexture('HUMANA','#93f2c8')],
+ [198,300,283,300,10,5,signTexture('LOUISVILLE CITY HALL','#f1ccc0')],
+ [641,308,735,308,14,6.5,signTexture('CONVENTION CENTER','#36f0ff')],
+ [1035,-12,1116,-12,12,4,signTexture('MAIN STREET','#fdd5ad')]
+];
+function signs(g){
+ for(const [x,y,X,Y,z,height,img] of marquees){
+  const mx=(x+X)/2,my=(y+Y)/2;
+  if(Math.hypot(camera.x-mx,camera.y-my)>186||abs(camera.y-my)>87)continue;
+  const p=clipWall(x,y,X,Y);if(!p)continue;
+  const [a,b]=p;
+  if(img===marquees[0][6]&&camera.x>911)continue;
+  const n=clamp(Math.ceil(abs(b.x-a.x)/3),2,145);
+  for(let i=0;i<n;i++){
+   const t=i/n,u=(i+1)/n,Z=mix(a.z,b.z,t),zz=mix(a.z,b.z,u);
+   const px=mix(a.x*a.z,b.x*b.z,t)/Z,qx=mix(a.x*a.z,b.x*b.z,u)/zz;
+   const k=camera.f/((Z+zz)*.5),yy=camera.horizon+(camera.eye-z)*k;
+   const xx=b.x>a.x?mix(a.t,b.t,t):1-mix(a.t,b.t,u);
+   g.drawImage(img,img.width*xx,0,img.width*(b.t-a.t)/n,112,min(px,qx),yy,abs(qx-px)+.7,height*k)
   }
  }
 }
+
+function architecture(g){
+ const {eye,horizon,x:cx,y:cy}=camera,paint=[];
+ for(const b of blocks){
+  const v=view(b.x,b.y);
+  if(v.z+b.rad<1||v.z-b.rad>495||abs(v.u)>v.z*viewW/(2*camera.f)+b.rad*1.7)continue;
+  forEdge(b,(x,y,X,Y)=>{
+   const across=(Y-y)*(cx-x)-(X-x)*(cy-y);
+   if(across<=0)return;
+   const pair=clipWall(x,y,X,Y);if(!pair)return;
+   const [p,q]=pair;
+   if(abs(p.x-q.x)<.5)return;
+   paint.push({p,q,b,len:Math.hypot(X-x,Y-y),depth:2*p.z*q.z/(p.z+q.z),shade:abs(Y-y)>abs(X-x)})
+  })
+ }
+ paint.sort((a,b)=>b.depth-a.depth);
+ for(const {p,q,b,len,depth,shade} of paint){
+  const H=b.height,high=horizon,accent=windowColors[b.id%6],wid=abs(q.x-p.x);
+  const span=(c,h1,h2)=>poly(g,c,p.x,high+(eye-h1)*p.k,q.x,high+(eye-h1)*q.k,q.x,high+(eye-h2)*q.k,p.x,high+(eye-h2)*p.k);
+  span(H>47?'#314b72':H<23&&b.id%2?'#593344':buildingColors[b.id%8],0,H);
+  if(shade)span('#090d264f',0,H);
+  if(wid>4){
+   span('#040d25a1',0,3.8);
+   span(accent,3.55,3.7);
+   span('#7e95c7',H-.26,H);
+   const step=H>45?3.9:3.3,n=max(1,round(len/(H>47?3.4:b.id%2===0?3:4.3))),hMax=min(H-.95,eye+high/min(p.k,q.k));
+   let prev=p;
+   for(let j=floor(p.t*n);j<q.t*n;j++){
+    const t=clamp(((j+1)/n-p.t)/(q.t-p.t)),z=mix(p.z,q.z,t),k=camera.f/z;
+    const col={k,x:mix(p.x*p.z,q.x*q.z,t)/z},dx=col.x-prev.x;
+    if(abs(dx)>1.05){
+     const inset=H>47?.045:b.id%2?.21:.14;
+     const a=prev.x+dx*inset,bx=col.x-dx*inset;
+     const A=mix(prev.k,k,inset),B=mix(prev.k,k,1-inset);
+     const windowQuad=(lo,hi,fill)=>poly(g,fill,a,high+(eye-lo)*A,bx,high+(eye-lo)*B,bx,high+(eye-hi)*B,a,high+(eye-hi)*A);
+     if(depth<180){
+      windowQuad(.45,3.1,(b.id+j)%4===0?'#ad7865':'#203457');
+      windowQuad(3.14,3.32,(b.id+j)%2===0?'#ff589a':'#4aecff')
+     }
+     for(let h=4.65,i=1;h<hMax;h+=step,i++){
+      const r=(((j*1237+i*197+b.id*547)^(j*119+i*37))>>>0)%17;
+      if(r>6&&depth>180)continue;
+      windowQuad(h,min(H-.45,h+step*(H>47?.85:.52)),r>6?'#101937':r<2?'#f9cfa7':r===2?accent:'#6587b6')
+     }
+    }
+    prev=col
+   }
+   if(depth<130&&wid>28&&H>22){span('#161d30',H-.8,H-.3);if(b.id%3===0)span(accent,H-.56,H-.38)}
+   if(depth<85&&wid>25){
+    line(g,p.x,high+p.k*eye,p.x,high+p.k*(eye-H),'#91acdb59',max(1,p.k*.095));
+    span('#141933',3.72,4.07)
+   }
+  }
+  if(depth>90)span('rgba(82,72,142,'+min(.71,(depth-90)/520)+')',0,H)
+ }
+}
 function pad(g,strip){
- const a=road(strip.s-4),b=road(strip.s+4),x=strip.x;
+ const a=lanePoint(strip.s-4),b=lanePoint(strip.s+4),x=strip.x;
  ribbon(g,a,b,x-1.27,x+1.27,0,0,'#075baf');
  for(let s of [-1,1])ribbon(g,a,b,x+s*1.17,x+s*1.27,0,0,'#4cffff');
  for(let j=-3;j<=1;j+=2){
-  const p=road(strip.s+j),q=road(strip.s+j+1.16),r=road(strip.s+j+.675),t=road(strip.s+j+1.84);
-  for(const s of [-1,1])poly(g,'#8cffff',p.x+p.k*(x+s*.97),p.y,q.x+q.k*x,q.y,t.x+t.k*x,t.y,r.x+r.k*(x+s*.97),r.y)
+  for(const s of [-1,1]){
+   const a=road(strip.s+j,x+s*.97),b=road(strip.s+j+1.16,x),c=road(strip.s+j+1.84,x),d=road(strip.s+j+.675,x+s*.97);
+   poly(g,'#8cffff',a.x,a.y,b.x,b.y,c.x,c.y,d.x,d.y)
+  }
  }
- glow(g,b.x+b.k*x,b.y,b.k*2.3,'#23faff72',b.k*.65)
+ const p=road(strip.s+4,x);glow(g,p.x,p.y,p.k*2.3,'#23faff72',p.k*.65)
 }
 function lights(g,p,i){
  const k=p.k;
@@ -823,29 +1273,9 @@ function gantry(g,p,label,finishLine=false){
   for(let j=-1;j<=1;j+=2)for(let i=0;i<6;i++)for(let r=0;r<4;r++)if((i+r)%2===0)g.fillRect(x+j*(5.55+i*.37)*k,t+(.37*r-.94)*k,j*k*.37,k*.37)
  }
 }
-function bridge(g,p){
- const {x,y,k}=p,top=y-17*k;
- for(const s of [-1,1]){
-  const X=x+s*k*9;
-  line(g,X,y,X,top,'#152342',1.33*k);
-  line(g,X-s*.47*k,y,X-s*.47*k,top,'#3f5885',k*.26);
-  line(g,X-s*.67*k,y,X-s*.67*k,top,'#58ecff',k*.047);
-  for(let i=-9;i<=9;i++){
-   if(!i)continue;
-   const z=p.s+i*5;if(z<=me.s-camera.back+1.2)continue;
-   const v=road(z),Y=v.y-v.k*1.04;
-   line(g,X,top+abs(i)*.29*k,v.x+s*8.22*v.k,Y+v.k*.15,'#95acf0',.044*v.k)
-  }
- }
- line(g,x-9*k,top+k*3,x+9*k,top+k*3,'#304369',k);
- line(g,x-9*k,top+k*3.5,x+9*k,top+k*3.5,'#65e5ff',k*.04)
-}
-
-
 function drawRacer(g,o){
- const p=road(o.s),player=o===me;
- const offset=o.x*p.k,X=p.x+offset,k=p.k;
- const steer=player?-.02*me.dx:clamp(.38*(heading(o.s)-camera.dir)-(o.x-me.x)*.01,-.16,.16);
+ const p=road(o.s,o.x),player=o===me,X=p.x,k=p.k;
+ const steer=player?-.02*me.dx:clamp(Math.atan2(sin(camera.dir-p.a),cos(camera.dir-p.a))-.01*(o.x-me.x),-1.45,1.45);
  const img=rearImage(o.c.id,steer,player),width=k*(2.49+4.95*abs(sin(round(steer*18)/18)));
  const y=p.y+.37*k;
  glow(g,X,y-.085*k,k*1.64,player?'#28b7ff78':'#03091bee',k*.4);
@@ -868,55 +1298,85 @@ function drawRacer(g,o){
  }
  if(player&&hold('b'))for(const s of [-1,1])glow(g,X+.56*k*s,y-.89*k,k*.72,'#ff002bcc')
 }
+function drawRoute(g){
+ const w=viewW,h=viewH;
+ const first=me.s-camera.back*.58,limit=min(me.s+290,...corners.filter(s=>s>me.s).map(s=>s+arc+12));
+ const points=[];
+ for(let i=floor(first/4);i<=Math.ceil(limit/4);i++){
+  const p=lanePoint(max(i*4,first));p.index=i;
+  if(p.z<1&&i*4<me.s)continue;
+  if(p.z<1)break;
+  if(p.z>8&&abs(p.x-w/2)>w*.7+p.k*14)break;
+  points.push(p)
+ }
+ for(let i=points.length-2;i>=0;i--){
+  const a=points[i],b=points[i+1];
+  if(min(a.z,b.z)<2)continue;
+  ribbon(g,a,b,-edge,edge,0,0,a.index%2?'#242943':'#252c46');
+  for(let s of [-1,1]){
+   const x=s*edge,band=s<0?'#fc4896':'#45f5ff';
+   ribbon(g,a,b,x,s*7.03,0,0,'#151e34');
+   ribbon(g,a,b,s*7.06,s*7.16,0,0,'#ffc982');
+   ribbon(g,a,b,x,x,0,.84,'#364360');
+   ribbon(g,a,b,x,x,.67,.87,a.index%2?'#7989a5':'#d3dffc');
+   ribbon(g,a,b,x,x,.245,.48,band+'60');
+   ribbon(g,a,b,x,x,.32,.4,band);
+   if(a.index%2===0&&a.k>6){
+    const p=road(a.s,x,.37);
+    if(p.z>1&&p.x>-100&&p.x<w+100)glow(g,p.x,p.y,p.k*1.35,band+'52',p.k*.61)
+   }
+  }
+  if(a.index%3===0)for(const u of [-3.7,0,3.7])ribbon(g,a,b,u-.065,u+.065,0,0,'#acbad7');
+  if(a.index%8===0&&cornerDistance(a.s)>30)lights(g,a,a.index);
+  if(cornerDistance(a.s)<36&&cornerDistance(a.s)>0&&a.index%2===0){
+   const p=road(a.s,7.8,1.38);
+   if(p.z>3){g.fillStyle='#ffb64c';g.font='bold '+max(5,p.k*1.17)+'px Arial';g.textAlign='center';g.fillText('«',p.x,p.y)}
+  }
+ }
+ const visible=s=>s>first+4&&s<points[points.length-1].s&&road(s).z>2.5&&abs(sin(route(s).a-camera.dir))<.5;
+ for(const strip of strips)if(!strip.used&&visible(strip.s))pad(g,strip);
+ for(const [s,label] of [[54,'LOUISVILLE KY'],[444,'MAIN STREET'],[944,'MUSEUM ROW'],[1309,'8TH STREET'],[1710,'JEFFERSON ST'],[2090,'CONVENTION CENTER'],[2590,'FINAL SECTOR'],[2956,'FLOYD STREET'],[finish,'FINISH']]){
+  if(!visible(s)||cornerDistance(s)<20)continue;
+  if(s===finish){
+   for(let j=0;j<3;j++)for(let i=0;i<24;i++){
+    const z=finish+j*.625;ribbon(g,lanePoint(z),lanePoint(z+.625),i*.625-7.5,i*.625-6.87,0,0,(i+j)%2?'#0c1528':'#fff')
+   }
+  }
+  gantry(g,road(s),label,s===finish)
+ }
+ for(const o of [...field].sort((a,b)=>b.s-a.s)){
+  if(o.s<first||o.s>points[points.length-1].s||road(o.s,o.x).z<1)continue;
+  if(o!==me&&o.s<me.s&&abs(o.x-me.x)<2.5)continue;
+  g.globalAlpha=clamp(1+min(0,o.s-me.s)/(camera.back*.51));drawRacer(g,o);g.globalAlpha=1
+ }
+}
+function locator(){
+ const m=$('minimap').getContext('2d');
+ m.clearRect(0,0,432,136);
+ m.lineJoin='round';m.lineWidth=9;m.strokeStyle='#7088b8';m.beginPath();
+ const xy=s=>{const p=route(s);return [24+p.x*.285,24+p.y*.285]};
+ for(let i=0;i<finish;i+=6)m.lineTo(...xy(i));
+ m.closePath();m.stroke();
+ for(let i=field.length-1;i>=0;i--){
+  const p=field[i];dot(m,...xy(p.s),i?6:12,i?'#ff9ab4':'#36f3ff')
+ }
+ const p=route(me.s),next=corners.find(c=>c>me.s),near=next-me.s<135;
+ $('street').classList.toggle('warn',near||p.turn);
+ $('street').textContent=near?'↰ '+route(next+2).street+' · '+Math.ceil(next-me.s)+' m':(p.turn?'↰ ':'')+p.street
+}
 function drawRace(){
  const w=viewW,h=viewH,g=ctx;
- const scale=min(w*.18,h*.152),f=clamp(w*.78,.68*h,1.32*h)*(1-boostView*.074),horizon=h*(landscape?.40:.416);
- camera.f=f;camera.back=f/scale;camera.dir=heading(me.s);camera.slope=slope(me.s);
- camera.x=bend(me.s)+me.x*.82-me.dx*.023;
- camera.y=rise(me.s)+(h*(landscape?.773:.735)-horizon)/scale;
- camera.horizon=horizon;
- const closest=me.s-camera.back+max(.9,camera.back*.48),far=me.s+388;
- const grid=floor(closest/4);
+ const scale=min(w*.18,h*.152),f=clamp(w*.78,.68*h,1.32*h)*(1-boostView*.074),horizon=h*(landscape?.402:.416);
+ const focus=route(me.s,me.x*.82-me.dx*.023);
+ camera.f=f;camera.back=f/scale;camera.dir=focus.a;camera.cs=cos(focus.a);camera.sn=sin(focus.a);
+ camera.x=focus.x-camera.back*camera.cs;camera.y=focus.y-camera.back*camera.sn;
+ camera.eye=(h*(landscape?.773:.735)-horizon)/scale;camera.horizon=horizon;
  g.save();
  if(!mutedMotion&&shake>0)g.translate(4*shake*sin(time*108),5*shake*cos(time*123));
  g.fillStyle='#101636';g.fillRect(-5,-5,w+10,h+10);
- const skyPos=horizon+h*.032+camera.slope*f;
- g.drawImage(skyline,-w*.325-camera.dir*w*.41,skyPos-skylineH,w*1.65,skylineH+2);
- g.fillStyle=grad(g,0,horizon,0,h,[[0,'#1e2550'],[1,'#0a112a']]);g.fillRect(0,skyPos,w,h);
- const water=seed(506);
- for(let i=0;i<70;i++){
-  const X=(water()*1.65-.325-camera.dir*.41)*w;
-  if(X<0||X>w)continue;
-  const len=h*(.005+.105*water()),tint=['#78a3ff40','#b585fa36','#ffa7752b','#31ebfa3a'][i%4];
-  for(let j=0;j<7;j++){
-   g.fillStyle=tint;g.fillRect(X+sin(i+.9*j+time*2)*j*.9,skyPos+j*len/7,(1+(i%7))*w*.0014,1+len*.023)
-  }
- }
- const points=[];
- for(let i=grid;i<=Math.ceil(far/4);i++)points.push(road(max(closest,i*4)));
- for(let j=points.length-2;j>=0;j--)roadSegment(g,points[j],points[j+1],grid+j);
- for(const strip of strips)if(!strip.used&&strip.s<far&&strip.s-4>me.s-camera.back+.7)pad(g,strip);
- if(finish<far&&finish>me.s-camera.back+1){
-  for(let j=0;j<3;j++)for(let i=0;i<24;i++){
-   const z=finish+j*.625;ribbon(g,road(z),road(z+.625),i*.625-7.5,i*.625-6.87,0,0,(i+j)%2?'#0c1528':'#fff')
-  }
- }
- for(let j=points.length-2;j>=0;j--){
-  const p=points[j],index=grid+j;
-  if(index%8===0)lights(g,p,index);
-  if([92,124,307,339,557,589,716,748].includes(index))bridge(g,p);
-  if([20,200,400,600,775,800].includes(index))gantry(g,p,({20:'TOKYO BAY',200:'SPEEDPARTS',400:'HALFWAY',600:'FINAL SECTOR',775:'100 M',800:'FINISH'})[index],index===800);
-  rail(g,p,points[j+1],index);
- }
- // A soft horizon fades the edges of the distant road into the city.
- const fog=grad(g,0,horizon-h*.04,0,horizon+h*.10,[[0,'#bc92f900'],[.31,'#b5b3ff63'],[1,'#adabfc00']]);
- g.fillStyle=fog;g.fillRect(0,horizon-h*.04,w,h*.15);
- for(const o of [...field].sort((a,b)=>b.s-a.s)){
-  if(o.s<closest||o.s>=far)continue;
-  if(o!==me&&o.s<me.s&&abs(o.x-me.x)<2.5)continue;
-  g.globalAlpha=clamp(1+min(0,o.s-me.s)/(camera.back*.51));
-  drawRacer(g,o);g.globalAlpha=1
- }
+ g.drawImage(skyline,-w*.325-camera.sn*w*.3,horizon-skylineH+3,w*1.65,skylineH);
+ g.fillStyle=grad(g,0,horizon,0,h,[[0,'#414165'],[.35,'#262d48'],[1,'#0c142d']]);g.fillRect(-5,horizon,w+10,h);
+ architecture(g);signs(g);drawRoute(g);locator();
  if(!mutedMotion&&boostView>.06){
   const rand=seed(133);
   for(let i=0;i<42;i++){
@@ -929,7 +1389,7 @@ function drawRace(){
  $('clock').textContent=clock(time);
  $('distance').textContent=(me.s<finish-1000?((finish-me.s)/1000).toFixed(2)+' km':Math.ceil(finish-me.s)+' m')+' left';
  $('fill').style.width=100*me.s/finish+'%';$('fuel').style.width=me.fuel+'%';
- $('boostText').textContent=boosting?'Boost active':nitroLock?'Charging':'Boost';
+ $('boostText').textContent=cornerDistance(me.s)<=55?'Corner assist':boosting?'Boost active':nitroLock?'Charging':'Boost';
  field.forEach((o,i)=>pins[i].style.left=clamp(o.s/finish)*100+'%')
 }
 
@@ -966,7 +1426,7 @@ function resume(){
 }
 function results(){
  mode='finished';hush();resetKeys();tone(rank===1?540:370,.75,rank===1?1060:555);
- const key='best.'+me.c.code,best=Number(read(key,'0')),record=!best||time<best;
+ const key=me.c.record,best=Number(read(key,'0')),record=!best||time<best;
  if(record)save(key,time);
  const order=[...field].sort((a,b)=>a.done&&b.done?a.done-b.done:a.done?-1:b.done?1:b.s-a.s);
  const place=order.indexOf(me)+1,ordinal=['','1st','2nd','3rd','4th','5th','6th'][place];
@@ -982,7 +1442,7 @@ $('primary').onclick=()=>mode==='finished'?start():resume();
 $('retry').onclick=start;$('return').onclick=garage;
 const hotkeys={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowDown:'b',KeyS:'b',Space:'n',ShiftLeft:'n',ShiftRight:'n'};
 addEventListener('keydown',e=>{
- if(e.metaKey||e.altKey||e.ctrlKey)return;
+ if(e.metaKey||e.altKey||e.ctrlKey||$('workshop').open||mapBox.open)return;
  const code=e.code;
  if(mode==='garage'){
   if(['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)){
@@ -1016,8 +1476,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});a
 let resizeId=0;
 addEventListener('resize',()=>{
  cancelAnimationFrame(resizeId);
- resizeId=requestAnimationFrame(()=>{if(mode==='garage')layout();else{sizeRace();drawRace()}})
+ resizeId=requestAnimationFrame(()=>{if(mode==='garage'){layout();if(mapBox.open)redrawMap()}else{sizeRace();drawRace()}})
 });
-buildGrid();layout();soundButtons()
+buildGrid();layout();soundButtons();initWorkshop()
 })();
 </script></body></html>
