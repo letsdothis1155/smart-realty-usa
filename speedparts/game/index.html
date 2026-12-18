@@ -229,6 +229,12 @@ body:has(#workshop[open]){overflow:hidden}
 @media(max-width:760px){#openMap{font-size:12px;min-width:52px;padding:0 7px}.tools{gap:6px}#openMap svg,.logo small{display:none}.logo{font-size:clamp(13px,3.8vw,17px)}.store span{display:none}.store{padding:0 8px;gap:4px}.tools .icon{width:33px}.store svg{width:13px}.store,.tools .icon{height:34px}#cityMap .shopFoot{font-size:10px}}
 @media(max-width:600px){#minimap{width:100px;top:113px}#street{top:80px;font-size:10px}#tip{top:21.5%;font-size:10px}}
 @media(max-height:550px){#minimap{display:none}#street{top:65px;font-size:10px}#tip{top:25%}}
+
+#course{appearance:none;-webkit-appearance:none;cursor:pointer;pointer-events:auto;color:#eefaff;border:1px solid #65e9ffc9;border-radius:5px;padding:8px 30px 8px 11px;line-height:1.2;background:#0e1a37;font:inherit;text-transform:uppercase;letter-spacing:.055em;width:100%}
+#course:focus-visible,#course:hover{border-color:white;background:#20345a}
+.coursePick{position:relative;pointer-events:auto}.coursePick:after{content:'';position:absolute;border:solid var(--ice);border-width:0 2px 2px 0;width:6px;height:6px;right:13px;top:39%;transform:rotate(45deg);pointer-events:none}
+@media(max-width:480px){.intro .tag{font-size:10px;gap:7px}.coursePick{max-width:64vw}#course{padding-left:8px;padding-right:24px}.coursePick:after{right:10px}}
+@media(max-height:525px) and (orientation:landscape){#course{padding-block:4px}.intro .tag{gap:6px;font-size:9px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -247,7 +253,7 @@ body:has(#workshop[open]){overflow:hidden}
  <section id="hero">
   <canvas id="car" aria-label="3D car preview. Drag sideways to turn the car."></canvas>
   <div class="intro">
-   <div class="tag"><i class="flag"></i>Louisville, KY<i></i><span>3.29 km</span><i></i>6 cars</div>
+   <div class="tag"><i class="flag"></i><label class="coursePick"><select id="course" aria-label="Race course"><option value="bridge">Bridge Dash</option><option value="i64">I-64 West</option><option value="downtown">Downtown</option></select></label><i></i><span id="km"></span></div>
    <h1><span>Midnight</span> <span>Sprint</span></h1>
    <div class="left actions"><button id="go" class="button">Start race<svg><use href="#fast"/></svg></button><button id="tune" class="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 12h2m4 0h10M4 18h9m4 0h3"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Tune car <span id="partCount"></span></button></div>
    <div id="record" class="left"><svg viewBox="0 0 24 24"><path d="M7 4h10v7a5 5 0 0 1-10 0ZM7 6H3q0 7 4 6m10 0q4 1 4-6h-4m-5 10v4m-4 0h8"/></svg>Best time<strong id="best"></strong></div>
@@ -262,7 +268,7 @@ body:has(#workshop[open]){overflow:hidden}
  </section>
 </main>
 <dialog id="cityMap" aria-labelledby="cityTitle">
- <div class="row shopTop"><div><div class="small">Louisville, KY · 3.29 km circuit</div><h2 id="cityTitle">Downtown Louisville</h2></div>
+ <div class="row shopTop"><div><div class="small" id="courseInfo"></div><h2 id="cityTitle">Downtown Louisville</h2></div>
  <button class="icon" id="closeMap" aria-label="Close map">✕</button></div>
  <canvas id="board" tabindex="0" aria-label="3D route map. Drag or use arrow keys to turn and tilt."></canvas>
  <div class="row shopFoot"><div>Drag to rotate and tilt · Course in cyan<br>Mapping Data Source: <a href="https://www.lojic.org/data/liability-statement" target="_blank" rel="noopener noreferrer">LOJIC ↗</a> · Simplified for racing</div>
@@ -303,13 +309,13 @@ body:has(#workshop[open]){overflow:hidden}
    <div class="route"><div class="elapsed" id="clock">0:00.00</div><div class="bar" id="progress"><i id="fill"></i></div><div class="mono" id="distance">3.29 km left</div></div>
    <div class="tools"><button class="icon audio" aria-label="Turn sound on"></button><button class="icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></svg></button></div>
   </div>
-  <div id="street"></div><canvas id="minimap" width="432" height="136" aria-label="Downtown race positions"></canvas><div class="ride"><div><div class="speed" id="velocity">0</div><b class="small">KM/H</b></div><div><b class="small" id="boostText">Boost</b><div id="nitro"><div id="fuel"></div></div></div></div>
+  <div id="street"></div><canvas id="minimap" width="432" height="136" aria-label="Race positions"></canvas><div class="ride"><div><div class="speed" id="velocity">0</div><b class="small">KM/H</b></div><div><b class="small" id="boostText">Boost</b><div id="nitro"><div id="fuel"></div></div></div></div>
   <div class="pedals"><button data-act="l" aria-label="Steer left"><svg><use href="#back"/></svg></button><button data-act="r" aria-label="Steer right"><svg><use href="#next"/></svg></button><button class="brake" data-act="b">Brake</button><button class="boost" data-act="n">Boost</button></div>
  </div>
  <div id="countdown" aria-live="polite"></div><div id="tip">Auto throttle · Cross blue strips to refill boost</div><div id="flash"></div>
  <div id="overlay" hidden>
   <div class="sheet" role="dialog" aria-labelledby="title">
-   <div class="tag"><i class="flag"></i>Louisville · 3.29 km</div><h2 id="title"></h2><p id="report"></p><div id="results"></div>
+   <div class="tag"><i class="flag"></i><span id="courseResult"></span></div><h2 id="title"></h2><p id="report"></p><div id="results"></div>
    <button id="primary" class="button">Resume</button>
    <div class="row"><button id="retry" class="flat">Restart</button><button id="return" class="flat">Change car</button></div>
   </div>
@@ -335,9 +341,22 @@ const cars=[
  ['Subaru','WRX STI','GD',2005,'EJ257','#145bfd','#ffdb42',2.22,1.4,-.88,.52,-1.27,1.29,70,10.5,15]
 ].map(([make,name,code,year,engine,paint,accent,L,H,back,front,rearAxle,frontAxle,top,turn,launch],id)=>({make,name,code,year,engine,paint,accent,L,H,back,front,rearAxle,frontAxle,top,turn,launch,id}));
 const requested=new URLSearchParams(location.search).get('car');
+const courseQuery=new URLSearchParams(location.search);
+const courseNames={bridge:'Sherman Minton Bridge',i64:'I-64 West',downtown:'Downtown Louisville'};
+const requestedCourse=courseQuery.get('course')||read('course','bridge');
+const course=Object.hasOwn(courseNames,requestedCourse)?requestedCourse:'bridge';
+const highway=course!=='downtown',dash=course==='bridge',offset=dash?7232:0;
+const picker=$('course');
+picker.value=course;
+picker.onchange=()=>{
+ const url=new URL(location.href);
+ url.searchParams.delete('view');url.searchParams.delete('part');
+ url.searchParams.set('course',picker.value);url.searchParams.set('car',cars[choice].code);
+ save('course',picker.value);location.replace(url.href)
+};
 const savedCar=clamp(parseInt(read('car','0'))||0,0,5);
 let choice=cars.find(c=>c.code===requested)?.id??savedCar,mode='garage',angle=.68;
-if(location.protocol==='file:')document.querySelector('.store').href='SpeedParts-Afterdark.html';
+if(location.protocol==='file:')document.querySelector('a.store').href='SpeedParts-Afterdark.html';
 
 // Catalog IDs are the same as the store's SP-3140 ... SP-3151.
 const stockParts=[["Vertex","T60 Ball Bearing Turbo",[0,1,2,5]],["Apex Line","Street Pro Coilovers",[0,1,2,3,4,5]],["Redline","GT Big Brake Kit",[0,1,3,5]],["Kairo","Titanium Exhaust Tip",[0,1,2,3,4,5]],["Apex Line","Six-Spoke Forged Wheel",[0,1,2,5]],["Kairo","Carbon Intake Kit",[0,1,3,4,5]],["Vertex","Front Mount Intercooler",[0,1,2,5]],["Apex Line","Sport Lowering Springs",[1,2,3,4,5]],["Redline","Sport Brake Pads",[0,1,2,3,4,5]],["Kairo","Stainless Header",[3,4]],["Apex Line","Multi-Spoke Wheel",[0,1,2,3,5]],["Kairo","Panel Air Filter",[0,1,2,3,4,5]]];
@@ -370,7 +389,7 @@ function specs(c){
  const delta={speed:0,launch:0,turn:0,brake:0,boost:0},ids=builds[c.id];
  for(const i of ids)for(const [key,value] of Object.entries(upgrades[i].fx))delta[key]+=value;
  return {...c,delta,top:c.top+delta.speed/3.6,turn:c.turn*(1+delta.turn/100),launch:c.launch*(1+delta.launch/100),
-  brake:34*(1+delta.brake/100),drain:20/(1+delta.boost/100),record:'best.lou.'+c.code+'.'+(ids.slice().sort((a,b)=>a-b).join('-')||'stock')}
+  brake:34*(1+delta.brake/100),drain:20/(1+delta.boost/100),record:(highway?'best.'+course+'.':'best.lou.')+c.code+'.'+(ids.slice().sort((a,b)=>a-b).join('-')||'stock')}
 }
 function bonusText(p){
  return Object.keys(p.fx).map(k=>'+'+p.fx[k]+(k==='speed'?' km/h':'%')+' '+metrics[k].toLowerCase()).join(' · ')
@@ -731,7 +750,7 @@ function background(c,w,h,base,scale,menu){
  for(let q=0;q<3;q++){
   const step=S*.026;
   for(let i=-1;i<w/step;i++){
-   const peak=j=>base-S*(.086-.016*q+.041*sin((j+q)*.36)+.018*cos(j*.9)+.032*sin(j*.095+q));
+   const peak=j=>base-S*(highway?.054-.014*q+.012*sin((j+q)*.36)+.007*cos(j*.9)+.022*sin(j*.095+q):.086-.016*q+.041*sin((j+q)*.36)+.018*cos(j*.9)+.032*sin(j*.095+q));
    poly(g,['#794392','#453477','#242662'][q],i*step,base,i*step,peak(i),(i+1)*step,peak(i+1),(i+1)*step,base)
   }
  }
@@ -743,7 +762,7 @@ function background(c,w,h,base,scale,menu){
  for(const building of blocks.slice().sort((a,b)=>b.y-a.y)){
   if(building.y>607)continue;
   const X=mid+(548-building.x)*sx,W=max(2,building.rad*1.31*sx);
-  const Y=base-building.height*sx*1.18;
+  const Y=base-building.height*sx*(highway&&!menu?.33:1.18);
   if(X+W<0||X-W>w)continue;
   const color=colors[building.id%6];
   rect(X-W/2,Y,W,base-Y,building.y>315?'#3a3374':building.y>32?'#191e55':'#101637');
@@ -758,6 +777,19 @@ function background(c,w,h,base,scale,menu){
    const rr=13*sx;
    dot(g,X,Y-rr*.22,rr,'#c6ddff');glow(g,X,Y-rr*.24,rr*2.5,'#aadeff91');
    rect(X-rr,Y,rr*2,rr,'#414878')
+  }
+ }
+ if(highway&&menu){
+  const W=min(w*.32,S*.54),X=w*(compact?.54:.708)-W,Y=base-S*.099;
+  rect(X-.4*W,Y,W*2.8,W*.048,'#0b1936');
+  rect(X-.4*W,Y-.01*W,W*2.8,W*.009,'#92f6ff');
+  for(let i=0;i<=2;i++)rect(X+W*i-W*.026,Y+W*.04,W*.052,base-Y-W*.04,'#101736');
+  for(let n=0;n<2;n++)for(let j=0;j<24;j++){
+   const x=X+W*(n+j/24),y=Y-W*.226*archRise(j/24),end=Y-W*.226*archRise((j+1)/24);
+   line(g,x,y,x,Y,'#19284a',max(1,W*.006));
+   line(g,x,y,x+W/24,end,'#111c3e',W*.035);
+   line(g,x,y-W*.014,x+W/24,end-W*.014,'#ffcf98',W*.007);
+   if(!(j%3)){glow(g,x,y-W*.014,W*.06,'#ff9751ad');dot(g,x,y-W*.014,W*.005,'#fff4bd')}
   }
  }
  if(!menu)return;
@@ -882,7 +914,7 @@ const blocks=footprints.map(([height,...v],id)=>{
  for(let i=0;i<v.length;i+=2){left=min(left,v[i]);right=max(right,v[i]);top=min(top,v[i+1]);bottom=max(bottom,v[i+1])}
  return {height,v,id,x:(left+right)/2,y:(top+bottom)/2,rad:Math.hypot(right-left,bottom-top)/2}
 });
-const lanes=[-5.55,-1.85,1.85,5.55],edge=7.9,keys=new Set(),touches=new Map();
+const lanes=highway?[-3.7,0,3.7]:[-5.55,-1.85,1.85,5.55],edge=highway?6.45:7.9,keys=new Set(),touches=new Map();
 const corners=[],legs=[],radius=17,arc=PI*radius/2;
 let finish=0;
 function segment(x,y,a,length,street,turn=false){
@@ -898,19 +930,59 @@ segment(1332,311,0,arc,'Floyd St',true);
 segment(1349,294,-PI/2,277,'Floyd St');
 segment(1349,17,-PI/2,arc,'Main St',true);
 segment(1332,0,-PI,162,'Main St');
+// Westbound centreline and shoreline, simplified from LOJIC in the downtown coordinate system.
+// Store distances in metres from Waterfront Park. Smooth surveyed joins before deriving headings.
+const [west,ohio]=[[1404.9,-357.4,1102.7,-344.4,1045.3,-343.5,1018.9,-339.5,1012.3,-338.5,978.1,-332.2,956.3,-327.6,906.2,-316.3,894.3,-313.3,891.8,-312.7,883.6,-310.6,881,-309.9,874.4,-308.2,740.1,-274.1,666.8,-259.3,643.7,-256.1,613.6,-252.7,522.6,-245.5,412.3,-236.9,357.3,-230.9,354.2,-230.2,274.7,-215.2,230,-202.9,116.9,-174.7,36.3,-155.4,20.7,-152.9,3.4,-150.4,-4.7,-143.7,-18.1,-141.1,-50.2,-136.8,-61.6,-135.9,-73.7,-135.4,-105.4,-135.1,-114.4,-135.2,-128.7,-136,-137.8,-137.3,-144.7,-138.4,-151.9,-139.1,-161.3,-140.1,-169.7,-141.5,-200.3,-147.1,-208,-149.1,-219.2,-152.5,-222.2,-153.2,-228,-154.8,-233.5,-156.1,-242.8,-158.5,-248.7,-160.7,-261.3,-165.7,-280.6,-173.6,-297.6,-180.4,-315.1,-188.3,-333.8,-195.9,-347.9,-202.2,-360.9,-208.1,-368.8,-212,-379.5,-217.1,-387.9,-222.2,-390.4,-224.7,-402,-229.8,-422.8,-238.4,-444.9,-247.2,-458.4,-252.9,-491.1,-267.1,-515.3,-277.5,-536.1,-286.5,-560,-297.2,-582,-306.5,-585.4,-307.8,-599,-313.3,-615.8,-321.9,-637.5,-332.3,-660.2,-344.4,-678.3,-354.3,-695.5,-364.6,-712.1,-374.7,-730.3,-386.4,-749.6,-399,-768.7,-412.2,-788.7,-426.8,-815.5,-447.1,-837.6,-465.3,-855,-480.6,-881.5,-502.6,-923.6,-537.5,-941.2,-552.5,-956.4,-564.8,-971.9,-577.8,-983.3,-586.8,-992.2,-592.4,-1000.5,-597.5,-1021.7,-612.7,-1055.2,-632,-1094.9,-650.5,-1123.5,-662.4,-1152,-673,-1170.2,-678.5,-1195.4,-685.4,-1200.6,-686.9,-1265.7,-703.4,-1342.1,-724.5,-1391.3,-740.3,-1424.9,-754.5,-1461.7,-773.9,-1498.7,-797.4,-1526.3,-816.7,-1619.5,-885.7,-1647.2,-906.4,-1667.6,-922.9,-1680.3,-934,-1695,-948.2,-1705.8,-959.4,-1719,-974,-1730.4,-986.9,-1741.5,-1000.4,-1753.7,-1016,-1763.2,-1029.5,-1776.2,-1049.3,-1793.3,-1076.9,-1798.2,-1084.9,-1812.9,-1107.6,-1823.6,-1124,-1835.3,-1144.6,-1839.6,-1151.5,-1844.3,-1158.8,-1850.6,-1168.7,-1864.1,-1193,-1874.9,-1201.7,-1889.2,-1221.6,-1898,-1233.4,-1907,-1245.4,-1915.9,-1257.3,-1927.3,-1270.5,-1941.3,-1286.4,-1953.7,-1299,-1966.9,-1313.3,-1979.6,-1325.2,-1993.4,-1338.2,-2007.8,-1351.4,-2023.8,-1364.7,-2037,-1375.9,-2048.9,-1385.3,-2058.6,-1392.7,-2085.2,-1412.3,-2106.2,-1430.4,-2114.9,-1436,-2143.3,-1453.1,-2178.2,-1472.1,-2215.1,-1490.3,-2254.8,-1507.6,-2275,-1515.6,-2287.7,-1520.4,-2293.6,-1522.7,-2302.6,-1526.1,-2311.6,-1529.4,-2320.5,-1532.8,-2329.5,-1536.1,-2338.5,-1539.5,-2347.3,-1542.9,-2356.3,-1546.2,-2365.1,-1549.7,-2374,-1553.1,-2382.9,-1556.5,-2391.7,-1559.9,-2400.6,-1563.3,-2409.6,-1566.7,-2418.4,-1570.1,-2427.3,-1573.6,-2436.2,-1576.9,-2445.1,-1580.3,-2454,-1583.8,-2462.8,-1587.1,-2471.7,-1590.6,-2480.6,-1594,-2489.5,-1597.4,-2498.4,-1600.8,-2507.3,-1604.2,-2516.1,-1607.7,-2525.1,-1611,-2534,-1614.4,-2539.6,-1616.6,-2561,-1624.3,-2575.2,-1629.5,-2576.8,-1630.1,-2577,-1630.1,-2592.4,-1635.9,-2607.4,-1640.8,-2608.2,-1641.1,-2651.4,-1655.6,-2695.6,-1669.1,-2744.6,-1682.8,-2786.5,-1693.3,-2846.6,-1707.5,-2853.8,-1709.2,-2862.7,-1711.2,-2904.6,-1719.8,-2949.9,-1728.2,-2980.6,-1733.3,-2989.7,-1734.7,-2998.9,-1736.2,-3008.1,-1737.6,-3017.2,-1739,-3029.8,-1740.5,-3044.4,-1742.5,-3080.2,-1747,-3115.4,-1750.8,-3152.4,-1754.3,-3191.6,-1757.6,-3225.6,-1759.9,-3260.4,-1761.1,-3295.9,-1762.4,-3328.6,-1763.1,-3365.1,-1763.3,-3404.4,-1762.9,-3441.6,-1761.9,-3474,-1760.3,-3505.6,-1758.2,-3542.5,-1755.5,-3575.1,-1752.9,-3612.3,-1749.2,-3654.7,-1743.5,-3694.2,-1738.3,-3725.4,-1733.6,-3769,-1726,-3805.7,-1719.1,-3845.5,-1711.5,-3882.9,-1704,-3923.9,-1695.7,-3947.8,-1691,-3956.1,-1689.3,-3964.7,-1687.5,-3974,-1685.5,-3983.2,-1683.5,-3992.5,-1681.4,-4001.8,-1679.5,-4011,-1677.4,-4020.3,-1675.4,-4029.5,-1673.4,-4038.8,-1671.4,-4048.1,-1669.4,-4057.3,-1667.4,-4066.6,-1665.3,-4075.9,-1663.4,-4085.1,-1661.3,-4092,-1659.8,-4109.7,-1656,-4123.8,-1656.2,-4149.3,-1650.6,-4152.9,-1649.8,-4162,-1647.6,-4180,-1642.9,-4219.8,-1629.4,-4251.7,-1615.8,-4279.8,-1602,-4313.5,-1583.4,-4341.3,-1565.2,-4348.8,-1559.8,-4356.4,-1554.6,-4364,-1549.4,-4371.9,-1544,-4379.7,-1538.6,-4387.6,-1533.2,-4395.5,-1527.8,-4403.4,-1522.4,-4411.3,-1516.9,-4419.1,-1511.5,-4427.1,-1506.1,-4434.9,-1500.7,-4442.8,-1495.3,-4450.7,-1489.9,-4458.6,-1484.4,-4466.4,-1479.1,-4474.3,-1473.6,-4482.2,-1468.3,-4490.1,-1462.8,-4497.9,-1457.4,-4505.8,-1452,-4513.7,-1446.5,-4521.6,-1441.2,-4529.5,-1435.7,-4537.4,-1430.3,-4545.2,-1424.9,-4553.1,-1419.4,-4560.9,-1414.1,-4574.3,-1405.1,-4580.6,-1400.8,-4603,-1387,-4619.4,-1377.9,-4639.7,-1368.4,-4648,-1363.1,-4648.9,-1362.7,-4667.8,-1355,-4700.7,-1343.1,-4734.9,-1333.5,-4768.2,-1326.3,-4815.5,-1319.4,-4834.3,-1318.2,-4858.2,-1317,-4885.5,-1317.2,-4912.1,-1318.5,-4939.2,-1321.1,-4964.4,-1324.8,-4991.1,-1329.9,-5010.2,-1334.4,-5041.9,-1344.1,-5069.6,-1354,-5096.4,-1365.2,-5122.7,-1377.6,-5152.3,-1394,-5176.7,-1409.3,-5194.5,-1421.9,-5213,-1435.4,-5229.5,-1448.8,-5244,-1461.7,-5468.5,-1664.9,-5596.3,-1783.2,-5596.8,-1783.6,-5659.9,-1842,-5707,-1884.8,-5725.6,-1902.3,-5792.2,-1969.4,-5849.6,-2024.4,-6031.1,-2190.5],[[-2570,-3262,-2660,-3275,-2756,-3214,-2754,-3184,-2894,-3120,-2973,-3128,-3102,-3077,-3226,-2956,-3298,-2923,-3426,-2761,-3582,-2680,-4680,-2321,-5118,-2125,-5172,-2121,-5207,-2088,-5235,-2098,-5492,-1945,-5765,-1726,-6060,-1317,-6271,-785,-6336,-500,-6365,-492,-6363,-427,-6485,-116,-6519,94,-6572,179,-6581,235,-6553,448,-6579,523,-6567,696,-6507,1041,-6440,1186,-6382,1649,-6008,960,-5990,186,-5956,146,-5976,82,-5825,-492,-5787,-542,-5796,-568,-5705,-827,-5571,-1090,-5433,-1299,-5323,-1401,-4745,-1739,-4704,-1718,-4718,-1751,-4612,-1813,-4368,-1906,-4118,-1962,-3871,-1973,-3208,-1866,-3164,-1896,-3330,-1936,-3364,-1927,-3359,-1942,-2767,-1850,-2762,-1883,-3184,-1955,-3107,-1961,-3076,-1956,-3078,-1938,-2974,-1931,-2974,-1973,-3171,-2015,-2751,-1949,-2746,-1982,-3494,-2104,-2896,-2016,-2459,-2475,-2386,-2481,-2265,-2533,-2165,-2516,-2112,-2540,-2028,-2517,-1923,-2643,-1891,-2669,-1860,-2662,-1851,-2684,-1852,-2667,-1722,-2638,-1721,-2576,-1278,-2052,-282,-1336,-229,-1335,44,-1718,-22,-1760,-71,-1746,-143,-1794,-237,-1972,-465,-2179,-506,-2299,-486,-2444,-551,-2577,-608,-2572,-867,-2741,-967,-2848,-1016,-2852,-1036,-2916,-1102,-2961,-1121,-2952,-1255,-3070,-1302,-3089,-1587,-3076,-1856,-3208,-1926,-3296,-1990,-3324,-2214,-3309,-2336,-3259,-2372,-3284,-2570,-3262],[3607,-2970,3573,-2963,3488,-2867,3290,-2715,3227,-2707,3145,-2662,3057,-2561,2414,-2038,2343,-1950,1747,-1446,1319,-1318,1167,-1305,1107,-1331,877,-1349,604,-1428,584,-1443,595,-1465,400,-1521,210,-1630,173,-1608,130,-1620,108,-1635,104,-1695,47,-1719,-227,-1334,-260,-1326,-1280,-2052,-1698,-2544,-1733,-2615,-1877,-2665,-2002,-2509,-1802,-2320,-1709,-2158,-1334,-1664,-1104,-1262,-804,-945,-393,-592,-359,-531,-429,-525,-712,-692,-1006,-939,-2036,-1914,-2077,-2052,-2253,-2183,-2314,-2267,-2310,-2244,-2357,-2265,-2610,-2019,-2620,-1986,-2618,-1967,-2372,-1925,-2744,-1984,-2750,-1947,-2691,-1940,-2682,-1914,-2692,-1878,-2757,-1884,-2763,-1847,-2488,-1803,-2705,-1836,-2556,-1791,-2196,-1744,-2070,-1694,-1498,-1162,-1476,-1107,-1412,-1046,-1360,-1033,-836,-553,-681,-459,-689,-430,-616,-414,-224,-203,-87,-174,171,-198,795,-325,894,-349,1175,-478,1182,-511,1238,-523,1238,-544,1337,-543,1418,-439,1403,-568,1453,-567,1550,-621,1606,-619,1621,-656,1697,-667,1736,-738,1895,-834,1991,-848,2040,-893,2485,-1070,2879,-1319,2913,-1292,3213,-1502,3167,-1643,3265,-1685,3353,-1840],[-2842,-2543,-2764,-2543,-2698,-2514,-2669,-2438,-2766,-2318,-2878,-2226,-2948,-2215,-3126,-2240,-3306,-2210,-3538,-2224,-3024,-2475,-2842,-2543],[2957,-1525,2985,-1513,2933,-1437,2635,-1234,2433,-1127,2313,-1099,2678,-1343,2863,-1504,2957,-1525],[-238,-488,-100,-457,-238,-488],[-1483,-2680,-1398,-2645,-1231,-2519,-1191,-2331,-1226,-2245,-1265,-2241,-1293,-2265,-1446,-2458,-1465,-2581,-1410,-2617,-1483,-2680],[-1517,-2498,-1501,-2455,-1514,-2386,-1540,-2480,-1576,-2525,-1646,-2568,-1649,-2508,-1679,-2538,-1680,-2596,-1718,-2594,-1715,-2632,-1546,-2520,-1521,-2445,-1517,-2498],[-2307,-2802,-2283,-2805,-2281,-2780,-2359,-2726,-2550,-2656,-2524,-2697,-2307,-2802],[-2095,-2026,-2095,-2026],[-2097,-2042,-2097,-2042],[-2130,-2073,-2130,-2073],[-2158,-2101,-2158,-2101],[3153,-1610,3153,-1610],[2467,-1094,2487,-1091,2467,-1094],[2485,-1098,2485,-1098],[-812,-582,-812,-582],[-2161,-2120,-2161,-2120]]];
+const spine=[];
+let length64=0;
+if(highway){
+ let next=0;
+ for(let i=2;i<west.length;i+=2){
+  const x=west[i-2],y=west[i-1],dx=west[i]-x,dy=west[i+1]-y,d=Math.hypot(dx,dy);
+  if(!d)continue;
+  while(next<=length64+d+(i===west.length-2?400:0)){
+   const t=(next-length64)/d;spine.push({x:x+t*dx,y:y+t*dy});next+=2
+  }
+  length64+=d
+ }
+ const samples=spine.map((p,i)=>i<9||i+9>=spine.length?p:{
+  x:(spine[i-9].x+2*spine[i-4].x+3*p.x+2*spine[i+4].x+spine[i+9].x)/9,
+  y:(spine[i-9].y+2*spine[i-4].y+3*p.y+2*spine[i+4].y+spine[i+9].y)/9
+ });
+ for(let i=0;i<samples.length;i++){
+  const a=samples[max(0,i-6)],b=samples[min(samples.length-1,i+6)];
+  spine[i]={...samples[i],a:Math.atan2(b.y-a.y,b.x-a.x)}
+ }
+ corners.length=legs.length=0;finish=round(length64)-offset
+}
+const km=(finish/1000).toFixed(2)+' km';
+$('km').textContent=km;
+$('courseInfo').textContent=(highway?'Kentucky → Indiana':'Louisville, KY')+' · '+km;
+$('cityTitle').textContent=courseNames[course];
+$('courseResult').textContent=courseNames[course]+' · '+km;
+$('race').setAttribute('aria-label',courseNames[course]+' race');
+$('distance').textContent=km+' left';
+function freeway(d,dx=0){
+ const i=clamp(floor(d/2),0,spine.length-2),p=spine[i],q=spine[i+1],f=d/2-i;
+ const a=p.a+sin(q.a-p.a)*f;
+ const street=d<1800?'I-64 W · Louisville':d<3950?'I-64 W · Riverfront':d<6700?'I-64 W · Portland':d<7242?'I-64 W · Bridge approach':d<7868?'Sherman Minton Bridge':'I-64 W · New Albany';
+ return {x:mix(p.x,q.x,f)-sin(a)*dx,y:mix(p.y,q.y,f)+cos(a)*dx,a,street}
+}
+const westSigns=[[78,'I-64 WEST   /   NEW ALBANY'],[1100,'DOWNTOWN LOUISVILLE'],[2170,'I-64 WEST'],[3270,'OHIO RIVER'],[4460,'PORTLAND'],[5410,'I-64 WEST   /   ST LOUIS'],[6480,'NEW ALBANY'],[7070,'SHERMAN MINTON BRIDGE'],[7968,'INDIANA   /   NEW ALBANY'],[8384,'FINISH']].map(([d,name])=>[d-offset,name]);
 function route(s,dx=0){
+ if(highway)return freeway(s+offset,dx);
  s=(s%finish+finish)%finish;
  const q=legs.find(k=>s<k.start+k.length)||legs[0],d=s-q.start,a=q.a-(q.turn?d/radius:0);
  const x=q.x+(q.turn?radius*(sin(q.a)-sin(a)):d*cos(a));
  const y=q.y+(q.turn?radius*(cos(a)-cos(q.a)):d*sin(a));
  return {x:x-sin(a)*dx,y:y+cos(a)*dx,a,street:q.street,turn:q.turn}
 }
-function cornerDistance(s){return min(...corners.map(k=>max(0,abs(k+arc/2-s)-arc/2)))}
+function cornerDistance(s){return highway?Infinity:min(...corners.map(k=>max(0,abs(k+arc/2-s)-arc/2)))}
 function speedLimit(s,braking=34){
  const d=cornerDistance(s);
  return d>105?115:sqrt(20*20+2*braking*d)
 }
-const strips=[2,0,1,3,2,1,0,2,3,1,0,2,1,3,2,0,1,2,3,1,0].map((lane,i)=>({s:104+i*154,x:lanes[lane]})).filter(p=>cornerDistance(p.s)>41&&p.s<finish-38);
+const strips=(highway?Array.from({length:46},(_,i)=>[1,2,0,1,0,2,1,2,0][i%9]):[2,0,1,3,2,1,0,2,3,1,0,2,1,3,2,0,1,2,3,1,0]).map((lane,i)=>({s:104+i*(highway?184:154),x:lanes[lane]})).filter(p=>cornerDistance(p.s)>41&&p.s<finish-38);
 const roads=lines.map(([width,...v])=>({width,v}));
 const palette=['#5e83af','#777ca2','#6c96b9','#85727e','#8b7797','#7789b5','#577a9b','#937182'];
 const isTower=b=>b.height===148&&abs(b.x-554)<9;
@@ -918,12 +990,89 @@ function forEdge(b,fn){
  const v=b.v;for(let i=0,j=v.length-2;i<v.length;j=i,i+=2)fn(v[j],v[j+1],v[i],v[i+1])
 }
 const mapBox=$('cityMap'),board=$('board');
-let mapAngle=-.4,tilt=.69,zoom=1,mapGrab=null,mapRaf=0;
+let mapAngle=dash?-.5:highway?-.06:-.4,tilt=.69,zoom=1,mapGrab=null,mapRaf=0;
+// The two 800 ft spans share the same deck and hanger stations in both views.
+const firstArch=7311,spanLength=244,lastArch=firstArch+2*spanLength;
+function archRise(t){return 4*t*(1-t)}
+function routeSheet(g,w,h){
+ const u=cos(mapAngle),v=sin(mapAngle),a=cos(tilt),b=sin(tilt);
+ const turn=(x,y,z=0)=>[x*u-y*v,(x*v+y*u)*b-z*a];
+ const path=[];
+ for(let d=0;d<finish;d+=12)path.push(route(d));
+ path.push(route(finish));
+ const pts=path.map(p=>turn(p.x,p.y)),xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
+ const midX=(min(...xs)+max(...xs))/2,midY=(min(...ys)+max(...ys))/2;
+ const unit=zoom*min((w-64)/(max(...xs)-min(...xs)+40),(h-95)/(max(...ys)-min(...ys)+(dash?175:500)),min(w,h)/(dash?285:1200));
+ function at(x,y,z=0){
+  const p=turn(x,y,z);return [w*.5+(p[0]-midX)*unit,h*.52+(p[1]-midY)*unit]
+ }
+ function on(d,z=0,side=0){const p=freeway(d,side);return at(p.x,p.y,z)}
+ function stroke(points,color,width){
+  g.beginPath();for(const p of points)g.lineTo(...p);g.strokeStyle=color;g.lineWidth=width;g.stroke()
+ }
+ g.fillStyle=grad(g,0,0,0,h,[[0,'#0d172c'],[1,'#182d46']]);g.fillRect(0,0,w,h);
+ for(let i=-9500;i<4100;i+=dash?55:180){
+  line(g,...at(i,-6500),...at(i,4000),'#203651',.7);
+  line(g,...at(-9600,i),...at(4200,i),'#203651',.7)
+ }
+ for(const ring of ohio){
+  if(ring.length<6)continue;
+  g.beginPath();for(let i=0;i<ring.length;i+=2)g.lineTo(...at(ring[i],ring[i+1]));
+  g.closePath();g.fillStyle='#124471';g.fill();g.strokeStyle='#28739b';g.lineWidth=1;g.stroke()
+ }
+ if(!dash){
+  for(const {v} of roads){
+   g.beginPath();for(let j=0;j<v.length;j+=2)g.lineTo(...at(v[j],v[j+1]));
+   g.strokeStyle='#6585af88';g.lineWidth=1.2;g.stroke()
+  }
+  for(const o of blocks){
+   const p=at(o.x,o.y),q=at(o.x,o.y,o.height*1.5);
+   line(g,...p,...q,'#486187',max(.5,unit*o.rad));
+   line(g,q[0]-o.rad*.47*unit,q[1],q[0]+o.rad*.47*unit,q[1],'#89abc7',max(.6,unit*o.rad*.4))
+  }
+ }
+ g.lineJoin='round';
+ for(const [z,color,width] of [[0,'#07142abc',22],[17,'#66779a',20],[25,'#0b2342',22],[27,'#2bfaff',9]]){
+  stroke(path.map(p=>at(p.x,p.y,z)),color,max(z===27?3:7,width*unit))
+ }
+ for(const d of [firstArch,firstArch+spanLength,lastArch]){
+  line(g,...on(d),...on(d,22),'#a2b5cf',max(2,unit*13));
+  line(g,...on(d,19),...on(d,26),'#586a83',max(2,unit*18))
+ }
+ for(const start of [firstArch,firstArch+spanLength]){
+  for(const side of [-9,9]){
+   const rib=[];
+   for(let j=0;j<=20;j++){
+    const d=start+spanLength*j/20,top=on(d,27+49*archRise(j/20),side);
+    rib.push(top);
+    if(dash)line(g,...on(d,26,side),...top,'#a5d2e7',max(.5,unit*.92))
+   }
+   stroke(rib,'#101935',max(2.8,unit*5));stroke(rib,'#ffb779',max(1.35,unit*2.6))
+  }
+ }
+ const tags=[[offset,dash?'Start · KY':'Louisville'],[offset+finish,'New Albany'],[7555,'Sherman Minton'],[4790,'Portland'],[2480,'I-64 West']];
+ const taken=[];
+ g.font='bold '+(w<540?10:12)+'px Arial';g.textAlign='center';
+ for(const [d,label] of tags){
+  if(d<offset)continue;
+  const [x,y]=on(d,27),bw=g.measureText(label).width+18,xx=clamp(x,bw/2+4,w-bw/2-4);
+  if(x<0||x>w||y<0||y>h)continue;
+  dot(g,x,y,5,'#ff427e');dot(g,x,y,2.5,'white');
+  for(const dy of d===7555?[-60,45,-90]:[-35,36,-65,65]){
+   const yy=y+dy;
+   if(yy<13||yy>h-13||taken.some(([X,Y,W])=>abs(X-xx)<(W+bw)/2+4&&abs(Y-yy)<26))continue;
+   taken.push([xx,yy,bw]);line(g,x,y,xx,yy,'#91cbe9',1);
+   g.fillStyle='#030d22f5';g.fillRect(xx-bw/2,yy-11,bw,22);
+   g.fillStyle='#e3f9ff';g.fillText(label,xx,yy+4);break
+  }
+ }
+}
 function cityMap(){
  const w=board.clientWidth,h=board.clientHeight,dpr=min(devicePixelRatio||1,2);
  if(!w||!h)return;
  board.width=round(w*dpr);board.height=round(h*dpr);
  const g=board.getContext('2d');g.scale(dpr,dpr);
+ if(highway)return routeSheet(g,w,h);
  const u=cos(mapAngle),v=sin(mapAngle),a=cos(tilt),b=sin(tilt);
  const scale=min(w/(1540*abs(u)+596*abs(v)),h/(340+b*(1450*abs(v)+590*abs(u))))*zoom*.93;
  function at(x,y,z=0){
@@ -974,7 +1123,7 @@ function redrawMap(){
  if(!mapRaf)mapRaf=requestAnimationFrame(()=>{mapRaf=0;cityMap()})
 }
 function scaleMap(factor){zoom=clamp(zoom*factor,.58,4);redrawMap()}
-function defaultMap(){mapAngle=-.4;tilt=.69;zoom=1;redrawMap()}
+function defaultMap(){mapAngle=dash?-.5:highway?-.06:-.4;tilt=.69;zoom=1;redrawMap()}
 $('openMap').onclick=()=>{mapBox.showModal();defaultMap()};
 $('closeMap').onclick=()=>mapBox.close();
 $('mapIn').onclick=()=>scaleMap(1.25);$('mapOut').onclick=()=>scaleMap(.8);$('mapReset').onclick=defaultMap;
@@ -1025,10 +1174,10 @@ function start(){
  cancelAnimationFrame(frameId);initAudio();resetKeys();hush();mode='count';
  time=shake=impact=notice=boostView=elapsed=0;boosting=nitroLock=false;
  count=3;rank=6;phase=3;
- const slots=[[1,0],[3,5],[0,10],[2,15],[1,24],[3,31]];
+ const slots=highway?[[1,0],[0,6],[2,10],[1,18],[0,24],[2,30]]:[[1,0],[3,5],[0,10],[2,15],[1,24],[3,31]];
  field=cars.map((_,i)=>{
   const c=i?cars[(i+choice)%6]:specs(cars[choice]),x=lanes[slots[i][0]];
-  return {c,x,home:x,s:slots[i][1],v:0,dx:0,fuel:65,place:i,done:0,pace:[0,64,66.2,67.1,69.9,71.15][i]}
+  return {c,x,home:x,s:slots[i][1],v:0,dx:0,fuel:65,place:i,done:0,pace:highway?[0,60,63,65,67,69.8][i]:[0,64,66.2,67.1,69.9,71.15][i]}
  });
  me=field[0];strips.forEach(p=>p.used=false);
  $('garage').hidden=true;$('race').hidden=false;$('overlay').hidden=true;
@@ -1065,7 +1214,7 @@ function drive(dt){
  else if(me.v>target)me.v=max(target,me.v-10*dt);
  else me.v=min(target,me.v+dt*(launch*(1-.53*min(1,me.v/top))+(boosting?20:0)));
  me.v=min(me.v,speedLimit(me.s,me.c.brake));
- const curve=route(me.s).turn?-1/radius:0;
+ const curve=highway?sin(route(me.s+6).a-route(me.s-6).a)/12:route(me.s).turn?-1/radius:0;
  me.dx=mix(me.dx,turn*steer*clamp(me.v/19)-.088*curve*me.v*me.v,1-Math.exp(-9.5*dt));
  me.x+=me.dx*dt;
  if(abs(me.x)>edge-1.06){
@@ -1086,7 +1235,7 @@ function drive(dt){
   const gap=a.s-me.s,across=me.x-a.x;
   if(abs(gap)<4.17&&abs(across)<1.87&&impact<=0&&me.s<finish&&!a.done){
    const side=abs(across)>.2?Math.sign(across):a.x>0?-1:1;
-   me.x=clamp(a.x+side*2.04,-6.76,6.76);
+   me.x=clamp(a.x+side*2.04,1.14-edge,edge-1.14);
    me.dx=side*3.4;bump(gap>0?.84:.95,.3,'Contact')
   }
  }
@@ -1250,7 +1399,7 @@ function pad(g,strip){
 function lights(g,p,i){
  const k=p.k;
  for(let s of [-1,1]){
-  const x=p.x+s*8.28*k,y=p.y-k*6.64,X=x-s*k*1.65;
+  const x=p.x+s*(edge+.38)*k,y=p.y-k*6.64,X=x-s*k*1.65;
   if((x<-3*k||x>viewW+3*k)&&p.y>viewH*.45)continue;
   line(g,x,p.y-k*.45,x,y+.57*k,'#0c1634',k*.145);
   line(g,x-s*.05*k,p.y-.5*k,x-s*.05*k,y+.57*k,'#8492bf',k*.031);
@@ -1260,10 +1409,31 @@ function lights(g,p,i){
   if(k>9)glow(g,X-s*k*.53,p.y,k*1.33,'#f4be9840',k*.95)
  }
 }
+function westBoard(g,p,label){
+ const {x,y,k}=p,t=y-7.25*k;
+ for(const s of [-1,1]){
+  const X=x+s*6.39*k;
+  line(g,X,y,X,t,'#101e3a',.25*k);line(g,X+s*.09*k,y,X+s*.09*k,t,'#afc1cd',.064*k)
+ }
+ line(g,x-6.55*k,t,x+6.55*k,t,'#869eb5',.5*k);
+ g.fillStyle='#0c1932';g.fillRect(x-6*k,t-1.4*k,12*k,k*3.08);
+ g.fillStyle='#f1faff';g.fillRect(x-5.85*k,t-1.34*k,k*11.7,k*2.75);
+ g.fillStyle='#086459';g.fillRect(x-5.76*k,t-1.25*k,k*11.52,k*2.57);
+ if(k<=3)return;
+ const X=x-4.35*k;
+ g.fillStyle='#f3faff';g.font='bold '+k*.92+'px Arial';g.textAlign='center';
+ g.fillText(label.replace('I-64 WEST   /   ',''),x+k*.62,t+.34*k,7.4*k);
+ poly(g,'#f4f9ff',X-k,t-.93*k,X+k,t-.93*k,X+.87*k,t+.36*k,X,t+1.07*k,X-.86*k,t+.36*k);
+ poly(g,'#17439b',X-.9*k,t-.84*k,X+.9*k,t-.84*k,X+.77*k,t+.31*k,X,t+.93*k,X-.77*k,t+.31*k);
+ g.fillStyle='#ec4050';g.fillRect(X-.88*k,t-.85*k,k*1.76,k*.37);
+ g.fillStyle='#fff';g.font='bold '+k*.84+'px Arial';g.fillText('64',X,t+.32*k);
+ g.font='bold '+k*1.1+'px Arial';g.fillText('↑',x+k*5,t+.38*k)
+}
 function gantry(g,p,label,finishLine=false){
+ if(highway&&!finishLine)return westBoard(g,p,label);
  const {x,y,k}=p,t=y-6*k;
  for(let s of [-1,1]){
-  const X=x+s*7.81*k;
+  const X=x+s*(edge-.09)*k;
   line(g,X,y,X,t,'#0b1024',.31*k);line(g,X+s*.09*k,y,X+s*.09*k,t,'#8399bb',.065*k)
  }
  g.fillStyle='#060e24';g.fillRect(x-8.08*k,t-1.13*k,16.16*k,1.88*k);
@@ -1298,6 +1468,114 @@ function drawRacer(g,o){
  }
  if(player&&hold('b'))for(const s of [-1,1])glow(g,X+.56*k*s,y-.89*k,k*.72,'#ff002bcc')
 }
+// Upper deck. Project each end of a steel member separately so its width
+// changes with depth. The arch rise is compressed for the low chase camera.
+function tiedArches(g){
+ const pos=me.s+offset;
+ if(pos<firstArch-380||pos>lastArch+camera.back)return;
+ function joint(d,s,z){return road(d-offset,s,z)}
+ function steel(p,q,size,lit='#8eaacb',edgeColor='#cce8ff'){
+  if(p.z<1.6||q.z<1.6||max(p.x,q.x)<-80||min(p.x,q.x)>viewW+80||max(p.y,q.y)<-80)return;
+  const dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy)||1;
+  const nx=-dy/len,ny=dx/len;
+  const P=max(.42,p.k*size*.5),Q=max(.42,q.k*size*.5);
+  function face(l,h,c){
+   poly(g,c,p.x+nx*P*l,p.y+ny*P*l,q.x+nx*Q*l,q.y+ny*Q*l,q.x+nx*Q*h,q.y+ny*Q*h,p.x+nx*P*h,p.y+ny*P*h)
+  }
+  face(-1.12,1.12,'#122141');face(-.85,.62,lit);
+  if(P+Q>2.7)face(-.88,-.59,edgeColor)
+ }
+ const n=20;
+ for(let j=n*2-1;j>=0;j--){
+  const d=firstArch+j*spanLength/n,D=d+spanLength/n;
+  if(d>pos+375||D<pos-camera.back+2)continue;
+  const r=(j%n)/n,h=.6+33*archRise(r),H=.6+33*archRise(r+1/n);
+  for(const s of [-1,1]){
+   const x=s*7.22;
+   const A=joint(d,x,h),B=joint(D,x,H),C=joint(d,x,.52),E=joint(D,x,.52);
+   steel(C,E,.98,'#506593');
+   steel(C,A,.2,'#a6bfd9');steel(A,B,1.26,'#647ead','#f6d2ac');
+   steel(joint(d,x,h-1.32),joint(D,x,H-1.32),.38,'#a8bedd');
+   if(h>3){
+    steel(joint(d,x,1.15),joint(d,x,h),.11,'#fce6c5');
+    steel(joint(d,x,h),joint(d,s*6.95,h),.44);
+   }
+   if(C.z>2&&C.k>3&&C.x>-95&&C.x<viewW+95){
+    g.fillStyle='#0c1934';g.fillRect(C.x-C.k*.37,C.y-C.k*.92,.74*C.k,C.k*1.17);
+    g.fillStyle='#93abcb';g.fillRect(C.x-C.k*.29,C.y-C.k*.87,.58*C.k,C.k*.12);
+    const lamp=joint(d,s*6.9,1.36),glint=s<0?'#ffc693':'#86f9ff';
+    glow(g,lamp.x,lamp.y,lamp.k*1.65,glint+'a0');
+    dot(g,lamp.x,lamp.y,max(1,lamp.k*.084),'#fff5d4')
+   }
+   if(h>8&&H>8){
+    steel(joint(d,x,h-.45),joint(D,-x,H-.45),.35,'#6683b1');
+   }
+  }
+  if(h>9){
+   const left=joint(d,-7.22,h),right=joint(d,7.22,h);
+   steel(left,right,.94,'#6580aa','#ffe0b2');
+   for(const s of [-1,1])steel(joint(d,s*7.22,h-2.55),joint(d,s*4.5,h),.61)
+  }
+  if(j%n===2||j%n===n-2){
+   const A=joint(d,-7.2,7.48),B=joint(d,7.2,7.48);
+   steel(A,B,.7,'#5274a4','#c6f7ff');
+   for(const s of [-1,1]){
+    steel(joint(d,s*7.2,7.4),joint(d,s*7.2,h),.76);
+    steel(joint(d,s*7.2,7.5),joint(d,0,h),.5);
+    steel(joint(d,s*6.8,7.15),joint(d,s*3,7.15),.135,'#ffbf73','#fff2d8')
+   }
+  }
+ }
+}
+function riverScene(g){
+ const w=viewW,h=viewH,y=camera.horizon,pos=me.s+offset;
+ g.fillStyle=grad(g,0,y,0,y+h*.38,[[0,'#704480'],[.28,'#224483'],[1,'#0b172e']]);g.fillRect(-5,y,w+10,h);
+ const rng=seed(96);
+ for(let i=0;i<185;i++){
+  const x=rng()*w,Y=y+((rng()+time*.035)%1)*h*.32;
+  line(g,x,Y,x+w*.055*rng(),Y,i%3?'#9ca8ff36':'#ffaf8844',1.4)
+ }
+ // Keep land under the city and trees. Only the bridge has water on both sides.
+ const land=grad(g,0,y,0,h,[[0,'#292852'],[.25,'#121a36'],[1,'#0b1229']]);
+ for(const s of [-1,1]){
+  const shore=s<0?7200:4260;
+  let amount=1-clamp((pos-shore)/90)+clamp((pos-7780)/105);
+  if(s>0)amount=clamp((pos-shore)/185)*(1-clamp((pos-7170)/95))+clamp((pos-7780)/105);
+  g.globalAlpha=amount;g.fillStyle=land;g.fillRect(w/2,y,s*(w/2+6),h);
+  g.globalAlpha=1
+ }
+ if(pos<1860)architecture(g);
+ for(let j=Math.ceil((pos+300)/16);j>=floor(pos/16);j--){
+  const d=j*16;
+  if(d>7230&&d<7850)continue;
+  for(const side of [-1,1]){
+   if((side>0&&d<4300)||(side<0&&d<1540))continue;
+   const rng=seed(j*57+side*1984),p=road(d-offset,side*(16+18*rng()),-6);
+   if(p.z<3||p.x<-p.k*20||p.x>w+p.k*20)continue;
+   const k=p.k,top=p.y-k*(10+8*rng());
+   if((j%7===0||d>7900)&&j%3){
+    const W=k*14;
+    g.fillStyle='#171e3f';g.fillRect(p.x-W/2,top,W,p.y-top);
+    g.fillStyle='#273054';g.fillRect(p.x-W/2,top,W*.21,p.y-top);
+    for(let a=0;a<4;a++)for(let b=0;b<6;b++){
+     if(rng()>.53){g.fillStyle=b%2?'#e9ac8c':'#6799d8';g.fillRect(p.x-W*.4+b*k*1.95,top+k*(.9+a*2.2),k*1.2,k*.86)}
+    }
+   }else{
+    line(g,p.x,p.y,p.x,top,'#141732',k*.76);
+    for(let i=0;i<7;i++){
+     const X=p.x+(rng()-.5)*10*k,Y=top+rng()*4*k;
+     const radius=k*(2.5+2*rng()),shade=['#273467','#1b2850','#162447','#151e3e'][floor(i/2)];
+     g.fillStyle=shade;g.beginPath();
+     for(let j=0;j<17;j++){
+      const a=TAU*j/17,r=radius*(.74+.28*rng());
+      g.lineTo(X+r*cos(a),Y+.88*r*sin(a))
+     }
+     g.closePath();g.fill()
+    }
+   }
+  }
+ }
+}
 function drawRoute(g){
  const w=viewW,h=viewH;
  const first=me.s-camera.back*.58,limit=min(me.s+290,...corners.filter(s=>s>me.s).map(s=>s+arc+12));
@@ -1315,8 +1593,8 @@ function drawRoute(g){
   ribbon(g,a,b,-edge,edge,0,0,a.index%2?'#242943':'#252c46');
   for(let s of [-1,1]){
    const x=s*edge,band=s<0?'#fc4896':'#45f5ff';
-   ribbon(g,a,b,x,s*7.03,0,0,'#151e34');
-   ribbon(g,a,b,s*7.06,s*7.16,0,0,'#ffc982');
+   ribbon(g,a,b,x,s*(edge-.87),0,0,'#151e34');
+   ribbon(g,a,b,s*(edge-.84),s*(edge-.74),0,0,'#ffc982');
    ribbon(g,a,b,x,x,0,.84,'#364360');
    ribbon(g,a,b,x,x,.67,.87,a.index%2?'#7989a5':'#d3dffc');
    ribbon(g,a,b,x,x,.245,.48,band+'60');
@@ -1326,8 +1604,8 @@ function drawRoute(g){
     if(p.z>1&&p.x>-100&&p.x<w+100)glow(g,p.x,p.y,p.k*1.35,band+'52',p.k*.61)
    }
   }
-  if(a.index%3===0)for(const u of [-3.7,0,3.7])ribbon(g,a,b,u-.065,u+.065,0,0,'#acbad7');
-  if(a.index%8===0&&cornerDistance(a.s)>30)lights(g,a,a.index);
+  if(a.index%3===0)for(const u of (highway?[-1.85,1.85]:[-3.7,0,3.7]))ribbon(g,a,b,u-.065,u+.065,0,0,'#acbad7');
+  if(a.index%8===0&&cornerDistance(a.s)>30&&(!highway||a.s+offset<firstArch||a.s+offset>lastArch))lights(g,a,a.index);
   if(cornerDistance(a.s)<36&&cornerDistance(a.s)>0&&a.index%2===0){
    const p=road(a.s,7.8,1.38);
    if(p.z>3){g.fillStyle='#ffb64c';g.font='bold '+max(5,p.k*1.17)+'px Arial';g.textAlign='center';g.fillText('«',p.x,p.y)}
@@ -1335,15 +1613,16 @@ function drawRoute(g){
  }
  const visible=s=>s>first+4&&s<points[points.length-1].s&&road(s).z>2.5&&abs(sin(route(s).a-camera.dir))<.5;
  for(const strip of strips)if(!strip.used&&visible(strip.s))pad(g,strip);
- for(const [s,label] of [[54,'LOUISVILLE KY'],[444,'MAIN STREET'],[944,'MUSEUM ROW'],[1309,'8TH STREET'],[1710,'JEFFERSON ST'],[2090,'CONVENTION CENTER'],[2590,'FINAL SECTOR'],[2956,'FLOYD STREET'],[finish,'FINISH']]){
+ for(const [s,label] of highway?westSigns:[[54,'LOUISVILLE KY'],[444,'MAIN STREET'],[944,'MUSEUM ROW'],[1309,'8TH STREET'],[1710,'JEFFERSON ST'],[2090,'CONVENTION CENTER'],[2590,'FINAL SECTOR'],[2956,'FLOYD STREET'],[finish,'FINISH']]){
   if(!visible(s)||cornerDistance(s)<20)continue;
   if(s===finish){
-   for(let j=0;j<3;j++)for(let i=0;i<24;i++){
-    const z=finish+j*.625;ribbon(g,lanePoint(z),lanePoint(z+.625),i*.625-7.5,i*.625-6.87,0,0,(i+j)%2?'#0c1528':'#fff')
+   for(let j=0;j<3;j++)for(let i=0;i<(highway?20:24);i++){
+    const z=finish+j*.625;ribbon(g,lanePoint(z),lanePoint(z+.625),i*.625-(highway?6.25:7.5),i*.625-(highway?5.62:6.87),0,0,(i+j)%2?'#0c1528':'#fff')
    }
   }
   gantry(g,road(s),label,s===finish)
  }
+ if(highway)tiedArches(g);
  for(const o of [...field].sort((a,b)=>b.s-a.s)){
   if(o.s<first||o.s>points[points.length-1].s||road(o.s,o.x).z<1)continue;
   if(o!==me&&o.s<me.s&&abs(o.x-me.x)<2.5)continue;
@@ -1354,6 +1633,18 @@ function locator(){
  const m=$('minimap').getContext('2d');
  m.clearRect(0,0,432,136);
  m.lineJoin='round';m.lineWidth=9;m.strokeStyle='#7088b8';m.beginPath();
+ if(highway){
+  const xy=s=>{const p=route(s),t=dash?.46:.052;
+   return [402-372*clamp(s/finish),81+(p.y-mix(spine[offset/2].y,spine[4192].y,clamp(s/finish)))*t]};
+  for(let j=0;j<=finish;j+=16)m.lineTo(...xy(j));
+  m.lineTo(...xy(finish));m.stroke();
+  m.strokeStyle='#ffad72';m.beginPath();
+  for(let d=firstArch;d<=lastArch;d+=8)m.lineTo(...xy(d-offset));m.stroke();
+  for(let i=field.length-1;i>=0;i--)dot(m,...xy(min(field[i].s,finish)),i?6:12,i?'#ff9ab4':'#36f3ff');
+  const dist=firstArch-me.s-offset;
+  $('street').textContent=dist>0&&dist<540?'Sherman Minton · '+Math.ceil(dist)+' m':route(me.s).street;
+  return
+ }
  const xy=s=>{const p=route(s);return [24+p.x*.285,24+p.y*.285]};
  for(let i=0;i<finish;i+=6)m.lineTo(...xy(i));
  m.closePath();m.stroke();
@@ -1366,7 +1657,7 @@ function locator(){
 }
 function drawRace(){
  const w=viewW,h=viewH,g=ctx;
- const scale=min(w*.18,h*.152),f=clamp(w*.78,.68*h,1.32*h)*(1-boostView*.074),horizon=h*(landscape?.402:.416);
+ const scale=min(w*.18,h*.152),f=clamp(w*.78,.68*h,(highway?1.09:1.32)*h)*(1-boostView*.074),horizon=h*(highway?.445:landscape?.402:.416);
  const focus=route(me.s,me.x*.82-me.dx*.023);
  camera.f=f;camera.back=f/scale;camera.dir=focus.a;camera.cs=cos(focus.a);camera.sn=sin(focus.a);
  camera.x=focus.x-camera.back*camera.cs;camera.y=focus.y-camera.back*camera.sn;
@@ -1376,7 +1667,7 @@ function drawRace(){
  g.fillStyle='#101636';g.fillRect(-5,-5,w+10,h+10);
  g.drawImage(skyline,-w*.325-camera.sn*w*.3,horizon-skylineH+3,w*1.65,skylineH);
  g.fillStyle=grad(g,0,horizon,0,h,[[0,'#414165'],[.35,'#262d48'],[1,'#0c142d']]);g.fillRect(-5,horizon,w+10,h);
- architecture(g);signs(g);drawRoute(g);locator();
+ if(highway)riverScene(g);else{architecture(g);signs(g)}drawRoute(g);locator();
  if(!mutedMotion&&boostView>.06){
   const rand=seed(133);
   for(let i=0;i<42;i++){
@@ -1445,6 +1736,7 @@ addEventListener('keydown',e=>{
  if(e.metaKey||e.altKey||e.ctrlKey||$('workshop').open||mapBox.open)return;
  const code=e.code;
  if(mode==='garage'){
+  if(e.target===picker)return;
   if(['ArrowLeft','ArrowRight','KeyA','KeyD'].includes(code)){
    e.preventDefault();if(!e.repeat)choose(choice+(hotkeys[code]==='l'?-1:1));return
   }
