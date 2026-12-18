@@ -128,11 +128,10 @@ window.SRU_CONFIG = {
   },
 
   /**
-   * Live money paths. Cards are processed by Stripe, not this website.
+   * Public prices only. Andrew sends checkout links privately after confirmation.
    * A hire request is not a charge. Bitcoin checkout stays demo.
    */
   payments: {
-    copyStripeUrl: "https://buy.stripe.com/7sY9AVdfx0edbKqfhTebu00",
     copyPriceUsd: 150,
     advertiseFromUsd: 100,
   },

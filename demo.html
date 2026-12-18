@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo homes and interactive tools | Smart Realty</title>
+  <meta name="description" content="Explore sample properties, room planning and demo tools from Smart Realty." />
+  <meta name="theme-color" content="#0a0c10" />
+  <meta name="author" content="Andrew Iredale Jr" />
+  <meta name="copyright" content="Copyright 2026 Andrew Iredale Jr. All rights reserved." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://smartrealty.us/demo.html" />
+  <meta property="og:title" content="Demo homes and interactive tools | Smart Realty" />
+  <meta property="og:description" content="Explore sample properties, room planning and demo tools from Smart Realty." />
+  <meta property="og:site_name" content="Smart Realty USA" />
+  <meta property="og:image" content="https://smartrealty.us/images/hero-bg.jpg" id="ogImage" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Demo homes and interactive tools | Smart Realty" />
+  <meta name="twitter:description" content="Explore sample properties, room planning and demo tools from Smart Realty." />
+  <meta name="twitter:image" content="https://smartrealty.us/images/hero-bg.jpg" id="twImage" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Live map tiles (OpenStreetMap via Leaflet) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="styles.css?v=20261207rights" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <!-- Edit domain-config.js when going live on a custom domain -->
+  <script src="domain-config.js?v=1218"></script>
+  <script>
+    if (window.SRU_CONFIG?.seo) window.SRU_CONFIG.seo.index = false;
+    /* Early open-mode unlock — avoid password-gate flash before app.js boots */
+    (function () {
+      try {
+        var m =
+          (window.SRU_CONFIG &&
+            window.SRU_CONFIG.auth &&
+            window.SRU_CONFIG.auth.mode) ||
+          "accounts";
+        if (m === "open") document.documentElement.classList.add("auth-open-boot");
+      } catch (e) {}
+    })();
+  </script>
+  <script src="js/listings.js?v=20260824a"></script>
+  <script src="js/auth-client.js?v=20260923a"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js?v=supabase1"></script>
+  <script src="js/auth-guard.js?v=supabase1"></script>
+  <script src="js/security-banner.js?v=20260819c"></script>
+  <script src="js/analytics.js?v=20260819c"></script>
+  <script type="application/ld+json" id="jsonLdOrg">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "SMART REALTY.US LLC",
+    "alternateName": "Smart Realty USA",
+    "url": "https://smartrealty.us",
+    "email": "andrewiredale@smartrealty.us",
+    "foundingDate": "2026-08-03",
+    "description": "Kentucky LLC. Listing copy and software from Louisville. Not a licensed brokerage.",
+    "areaServed": ["Louisville, KY", "Kentuckiana"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "2611 Harmony Rd",
+      "addressLocality": "Louisville",
+      "addressRegion": "KY",
+      "postalCode": "40299",
+      "addressCountry": "US"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Listing copy pack",
+    "description": "Draft headlines and a property description. The owner edits every fact. Not an appraisal, CMA, or brokerage listing.",
+    "provider": {
+      "@type": "Organization",
+      "name": "SMART REALTY.US LLC",
+      "url": "https://smartrealty.us"
+    },
+    "areaServed": "Kentuckiana",
+    "url": "https://smartrealty.us/hire/",
+    "offers": {
+      "@type": "Offer",
+      "price": "150.00",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <style>
+    @property --sr-neon-angle {
+      syntax: "<angle>";
+      inherits: false;
+      initial-value: 35deg;
+    }
+
+    .site-neon-edge {
+      position: fixed;
+      inset: 4px;
+      z-index: 30;
+      border: 1px solid rgba(61, 214, 198, 0.42);
+      border-radius: 18px;
+      box-shadow: inset 0 0 12px rgba(61, 214, 198, 0.16);
+      pointer-events: none;
+    }
+
+    @supports (mask-composite: exclude) {
+      .site-neon-edge::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        padding: 2px;
+        border-radius: inherit;
+        background: conic-gradient(
+          from var(--sr-neon-angle, 35deg),
+          transparent 0%,
+          #3dd6c6 15%,
+          #b6fff7 19%,
+          #5b8cff 31%,
+          transparent 47%,
+          transparent 64%,
+          #668dff 75%,
+          #3dd6c6 83%,
+          transparent 100%
+        );
+        mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        mask-composite: exclude;
+        animation: sr-neon-travel 14s linear infinite;
+      }
+    }
+
+    @keyframes sr-neon-travel {
+      to { --sr-neon-angle: 395deg; }
+    }
+
+    #heroPanel .hero-panel-media--copy {
+      isolation: isolate;
+      aspect-ratio: 16 / 9;
+      min-height: 0;
+      padding: 0.8rem;
+      background: #151d29;
+    }
+
+    #heroPanel .hero-panel-photo {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      object-position: center 45%;
+    }
+
+    #heroPanel .hero-panel-media--copy::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(180deg, transparent 40%, rgba(11, 17, 28, 0.88));
+    }
+
+    @media (max-width: 640px) {
+      .site-neon-edge { inset: 2px; border-radius: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .site-neon-edge::after { animation: none; }
+    }
+
+    @media (forced-colors: active), print {
+      .site-neon-edge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-neon-edge" aria-hidden="true"></div>
+  <a class="skip-link" href="#home">Skip to content</a>
+  <!-- Access gate — redirects to auth.html for full sign-in / create account -->
+  <div class="gate" id="demoGate" hidden aria-hidden="true">
+    <div class="gate-card glass">
+      <div class="logo" style="justify-content:center;margin-bottom:1rem">
+        <span class="logo-mark">SR</span>
+        <span class="logo-text">
+          <strong>Smart Realty</strong>
+          <small>USA</small>
+        </span>
+      </div>
+      <p class="gate-badge">PRIVATE DEMO</p>
+      <h2>Welcome to Smart Realty USA</h2>
+      <p class="gate-sub">
+        Louisville software · $150 listing copy · Daily Cache Wiper waitlist.<br />
+        Unlock with the demo password, or create a member account.
+        Contact <a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a>
+      </p>
+      <div class="gate-actions" style="display:grid;gap:0.65rem">
+        <a class="btn btn-primary btn-block" href="auth.html?tab=demo&amp;next=index.html">Enter with demo password</a>
+        <a class="btn btn-ghost btn-block" href="auth.html?next=index.html">Create free account / Sign in</a>
+      </div>
+      <form id="gateForm" class="gate-form" style="margin-top:1rem">
+        <label>
+          Quick unlock
+          <input type="password" id="gatePassword" placeholder="Demo password" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Unlock demo</button>
+        <p class="gate-hint" id="gateHint" style="font-size:0.78rem;color:var(--text-dim);margin-top:0.5rem;text-align:center">
+          Your site administrator provides the demo password separately.
+        </p>
+        <p class="gate-error hidden" id="gateError">Incorrect password. Try again.</p>
+      </form>
+      <p class="gate-rights">Demo Version · Not a live brokerage · © 2026 Andrew Iredale Jr / SMART REALTY.US LLC. All rights reserved.</p>
+    </div>
+  </div>
+
+  <!-- Ambient glow -->
+  <div class="ambient ambient-1" aria-hidden="true"></div>
+  <div class="ambient ambient-2" aria-hidden="true"></div>
+
+  <!-- Open public landing strip (shown when auth.mode === "open") -->
+  <div class="open-landing-banner hidden" id="openLandingBanner" role="region" aria-label="Public demo notice">
+    <div class="container open-landing-inner">
+      <p>
+        <strong>SMART REALTY.US LLC</strong> — Louisville software. Not a licensed brokerage. Not a CMA.
+        <span class="open-landing-note">Demo catalog below is labeled demo. It is not for sale.</span>
+      </p>
+      <div class="open-landing-actions">
+        <a class="btn btn-primary btn-sm" href="/hire/?utm_source=demo">Get a free quote</a>
+        <a class="btn btn-ghost btn-sm" href="/">Home</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="dismissOpenBanner" aria-label="Dismiss notice">Dismiss</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <span class="top-pill"><span class="pulse-dot"></span> Louisville · Kentuckiana</span>
+      <span class="top-sep">·</span>
+      <span class="top-link hide-sm">Not a brokerage</span>
+      <span class="top-sep">·</span>
+      <a href="mailto:andrewiredale@smartrealty.us" class="top-link">andrewiredale@smartrealty.us</a>
+      <span class="top-sep">·</span>
+      <span class="top-pill demo-pill">PUBLIC DEMO</span>
+    </div>
+  </div>
+
+  <!-- Live BTC market ticker (WebSocket + REST) -->
+  <div class="btc-ticker" id="btcTicker" aria-live="polite">
+    <div class="container btc-ticker-inner">
+      <div class="btc-ticker-left">
+        <span class="btc-ticker-icon live-pulse" id="tickerIcon">₿</span>
+        <div class="btc-ticker-price-wrap">
+          <span class="btc-ticker-label">Live Bitcoin <span class="stream-badge" id="streamBadge">CONNECTING</span></span>
+          <div class="btc-price-row">
+            <strong id="tickerBtcPrice" class="btc-price-num">Loading…</strong>
+            <span class="ticker-change" id="tickerBtcChange">—</span>
+            <span class="ticker-tick" id="tickerTickDelta"></span>
+          </div>
+        </div>
+        <svg class="btc-spark" id="btcSpark" viewBox="0 0 120 28" width="120" height="28" aria-hidden="true"></svg>
+      </div>
+      <div class="btc-ticker-mid">
+        <span>CoinGecko <strong id="tickerGecko">—</strong></span>
+        <span class="top-sep">·</span>
+        <span>Coinbase stream <strong id="tickerCoinbase">—</strong></span>
+        <span class="top-sep">·</span>
+        <span class="ticker-updated" id="tickerUpdated">connecting live feed…</span>
+      </div>
+      <div class="btc-ticker-right">
+        <a href="#bitcoin" class="ticker-link">Demo checkout →</a>
+        <button type="button" class="btn btn-ghost btn-sm" id="tickerRefresh" title="Force REST refresh">↻</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="header" id="header">
+    <div class="container header-inner">
+      <a href="/" class="logo">
+        <span class="logo-mark">SR</span>
+        <span class="logo-text">
+          <strong>Smart Realty</strong>
+          <small>USA</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="hire/" class="nav-link">$150 copy</a>
+        <a href="apps/daily-cache-wiper/" class="nav-link">Daily Cache Wiper</a>
+        <a href="advertise/" class="nav-link">Advertise</a>
+        <a href="start/" class="nav-link">Start</a>
+        <a href="apps/" class="nav-link">Apps</a>
+        <a href="speedparts/" class="nav-link">Parts store</a>
+        <div class="nav-item">
+          <button type="button" class="nav-link nav-drop-btn" id="navToolsBtn" aria-expanded="false" aria-controls="navToolsMenu">
+            Tools
+          </button>
+          <div class="nav-drop" id="navToolsMenu" hidden>
+            <a href="#bluebook">Blue Book</a>
+            <a href="room-builder/">3D Room Simulator</a>
+            <a href="#bitcoin">Bitcoin checkout</a>
+            <a href="#rentals">Stay &amp; buy</a>
+            <a href="https://mempool.smartrealty.us" target="_blank" rel="noopener">Node explorer</a>
+          </div>
+        </div>
+        <a href="#support" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="header-user hidden" id="headerUser">
+          <span>Hi, <strong id="headerUserName">Guest</strong></span>
+          <a class="btn btn-ghost btn-sm btn-sm-auth" href="account.html">Account</a>
+          <button type="button" class="btn btn-ghost btn-sm btn-sm-auth" id="signOutBtn">Sign out</button>
+        </div>
+        <a class="btn btn-ghost btn-sm btn-sm-auth" id="signUpNav" href="account.html">Account</a>
+        <a class="btn btn-ghost btn-sm btn-sm-auth hidden" id="signInNav" href="auth.html?next=index.html">Sign in</a>
+        <button class="btn btn-icon" id="openFavDrawer" type="button" aria-label="Saved homes" title="Saved homes" data-requires-auth data-gate-title="Sign in to see saved homes">
+          ♥ <span class="count-badge hidden" id="favCount">0</span>
+        </button>
+        <button class="btn btn-primary" id="openBlueBookBtn" type="button">Free Blue Book</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="section" id="home">
+      <div class="container">
+        <p class="eyebrow">Smart Realty · Interactive demos</p>
+        <h1>Explore demo homes</h1>
+        <p>Practice a search or plan a room. The sample homes are not for sale.</p>
+        <div class="g-cta-row" style="margin-top:1rem">
+          <a class="btn btn-primary" href="#listings">Search demo homes</a>
+          <a class="btn btn-outline" href="/">Listing copy &amp; room layouts</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" id="tools" aria-label="Demo tools">
+      <div class="container">
+        <p class="tools-kicker">What you can try on this demo</p>
+        <div class="trust-inner">
+          <a class="trust-item" href="#bluebook">
+            <span class="trust-icon" aria-hidden="true">📘</span>
+            <div>
+              <strong>House Blue Book</strong>
+              <p>Sample home value, then a lowest offer — labeled as a demo estimator</p>
+            </div>
+          </a>
+          <a class="trust-item" href="#listings">
+            <span class="trust-icon" aria-hidden="true">🏡</span>
+            <div>
+              <strong>Listings</strong>
+              <p>Browse demo homes with Blue Book, lowest offer, and live BTC on each card</p>
+            </div>
+          </a>
+          <a class="trust-item" href="#bitcoin">
+            <span class="trust-icon" aria-hidden="true">₿</span>
+            <div>
+              <strong>Bitcoin checkout</strong>
+              <p>Live market quote and a 15-minute lock. No real funds move</p>
+            </div>
+          </a>
+          <a class="trust-item" href="#rentals">
+            <span class="trust-icon" aria-hidden="true">🏠</span>
+            <div>
+              <strong>Stay &amp; buy</strong>
+              <p>Try-before-you-buy stay flow on eligible listings — demo credits only</p>
+            </div>
+          </a>
+          <a class="trust-item" href="#room-sim">
+            <span class="trust-icon" aria-hidden="true">🛋️</span>
+            <div>
+              <strong>3D Room Simulator</strong>
+              <p>Stage an estimated room from listing photos — labeled visualization, not a scan</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section home-rail-section" id="featured" aria-labelledby="featuredTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Demo catalog</p>
+            <h2 id="featuredTitle">Featured homes</h2>
+            <p class="section-sub">Highest-priced homes from the public demo catalog — not live MLS offers.</p>
+          </div>
+          <a class="btn btn-ghost" href="#listings">See all demo homes</a>
+        </div>
+        <div class="home-rail" id="featuredRail"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt home-rail-section" id="recent-homes" aria-labelledby="recentTitle">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Everyday inventory</p>
+            <h2 id="recentTitle">Family homes in the catalog</h2>
+            <p class="section-sub">Demo listings tagged family — no invented “just listed” dates.</p>
+          </div>
+          <a class="btn btn-ghost" href="new-listings/">Search live HUD listings</a>
+        </div>
+        <div class="home-rail" id="recentRail"></div>
+      </div>
+    </section>
+
+    <section class="section room-sim-intro" id="room-sim" aria-labelledby="roomSimTitle">
+      <div class="container room-sim-intro-grid">
+        <div>
+          <p class="eyebrow">3D Room Simulator</p>
+          <h2 id="roomSimTitle">See how a room could feel before you tour</h2>
+          <p class="section-sub">
+            Explore rooms in 3D and compare the listing photos for that room when available.
+            Place furniture in an editable layout. Room dimensions and unseen surfaces are estimates.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>Photos matched by room</strong>
+                <p>Listings open with their own room list and available room references.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>Planning models, labeled prices</strong>
+                <p>Furniture is sized in inches. Retailer pages confirm live price and stock.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>Works on this Mac and phone</strong>
+                <p>Orbit, walk, undo, and reset. Reduced-motion and a still fallback if WebGL is blocked.</p>
+              </div>
+            </li>
+          </ul>
+          <div class="hero-cta" style="margin-top:1.25rem">
+            <a class="btn btn-primary" href="room-builder/?listing=sr-019">Open Louisville brownstone in 3D</a>
+            <a class="btn btn-outline" href="room-builder/">Open sample room</a>
+          </div>
+          <p><a href="services/room-copy-sample/#sample-layout">See a furnished layout sample</a> or <a href="hire/?offer=room-and-copy&amp;utm_source=homepage-rooms#request-title">request one with listing copy</a>.</p>
+        </div>
+        <aside class="room-sim-preview glass">
+          <img src="images/listing-19.jpg" alt="Stock exterior photo for the Louisville Highlands Brownstone demo" />
+          <p class="room-sim-preview-caption">Demo property · editable room estimates</p>
+          <a class="btn btn-primary btn-block" href="room-builder/?listing=sr-019">Visualize this home</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Growth markets strip -->
+    <section class="growth-markets" id="markets" aria-label="Markets">
+      <div class="container">
+        <div class="growth-markets-head">
+          <div>
+            <p class="eyebrow">Demo inventory</p>
+            <h2>Start with Louisville, then other markets</h2>
+          </div>
+          <p class="growth-markets-sub">Kentucky roots plus sunbelt and everyday homes — every card shows Blue Book and lowest offer.</p>
+        </div>
+        <div class="growth-chips" id="growthMarketChips"></div>
+        <div class="growth-kpi" id="growthKpis"></div>
+      </div>
+    </section>
+
+    <!-- Listings — Homes.com / Zillow-style marketplace -->
+    <section class="section" id="listings">
+      <div class="container marketplace">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Listings · public demo catalog</p>
+            <h2>Search the homes</h2>
+            <p class="section-sub">Filters, map pins, Blue Book, and a live Bitcoin price on every card. This is demo inventory, not an MLS feed.</p>
+          </div>
+        </div>
+
+        <!-- Big search (Zillow-style) -->
+        <form class="market-search glass" id="marketSearchForm" autocomplete="off">
+          <div class="market-search-main">
+            <div class="search-field grow" id="searchFieldWrap">
+              <span class="search-ico" aria-hidden="true">🔍</span>
+              <input type="search" id="searchQuery" placeholder="3 bed under 250k near Greensboro, ZIP, or street…" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="searchSuggest" />
+              <button type="button" class="search-clear hidden" id="searchClear" aria-label="Clear search">×</button>
+              <div class="search-suggest hidden" id="searchSuggest" role="listbox"></div>
+            </div>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </div>
+
+          <div class="quick-cities" id="quickCities" aria-label="Popular markets">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="recent-searches hidden" id="recentSearches">
+            <span class="recent-label">Recent</span>
+            <div class="recent-chips" id="recentChips"></div>
+            <button type="button" class="btn-text" id="clearRecent">Clear</button>
+          </div>
+
+          <div class="market-search-filters">
+            <label>
+              Price min
+              <select id="filterPriceMin">
+                <option value="0">Any</option>
+                <option value="50000">$50k+</option>
+                <option value="100000">$100k+</option>
+                <option value="150000">$150k+</option>
+                <option value="250000">$250k+</option>
+                <option value="400000">$400k+</option>
+                <option value="1000000">$1M+</option>
+              </select>
+            </label>
+            <label>
+              Price max
+              <select id="filterPriceMax">
+                <option value="0">Any</option>
+                <option value="150000">Under $150k</option>
+                <option value="250000">Under $250k</option>
+                <option value="300000">Under $300k</option>
+                <option value="500000">Under $500k</option>
+                <option value="1000000">Under $1M</option>
+                <option value="5000000">Under $5M</option>
+              </select>
+            </label>
+            <label>
+              Beds
+              <select id="filterBeds">
+                <option value="0">Any</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+                <option value="5">5+</option>
+              </select>
+            </label>
+            <label>
+              Baths
+              <select id="filterBaths">
+                <option value="0">Any</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <select id="filterType">
+                <option value="">Any type</option>
+                <option value="house">House</option>
+                <option value="condo">Condo / loft</option>
+                <option value="town">Townhome</option>
+                <option value="estate">Estate</option>
+              </select>
+            </label>
+            <label>
+              Sort
+              <select id="sortBy">
+                <option value="featured">Best match</option>
+                <option value="newest">Newest</option>
+                <option value="price-asc">Price: Low → High</option>
+                <option value="price-desc">Price: High → Low</option>
+                <option value="beds">Beds</option>
+                <option value="baths">Baths</option>
+                <option value="sqft">Square feet</option>
+                <option value="distance">Distance</option>
+              </select>
+            </label>
+            <label class="check-inline">
+              <input type="checkbox" id="filterRentable" />
+              Try Before Buy only
+            </label>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Reset all</button>
+          </div>
+
+          <div class="active-filters" id="activeFilters" aria-live="polite"></div>
+        </form>
+
+        <div class="deal-finder glass" id="dealFinder" hidden>
+          <div class="deal-finder-head">
+            <strong>Deal Finder</strong>
+            <span class="g-fine">Catalog signals only — not an appraisal</span>
+          </div>
+          <div class="deal-finder-chips" id="dealFinderChips"></div>
+        </div>
+        <div class="signin-gate" data-requires-auth data-gate-title="Instant new-listing alerts" data-gate-copy="Sign in free to save this search and manage your alerts.">
+          <div class="signin-gate-content">
+            <div class="market-search glass" id="alertBar" style="margin-top:0.75rem">
+              <div class="form-row" style="gap:0.5rem;flex-wrap:wrap;align-items:end">
+                <label style="flex:1;min-width:180px">Email for alerts
+                  <input type="email" id="alertEmail" placeholder="you@email.com" autocomplete="email" />
+                </label>
+                <button type="button" class="btn btn-outline btn-sm" id="saveSearchBtn">Save this search</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="viewAlertsBtn">My alerts</button>
+              </div>
+              <p class="g-fine" id="alertMsg"></p>
+            </div>
+          </div>
+        </div>
+        <div class="market-toolbar">
+          <div class="filters" id="styleFilters">
+            <button class="filter-btn active" data-filter="all" type="button">All homes</button>
+            <button class="filter-btn" data-filter="mansion" type="button">Mansions</button>
+            <button class="filter-btn" data-filter="vegas" type="button">Vegas Style</button>
+            <button class="filter-btn" data-filter="modern" type="button">Modern</button>
+            <button class="filter-btn" data-filter="family" type="button">Family / Everyday</button>
+            <button class="filter-btn" data-filter="waterfront" type="button">Waterfront</button>
+            <button class="filter-btn" data-filter="rentable" type="button">Try Before Buy</button>
+            <button class="filter-btn" data-filter="deals" type="button">Deal Finder</button>
+          </div>
+          <div class="market-toolbar-right">
+            <span class="results-count" id="resultsCount">0 homes</span>
+            <div class="view-toggle" role="group" aria-label="View mode">
+              <button type="button" class="view-btn active" data-view-mode="grid" title="Grid">▦ Grid</button>
+              <button type="button" class="view-btn" data-view-mode="list" title="List">☰ List</button>
+              <button type="button" class="view-btn" data-view-mode="split" title="Map">🗺 Map</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="market-stats" id="marketStats" aria-live="polite"></div>
+
+        <div class="recent-views glass hidden" id="recentViews">
+          <div class="recent-views-head">
+            <strong>Recently viewed</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearRecentViews">Clear</button>
+          </div>
+          <div class="recent-views-rail" id="recentViewsRail"></div>
+        </div>
+
+        <div class="market-layout" id="marketLayout" data-mode="grid">
+          <div>
+          <div class="listings-grid" id="listingsGrid">
+            <div class="listing-loading glass" role="status">Loading demo homes…</div>
+          </div>
+          <p style="text-align:center;margin:1rem 0 0">
+            <button type="button" class="btn btn-outline" id="loadMoreListings" hidden>Load more homes</button>
+          </p>
+          </div>
+          <aside class="market-map glass" id="marketMap" aria-label="Listing map">
+            <div class="map-head">
+              <strong>Explore map</strong>
+              <span class="map-sub" id="mapSub">Live OSM tiles · listing pins</span>
+            </div>
+            <div class="map-layers" id="mapLayers" role="group" aria-label="Map style">
+              <button type="button" class="map-layer-btn is-active" data-map-layer="streets" aria-pressed="true">Streets</button>
+              <button type="button" class="map-layer-btn" data-map-layer="satellite" aria-pressed="false">Satellite</button>
+              <button type="button" class="map-layer-btn" data-map-layer="earth3d" aria-pressed="false">Earth 3D</button>
+            </div>
+            <div class="map-canvas" id="mapCanvas">
+              <!-- Leaflet map + pins -->
+            </div>
+            <div class="earth-host hidden" id="earthHost"></div>
+            <div class="earth-pick hidden" id="earthPick">
+              <div id="earthPickCard"></div>
+              <div id="earthPickRail" class="earth-pick-rail" role="listbox" aria-label="Homes on the 3D map"></div>
+            </div>
+            <p class="map-footnote" id="mapFootnote">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · pins are demo coordinates</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="member-value-strip" aria-labelledby="memberValueTitle">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Optional account</p>
+          <h2 id="memberValueTitle">Save homes if you want a shortlist</h2>
+        </div>
+        <div class="member-value-grid">
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4-7 4Z"/></svg>
+            <strong>Save homes across devices</strong>
+            <span>Your shortlist follows your secure account.</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+            <strong>Instant new-listing alerts</strong>
+            <span>Keep searches ready for Louisville and Southern Indiana.</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Zm4-11h8M8 12h8M8 16h5"/></svg>
+            <strong>Full Blue Book reports</strong>
+            <span>Unlock the complete price stack and follow-up tools.</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            <strong>Bitcoin quote history</strong>
+            <span>Keep context around the live BTC prices you explore.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blue Book -->
+    <section class="section section-alt" id="bluebook">
+      <div class="container bluebook-grid">
+        <div class="bluebook-copy">
+          <p class="eyebrow">Free House Blue Book™</p>
+          <h2>See a sample value before you talk numbers</h2>
+          <p class="section-sub">
+            Inspired by Kelley Blue Book for cars: list price, Blue Book, and lowest
+            offer on one stack. This form is a demo estimator — not an appraisal.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>Comparable sales analysis</strong>
+                <p>Neighborhood comps, condition, and luxury amenities scored.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>Transparent price stack</strong>
+                <p>List price · Blue Book · Our offer · Your savings — always visible.</p>
+              </div>
+            </li>
+            <li>
+              <span class="check">✓</span>
+              <div>
+                <strong>Zero hidden fees</strong>
+                <p>Closing costs estimated upfront. No surprise markups.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bluebook-card glass">
+          <div class="bb-header">
+            <span class="bb-badge">FREE</span>
+            <h3>Get Your House Blue Book</h3>
+            <p>Instant estimate · No signup required for sample</p>
+          </div>
+          <form id="blueBookForm" class="bb-form">
+            <label>
+              Property address or city
+              <input type="text" id="bbAddress" placeholder="e.g. 1 Palm Crest Dr, Las Vegas, NV" required />
+            </label>
+            <div class="form-row">
+              <label>
+                Beds
+                <select id="bbBeds">
+                  <option>3</option>
+                  <option>4</option>
+                  <option selected>5</option>
+                  <option>6+</option>
+                </select>
+              </label>
+              <label>
+                Baths
+                <select id="bbBaths">
+                  <option>2</option>
+                  <option>3</option>
+                  <option selected>4</option>
+                  <option>5+</option>
+                </select>
+              </label>
+              <label>
+                Sq Ft
+                <input type="number" id="bbSqft" placeholder="4500" min="500" value="5200" />
+              </label>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Generate Free Blue Book</button>
+          </form>
+          <div class="signin-gate bb-report-gate" data-requires-auth data-gate-title="Unlock your full Blue Book report" data-gate-copy="The sample form stays public. Sign in free to reveal the complete result and follow-up tools.">
+            <div class="signin-gate-content">
+              <div class="bb-result hidden" id="bbResult">
+                <div class="bb-result-row">
+                  <span>Estimated Blue Book Value</span>
+                  <strong id="bbValue">—</strong>
+                </div>
+                <div class="bb-result-row highlight">
+                  <span>Smart Realty Lowest Offer</span>
+                  <strong id="bbOffer">—</strong>
+                </div>
+                <div class="bb-result-row savings">
+                  <span>Estimated savings vs list</span>
+                  <strong id="bbSavings">—</strong>
+                </div>
+                <p class="bb-btc-line hidden" id="bbBtcLine"></p>
+                <p class="bb-note">Sample estimate for demonstration. A licensed specialist can refine this free of charge.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Partner offers: referral revenue, not a brokerage transaction -->
+    <section class="section section-alt hidden" id="partners">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Trusted Partners</p>
+          <h2>Everything else you need to close</h2>
+          <p class="section-sub">
+            Smart Realty USA isn't a lender, mover, or insurer — these are
+            licensed partners we refer you to, and we disclose it whenever
+            we're compensated for the introduction.
+          </p>
+        </div>
+        <div class="biz-cards" id="partnerCards"></div>
+      </div>
+    </section>
+
+    <!-- Bitcoin -->
+    <section class="section" id="bitcoin">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">Demo checkout · live market quotes</p>
+          <h2>See a home priced in Bitcoin</h2>
+          <p class="section-sub">
+            Coinbase + CoinGecko quotes with a 15-minute lock so the number does not
+            jump while you look. This is a demo — the deposit address does not take real funds.
+          </p>
+        </div>
+
+        <div class="btc-layout">
+          <div class="btc-steps">
+            <div class="btc-step">
+              <div class="step-num">01</div>
+              <h4>Select a listing</h4>
+              <p>Choose any exclusive home. Toggle “Pay with Bitcoin” on the property card.</p>
+            </div>
+            <div class="btc-step">
+              <div class="step-num">02</div>
+              <h4>Lock a 15-minute demo quote</h4>
+              <p>Checkout freezes that rate for 15 minutes. The ticker keeps moving. Then the demo lock rolls to the live rate.</p>
+            </div>
+            <div class="btc-step">
+              <div class="step-num">03</div>
+              <h4>Send to secure escrow</h4>
+              <p>On this demo the quote is live market data. The deposit address does not take real funds.</p>
+            </div>
+            <div class="btc-step">
+              <div class="step-num">04</div>
+              <h4>Demo stops here</h4>
+              <p>No deed, no keys, no real escrow. A live close would need licensed partners and a brokerage license we do not have yet.</p>
+            </div>
+          </div>
+
+          <div class="btc-checkout glass is-demo is-connecting" id="btcCheckout" data-flow="demo">
+            <p class="btc-demo-banner" role="status">Demo checkout — no wallet, no real escrow, no funds move.</p>
+            <div class="btc-checkout-head">
+              <span class="btc-live" id="btcLivePill"><span class="pulse-dot"></span> <span id="btcLiveLabel">Connecting…</span></span>
+              <h3>Bitcoin Checkout</h3>
+              <p class="btc-source-note" id="btcSourceNote">Opening Coinbase real-time feed…</p>
+            </div>
+
+            <div class="btc-live-board">
+              <div class="live-board-price">
+                <span>Spot (best)</span>
+                <strong id="boardBtcPrice" class="btc-price-num">—</strong>
+                <span id="boardSession" class="board-session">session —</span>
+              </div>
+              <svg class="btc-spark-lg" id="btcSparkLg" viewBox="0 0 280 64" preserveAspectRatio="none" aria-label="Live BTC sparkline"></svg>
+              <div class="btc-tick-feed" id="btcTickFeed" aria-live="off"></div>
+            </div>
+
+            <label class="select-label">
+              Property
+              <select id="btcProperty"></select>
+            </label>
+            <div class="btc-quote">
+              <div class="quote-row">
+                <span>Home price (USD)</span>
+                <strong id="btcUsd">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>CoinGecko</span>
+                <strong id="btcRateGecko">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>Coinbase stream</span>
+                <strong id="btcRateCoinbase" class="stream-val">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>Rate spread</span>
+                <strong id="btcSpread">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>Live spot</span>
+                <strong id="btcLiveSpot">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>Locked demo quote</span>
+                <strong id="btcLockedRate">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>Quote used</span>
+                <strong id="btcRate" class="btc-price-num">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>24h change</span>
+                <strong id="btcChange">—</strong>
+              </div>
+              <div class="quote-row big">
+                <span>You pay in BTC</span>
+                <strong id="btcAmount" class="btc-amount-live">—</strong>
+              </div>
+              <div class="quote-row">
+                <span>USD equivalent check</span>
+                <strong id="btcUsdCheck">—</strong>
+              </div>
+              <div class="quote-timer" id="btcQuoteLock">
+                <span class="live-lock" id="btcLockStatus">Waiting for a lockable rate</span>
+                <span> · 15-min demo lock <strong id="btcTimer">15:00</strong></span>
+                <button type="button" class="btn btn-ghost btn-sm" id="refreshBtcRates">Relock quote</button>
+              </div>
+            </div>
+
+            <div class="btc-afford glass-inner">
+              <h4>Interactive · What can ₿ buy?</h4>
+              <div class="afford-row">
+                <label>
+                  BTC amount
+                  <input type="number" id="affordBtc" min="0" step="0.01" value="1" />
+                </label>
+                <div class="afford-result">
+                  <span>≈ USD buying power</span>
+                  <strong id="affordUsd">—</strong>
+                </div>
+              </div>
+              <div class="afford-homes" id="affordHomes"></div>
+            </div>
+
+            <div class="btc-address-box">
+              <span class="label">Escrow deposit address (demo)</span>
+              <code id="btcAddress">bc1q-smart-realty-demo-escrow-7x9k2</code>
+              <button type="button" class="btn btn-ghost btn-sm" id="copyBtcAddr">Copy</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-block" id="simulateBtcPay">
+              ₿ Simulate demo payment
+            </button>
+            <p class="btc-disclaimer">Demo only — no real funds move. Live prices via Coinbase WebSocket + CoinGecko REST. The 15-minute lock freezes the checkout quote; the ticker keeps ticking. A real close would need licensed escrow and a brokerage license we do not have yet.</p>
+          </div>
+        </div>
+
+        <!-- SmartRealtyNode public explorer promo -->
+        <div class="node-explorer-band glass" id="nodeExplorer">
+          <div>
+            <p class="eyebrow" style="margin:0 0 0.35rem">Our rails · SmartRealtyNode</p>
+            <h3 style="margin:0 0 0.5rem;font-size:1.35rem">We run our own Bitcoin explorer</h3>
+            <p style="margin:0;color:var(--text-muted);line-height:1.55;max-width:40rem">
+              Live fees, mempool stream, and recent blocks from our independently operated Bitcoin Core node —
+              not a wrapper on a third-party explorer. Read-only · local-first · Louisville · Kentuckiana.
+            </p>
+            <p style="margin:0.75rem 0 0;font-size:0.82rem;color:var(--text-dim)">
+              Independent project. Not affiliated with mempool.space.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.65rem;align-items:flex-start">
+            <a class="btn btn-primary" href="https://mempool.smartrealty.us" target="_blank" rel="noopener">Open mempool.smartrealty.us ↗</a>
+            <a class="btn btn-ghost btn-sm" href="https://mempool.smartrealty.us/mempools" target="_blank" rel="noopener">Mempools · goggles</a>
+            <a class="btn btn-ghost btn-sm" href="blockchain-live.html">3D blockchain</a>
+            <a class="btn btn-ghost btn-sm" href="https://mempool.smartrealty.us/status" target="_blank" rel="noopener">Live status board</a>
+            <a class="btn btn-ghost btn-sm" href="https://mempool.smartrealty.us/about" target="_blank" rel="noopener">About the node</a>
+            <img src="https://mempool.smartrealty.us/badge.svg" alt="SmartRealtyNode live status" width="280" height="48" style="max-width:100%;height:auto;border-radius:8px" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rentals / Try before buy -->
+    <section class="section section-alt" id="rentals">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Stay &amp; buy · demo flow</p>
+            <h2>Try the home before you buy it</h2>
+            <p class="section-sub">
+              Eligible listings show a furnished-stay path and purchase credits.
+              Credits are calculated here; they are not settled on this site.
+            </p>
+          </div>
+        </div>
+
+        <div class="rental-grid" id="rentalGrid">
+          <!-- Filled by JS -->
+        </div>
+
+        <div class="rental-how glass">
+          <h3>How Try-Before-Buy works</h3>
+          <div class="how-steps">
+            <div>
+              <span>1</span>
+              <p>Book a furnished stay on an eligible estate</p>
+            </div>
+            <div>
+              <span>2</span>
+              <p>Live in the home — test commute, neighborhood, vibe</p>
+            </div>
+            <div>
+              <span>3</span>
+              <p>Up to 100% of stay cost credits toward purchase</p>
+            </div>
+            <div>
+              <span>4</span>
+              <p>Lock Blue Book offer + Bitcoin or traditional close</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Business identity / accounting facts -->
+    <section class="biz-strip" id="business">
+      <div class="container biz-strip-inner">
+        <div class="biz-copy">
+          <p class="eyebrow">Company · Kentucky LLC</p>
+          <h2>SMART REALTY.US LLC is a filed Kentucky company</h2>
+          <p class="section-sub">
+            Member-managed LLC filed 3 Aug 2026 (KY SOS 1614978.06), owned and
+            operated by Andrew Iredale Jr in Louisville. Every valuation, quote,
+            and member experience on this site is operated directly by the LLC —
+            no black-box middleman, and no brokerage license claimed yet.
+          </p>
+        </div>
+        <div class="biz-cards">
+          <div class="biz-card glass">
+            <span class="biz-step">01</span>
+            <strong>Legal name &amp; address</strong>
+            <p>SMART REALTY.US LLC · 2611 Harmony Rd, Louisville, KY 40299</p>
+          </div>
+          <div class="biz-card glass">
+            <span class="biz-step">02</span>
+            <strong>Accounting / billing</strong>
+            <p>Invoices bill from the LLC. Pay by emailed instructions. This site does not collect cards or bank numbers.</p>
+          </div>
+          <div class="biz-card glass">
+            <span class="biz-step">03</span>
+            <strong>Customer accounts</strong>
+            <p>Sign in by email magic link—no password to create or remember. Supabase Auth manages the session while Smart Realty stores only the member profile and features you choose to use.</p>
+          </div>
+        </div>
+        <div class="biz-actions">
+          <a class="btn btn-primary" href="auth.html">Sign in free</a>
+          <a class="btn btn-outline" href="invoice/">Print an invoice</a>
+          <button type="button" class="btn btn-ghost" id="openDunsGuide">Owner D‑U‑N‑S® checklist</button>
+        </div>
+        <p class="biz-note">D‑U‑N‑S® is still pending. It is a <em>business identifier</em>, not a real-estate license. EIN is not published here.</p>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="section" id="security">
+      <div class="container">
+        <div class="section-head center">
+          <p class="eyebrow">How this site is hosted</p>
+          <h2>Built to hold up, built to be honest</h2>
+          <p class="section-sub">
+            The public site runs on GitHub Pages behind Cloudflare. It stores no card numbers and no passwords.
+            Original work on these pages is copyrighted.
+          </p>
+        </div>
+        <div class="security-grid">
+          <div class="sec-card glass">
+            <div class="sec-mark" aria-hidden="true">HTTPS</div>
+            <h4>HTTPS on Cloudflare</h4>
+            <p>The public pages ride HTTPS. No Bitcoin RPC or wallet keys are published.</p>
+          </div>
+          <div class="sec-card glass">
+            <div class="sec-mark" aria-hidden="true">© 2026</div>
+            <h4>All rights reserved</h4>
+            <p>Andrew Iredale Jr owns the original writing, design, graphics, and software, including the 3D room builder. SMART REALTY.US LLC operates the site. Copying or reselling that work needs his written permission.</p>
+          </div>
+          <div class="sec-card glass">
+            <div class="sec-mark" aria-hidden="true">CARD</div>
+            <h4>Cards stay at Stripe</h4>
+            <p>The $150 listing-copy payment is processed by Stripe. This site does not see or store the card.</p>
+          </div>
+          <div class="sec-card glass">
+            <div class="sec-mark" aria-hidden="true">BTC</div>
+            <h4>Own Bitcoin node</h4>
+            <p>mempool.smartrealty.us reads our Bitcoin Core node in Louisville. Read-only. The on-site Bitcoin checkout is a demo and moves no funds.</p>
+          </div>
+          <div class="sec-card glass">
+            <div class="sec-mark" aria-hidden="true">KY LLC</div>
+            <h4>Kentucky LLC</h4>
+            <p>SMART REALTY.US LLC, filed August 3, 2026. One member: Andrew Iredale Jr. The EIN is not published here.</p>
+          </div>
+          <div class="sec-card glass">
+            <div class="sec-mark" aria-hidden="true">TERMS</div>
+            <h4>Not a brokerage yet</h4>
+            <p>The catalog is a public demo. Closing a real transaction requires a state brokerage license. The <a href="terms.html#ownership">ownership terms</a> control reuse of this site.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="section section-alt" id="support">
+      <div class="container support-grid">
+        <div>
+          <p class="eyebrow">Owner-operated</p>
+          <h2>Talk to Andrew — phone, email, or the demo assistant</h2>
+          <p class="section-sub">
+            SMART REALTY.US LLC is one person in Louisville.
+            Use the form for a reply. The chat is a demo helper, not a desk.
+          </p>
+          <div class="support-channels">
+            <a href="tel:+15025391090" class="support-card glass">
+              <span class="sc-icon">📞</span>
+              <div>
+                <strong>Phone</strong>
+                <p>502-539-1090</p>
+              </div>
+            </a>
+            <button type="button" class="support-card glass" id="openChatBtn2">
+              <span class="sc-icon">💬</span>
+              <div>
+                <strong>Demo assistant</strong>
+                <p>Answers about Blue Book, BTC quotes, and this demo</p>
+              </div>
+            </button>
+            <a href="mailto:andrewiredale@smartrealty.us" class="support-card glass">
+              <span class="sc-icon">✉️</span>
+              <div>
+                <strong>Official email</strong>
+                <p>andrewiredale@smartrealty.us</p>
+              </div>
+            </a>
+          </div>
+
+          <form id="contactLeadForm" class="contact-lead-form glass">
+            <h3>Send a note</h3>
+            <p class="contact-lead-sub">Name, email, and what you need. This is not a brokerage desk.</p>
+            <div class="form-row">
+              <label>Name
+                <input type="text" id="contactName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your name" />
+              </label>
+              <label>Email
+                <input type="email" id="contactEmail" required autocomplete="email" placeholder="you@email.com" />
+              </label>
+            </div>
+            <label>What do you need?
+              <select id="contactInterest">
+                <option value="services">Listing copy — $150</option>
+                <option value="dcw">Daily Cache Wiper</option>
+                <option value="advertise">Website ad</option>
+                <option value="browse">Demo homes / Blue Book</option>
+                <option value="other">Something else</option>
+              </select>
+            </label>
+            <label>Message (optional)
+              <textarea id="contactMsg" rows="3" placeholder="What should Andrew know?"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" id="contactLeadBtn">Send to Andrew</button>
+            <p class="waitlist-msg hidden" id="contactLeadMsg" role="status"></p>
+          </form>
+        </div>
+        <div class="support-visual glass">
+          <div class="agent-card">
+            <div class="agent-avatar">AI</div>
+            <div>
+              <strong>Andrew Iredale Jr</strong>
+              <p>Owner · Louisville, KY</p>
+            </div>
+            <span class="online-badge">Demo</span>
+          </div>
+          <div class="chat-preview">
+            <div class="bubble them">This chat is a demo assistant for the public site. For a real reply, email andrewiredale@smartrealty.us.</div>
+            <div class="bubble me">Can I pay for a listing with Bitcoin?</div>
+            <div class="bubble them">Quotes use live market data. The pay button on this demo does not move real funds.</div>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="openChatBtn3">Open demo assistant</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <h2>Keep browsing, or email the owner</h2>
+        <p>Public demo from a Louisville LLC. Not a licensed brokerage.</p>
+        <div class="hero-cta">
+          <a href="#listings" class="btn btn-primary btn-lg">View listings</a>
+          <a href="mailto:andrewiredale@smartrealty.us" class="btn btn-outline btn-lg">Email Andrew</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="/" class="logo">
+          <span class="logo-mark">SR</span>
+          <span class="logo-text">
+            <strong>Smart Realty</strong>
+            <small>USA</small>
+          </span>
+        </a>
+        <p class="footer-tag">Homes, apps, and owner tools from a Louisville LLC. Public demo — not a live brokerage.</p>
+      </div>
+      <div>
+        <h5>Homes</h5>
+        <a href="new-listings/">Live listings</a>
+        <a href="#listings">Catalog</a>
+        <a href="room-builder/">3D room</a>
+        <a href="start/">Start</a>
+        <a href="buy/">Buy</a>
+        <a href="sell/">Sell</a>
+        <a href="hire/">Listing copy</a>
+        <a href="turnover-prices/">Turnover prices</a>
+        <a href="#markets">Louisville</a>
+      </div>
+      <div>
+        <h5>Apps &amp; tools</h5>
+        <a href="apps/">All apps</a>
+        <a href="speedparts/">SpeedParts 3D parts</a>
+        <a href="apps/daily-cache-wiper/">Daily Cache Wiper</a>
+        <a href="apps/axiom/">Axiom</a>
+        <a href="#bluebook">Blue Book</a>
+        <a href="#bitcoin">Bitcoin checkout</a>
+        <a href="https://mempool.smartrealty.us" target="_blank" rel="noopener">Node explorer</a>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <a href="#business">LLC facts</a>
+        <a href="#security">Trust center</a>
+        <a href="#support">Contact</a>
+        <a href="auth.html">Sign in</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <p><a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a></p>
+      </div>
+    </div>
+
+    <!-- Growth: waitlist / lead capture -->
+    <div class="container waitlist-band" id="hire">
+      <div class="waitlist-card glass">
+        <div>
+          <p class="eyebrow">Paid add-on service</p>
+          <h3>Hire listing copy — $150</h3>
+          <p class="waitlist-sub">SMART REALTY.US LLC writes headlines and a description you can edit. Request a free quote. Andrew confirms the scope, price and deadline before sending a Stripe payment link. Copywriting only, with no guaranteed sale.</p>
+        </div>
+        <div class="g-cta-row">
+          <a class="btn btn-primary btn-sm" href="/hire/?utm_source=demo">Get a free quote</a>
+          <a class="btn btn-outline" href="/#sample">See sample copy</a>
+          <a class="btn btn-ghost" href="copy/">Write a draft</a>
+        </div>
+      </div>
+    </div>
+    <div class="container waitlist-band" id="waitlist">
+      <div class="waitlist-card glass">
+        <div>
+          <p class="eyebrow">Early access</p>
+          <h3>Get launch updates &amp; Blue Book drops</h3>
+          <p class="waitlist-sub">Join the Smart Realty list — new markets, BTC checkout tips, and private demo invites.</p>
+        </div>
+        <form id="waitlistForm" class="waitlist-form">
+          <input type="text" id="waitlistName" name="name" placeholder="Your name" required minlength="2" maxlength="80" autocomplete="name" />
+          <input type="email" id="waitlistEmail" name="email" placeholder="you@email.com" required autocomplete="email" />
+          <button type="submit" class="btn btn-primary" id="waitlistBtn">Join waitlist</button>
+        </form>
+        <p class="waitlist-msg hidden" id="waitlistMsg" role="status"></p>
+      </div>
+    </div>
+
+    <div class="container footer-legal-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="#security">Security</a>
+      <a href="#waitlist">Early access</a>
+      <a href="account.html">Account</a>
+      <a href="auth.html">Sign in</a>
+    </div>
+    <div class="container rights-block">
+      <p class="rights-kicker">Copyright</p>
+      <p class="rights-title">© 2026 Andrew Iredale Jr. All rights reserved.</p>
+      <p>The original writing, design, graphics, and software on this site, including the 3D room builder, belong to Andrew Iredale Jr. SMART REALTY.US LLC operates smartrealty.us. You may view it in a browser. Copying it, selling it, or using it to build a competing product needs his written permission. Map data, fonts, listing photos, product names, and third-party code such as Three.js stay with their owners.</p>
+      <p class="rights-links"><a href="terms.html#ownership">Ownership terms</a> · <a href="privacy.html">Privacy</a> · Louisville, KY · <a href="tel:+15025391090">502-539-1090</a> · <a href="mailto:andrewiredale@smartrealty.us" data-contact-email>andrewiredale@smartrealty.us</a></p>
+    </div>
+    <div class="container footer-bottom">
+      <p>House Blue Book™ · Public demo · Not a licensed brokerage.</p>
+      <p>Public node: <a href="https://mempool.smartrealty.us" target="_blank" rel="noopener">explorer</a> · <a href="https://mempool.smartrealty.us/status" target="_blank" rel="noopener">status</a> · <a href="https://mempool.smartrealty.us/about" target="_blank" rel="noopener">about</a> · independent SmartRealtyNode</p>
+      <p class="live-on hidden" id="liveOnLine">Live on <a href="#" id="liveOnLink" rel="noopener">—</a></p>
+    </div>
+    <div class="container demo-banner">
+      <p>SMART REALTY.US LLC · Public demo ahead of full brokerage licensing. See <a href="terms.html">Terms</a> &amp; <a href="privacy.html">Privacy</a> for details.</p>
+      <p class="presenter-launch">
+        <button type="button" class="btn btn-ghost btn-sm hidden" id="openDomainPanel">Domain Deploy · Presenter</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Presenter: Custom Domain Deploy panel -->
+  <div class="modal-overlay hidden" id="domainPanel" role="dialog" aria-modal="true" aria-labelledby="domainPanelTitle">
+    <div class="modal domain-modal">
+      <button class="modal-close" id="closeDomainPanel" type="button" aria-label="Close">×</button>
+      <div class="modal-body domain-panel-body">
+        <p class="eyebrow">Presenter mode</p>
+        <h2 id="domainPanelTitle">Custom domain go-live</h2>
+        <p class="domain-lead">
+          Wire this demo to your real domain (GoDaddy recommended). Full written guide lives in the project as
+          <strong>CUSTOM-DOMAIN-WALKTHROUGH.md</strong>.
+        </p>
+
+        <div class="domain-steps">
+          <div class="domain-step"><span>1</span><div><strong>Hosting</strong><p>cPanel Web Hosting — not Website Builder only</p></div></div>
+          <div class="domain-step"><span>2</span><div><strong>DNS</strong><p>A record <code>@</code> → hosting IP · CNAME <code>www</code> → domain</p></div></div>
+          <div class="domain-step"><span>3</span><div><strong>Upload</strong><p>Run <code>./scripts/pack-for-upload.sh</code> → Extract in File Manager</p></div></div>
+          <div class="domain-step"><span>4</span><div><strong>Auth path</strong><p>Fix <code>AuthUserFile</code> in <code>.htaccess</code> to real server path</p></div></div>
+          <div class="domain-step"><span>5</span><div><strong>SSL</strong><p>cPanel AutoSSL → then force HTTPS</p></div></div>
+          <div class="domain-step"><span>6</span><div><strong>Config</strong><p>Set <code>siteUrl</code> in <code>domain-config.js</code></p></div></div>
+          <div class="domain-step"><span>7</span><div><strong>Email</strong><p>Forward or create <span data-contact-email-text>andrewiredale@smartrealty.us</span></p></div></div>
+          <div class="domain-step"><span>8</span><div><strong>Verify</strong><p><code>./scripts/verify-live.sh yourdomain.com</code></p></div></div>
+        </div>
+
+        <div class="domain-creds glass">
+          <h3>Deployment security</h3>
+          <p>Create server-only JWT, demo, and admin secrets in <code>api/config.local.php</code>. Never put credentials in this page or <code>domain-config.js</code>.</p>
+          <div class="cred-row"><span>Configured site URL</span><code id="credUrl">—</code><button type="button" class="btn btn-ghost btn-sm" data-copy="#credUrl">Copy</button></div>
+        </div>
+
+        <label class="share-label">Client invite (edit URL, then copy)</label>
+        <textarea id="shareEmailDraft" class="share-draft" rows="12" spellcheck="false"></textarea>
+        <div class="domain-actions">
+          <button type="button" class="btn btn-primary" id="copyShareEmail">Copy invite email</button>
+          <button type="button" class="btn btn-outline" id="copyLiveUrl">Copy live URL</button>
+          <a class="btn btn-ghost" id="openLiveUrl" href="#" target="_blank" rel="noopener">Open configured URL</a>
+        </div>
+        <p class="domain-foot">Turn off presenter mode: set <code>presenterMode: false</code> in <code>domain-config.js</code> after clients use the site alone.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Property Modal -->
+  <div class="modal-overlay hidden" id="propertyModal" role="dialog" aria-modal="true">
+    <div class="modal property-modal">
+      <button class="modal-close" id="closePropertyModal" type="button" aria-label="Close">×</button>
+      <div class="modal-body" id="propertyModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Rental Modal -->
+  <div class="modal-overlay hidden" id="rentalModal" role="dialog" aria-modal="true">
+    <div class="modal rental-modal">
+      <button class="modal-close" id="closeRentalModal" type="button" aria-label="Close">×</button>
+      <div class="modal-body" id="rentalModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Compare Modal -->
+  <div class="modal-overlay hidden" id="compareModal" role="dialog" aria-modal="true">
+    <div class="modal compare-modal">
+      <button class="modal-close" id="closeCompareModal" type="button" aria-label="Close">×</button>
+      <div class="modal-body" id="compareModalBody"></div>
+    </div>
+  </div>
+
+  <!-- DUNS / company setup guide -->
+  <div class="modal-overlay hidden" id="dunsModal" role="dialog" aria-modal="true" aria-labelledby="dunsTitle">
+    <div class="modal duns-modal">
+      <button class="modal-close" id="closeDunsModal" type="button" aria-label="Close">×</button>
+      <div class="modal-body domain-panel-body">
+        <p class="eyebrow">Owner setup · not a customer form</p>
+        <h2 id="dunsTitle">Get a free D‑U‑N‑S® Number</h2>
+        <p class="domain-lead">
+          A D‑U‑N‑S Number is a free 9-digit business ID from Dun &amp; Bradstreet.
+          It is <strong>not</strong> a real-estate brokerage license. Use the filed
+          Kentucky name exactly. Do not file a second LLC.
+        </p>
+        <h3 style="font-size:1rem;margin:0.5rem 0">Copy these fields into D&amp;B</h3>
+        <ul class="duns-checklist" id="dunsChecklist">
+          <li><input type="checkbox" id="duns1" checked disabled /><label for="duns1"><strong>Legal name</strong> — SMART REALTY.US LLC</label></li>
+          <li><input type="checkbox" id="duns2" checked disabled /><label for="duns2"><strong>Address</strong> — 2611 Harmony Rd, Louisville, KY 40299</label></li>
+          <li><input type="checkbox" id="duns3" checked disabled /><label for="duns3"><strong>Mailing</strong> — same as physical</label></li>
+          <li><input type="checkbox" id="duns4" checked disabled /><label for="duns4"><strong>Owner</strong> — Andrew Iredale Jr, managing member · andrewiredale@smartrealty.us</label></li>
+          <li><input type="checkbox" id="duns5" checked disabled /><label for="duns5"><strong>Entity</strong> — Kentucky member-managed LLC, started 2026, SOS 1614978.06, 1 employee</label></li>
+          <li><input type="checkbox" id="duns6" checked disabled /><label for="duns6"><strong>Line of business</strong> — Software / digital technology; public real-estate demo; not a licensed brokerage</label></li>
+          <li><input type="checkbox" id="duns7" /><label for="duns7"><strong>EIN</strong> — retrieve from IRS if already assigned; do not apply twice; do not publish on this site</label></li>
+        </ul>
+        <h3 style="font-size:1rem;margin:0.75rem 0 0.35rem">Apply (free path)</h3>
+        <ol style="margin:0 0 0.75rem 1.1rem;color:var(--text-muted);font-size:0.9rem;line-height:1.55">
+          <li>Lookup first — you may already have one.</li>
+          <li>If not, request a free D‑U‑N‑S on Dun &amp; Bradstreet.</li>
+          <li>Choose <strong>U.S.-based business</strong>.</li>
+          <li>Decline paid “credit builder” packages unless you want them — the number itself is free.</li>
+          <li>Wait for email confirmation (often days; can take up to ~30 days).</li>
+          <li>Store the 9-digit number in your password manager + <code>domain-config.js</code>.</li>
+        </ol>
+        <div class="duns-links">
+          <a class="btn btn-primary" href="https://www.dnb.com/en-us/smb/duns/duns-lookup.html" target="_blank" rel="noopener">1 · Lookup D‑U‑N‑S ↗</a>
+          <a class="btn btn-outline" href="https://www.dnb.com/en-us/smb/duns/get-a-duns.html" target="_blank" rel="noopener">2 · Get free D‑U‑N‑S ↗</a>
+          <a class="btn btn-ghost" href="https://www.irs.gov/businesses/small-businesses-self-employed/apply-for-an-employer-identification-number-ein-online" target="_blank" rel="noopener">Also: free EIN ↗</a>
+        </div>
+        <p class="domain-foot" style="margin-top:1rem">
+          Full written guide: <code>DUNS-AND-COMPANY-SETUP.md</code> in the project folder.
+          Phone help (D&amp;B): often listed on their site; government callers sometimes use 1-800-333-0505 — confirm current number on dnb.com.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="fav-drawer" id="favDrawer" aria-hidden="true" aria-label="Saved homes">
+    <div class="fav-drawer-head">
+      <h3>Saved homes</h3>
+      <button type="button" class="modal-close" id="closeFavDrawer" aria-label="Close">×</button>
+    </div>
+    <div class="fav-drawer-body" id="favDrawerBody"></div>
+  </aside>
+
+  <!-- Compare bar -->
+  <div class="compare-bar hidden" id="compareBar"></div>
+
+  <!-- Live Chat Widget -->
+  <div class="chat-widget" id="chatWidget">
+    <button class="chat-fab" id="chatFab" type="button" aria-label="Open demo assistant">
+      <span class="fab-pulse"></span>
+      <span class="fab-icon">💬</span>
+      <span class="fab-label">Demo help</span>
+    </button>
+    <div class="chat-panel hidden" id="chatPanel">
+      <div class="chat-panel-head">
+        <div class="agent-mini">
+          <div class="agent-avatar sm">SR</div>
+          <div>
+            <strong>Demo assistant</strong>
+            <p><span class="pulse-dot"></span> Not a live concierge</p>
+          </div>
+        </div>
+        <button type="button" class="chat-close" id="closeChat" aria-label="Close chat">×</button>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <form class="chat-input-row" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Ask about this demo…" autocomplete="off" required />
+        <button type="submit" class="btn btn-primary btn-sm">Send</button>
+      </form>
+      <div class="chat-phone-bar">
+        Real inbox: <a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Soft auth sheet (open mode — buy / book without full-site password wall) -->
+  <div class="soft-auth-overlay hidden" id="softAuthOverlay" aria-hidden="true">
+    <div class="soft-auth-sheet glass" role="dialog" aria-modal="true" aria-labelledby="softAuthTitle">
+      <button type="button" class="soft-auth-close" id="softAuthClose" aria-label="Close">×</button>
+      <p class="soft-auth-eyebrow" id="softAuthEyebrow">Member action</p>
+      <h3 id="softAuthTitle">Sign in to continue</h3>
+      <p class="soft-auth-body" id="softAuthBody">
+        Create a free account or sign in to save progress. You can also continue as a guest for this demo.
+      </p>
+      <div class="soft-auth-actions">
+        <a class="btn btn-primary btn-block" id="softAuthSignup" href="auth.html?next=index.html">Create free account</a>
+        <a class="btn btn-ghost btn-block" id="softAuthSignin" href="auth.html?next=index.html">Sign in</a>
+        <button type="button" class="btn btn-outline btn-block" id="softAuthGuest">Continue as guest</button>
+      </div>
+      <p class="soft-auth-foot">Demo only · Not a live brokerage transaction</p>
+    </div>
+  </div>
+
+  <div class="member-sticky-cta" data-auth-guest data-auth-visibility hidden>
+    <span><strong>See every detail free</strong><small>Magic link · no password</small></span>
+    <button type="button" class="btn btn-primary btn-sm" data-requires-auth data-gate-title="See every listing detail free">Sign in</button>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast hidden" id="toast" role="status"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="js/property-search.js?v=20261105a"></script>
+  <script src="js/smart-score.js?v=20260819t"></script>
+  <script src="js/bitcoin.js?v=20260824h"></script>
+  <script src="js/bluebook.js?v=20260824a"></script>
+  <script src="app.js?v=20261127-nav"></script>
+</body>
+</html>
