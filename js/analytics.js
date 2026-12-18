@@ -15,7 +15,8 @@
 
   function load() {
     try {
-      return JSON.parse(localStorage.getItem(KEY) || "[]");
+      const list = JSON.parse(localStorage.getItem(KEY) || "[]");
+      return Array.isArray(list) ? list : [];
     } catch {
       return [];
     }
@@ -35,7 +36,7 @@
       e: String(event).slice(0, 64),
       p: props && typeof props === "object" ? props : {},
       t: new Date().toISOString(),
-      path: typeof location !== "undefined" ? location.pathname + location.search : "",
+      path: typeof location !== "undefined" ? location.pathname : "",
     };
     const list = load();
     list.push(row);
