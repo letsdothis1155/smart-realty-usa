@@ -59,7 +59,6 @@ test("post-checkout facts stay within the server limit and require manual paymen
     const elements = {
       factsName: { value: "Sample User" }, factsEmail: { value: "test@example.com" },
       factsCity: { value: "Louisville" }, factsBody: { maxLength: 400, value: "" }, factsSite: { value: "" },
-      factsEmailFallback: { getAttribute: () => "mailto:test@example.com", addEventListener() {} },
       factsStatus: {}, factsPay: {}, factsBtn: {},
       factsForm: { reportValidity: () => true, addEventListener(name, fn) { handlers[name] = fn; } },
     };
@@ -86,5 +85,15 @@ test("post-checkout facts stay within the server limit and require manual paymen
     assert.ok(requests[0].note.length <= 500);
     assert.equal(requests[0].note.includes(session), session !== "invalid");
     assert.match(elements.factsStatus.textContent, /Andrew will match/);
+  }
+});
+
+test("customer inquiries provide a phone backup and avoid unverified email destinations", () => {
+  for (const file of ["index.html", "hire/index.html", "paid/index.html", "copy/index.html", "invoice/index.html"]) {
+    assert.match(read(file), /tel:\+15025391090/, file);
+    assert.doesNotMatch(read(file), /(?:mailto:|cc=)andrewiredale@/i, file);
+  }
+  for (const file of ["js/copy-tool.js", "js/hire-request.js", "js/advertiser-inquiry.js"]) {
+    assert.doesNotMatch(read(file), /mailto:/, file);
   }
 });

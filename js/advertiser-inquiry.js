@@ -5,7 +5,7 @@
   if (!form) return;
   const button = document.getElementById("advertiserSubmit");
   const status = document.getElementById("advertiserStatus");
-  const fallback = document.getElementById("advertiserEmailFallback");
+  const summary = document.getElementById("advertiserSummary");
   let submitting = false;
   let completed = false;
   const value = (id) => document.getElementById(id).value.trim();
@@ -30,7 +30,7 @@
     };
   }
 
-  function updateEmail(body) {
+  function updateSummary(body) {
     const message = [
       "I would like a written advertising quote for smartrealty.us.",
       "Name: " + body.name,
@@ -40,12 +40,11 @@
       "Please confirm availability, exact placement, dates, and total price before invoicing.",
       "This is an inquiry, not a booking or charge.",
     ].join("\n");
-    fallback.href = "mailto:andrewiredale@smartrealty.us?subject=" +
-      encodeURIComponent("Advertising inquiry - Smart Realty") + "&body=" + encodeURIComponent(message);
+    summary.value = message;
   }
 
   form.addEventListener("input", () => {
-    updateEmail(requestBody());
+    updateSummary(requestBody());
     if (completed) {
       completed = false;
       button.disabled = false;
@@ -59,7 +58,7 @@
     if (submitting || completed || !form.reportValidity()) return;
     if (!document.getElementById("advertiserConsent").checked) return;
     const body = requestBody();
-    updateEmail(body);
+    updateSummary(body);
     submitting = true;
     button.disabled = true;
     button.textContent = "Sending inquiry...";
@@ -77,23 +76,23 @@
       const data = isJson ? await response.json() : null;
       if (!response.ok || !data || data.ok !== true || typeof data.id !== "string" || !data.id.trim()) {
         throw new Error(response.status === 429
-          ? "Too many requests. Please wait before retrying or use the email link below."
-          : "We could not confirm receipt. Your campaign details are still here; use the email link below or try again.");
+          ? "Too many requests. Please wait before retrying or call Andrew at the number below."
+          : "We could not confirm receipt. Your campaign details are still here. Call Andrew at the number below or try again.");
       }
       const reference = data.id.slice(0, 80);
       status.textContent = data.emailed === true
         ? "Inquiry received and Andrew's notification was sent. Reference: " + reference + ". No advertisement was booked and no charge was made."
-        : "Inquiry saved. Reference: " + reference + ". We could not confirm Andrew's email notification; use the email link below and include this reference. No advertisement was booked and no charge was made.";
+        : "Inquiry saved. Reference: " + reference + ". We could not confirm Andrew's email notification. Use the phone number below and give Andrew this reference. No advertisement was booked and no charge was made.";
       if (data.emailed !== true) {
         body.note += " | Saved inquiry reference: " + reference;
-        updateEmail(body);
+        updateSummary(body);
       }
       completed = true;
       button.textContent = "Inquiry saved - no charge";
     } catch (error) {
       status.textContent = error.name === "AbortError"
-        ? "The request timed out; receipt is unconfirmed. Your campaign details are still here. Use the email link below before submitting again."
-        : error.message || "Receipt is unconfirmed. Use the email link below.";
+        ? "The request timed out. Your receipt is unconfirmed. Your campaign details are still here. Call Andrew at the number below before submitting again."
+        : error.message || "Receipt is unconfirmed. Call Andrew at the number below.";
       button.textContent = "Try inquiry again";
     } finally {
       clearTimeout(timer);
@@ -103,5 +102,6 @@
     }
   });
 
-  updateEmail(requestBody());
+  updateSummary(requestBody());
+  button.disabled = false;
 })();

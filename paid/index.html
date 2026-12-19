@@ -74,15 +74,14 @@
       </div>
       <button type="submit" class="btn btn-primary" id="factsBtn" disabled>Send the facts</button>
       <p class="status" id="factsStatus" role="status"></p>
-      <p>Need help submitting? <a id="factsEmailFallback" href="mailto:andrewiredale@smartrealty.us?subject=Paid%20listing%20copy%20brief">Email Andrew your paid order brief</a>.</p>
-      <noscript><p>Include the email address you used at checkout, the property city, and your confirmed facts in your email.</p></noscript>
+      <p>Need help? Reply to your original quote email or <a href="tel:+15025391090">call 502-539-1090</a>. Keep your checkout reference private.</p>
     </form>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot-top">
-        <div><a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a><p>Louisville, KY &amp; Southern Indiana</p><a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a></div>
+        <div><a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a><p>Louisville, KY &amp; Southern Indiana</p><a href="tel:+15025391090">Call Andrew at 502-539-1090</a></div>
         <div><b>Services</b><a href="/hire/">Request a quote</a><a href="/paid/">Already paid? Send facts</a><a href="/services/">All services</a><a href="/advertise/">Advertising</a></div>
         <div><b>Property tools</b><a href="/room-builder/">3D room builder</a><a href="/copy/">Free copy workshop</a><a href="/new-listings/">Property search</a><a href="/demo.html#tools">All demo tools</a></div>
         <div><b>More</b><a href="/apps/">Android apps</a><a href="/speedparts/">Parts store</a><a href="/account.html">Account</a><a href="/demo.html#support">Support</a></div>
@@ -97,8 +96,6 @@
       const form = document.getElementById("factsForm");
       const button = document.getElementById("factsBtn");
       const status = document.getElementById("factsStatus");
-      const emailLink = document.getElementById("factsEmailFallback");
-      const baseEmailLink = emailLink.getAttribute("href");
       const factsField = document.getElementById("factsBody");
       const value = (id) => document.getElementById(id).value.trim();
       const returnUrl = new URL(window.location.href);
@@ -131,21 +128,6 @@
         };
       }
 
-      function updateEmailFallback() {
-        const details = brief();
-        const lines = [
-          "Please match this brief to my Stripe payment for the $150 Listing Copy Pack.",
-          "Name: " + details.name,
-          "Email used at Stripe checkout: " + details.email,
-          "Property city: " + details.city,
-          "Confirmed facts: " + details.facts,
-        ];
-        if (checkoutSession) lines.push("Stripe Checkout Session: " + checkoutSession);
-        if (reference) lines.push("Request reference: " + reference);
-        emailLink.href = baseEmailLink + "&body=" + encodeURIComponent(lines.join("\n"));
-      }
-
-      emailLink.addEventListener("click", updateEmailFallback);
       form.addEventListener("submit", async (event) => {
         event.preventDefault();
         if (submitting || submitted || !form.reportValidity()) return;
@@ -176,11 +158,11 @@
           });
           const data = await response.json().catch(() => null);
           if (response.status === 429) {
-            status.textContent = "The form is temporarily rate limited. Email Andrew your brief.";
+            status.textContent = "The form is temporarily rate limited. Please reply to your quote email or call Andrew.";
             return;
           }
           if (!response.ok || data?.ok !== true || typeof data.id !== "string" || !data.id.trim()) {
-            status.textContent = "Receipt is unconfirmed. Your brief is still here. Use the email link below or try again.";
+            status.textContent = "Receipt is unconfirmed. Your brief is still here. Reply to your quote email or call Andrew or try again.";
             return;
           }
 
@@ -190,11 +172,11 @@
             status.textContent = "Brief received. Reference: " + reference + ". Andrew will match it to your Stripe payment before starting.";
             button.textContent = "Brief received";
           } else {
-            status.textContent = "Request reference: " + reference + ". The website could not confirm Andrew’s notification. Email him the brief with this reference.";
+            status.textContent = "Request reference: " + reference + ". The website could not confirm Andrew’s notification. Reply to your quote email or call Andrew with this reference.";
             button.textContent = "Request received";
           }
         } catch {
-          status.textContent = "Receipt is unconfirmed. Your brief is still here. Use the email link below before retrying.";
+          status.textContent = "Receipt is unconfirmed. Your brief is still here. Reply to your quote email or call Andrew before retrying.";
         } finally {
           clearTimeout(timer);
           submitting = false;

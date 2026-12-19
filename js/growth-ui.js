@@ -78,7 +78,7 @@
           <a href="/account.html">Request an account</a>
           <a href="/privacy.html">Privacy</a>
           <a href="/terms.html">Terms</a>
-          <a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a>
+          <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>
         </div>
       </div>
       <div class="container g-footer-bottom">

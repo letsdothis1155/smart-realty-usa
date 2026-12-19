@@ -29,35 +29,11 @@
     return { h1, h2, h3, p1, p2 };
   }
 
-  function mailHref(text) {
-    const email = val("cEmail");
-    const sub = "Listing copy $150 — " + (val("cAddr") || val("cCity") || "SMART REALTY.US LLC");
-    const body = [
-      "I want the $150 listing copy pack from SMART REALTY.US LLC.",
-      email ? "My email: " + email : "",
-      "",
-      text || "",
-      "",
-      "I understand this is copywriting, not a brokerage listing, appraisal, or guaranteed sale.",
-      "Please confirm scope, price and delivery date before sending payment instructions.",
-    ]
-      .filter((line, i, arr) => line !== "" || arr[i - 1] !== "")
-      .join("\n");
-    return (
-      "mailto:andrewiredale@smartrealty.us?subject=" +
-      encodeURIComponent(sub) +
-      "&body=" +
-      encodeURIComponent(body)
-    );
-  }
-
   function paint() {
     const d = draft();
     const out = document.getElementById("copyOut");
     if (!out) return;
     out.value = `HEADLINES\n1. ${d.h1}\n2. ${d.h2}\n3. ${d.h3}\n\nDESCRIPTION\n${d.p1}\n\n${d.p2}\n`;
-    const a = document.getElementById("copyMail");
-    if (a) a.href = mailHref(out.value);
   }
 
   document.getElementById("copyForm")?.addEventListener("input", paint);
@@ -112,11 +88,11 @@
       if (msg) {
         msg.textContent = data.emailed === true
           ? "Brief received. Andrew was notified. Pay with Stripe only after he confirms the job."
-          : "Brief saved. Use the email link and include reference " + data.id + " so Andrew can follow up.";
+          : "Brief saved. Call Andrew at 502-539-1090 and give him reference " + data.id + " so Andrew can follow up.";
       }
     } catch {
       button.disabled = false;
-      if (msg) msg.textContent = "Receipt is unconfirmed. Use the email link to send your request.";
+      if (msg) msg.textContent = "Receipt is unconfirmed. Please call Andrew at 502-539-1090.";
     } finally {
       clearTimeout(timer);
     }

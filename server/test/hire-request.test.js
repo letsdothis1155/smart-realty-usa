@@ -15,7 +15,7 @@ function harness(reply, search = "") {
   elements.hireConsent = { checked: true };
   elements.hireSubmit = { disabled: false, textContent: "Request a quote — no charge" };
   elements.hireStatus = { textContent: "", focus() {} };
-  elements.hireEmailFallback = { href: "" };
+  elements.hireSummary = { value: "" };
   const calls = [];
   vm.runInNewContext(source, {
     document: { getElementById: (id) => elements[id] },
@@ -47,11 +47,11 @@ test("service inquiry uses the live signup contract and does not treat a request
   assert.equal(h.calls.length, 1, "a second submit must not duplicate the saved request");
 });
 
-test("saved inquiry with failed notification gives an email fallback with its reference", async () => {
+test("saved inquiry with failed notification gives a local summary with its reference", async () => {
   const h = harness(response({ ok: true, id: "saved-456", emailed: false }));
   await h.submit();
   assert.match(h.elements.hireStatus.textContent, /could not confirm Andrew's email/);
-  assert.match(decodeURIComponent(h.elements.hireEmailFallback.href), /Saved request reference: saved-456/);
+  assert.match(h.elements.hireSummary.value, /Saved request reference: saved-456/);
   assert.equal(h.elements.hireBrief.value, "Three bedrooms and an updated kitchen.");
 });
 
@@ -90,17 +90,17 @@ test("contact consent is required before transmitting the brief", async () => {
   assert.equal(h.calls.length, 0);
 });
 
-test("a tagged quote preserves a maximum-length brief and attributes the email fallback", async () => {
+test("a tagged quote preserves a maximum-length brief and attributes the local summary", async () => {
   const h = harness(response({ ok: true, id: "test", emailed: false }), "?utm_source=ABCDEFGHIJKLMNOPQRSTUVWX");
   const brief = "x".repeat(396) + "tail";
   h.elements.hireBrief.value = brief;
-  assert.match(decodeURIComponent(h.elements.hireEmailFallback.href), /Source: abcdefghijklmnopqrstuvwx/);
+  assert.match(h.elements.hireSummary.value, /Source: abcdefghijklmnopqrstuvwx/);
   await h.submit();
   const { note } = JSON.parse(h.calls[0].options.body);
   assert.match(note, /Source: abcdefghijklmnopqrstuvwx/);
   assert.ok(note.endsWith(brief));
   assert.ok(note.length <= 500);
-  assert.match(decodeURIComponent(h.elements.hireEmailFallback.href), /Source: abcdefghijklmnopqrstuvwx.*Saved request reference: test/s);
+  assert.match(h.elements.hireSummary.value, /Source: abcdefghijklmnopqrstuvwx.*Saved request reference: test/s);
 });
 
 test("malformed and overlong source tags are omitted from the quote", async () => {
@@ -116,7 +116,7 @@ test("a room-studio referral preselects the combined quote and keeps the 400-cha
     "?offer=room-and-copy&utm_source=room-studio");
   assert.equal(h.elements.hireService.value, "room-and-copy");
   assert.match(h.elements.hireBrief.placeholder, /room name/);
-  assert.match(decodeURIComponent(h.elements.hireEmailFallback.href), /subject=Listing copy \+ one-room visualization quote/);
+  assert.match(h.elements.hireSummary.value, /Listing copy \+ one-room visualization/);
   h.elements.hireBrief.value = "a".repeat(396) + "tail";
   await h.submit();
   const body = JSON.parse(h.calls[0].options.body);
@@ -128,7 +128,7 @@ test("a room-studio referral preselects the combined quote and keeps the 400-cha
   assert.doesNotMatch(h.elements.hireStatus.textContent, /Stripe|\$150/);
 });
 
-test("switching quote services keeps the typed brief and updates the email fallback", async () => {
+test("switching quote services keeps the typed brief and updates the local summary", async () => {
   const h = harness(response({ ok: true, id: "copy-quote", emailed: false }), "?offer=room-and-copy");
   const brief = h.elements.hireBrief.value;
   h.elements.hireService.value = "listing-copy";
@@ -137,9 +137,9 @@ test("switching quote services keeps the typed brief and updates the email fallb
   assert.match(h.elements.hireBrief.placeholder, /confirmed features/);
   await h.submit();
   assert.equal(JSON.parse(h.calls[0].options.body).intent, "services");
-  const email = decodeURIComponent(h.elements.hireEmailFallback.href);
-  assert.match(email, /subject=Listing copy pack quote/);
-  assert.match(email, /Saved request reference: copy-quote/);
+  const summary = h.elements.hireSummary.value;
+  assert.match(summary, /Listing copy pack/);
+  assert.match(summary, /Saved request reference: copy-quote/);
 });
 
 test("multi-property referrals keep the entire batch brief and use the copy quote notification", async () => {
@@ -148,7 +148,7 @@ test("multi-property referrals keep the entire batch brief and use the copy quot
     "?offer=multi-property&utm_source=" + sourceTag);
   assert.equal(h.elements.hireService.value, "multi-property");
   assert.match(h.elements.hireBrief.placeholder, /How many properties/);
-  assert.match(decodeURIComponent(h.elements.hireEmailFallback.href), /subject=Multi-property listing copy quote/);
+  assert.match(h.elements.hireSummary.value, /Multi-property listing copy/);
   h.elements.hireBrief.value = "x".repeat(396) + "tail";
   await h.submit();
   const body = JSON.parse(h.calls[0].options.body);

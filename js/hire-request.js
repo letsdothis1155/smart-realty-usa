@@ -5,7 +5,7 @@
   if (!form) return;
   const button = document.getElementById("hireSubmit");
   const status = document.getElementById("hireStatus");
-  const fallback = document.getElementById("hireEmailFallback");
+  const summary = document.getElementById("hireSummary");
   const serviceField = document.getElementById("hireService");
   const briefField = document.getElementById("hireBrief");
   let submitting = false;
@@ -34,7 +34,7 @@
   };
   const batchQuote = {
     ...copyQuote,
-    detail: "Tell Andrew how many listings you need and when the first one is due.",
+    detail: "For a custom quote, include the number of listings and the first deadline.",
     title: "Multi-property listing copy",
     placeholder: "How many properties are you marketing, where are they, and when do you need the first description?",
     nextStep: "Andrew will confirm the batch price and delivery schedule by email.",
@@ -60,11 +60,11 @@
     };
   }
 
-  function updateEmail(body, quote) {
+  function updateSummary(body, quote) {
     const message = ["I'd like a quote for " + quote.title + ".", "Name: " + body.name,
       "Reply email: " + body.email, "City: " + body.city, body.note,
       "Please confirm scope, final price and delivery date before payment."].join("\n");
-    fallback.href = "mailto:andrewiredale@smartrealty.us?subject=" + encodeURIComponent(quote.title + " quote") + "&body=" + encodeURIComponent(message);
+    summary.value = message;
   }
 
   // Only fixed service and channel labels reach analytics. Never include the brief or reference.
@@ -79,19 +79,18 @@
   }
   let started = false;
   track("quote_view");
-  fallback.addEventListener?.("click", () => track("quote_email_click"));
   const initial = selectedQuote();
   const detail = document.getElementById("serviceDetail");
   if (detail) detail.textContent = initial.detail;
   briefField.placeholder = initial.placeholder;
-  if (sourceNote || initial !== copyQuote) updateEmail(requestBody(initial), initial);
+  updateSummary(requestBody(initial), initial);
 
   form.addEventListener("input", () => {
     if (!started) { started = true; track("quote_start"); }
     const quote = selectedQuote();
     if (detail) detail.textContent = quote.detail;
     briefField.placeholder = quote.placeholder;
-    updateEmail(requestBody(quote), quote);
+    updateSummary(requestBody(quote), quote);
     if (completed) {
       completed = false;
       button.disabled = false;
@@ -106,7 +105,7 @@
     if (!document.getElementById("hireConsent").checked) return;
     const quote = selectedQuote();
     const body = requestBody(quote);
-    updateEmail(body, quote);
+    updateSummary(body, quote);
     if (body.name.length < 2 || !value("hireBrief")) {
       status.textContent = "Enter your name and a short property brief.";
       status.focus();
@@ -131,16 +130,16 @@
       const data = isJson ? await response.json() : null;
       if (!response.ok || !data || data.ok !== true || typeof data.id !== "string" || !data.id.trim()) {
         throw new Error(response.status === 429
-          ? "Too many requests. Please wait before retrying or use the email link below."
-          : "We could not confirm receipt. Your brief is still here. Use the email link below or try again.");
+          ? "Too many requests. Please wait before retrying or call Andrew at the number below."
+          : "We could not confirm receipt. Your brief is still here. Call Andrew at the number below or try again.");
       }
       const reference = data.id.slice(0, 80);
       status.textContent = data.emailed === true
         ? "Request received and Andrew's notification was sent. Reference: " + reference + ". No payment has been taken. " + quote.nextStep
-        : "Request saved. Reference: " + reference + ". We could not confirm Andrew's email notification. Use the email link below and include this reference. No payment has been taken.";
+        : "Request saved. Reference: " + reference + ". We could not confirm Andrew's email notification. Use the phone number below and give Andrew this reference. No payment has been taken.";
       if (data.emailed !== true) {
         body.note += " | Saved request reference: " + reference;
-        updateEmail(body, quote);
+        updateSummary(body, quote);
       }
       track(data.emailed === true ? "quote_notified" : "quote_saved_email_unconfirmed");
       completed = true;
@@ -148,9 +147,9 @@
     } catch (error) {
       track("quote_receipt_unconfirmed");
       status.textContent = error.name === "AbortError"
-        ? "The request timed out. Your receipt is unconfirmed. Your brief is still here. Use the email link below before submitting again."
+        ? "The request timed out. Your receipt is unconfirmed. Your brief is still here. Call Andrew at the number below before submitting again."
         : error.message?.startsWith("Too many requests") ? error.message
-        : "We could not confirm receipt. Your brief is still here. Use the email link below or try again.";
+        : "We could not confirm receipt. Your brief is still here. Call Andrew at the number below or try again.";
       button.textContent = "Try request again";
     } finally {
       clearTimeout(timer);

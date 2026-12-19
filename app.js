@@ -683,11 +683,6 @@ function initWaitlist() {
     btn.disabled = true;
     const prev = btn.textContent;
     btn.textContent = "Sending…";
-    const mailto =
-      "mailto:andrewiredale@smartrealty.us?subject=" +
-      encodeURIComponent("Waitlist: " + name) +
-      "&body=" +
-      encodeURIComponent("Name: " + name + "\nEmail: " + email + "\nHomepage waitlist.");
     try {
       if (!window.SRU_AUTH?.submitLead) throw new Error("Signup is not available in this browser.");
       const data = await window.SRU_AUTH.submitLead({
@@ -710,17 +705,13 @@ function initWaitlist() {
       }
       msg.innerHTML = data.emailed
         ? "Request received. Andrew was notified."
-        : 'Request saved. Also <a href="' + mailto + '">email Andrew</a> so it hits the inbox.';
+        : 'Request saved. Call <a href="tel:+15025391090">502-539-1090</a> to confirm receipt.';
       msg.classList.remove("hidden");
       msg.classList.add("ok");
       form.reset();
       track("lead_submitted", { source: "homepage_waitlist", emailed: !!data.emailed });
     } catch (err) {
-      msg.innerHTML =
-        (err.message || "Could not send.") +
-        ' Use <a href="' +
-        mailto +
-        '">email Andrew</a>.';
+      msg.textContent = "Receipt unconfirmed. Please call Andrew at 502-539-1090.";
       msg.classList.remove("hidden", "ok");
       track("waitlist_error");
     } finally {
@@ -2045,7 +2036,7 @@ function openProperty(id) {
       </div>
       <div class="signin-gate modal-contact-gate" data-requires-auth data-gate-title="Unlock listing contact tools" data-gate-copy="Sign in free to contact Smart Realty about this home and watch its price.">
         <div class="signin-gate-content modal-actions">
-          <a class="btn btn-primary" href="mailto:andrewiredale@smartrealty.us?subject=${encodeURIComponent("Question about " + (p.title || "a home"))}">Email Andrew about this home</a>
+          <a class="btn btn-primary" href="tel:+15025391090">Call Andrew about this home</a>
           <a class="btn btn-outline" href="buy/?property=${encodeURIComponent(p.title)}&amp;city=${encodeURIComponent((p.location || "").split(",")[0] || "")}">Buy inquiry</a>
           <button class="btn btn-outline" type="button" id="watchPriceBtn">Watch price</button>
           <button class="btn btn-ghost" type="button" id="askAboutProperty">Ask about this home</button>
@@ -2198,13 +2189,6 @@ function initContactLeadForm() {
     if (!email) return;
     btn.disabled = true;
     const interestLabel = note ? `${interest}: ${note.slice(0, 100)}` : interest;
-    const mailto =
-      "mailto:andrewiredale@smartrealty.us?subject=" +
-      encodeURIComponent("Contact: " + (name || email)) +
-      "&body=" +
-      encodeURIComponent(
-        "Name: " + name + "\nEmail: " + email + "\nInterest: " + interestLabel + "\n"
-      );
     try {
       if (!name || name.length < 2) throw new Error("Enter your name so Andrew can reply.");
       if (!window.SRU_AUTH?.submitLead) throw new Error("Signup is not available in this browser.");
@@ -2229,17 +2213,13 @@ function initContactLeadForm() {
       }
       msg.innerHTML = data.emailed
         ? "Request received. Andrew was notified."
-        : 'Request saved. Also <a href="' + mailto + '">email Andrew</a> so it hits the inbox.';
+        : 'Request saved. Call <a href="tel:+15025391090">502-539-1090</a> to confirm receipt.';
       msg.classList.remove("hidden");
       msg.classList.add("ok");
       form.reset();
       track("lead_submitted", { source: "support_contact", emailed: !!data.emailed });
     } catch (err) {
-      msg.innerHTML =
-        (err.message || "Could not send.") +
-        ' Use <a href="' +
-        mailto +
-        '">email Andrew</a>.';
+      msg.textContent = "Receipt unconfirmed. Please call Andrew at 502-539-1090.";
       msg.classList.remove("hidden", "ok");
     } finally {
       btn.disabled = false;
@@ -2744,13 +2724,13 @@ function initDemoGate() {
 
 // ---------- Live chat (human-style responses) ----------
 const AGENT_REPLIES = [
-  "This chat is a demo assistant — not a live concierge. For a real reply, email andrewiredale@smartrealty.us.",
+  "This chat is a demo assistant — not a live concierge. For a real reply, call 502-539-1090.",
   "House Blue Book on this demo is a transparent offer next to a fair-value estimate. No hidden fees in the UI.",
   "Bitcoin quotes use live Coinbase/CoinGecko prices. The pay button does not move real funds.",
   "Try-Before-Buy is a product idea on this demo: stay first, then apply eligible nights toward a purchase.",
-  "SMART REALTY.US LLC is owner-operated in Louisville. Email andrewiredale@smartrealty.us.",
+  "SMART REALTY.US LLC is owner-operated in Louisville. Call 502-539-1090.",
   "This site runs on GitHub Pages, built solo by Andrew in Louisville. Free member access uses passwordless email magic links — we're in public demo now, ahead of full brokerage licensing.",
-  "Want a Blue Book, a BTC quote, or a waitlist invite? I can point you to those sections — or email Andrew.",
+  "Want a Blue Book, a BTC quote, or a waitlist invite? I can point you to those sections — or call Andrew.",
 ];
 
 let replyIndex = 0;
@@ -2777,7 +2757,7 @@ function openChat(prefill) {
   $("#chatPanel").classList.remove("hidden");
   if (!$("#chatMessages").children.length) {
     appendChat(
-      "Hi — this is the Smart Realty demo assistant. It is not a 24/7 human desk. For Andrew, email andrewiredale@smartrealty.us. What do you want to know about the demo?"
+      "Hi — this is the Smart Realty demo assistant. It is not a 24/7 human desk. For Andrew, call 502-539-1090. What do you want to know about the demo?"
     );
   }
   if (prefill) {
@@ -2834,7 +2814,7 @@ function initChat() {
         reply =
           "Our free House Blue Book is like a Kelley Blue Book for homes — fair market value, comps, and our lowest transparent offer with no surprise fees.";
       } else if (lower.includes("phone") || lower.includes("call")) {
-        reply = "Email andrewiredale@smartrealty.us. This is an owner-operated Louisville LLC — not a 24/7 call center.";
+        reply = "Call 502-539-1090. This is an owner-operated Louisville LLC — not a 24/7 call center.";
       } else if (lower.includes("security") || lower.includes("safe") || lower.includes("hack")) {
         reply =
           "The public site is static HTTPS on GitHub Pages + Cloudflare. The Bitcoin explorer is a read-only node. We do not run a 24/7 SOC or a live title vault.";
@@ -3245,7 +3225,7 @@ Suggested walkthrough (5–7 minutes):
   5. Open any home — see Blue Book stack + live ₿ price
   6. Try Free Blue Book on the form
   7. Optional: Simulate Bitcoin checkout or book a Try-Before-Buy stay
-  8. Email andrewiredale@smartrealty.us
+  8. Call 502-539-1090
 
 Official contact: ${cfg.contactEmail || "andrewiredale@smartrealty.us"}
 
