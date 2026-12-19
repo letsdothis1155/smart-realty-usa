@@ -9,31 +9,27 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="application-name" content="Smart Realty" />
   <meta name="apple-mobile-web-app-title" content="Smart Realty" />
-  <title>Smart Realty</title>
+  <title>Smart Realty · Mobile demo</title>
+  <link rel="apple-touch-icon" href="/m/house-192.png">
+  <script src="install.js?v=1219p" defer></script>
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=1219m" />
-  <script src="../domain-config.js"></script>
+  <link rel="stylesheet" href="styles.css?v=1219p" />
   <script src="../js/listings.js"></script>
+  <script src="../domain-config.js"></script>
   <script src="../js/auth-client.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="../supabase-config.js?v=supabase1"></script>
-  <script src="../js/auth-guard.js?v=supabase1"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="../supabase-config.js?v=supabase1" defer></script>
+  <script src="../js/auth-guard.js?v=supabase1" defer></script>
 </head>
 <body>
-  <!-- Android system bars -->
-  <div class="status-bar" aria-hidden="true">
-    <span class="sb-time" id="sbTime">9:41</span>
-    <span class="sb-icons">
-      <span class="sb-sig"></span>
-      <span class="sb-wifi"></span>
-      <span class="sb-bat"></span>
-    </span>
-  </div>
-
+  <dialog id="installHelp" aria-labelledby="installTitle">
+    <h2 id="installTitle">Add Smart Realty</h2>
+    <p><strong>Android</strong> · Open this page in Chrome. Tap ⋮, choose Add to Home screen, then Install or Create shortcut.</p>
+    <p><strong>iPhone</strong> · Open this page in Safari, tap Share, choose Add to Home Screen, then tap Add.</p>
+    <p>Use the web app for free. Your saved homes stay in this browser.</p>
+    <form method="dialog"><button class="btn-filled">Done</button></form>
+  </dialog>
   <div id="app" class="app">
     <!-- ===== HOME ===== -->
     <section class="screen active" data-screen="home" id="screen-home">
@@ -45,7 +41,7 @@
             <div class="app-sub">Demo homes · Sample prices</div>
           </div>
         </div>
-        <a href="/apps/#smart-realty" class="app-info">App info</a>
+        <button type="button" id="installApp" aria-haspopup="dialog">Install app</button>
       </header>
 
       <!-- Primary search (Android / Material search) -->
@@ -63,6 +59,7 @@
       </div>
 
       <div class="scroll-body">
+        <p id="connectivity" role="status" hidden>Offline · Search and favorites are available. Live prices, 3D rooms and requests need internet.</p>
         <div class="btc-chip" id="btcChip">
           <span class="btc-dot"></span>
           <span>₿ BTC <strong id="btcPrice">…</strong></span>
@@ -230,6 +227,7 @@
           </div>
         </div>
         <div class="menu-list">
+          <a class="menu-row" href="/apps/#smart-realty">App info and Android preview →</a>
           <a class="menu-row" href="../auth.html?next=m/index.html" data-auth-guest>
             <span>🔐</span><span>Sign in / Create free account</span><span class="chev">›</span>
           </a>
@@ -277,6 +275,6 @@
   </div>
 
   <div class="toast hidden" id="toast"></div>
-  <script src="app.js?v=1219m"></script>
+  <script src="app.js?v=1219p"></script>
 </body>
 </html>
