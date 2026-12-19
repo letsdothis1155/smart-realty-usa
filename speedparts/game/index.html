@@ -299,6 +299,48 @@ body:has(#workshop[open]){overflow:hidden}
 @media(max-width:960px){.isTown #tip{white-space:normal;max-width:47vw;left:60%;line-height:1.35}}
 @media(max-width:700px) and (orientation:portrait){.isTown #tip{top:max(22%,163px);max-width:88vw;width:max-content;left:50%}}
 @media(max-height:550px) and (orientation:landscape){#tip{top:21%;font-size:10px}.isTown #tip{top:max(18%,65px)}#countdown{top:30%}}
+#rearGlass{display:block;width:100%;height:auto;transform:scaleX(-1)}
+#mirror{position:absolute;width:min(32vw,45vh,410px);left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);border:2px solid #6886af;border-radius:10px;background:#040919;box-shadow:0 2px 12px #010516;overflow:hidden;pointer-events:none}
+#mirror .readout{display:flex;justify-content:space-evenly;align-items:center;background:#07132b;font:700 clamp(10px,1vw,14px) var(--mono);padding:5px 1px 6px;white-space:nowrap}
+#risk{position:absolute;height:3px;bottom:0;left:0}
+#mirror,#beacons,.isChase .route,.isChase #resetCity,.isPatrol #tune{display:none}
+.isChase #mirror{display:block}
+.isPatrol #beacons{display:flex;justify-content:center;align-items:center}
+#beacons:before,.mapBadge:before{content:'';display:inline-block;width:22px;height:8px;border-radius:3px;background:linear-gradient(90deg,#ff2858 0 46%,#aab5ca 46% 54%,#2785ff 54%);border:1px solid #c6daff99;vertical-align:middle}
+#beacons[aria-pressed=true]{background:linear-gradient(100deg,#a21847,#0d3da1);border-color:#bfd8ff}
+#beacons[aria-pressed=false]{filter:grayscale(1)}
+.isPatrol #grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:660px;margin:auto}
+.isChase #tip{top:calc(min(9.17vw,12.89vh,118px) + 44px)}
+.isChase #flash{top:32%}
+.isChase #rank{color:#74fcff}
+.isChase .hudBar .audio,.isPatrol .hudBar .audio{display:inline-flex}
+.isChase #street{display:none}
+.isChase .tag .coursePick,.isPatrol .tag .coursePick{min-width:136px}
+.mapBadge{display:inline-flex;align-items:center;gap:7px;padding:9px 11px;background:#12233c;border:1px solid #6083b9;border-radius:6px;font:bold 12px Arial;color:#fff}
+#patrolLinks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+#cityMap .shopFoot{flex-wrap:wrap}
+@media(max-width:810px){
+ .isChase #mirror{top:65px;left:auto;right:4%;transform:none;width:min(57vw,50vh,290px)}
+ .isChase #minimap{width:min(28vw,128px);top:65px}
+ .isChase #tip{top:calc(101px + min(16.4vw,14.35vh,84px));left:50%;max-width:90vw}
+ .isChase #flash{top:34%}
+ .isPatrol #clock{max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .isPatrol .hudBar .tools{gap:2px}
+ .isPatrol .hudBar .icon{width:27px;height:30px}
+ .isPatrol #resetCity{display:none}
+ #cityMap .shopFoot{gap:8px;justify-content:space-between}
+ #cityMap .shopFoot>div:first-child{flex-basis:100%}
+ .mapBadge{font-size:11px;padding:7px}
+ .mapBadge:before{display:none}
+}
+@media(orientation:landscape) and (max-height:548px){
+ .isChase #mirror{width:min(33vw,49vh);left:50%;right:auto;top:6px;transform:translateX(-50%)}
+ #mirror .readout{font-size:9px;padding:4px 0}
+ .isChase #tip{top:calc(36px + min(9.45vw,14.03vh));max-width:52vw}
+ .isChase #flash{top:33%}
+ .isChase #minimap{width:100px;top:64px}
+}
+@media(max-width:400px){.isPatrol .hudBar .mono,.isPatrol #distance{font-size:8px}.isPatrol .hudBar .tools{gap:1px}.isPatrol .hudBar .icon{width:25px}#mirror .readout{font-size:9px}}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -317,7 +359,7 @@ body:has(#workshop[open]){overflow:hidden}
  <section id="hero">
   <canvas id="car" aria-label="3D car preview. Drag sideways to turn the car."></canvas>
   <div class="intro">
-   <div class="tag"><i class="flag"></i><label class="coursePick"><select id="course" aria-label="Race course"><option value="roam">Free Roam</option><option value="bridge">Bridge Dash</option><option value="i64">I-64 West</option><option value="downtown">Downtown</option></select></label><i></i><span id="km"></span><button id="climate" type="button"></button></div>
+   <div class="tag"><i class="flag"></i><label class="coursePick"><select id="course" aria-label="Race course"><option value="roam">Free Roam</option><option value="chase">LMPD Chase</option><option value="patrol">LMPD Patrol</option><option value="bridge">Bridge Dash</option><option value="i64">I-64 West</option><option value="downtown">Downtown</option></select></label><i></i><span id="km"></span><button id="climate" type="button"></button></div>
    <h1><span>Midnight</span> <span>Sprint</span></h1>
    <div class="left actions"><button id="go" class="button"><span class="raceText">Start race</span><span class="townOnly">Drive</span><svg><use href="#fast"/></svg></button><button id="tune" class="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6h7m4 0h5M4 12h2m4 0h10M4 18h9m4 0h3"/><circle cx="13" cy="6" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg>Tune car <span id="partCount"></span></button></div>
    <div id="record" class="left"><svg viewBox="0 0 24 24"><path d="M7 4h10v7a5 5 0 0 1-10 0ZM7 6H3q0 7 4 6m10 0q4 1 4-6h-4m-5 10v4m-4 0h8"/></svg><span class="raceText">Best time</span><strong id="best"></strong></div>
@@ -325,7 +367,7 @@ body:has(#workshop[open]){overflow:hidden}
   <div id="modelLabel" aria-live="polite"><strong id="name"></strong><div id="spec" class="mono"></div></div>
  </section>
  <section class="deck" aria-label="Vehicle selection">
-  <div class="caption"><b>Choose your car</b><div class="rule"></div><div class="countText"><span id="number">01</span> / 06</div><div class="arrows"><button class="icon" id="prev" aria-label="Previous car"><svg><use href="#back"/></svg></button><button class="icon" id="nextCar" aria-label="Next car"><svg><use href="#next"/></svg></button></div></div>
+  <div class="caption"><b>Choose your car</b><div class="rule"></div><div class="countText"><span id="number">01</span> / <span id="fleetCount">06</span></div><div class="arrows"><button class="icon" id="prev" aria-label="Previous car"><svg><use href="#back"/></svg></button><button class="icon" id="nextCar" aria-label="Next car"><svg><use href="#next"/></svg></button></div></div>
   <div id="grid"></div>
   <div class="controls" id="instructions"><span><kbd class="key">←</kbd><kbd class="key">→</kbd>Steer</span><span><kbd class="key">↓</kbd>Brake</span><span><kbd class="key">SPACE</kbd>Boost</span><span><kbd class="key">X</kbd>Drift</span><span><kbd class="key">P</kbd>Pause</span><span>Auto throttle</span></div>
   <p class="touchHelp" id="phoneHelp">Steer + Drift to slide · Hold Drift before GO for a burnout</p>
@@ -336,6 +378,7 @@ body:has(#workshop[open]){overflow:hidden}
  <button class="icon" id="closeMap" aria-label="Close map">✕</button></div>
  <canvas id="board" tabindex="0" aria-label="3D route map. Drag or use arrow keys to turn and tilt."></canvas>
  <div class="row shopFoot"><div>Drag to rotate and tilt · Course in cyan<br>Mapping Data Source: <a href="https://www.lojic.org/data/liability-statement" target="_blank" rel="noopener noreferrer">LOJIC ↗</a> · Simplified for racing</div>
+ <div id="patrolLinks"><a class="mapBadge" href="?course=chase">LMPD Chase</a><a class="mapBadge" href="?course=patrol">Drive LMPD</a></div>
  <div class="tools"><button id="mapOut" class="icon" aria-label="Zoom out">−</button><button id="mapIn" class="icon" aria-label="Zoom in">+</button><button id="mapReset" class="icon" aria-label="Reset map">↺</button></div></div>
 </dialog><dialog id="workshop" aria-labelledby="workshopTitle">
  <div class="shopFrame">
@@ -369,10 +412,11 @@ body:has(#workshop[open]){overflow:hidden}
  <canvas id="track"></canvas>
  <div id="hud">
   <div class="hudBar">
-   <div><div class="mono"><span class="raceText">Position</span><span class="townOnly">Trip</span></div><div class="bigNum"><span id="rank">6</span><small class="raceText"> / 6</small><small class="townOnly"> km</small></div></div>
+   <div><div class="mono"><span class="raceText">Position</span><span class="townOnly" id="tripLabel">Trip</span></div><div class="bigNum"><span id="rank">6</span><small class="raceText"> / 6</small><small class="townOnly" id="tripUnit"> km</small></div></div>
    <div class="route"><div class="elapsed" id="clock">0:00.00</div><div class="bar" id="progress"><i id="fill"></i></div><div class="mono" id="distance">3.29 km left</div></div>
-   <div class="tools"><button class="icon audio" aria-label="Turn sound on"></button><button class="icon townOnly" id="viewMode" title="Camera (C)" aria-label="Hood camera" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="icon townOnly" id="townMap" aria-label="View 3D map" title="Map (M)"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></button><button class="icon townOnly" id="resetCity" aria-label="Return car to lane" title="Return to lane (R)">↺</button><button class="icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></svg></button></div>
+   <div class="tools"><button class="icon audio" aria-label="Turn sound on"></button><button class="icon" id="beacons" title="Lights and siren (L)" aria-label="Lights and siren" aria-pressed="true"></button><button class="icon townOnly" id="viewMode" title="Camera (C)" aria-label="Hood camera" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="icon townOnly" id="townMap" aria-label="View 3D map" title="Map (M)"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></button><button class="icon townOnly" id="resetCity" aria-label="Return car to lane" title="Return to lane (R)">↺</button><button class="icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></svg></button></div>
   </div>
+  <div id="mirror"><canvas id="rearGlass" width="440" height="126" aria-label="Live rearview mirror"></canvas><div class="readout"><span id="gapLabel"></span><span id="routes"></span></div><div id="risk"></div></div>
   <div id="street"></div><canvas id="minimap" width="432" height="136" aria-label="Race positions"></canvas><div class="ride"><div><div class="speed" id="velocity">0</div><b class="small">KM/H</b></div><div><b class="small" id="boostText">Boost</b><div id="nitro"><div id="fuel"></div></div></div></div>
   <div class="pedals"><button data-act="l" aria-label="Steer left"><svg><use href="#back"/></svg></button><button data-act="r" aria-label="Steer right"><svg><use href="#next"/></svg></button><button class="drift" data-act="drift" aria-label="Hold for drift or burnout">Drift</button><button class="brake" data-act="b" id="brakePedal">Brake</button><button class="boost" data-act="n" id="gasPedal">Boost</button></div>
  </div>
@@ -406,21 +450,29 @@ const cars=[
 ].map(([make,name,code,year,engine,paint,accent,L,H,back,front,rearAxle,frontAxle,top,turn,launch],id)=>({make,name,code,year,engine,paint,accent,L,H,back,front,rearAxle,frontAxle,top,turn,launch,id}));
 const requested=new URLSearchParams(location.search).get('car');
 const courseQuery=new URLSearchParams(location.search);
-const courseNames={roam:'Downtown Free Roam',bridge:'Sherman Minton Bridge',i64:'I-64 West',downtown:'Downtown Louisville'};
+const courseNames={chase:'LMPD Chase',patrol:'LMPD Patrol',roam:'Downtown Free Roam',bridge:'Sherman Minton Bridge',i64:'I-64 West',downtown:'Downtown Louisville'};
 const requestedCourse=courseQuery.get('course')||read('course','roam');
 const course=Object.hasOwn(courseNames,requestedCourse)?requestedCourse:'bridge';
-const roaming=course==='roam',highway=!roaming&&course!=='downtown',dash=course==='bridge',offset=dash?7232:0;
+const chase=course==='chase',patrol=course==='patrol';
+const units=[
+ {id:6,make:'LMPD',name:'Pursuit',code:'612',year:'Lightbar',engine:'V8',paint:'#151b28',accent:'#2153b6',L:2.48,H:1.458,belt:.966,rearAxle:-1.49,frontAxle:1.49,top:74,turn:10.2,launch:14.3,brake:34},
+ {id:7,make:'LMPD',name:'Slicktop',code:'714',year:'Widebody',engine:'V8 AWD',paint:'#0c1019',accent:'#1d49b8',L:2.49,H:1.438,belt:.956,rearAxle:-1.51,frontAxle:1.51,top:76,turn:10.8,launch:15.2,brake:35}
+];
+const fleet=patrol?units:cars;
+if(chase||patrol)document.body.classList.add(chase?'isChase':'isPatrol');
+const roaming=chase||patrol||course==='roam',highway=!roaming&&course!=='downtown',dash=course==='bridge',offset=dash?7232:0;
 if(roaming)document.body.classList.add('isTown');
 const picker=$('course');
 picker.value=course;
 picker.onchange=()=>{
  const url=new URL(location.href);
  url.searchParams.delete('view');url.searchParams.delete('part');
- url.searchParams.set('course',picker.value);url.searchParams.set('car',cars[choice].code);
+ url.searchParams.set('course',picker.value);url.searchParams.set('car',fleet[choice].code);
  save('course',picker.value);location.replace(url.href)
 };
 const savedCar=clamp(parseInt(read('car','0'))||0,0,5);
-let choice=cars.find(c=>c.code===requested)?.id??savedCar,mode='garage',angle=.68;
+const chosen=fleet.findIndex(c=>c.code===requested);
+let choice=chosen>=0?chosen:patrol?clamp(+read('unit',0)||0,0,1):savedCar,mode='garage',angle=.68;
 if(location.protocol==='file:')document.querySelector('a.store').href='SpeedParts-Afterdark.html';
 
 // Catalog IDs are the same as the store's SP-3140 ... SP-3151.
@@ -448,9 +500,10 @@ const builds=cars.map(c=>{
  }catch{}
  return items
 });
-const featured=upgrades.find(p=>p.sku===new URLSearchParams(location.search).get('part'));
+const featured=!patrol&&upgrades.find(p=>p.sku===new URLSearchParams(location.search).get('part'));
 if(featured&&!requested&&!featured.fit.includes(choice))choice=featured.fit[0];
 function specs(c){
+ if(c.id>=6)return {...c,record:'unit.'+c.code};
  const delta={speed:0,launch:0,turn:0,brake:0,boost:0},ids=builds[c.id];
  for(const i of ids)for(const [key,value] of Object.entries(upgrades[i].fx))delta[key]+=value;
  return {...c,delta,top:c.top+delta.speed/3.6,turn:c.turn*(1+delta.turn/100),launch:c.launch*(1+delta.launch/100),
@@ -509,6 +562,11 @@ function openWorkshop(){
  $('workshop').showModal();refreshTune();$('partList').scrollTop=0;document.querySelector('.shopBody').scrollTop=0
 }
 function initWorkshop(){
+ if(patrol){
+  $('tune').hidden=true;
+  if(courseQuery.get('view')==='map')$('openMap').click();
+  return
+ }
  for(const car of cars)$('tuneCar').add(new Option(car.make+' '+car.name+' '+car.code,car.code));
  $('tuneCar').onchange=e=>{choice=cars.find(c=>c.code===e.target.value).id;refreshTune();$('partList').scrollTop=0};
  $('tune').onclick=openWorkshop;$('doneTuning').onclick=()=>$('workshop').close();
@@ -517,9 +575,9 @@ function initWorkshop(){
  if(featured||new URLSearchParams(location.search).get('view')==='tune')openWorkshop();else if(new URLSearchParams(location.search).get('view')==='map')$('openMap').click()
 }
 function drawCard(id){
- const el=$('grid').children[id],g=el.querySelector('canvas').getContext('2d'),img=render(id,-.16,.084,97);
+ const el=$('grid').children[id],g=el.querySelector('canvas').getContext('2d'),img=render(fleet[id].id,-.16,.084,97);
  g.clearRect(0,0,480,176);drawAuto(g,img,240,174,445*img.height/Math.max(img.height,188));
- el.querySelector('.hasParts').textContent=builds[id].length?'+'+builds[id].length:''
+ el.querySelector('.hasParts').textContent=patrol?'':builds[id].length?'+'+builds[id].length:''
 }
 
 function grad(g,x,y,X,Y,stops){
@@ -555,6 +613,150 @@ function model(car){
    let a=i*TAU/n,b=(i+1)*TAU/n;
    face(typeof c==='function'?c(a):c,pt(a,R),pt(b,R),pt(b,inner),pt(a,inner))
   }
+ }
+ // Original patrol bodies, with separate glass, bumpers, wheels, lamps and roof hardware.
+ if(id>=6){
+  const slick=id===7,W=slick?1.015:.983,belt=car.belt,R=slick?.358:.348;
+  const blue=[24,86,208],gold=[245,181,52],trim=[16,23,36],chrome=[167,193,212];
+  const tail=-1.86,base=-.951,top=.398,hood=1.36;
+  const rail=.747;
+  const arch=R+.045,cy=R+.012;
+  const height=x=>belt-.113*clamp((x-hood)/(L-hood))**2-.055*clamp((-x-1.95)/.58);
+  const w=x=>W-.104*clamp((abs(x)-2.05)/.44)**2;
+  const steps=[-L,-L+.065,-L+.21,-2.04,tail,-.85,0,.84,hood,2.05,L-.12,L];
+  for(const ax of [r,f])for(let i=0;i<=20;i++)steps.push(ax+arch*cos(PI*i/20));
+  steps.sort((a,b)=>a-b);
+  const profile=(x,s)=>{
+   const d=min(abs(x-r),abs(x-f)),y=height(x),z=w(x)*s;
+   const floor=d<=arch+.0001?cy+sqrt(max(0,arch*arch-d*d)):.196;
+   return [[x,y+.04,0],[x,y+.022,z*.8],[x,y-.035,z*.97],[x,y-.082,z],[x,floor,z],[x,floor,z*.88]]
+  };
+  for(const s of [-1,1]){
+   for(let i=1;i<steps.length;i++){
+    const a=profile(steps[i-1],s),b=profile(steps[i],s);
+    const col=[paint(1.18,9),[48,61,86],[67,81,104],paint(.85,5),black];
+    for(let j=0;j<5;j++)face(col[j],a[j],a[j+1],b[j+1],b[j])
+   }
+   const panel=(x,y)=>[x,y,s*(W+.008)];
+   function slash(x,X,h,k,color){
+    face(color,panel(x,h),panel(x+.34,k),panel(X+.34,k),panel(X,h))
+   }
+   const low=.265,high=belt-.15;
+   slash(-1,-.73,low,high,blue);slash(-.71,-.652,low,high,gold);
+   slash(-.63,-.565,low,high,blue);
+   face(blue,panel(-.88,low),panel(1,low),panel(1,low+.075),panel(-.72,low+.075));
+   face(gold,panel(-.875,low-.026),panel(1,low-.026),panel(1,low-.004),panel(-.85,low-.004));
+   box(0,.166,s*W,2.095,.105,.089,trim,black);
+   for(const x of [-.19,.95,-.99])box(x,belt*.585,s*(W+.005),.011,belt-.364,.012,[38,51,71]);
+   for(const x of [-.81,.005])box(x,belt-.124,s*(W+.018),.165,.042,.027,trim,chrome);
+   const side=(x,p,d=0)=>[x,mix(belt,H,p),s*(mix(W*.96,rail,p)+d)];
+   face([35,45,61],side(tail,0),side(base,1),side(top,1),side(hood,0));
+   face(trim,side(tail+.075,.025,.012),side(base+.05,.975,.012),side(top-.04,.975,.012),side(hood-.04,.025,.012));
+   for(const [a,b,A,B] of [[tail+.146,-.256,base+.076,-.2],[-.166,hood-.136,-.098,top-.08]]){
+    const q=(u,t)=>side(mix(mix(a,b,u),mix(A,B,u),t),t,.026);
+    face(pane,q(0,.08),q(1,.08),q(1,.91),q(0,.91));
+    face([37,63,96],q(0,.55),q(1,.25),q(1,.89),q(0,.89));
+    face([76,98,143],q(0,.78),q(1,.68),q(1,.86),q(0,.86))
+   }
+   
+   box(.899,belt+.076,s*W,.185,.054,.31,trim);
+   box(.94,belt+.114,s*(W+.146),.195,.121,.16,trim,steel);
+   for(const ax of [r,f]){
+    const z=s*(W+.017);
+    const tire=(t,l,d)=>[ax+l*cos(t),cy+l*sin(t),d];
+    for(let j=0;j<32;j++){
+     const a=TAU*j/32,b=TAU*(j+1)/32;
+     face(tyre,tire(a,R,z),tire(b,R,z),tire(b,R,z-s*.24),tire(a,R,z-s*.24));
+     if(j<16)face(trim,tire(a,arch,z),tire(b,arch,z),tire(b,arch-.029,z),tire(a,arch-.029,z))
+    }
+    wheel={ax,cy,pivot:s*(W-.1),spin:true};
+    disc(ax,cy,z,R,tyre);disc(ax,cy,z+s*.006,R*.75,steel);
+    disc(ax,cy,z+s*.009,R*.71,trim);
+    for(let i=0;i<10;i++)disc(ax+.164*cos(i*TAU/10),cy+.164*sin(i*TAU/10),z+s*.012,.038,black,0,8);
+    disc(ax,cy,z+s*.015,.11,black);disc(ax,cy,z+s*.017,.074,chrome);
+    disc(ax,cy,z+s*.022,.035,steel);wheel=null
+   }
+   if(!slick){
+   box(-.17,H+.057,s*.44,.125,.133,.09,trim);
+   box(-.17,H+.136,s*.357,.28,.063,.676,s<0?[216,26,54]:[30,81,254],silver,s<0?[255,22,48]:[22,105,255]);
+   for(let j=0;j<3;j++)box(-.17,H+.137,s*(.165+j*.2),.297,.032,.02,chrome);
+   }else{
+    for(const X of [-1.193,.643])box(X,H-.076,s*.372,.18,.05,.57,black,steel,s<0?red:[21,99,254])
+   }
+   // Folded shoulder and inset side scallops.
+   const crease=(x,y)=>[x,y,s*(W+.014)];
+   face([39,53,74],crease(-.99,belt-.105),crease(-.82,belt-.17),crease(.94,belt-.17),crease(1.24,belt-.111));
+   box(-1.84,belt-.173,s*(W+.005),.19,.036,.015,red);
+   if(slick)for(const ax of [r,f])for(let j=0;j<18;j++){
+    const q=(i,l)=>[ax+cos(i*PI/18)*l,cy+sin(i*PI/18)*l,s*(W+.034)];
+    face(tint([39,50,74],.62+sin(j*PI/18)*.6),q(j,arch+.043),q(j+1,arch+.043),q(j+1,arch),q(j,arch))
+   }
+   for(const x of [-L,L]){
+    const rear=x<0,k=rear?.7:.67;
+    box(x,.48,s*.71,.058,.376,.3,paint(.83));
+    if(!rear){
+     const front=(z,y,x=.078)=>[L+x,y,z*s];
+     // Narrow running lights curve around twin projector lenses.
+     face(black,front(.405,.601),front(.823,.604),front(.858,.788),front(.372,.778));
+     for(const center of [.519,.693]){
+      disc(L+.086,.683,s*center,.071,[55,68,86],1,18);
+      disc(L+.092,.683,s*center,.049,[159,212,242],1,18);
+      disc(L+.098,.683,s*center,.032,light,1,16)
+     }
+     face(light,front(.382,.749,.099),front(.821,.754,.099),front(.853,.782,.099),front(.389,.775,.099));
+     face(light,front(.818,.605,.099),front(.796,.611,.099),front(.819,.765,.099),front(.847,.765,.099));
+     face(light,front(.521,.605,.099),front(.817,.602,.099),front(.824,.622,.099),front(.65,.624,.099));
+     face([255,156,39],front(.84,.629,.097),front(.86,.661,.097),front(.871,.754,.097),front(.85,.762,.097));
+     face(black,front(.68,.263,.117),front(.845,.261,.117),front(.825,.474,.117),front(.604,.46,.117))
+    }
+    lamps.push([[x*1.035,k,s*.62],rear?'#ff1035':'#c9f8ff',rear?.132:.077,rear?-1:1])
+   }
+   if(!slick)box(L+.139,.54,s*.357,.095,.58,.08,black,steel);
+   box(-L-.035,.21,s*.715,.194,.112,.184,black,steel)
+  }
+  for(const [x,X] of [[tail,base],[hood,top]]){
+   const glass=(s,p)=>[mix(x,X,p),mix(belt+.041,H,p),s*mix(W*.951,rail,p)];
+   face(pane,glass(-1,0),glass(1,0),glass(1,1),glass(-1,1));
+   face([34,57,90],glass(-1,.6),glass(1,.32),glass(1,.95),glass(-1,.95));
+   for(const s of [-1,1])face(paint(.96),glass(s,0),glass(s*.916,0),glass(s*.916,1),glass(s,1))
+  }
+  box((base+top)/2,H,0,top-base,.058,2*rail,paint(.84),paint(1.04));
+  if(!slick)box(-.17,H+.103,0,.3,.04,1.43,trim,black);
+  box(base+.104,H+.124,0,.022,.27,.023,trim);
+  for(const x of [-L,L]){
+   box(x,.518,0,.084,.532,1.7,paint(.86),paint(.96));
+   box(x,.827,0,.082,x>0?.078:.182,1.73,paint(.87));
+   box(x,.272,0,.15,.12,1.8,trim);
+   box(x,.389,0,.163,.102,1.75,paint(.88))
+  }
+  box(L+.048,.651,0,.104,.318,.913,trim);
+  for(let i=0;i<5;i++)box(L+.107,.544+i*.052,0,.022,.009,.818,[44,51,64],steel,[46,57,68]);
+  for(let j=-7;j<=7;j++)box(L+.106,.634,j*.055,.022,.21,.008,[38,44,61]);
+  box(L+.127,.722,-.259,.03,.029,.14,chrome,chrome,chrome);
+  if(!slick)box(L+.175,.634,0,.067,.046,.79,black,steel);
+  // Full-width illuminated rear loop and low lip spoiler.
+  box(-L-.086,.726,0,.045,.221,1.716,black,black,black);
+  const scarlet=[255,14,42];
+  for(const y of [.632,.816])box(-L-.114,y,0,.015,.026,1.602,scarlet,scarlet,scarlet);
+  for(const side of [-1,1]){
+   box(-L-.112,.724,side*.807,.02,.166,.037,scarlet,scarlet,scarlet);
+   box(-L-.119,.714,side*.655,.022,.052,.213,red,red,red);
+   box(-L-.118,.724,side*.498,.024,.072,.064,chrome,chrome,chrome);
+   box(1.79,.997,side*.526,.349,.03,.135,trim,black);
+   box(2.11,.951,side*.485,.326,.012,.018,steel);
+   for(let i=0;i<4;i++)box(1.718+i*.052,1.017,side*.526,.013,.005,.125,steel);
+   box(L+.124,.317,side*.733,.027,.032,.137,chrome,light,light)
+  }
+  box(1.946,.985,0,.545,.085,.589,trim,[32,43,57],black);
+  box(2.218,.984,0,.023,.051,.515,black,steel,black);
+  box(-L+.065,.993,0,.227,.062,1.74,trim,[42,52,72]);
+  box(-L+.126,.937,0,.093,.09,1.632,trim);
+  box(L+.091,.403,0,.052,.116,1.24,black,trim,black);
+  box(L+.106,.217,0,.056,.046,1.778,trim);
+  box(-L-.036,.424,0,.054,.029,1.482,[20,68,182]);
+  box(-L-.109,.504,0,.041,.14,.368,[240,233,195]);
+  box(L+.108,.428,0,.049,.022,.55,[38,46,62]);
+  return {m,lamps}
  }
  const roundBody=[1,2,3].includes(id),hatch=id===4,sedan=id===5;
  const W=[.925,.946,.91,.88,.86,.9][id], belt=[.87,.851,.803,.795,.897,.91][id];
@@ -776,7 +978,7 @@ function model(car){
  box(-L-.081,.08,0,.054,.021,1.38,black);
  return {m,lamps}
 }
-const meshes=cars.map(model);
+const meshes=[...cars,...units].map(model);
 
 
 // Project the meshes into a depth buffer. The same renderer draws the
@@ -817,7 +1019,7 @@ function clearCoat(frame,depth,w,h,px,hood){
 }
 function render(id,yaw,pitch,px,hood,live){
  const {m,lamps}=meshes[id],u=sin(yaw),v=cos(yaw),a=sin(pitch),b=cos(pitch);
- const w=live?live.w:hood?hood.w:round((abs(v)*4.95+abs(u)*2.29+.2)*px),h=live?live.h:hood?hood.h:round((1.74+(abs(u)*4.8+abs(v)*2)*a)*px);
+ const w=live?live.w:hood?hood.w:round((abs(v)*(id>=6?5.28:4.95)+abs(u)*2.29+.2)*px),h=live?live.h:hood?hood.h:round(((id>=6?1.89:1.74)+(abs(u)*4.8+abs(v)*2)*a)*px);
  const image=live?playerBuffer:canvas(w,h);
  if(live&&(image.width!==w||image.height!==h)){image.width=w;image.height=h}
  const g=image.getContext('2d'),frame=g.createImageData(w,h);
@@ -827,7 +1029,7 @@ function render(id,yaw,pitch,px,hood,live){
   if(live){
    if(moving){
     const X=x-moving.ax,Y=y-moving.cy,Z=z-moving.pivot;
-    const driven=id===0||id===5||(id===4?moving.ax>0:moving.ax<0);
+    const driven=id===0||id===5||id===7||(id===4?moving.ax>0:moving.ax<0);
     const cw=driven?live.fastC:live.cw,sw=driven?live.fastS:live.sw;
     const x1=moving.spin?X*cw-Y*sw:X;
     if(moving.spin)y=moving.cy+X*sw+Y*cw;
@@ -840,7 +1042,7 @@ function render(id,yaw,pitch,px,hood,live){
    return [live.x+(x*v+z*u)*K,live.y+(live.eye-y)*K,t*live.z/d]
   }
   if(hood){const d=x-hood.front;return [w/2+z*hood.f/d,hood.horizon+(hood.eye-y)*hood.f/d,1/d]}
-  y-=.72;
+  y-=id>=6?.822:.72;
   const t=z*v-x*u,d=t*b+y*a,K=px*(1+d*.024);
   return [w*.5+(x*v+z*u)*K,h*.5+(t*a-y*b)*K,d]
  }
@@ -870,7 +1072,39 @@ function render(id,yaw,pitch,px,hood,live){
  if(px>=60||hood)clearCoat(frame,depth,w,h,px,hood);
  if(hood){g.putImageData(frame,0,0);return image}
  g.putImageData(frame,0,0);g.globalCompositeOperation='lighter';
- if(u>.64&&px>60){
+ if(id>=6){
+  // Decals follow the projected door and trunk planes as the vehicle rotates.
+  const W=id===7?1.027:.995,car=units[id-6];
+  function label(origin,right,down,words,color,weight='900'){
+   const [x,y]=project(origin),[X,Y]=project(right),[D,E]=project(down);
+   g.save();g.globalCompositeOperation='source-over';
+   g.transform((X-x)/500,(Y-y)/500,(D-x)/100,(E-y)/100,x,y);
+   g.textAlign='center';g.textBaseline='middle';g.font=weight+' 100px Arial';g.fillStyle=color;
+   g.fillText(words,0,0,500);g.restore()
+  }
+  if(abs(v)>.22){
+   const s=Math.sign(v),z=s*W;
+   const line=(x,y,l,h,txt,col)=>label([x,y,z],[x+l*s,y,z],[x,y-h,z],txt,col);
+   const belt=car.belt;
+   line(.18,belt-.256,1.16,.124,'LOUISVILLE METRO','#f9df8b');
+   line(.18,belt-.431,1.285,.256,'POLICE','#eff8ff');
+   line(-1.58,belt-.1,.46,.12,'911','#f9faff');
+   const [X,Y]=project([-.733,belt-.365,z]);
+   g.save();g.translate(X,Y);g.scale(px*abs(v),px);g.globalCompositeOperation='source-over';
+   for(const [k,c] of [[1,'#efbd47'],[.78,'#0c3f88']]){
+    poly(g,c,-.126*k,-.145*k,0,-.184*k,.126*k,-.145*k,.106*k,.077*k,0,.17*k,-.106*k,.077*k)
+   }
+   poly(g,'#ffdc8f',0,-.106,.029,-.04,.015,.018,.066,-.053,.084,-.013,.031,.009,.055,.046,.019,.038,0,.081,-.019,.038,-.055,.046,-.031,.009,-.084,-.013,-.066,-.053,-.015,.018,-.029,-.04);g.restore()
+  }
+  if(u>.42){
+   const x=-car.L-.131;
+   label([x,.726,0],[x,.726,.809],[x,.602,0],'LMPD','#f3fcff');
+   label([x,.497,0],[x,.497,.33],[x,.405,0],car.code,'#142445');
+   label([x,.52,-.639],[x,.52,-.294],[x,.414,-.639],'911','#eaeef7')
+  }
+  if(u<-.68)label([car.L-.789,car.belt+.085,0],[car.L-.789,car.belt+.085,-1.21],[car.L-1.04,car.belt+.075,0],'POLICE','#d1deed')
+ }
+ if(id<6&&u>.64&&px>60){
   const [X,Y]=project([-cars[id].L-.106,.39,0]);
   g.save();g.globalCompositeOperation='source-over';g.translate(X,Y);const k=live?live.f/(live.z-cars[id].L*u):px;g.scale(u*k,k);g.transform(1,a*v*.6,0,1,0,0);
   g.fillStyle='#091222';g.fillRect(-.199,-.075,.398,.15);
@@ -998,8 +1232,8 @@ function layout(){
 function preview(drag=false){
  const g=cover.getContext('2d'),w=heroW,h=heroH;
  const scale=min(w*(compact?.183:.117),h*(compact?.171:.324)),x=w*(compact?.5:.681),y=h*(compact?.741:.858);
- const img=render(choice,angle,.153,clamp(scale*pixelRatio*(drag?.86:1.55),65,390));
- const size=scale*(4.95*abs(cos(angle))+2.29*abs(sin(angle))+.2);
+ const img=render(fleet[choice].id,angle,.153,clamp(scale*pixelRatio*(drag?.86:1.55),65,390));
+ const size=scale*((patrol?5.28:4.95)*abs(cos(angle))+2.29*abs(sin(angle))+.2);
  const H=size*img.height/img.width;
  g.clearRect(0,0,w,h);
  g.save();g.translate(0,2*y-H*.19);g.scale(1,-1);g.globalAlpha=.18;drawAuto(g,img,x,y,size,false);g.restore();
@@ -1011,21 +1245,22 @@ function preview(drag=false){
 
 
 function choose(id){
- choice=(id+cars.length)%cars.length;
- const c=cars[choice];save('car',choice);angle=.68;
+ choice=(id+fleet.length)%fleet.length;
+ const c=fleet[choice];save(patrol?'unit':'car',choice);angle=patrol?-.58:.68;
  $('name').innerHTML=c.make+' '+c.name+' <em>'+c.code+'</em>';
  $('spec').textContent=c.year+'  /  '+c.engine+'  /  '+round(specs(c).top*3.6)+' km/h';
  $('number').textContent='0'+(choice+1);
  for(const [i,el] of Array.from($('grid').children).entries())el.setAttribute('aria-pressed',i===choice);
  $('partCount').textContent=builds[choice].length||'';
- const b=+read(specs(c).record,0);$('best').textContent=roaming?'Downtown · Two-way traffic':b?clock(b):'–:––.––';
+ const b=+read(specs(c).record,0);$('best').textContent=patrol?'L · Lightbar and siren':chase?'Escape on 3 new streets':roaming?'Downtown · Two-way traffic':b?clock(b):'–:––.––';
  if(heroW)preview()
 }
+$('fleetCount').textContent=patrol?'02':'06';
 function buildGrid(){
- for(const c of cars){
+ for(const [slot,c] of fleet.entries()){
   const el=document.createElement('button');el.className='card';el.style.setProperty('--paint',c.id?c.paint:'#a4bfef');el.setAttribute('aria-label',c.make+' '+c.name+' '+c.code);
   el.innerHTML='<div class="cardTop">'+c.code+'<span class="hasParts"></span><i></i></div><canvas width="480" height="176"></canvas><div class="cardTitle">'+c.name+'<small>'+c.year+'</small></div>';
-  el.onclick=()=>choose(c.id);$('grid').append(el);drawCard(c.id)
+  el.onclick=()=>choose(slot);$('grid').append(el);drawCard(slot)
  }
  $('prev').onclick=()=>choose(choice-1);$('nextCar').onclick=()=>choose(choice+1);choose(choice)
 }
@@ -1047,7 +1282,13 @@ function soundButtons(){
 // The tach and the engine use the same shift points. The lower tone follows
 // crank speed, with a second set of harmonics for exhaust pulses under load.
 let lowEngine,exhaustFilter,tireNoise,noiseGain,scrub,friction;
+let siren,sirenLevel;
 function buildMotor(){
+ if(chase||patrol){
+  siren=ac.createOscillator();siren.type='triangle';siren.frequency.value=640;
+  sirenLevel=ac.createGain();sirenLevel.gain.value=0;
+  siren.connect(sirenLevel);sirenLevel.connect(ac.destination);siren.start()
+ }
  volume=ac.createGain();volume.gain.value=0;volume.connect(ac.destination);
  engine=ac.createOscillator();lowEngine=ac.createOscillator();
  const wave=ac.createPeriodicWave(new Float32Array(9),new Float32Array([0,.78,.32,.56,.21,.093,.18,.075,.081]));
@@ -1066,9 +1307,15 @@ function buildMotor(){
 }
 function engineSound(){
  const now=ac.currentTime,rpm=instruments.rpm,rate=rpm/60;
+ if(siren){
+  const strength=patrol?1:clamp(1-pursuit.gap/68);
+  const cycle=sin(time*TAU*(chase&&pursuit.capture>0?2.55:.62));
+  siren.frequency.setTargetAtTime(944+cycle*361,now,.036);
+  sirenLevel.gain.setTargetAtTime(pursuit.lights?.027*strength:0,now,.042)
+ }
  const load=slide.burning?1.12:hold('b')?0:boosting?1.2:roaming&&!hold('g')?.18:.87;
  const speed=clamp(abs(me.v)/(roaming?20:85)),shift=slide.clock-instruments.shift<.095;
- const voice=[3,3,2,2,2,2][me.c.id];
+ const voice=[3,3,2,2,2,2,4,4][me.c.id];
  engine.frequency.setTargetAtTime(rate*voice*(1+.002*sin(time*61)),now,.04);
  lowEngine.frequency.setTargetAtTime(rate*(choice===5?.76:1.02),now,.055);
  exhaustFilter.frequency.setTargetAtTime(340+load*540+rpm*.08,now,.066);
@@ -1094,7 +1341,9 @@ function tone(f,dur,f2=f){
  o.type='sine';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f2,t+dur);
  v.gain.value=.11;v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v);v.connect(ac.destination);o.start();o.stop(t+dur)
 }
-function hush(){if(volume){volume.gain.cancelScheduledValues(ac.currentTime);volume.gain.value=0}}
+function hush(){
+ if(sirenLevel){sirenLevel.gain.cancelScheduledValues(ac.currentTime);sirenLevel.gain.value=0}
+ if(volume){volume.gain.cancelScheduledValues(ac.currentTime);volume.gain.value=0}}
 
 
 
@@ -1238,6 +1487,189 @@ function positionDriver(o){
  o.x=p.x+o.turning*r*(sin(a)-sin(e.dir));
  o.y=p.y-o.turning*r*(cos(a)-cos(e.dir));o.a=a
 }
+// Pursuers retrace the player's path at their own speed. Distance sampling keeps
+// even tight turns on the street grid without recording a frame-by-frame replay.
+const pursuit={cars:[],lights:true,gap:16,started:false,capture:0,clear:0,turns:0};
+function beaconButton(on){
+ pursuit.lights=on;
+ const b=$('beacons');b.setAttribute('aria-pressed',String(on));
+ b.title=on?'Switch lights and siren off (L)':'Switch lights and siren on (L)'
+}
+function beginWatch(){
+ const p=pursuit;
+ Object.assign(p,{cars:[],started:false,since:0,capture:0,clear:0,gap:14,turns:0,refresh:-1});
+ beaconButton(true);
+ if(patrol){
+  $('tip').textContent='L or lightbar · Toggle siren and lights';
+  return
+ }
+ if(!chase)return;
+ $('tip').textContent='Reach 3 new streets or pull 55 m ahead';
+ p.path=[];
+ for(let i=-31;i<=0;i++)p.path.push({x:me.x-i,y:me.y,a:me.a,s:i});
+ for(const [id,c] of units.entries()){
+  const d=id?23:14;
+  p.cars.push({c,x:me.x+d,y:me.y+(id?2.05:-.55),a:me.a,s:-d,v:0,side:id?-2.05:.55})
+ }
+}
+function finishPursuit(won,reason){
+ const p=pursuit,duration=time-p.since;
+ settleChain(!won);mode='finished';resetKeys();hush();
+ const key='escape.'+me.c.code,old=Number(read(key,0));
+ const record=won&&(!old||duration<old);
+ if(record)save(key,duration);
+ tone(won?480:226,.38,won?940:95);
+ $('results').replaceChildren();
+ overlay(won?'Escaped!':'Busted',reason+' · '+clock(duration)+' · '+round(odometer)+' m'+(record?' · New best':''),'Try again')
+}
+function followTrail(o,idx,dt){
+ const p=pursuit,path=p.path;
+ const gap=odometer-o.s;
+ const pace=16.1+p.turns*1.8+idx*1.25;
+ const end=idx?p.cars[0].s-6.7:odometer-5.8;
+ const braking=max(0,end-o.s);
+ o.v=clamp(o.v+clamp(min(pace+clamp((gap-24)/15)*1.9,sqrt(braking*19))-o.v,-14*dt,5.65*dt),0,24);
+ const s=min(end,o.s+dt*o.v);
+ let lo=0,hi=path.length-1;
+ while(hi-lo>1){const mid=(lo+hi)>>1;if(path[mid].s<=s)lo=mid;else hi=mid}
+ const q=path[lo],r=path[hi],u=clamp((s-q.s)/(r.s-q.s));
+ const a=q.a+angleDiff(r.a-q.a)*u;
+ const x=mix(q.x,r.x,u),y=mix(q.y,r.y,u),cs=cos(a),sn=sin(a);
+ let side=idx?-1.74:.54;
+ for(const t of drivers){
+  const X=t.x-x,Y=t.y-y,along=X*cs+Y*sn,lateral=Y*cs-X*sn;
+  if(along< -4||along>11||abs(lateral-side)>2.1)continue;
+  side=lateral>0?lateral-2.34:lateral+2.34
+ }
+ side=mix(o.side,clamp(side,-2.5,2.5),1-Math.exp(-dt*6));
+ let X=x-side*sn,Y=y+side*cs;
+ if(!safeOnRoad(X,Y,a)){side=0;X=x;Y=y}
+ if(Math.hypot(X-me.x,Y-me.y)<5.38){o.v=0;return}
+ Object.assign(o,{x:X,y:Y,a,s,side})
+}
+function updatePursuit(dt){
+ const p=pursuit;
+ if(!p.started){
+  if(odometer<.65)return;
+  p.since=time;p.started=true;$('tip').hidden=true
+ }
+ const path=p.path;
+ if(odometer-path[path.length-1].s>=.42)path.push({x:me.x,y:me.y,a:me.a,s:odometer});
+ for(let i=0;i<2;i++)followTrail(p.cars[i],i,dt);
+ while(path.length>2&&path[1].s<p.cars[1].s-2)path.shift();
+ p.gap=min(...p.cars.map(o=>Math.hypot(o.x-me.x,o.y-me.y)));
+ const turns=min(3,max(0,visited.size-1));
+ if(turns>p.turns){p.turns=turns;notify('New street  '+turns+' / 3',.96);tone(554,.12,850)}
+ const caught=p.gap<8.5&&abs(me.v)<4.8;
+ p.capture=clamp(p.capture+dt*(caught?1:-1.7),0,3);
+ p.clear=clamp(p.clear+dt*(p.gap>=55?1:-2),0,2);
+ if(p.capture>=3)return finishPursuit(false,'Boxed in by LMPD');
+ if(p.turns>=3||p.clear>=2)return finishPursuit(true,p.turns>=3?'Three new streets':'Lost the pursuit')
+}
+function policeMap(g,xy){
+ for(const o of pursuit.cars){
+  const [x,y]=xy(o.x,o.y);
+  dot(g,x,y,8,'#071128');dot(g,x-2.8,y,4.9,'#ff285f');dot(g,x+2.8,y,4.9,'#479bff')
+ }
+}
+function lightbar(g,c,pt,k,phase=0){
+ if(!pursuit.lights)return;
+ g.save();g.globalCompositeOperation='lighter';
+ const cycle=sin(time*TAU*1.62+phase);
+ for(const s of [-1,1]){
+  const intensity=mutedMotion?.55:.25+.75*clamp(.5+s*cycle);
+  const col=s<0?'#ff1036':'#156aff';
+  const slick=c.id===7,back=pt(-1,0,0)[1]>pt(1,0,0)[1];
+  const Xbar=slick?(back?-1.2:.678):-.17,Ybar=c.H+(slick?-.081:.143);
+  const [x,y]=pt(Xbar,Ybar,s*.408);
+  g.globalAlpha=intensity;
+  glow(g,x,y,k*.96,col+'dc',k*.63);
+  glow(g,x,y,k*1.37,col+'d9',k*.076);
+  for(let j=0;j<4;j++){
+   const [X,Y]=pt(Xbar,Ybar,s*(.14+.15*j));
+   dot(g,X,Y,max(.84,k*.046),'#e6fbff')
+  }
+  const [X,Y]=pt(-.42,0,s*1.19);
+  glow(g,X,Y,1.21*k,col+'48',.49*k);
+  if(raining)glow(g,X,Y+k*.62,.38*k,col+'57',k*1.06)
+ }
+ g.restore()
+}
+function drawPursuer(g,o,p){
+ const rel=round(angleDiff(Math.atan2(o.y-camera.y,o.x-camera.x)-o.a)*18)/18;
+ const c=o.c,img=rearImage(c.id,rel),k=p.k,u=cos(rel),v=-sin(rel);
+ const w=k*img.width/94,h=k*img.height/94;
+ const mid=p.y-.822*k;
+ glow(g,p.x,p.y,k*1.75,'#01030bfa',.41*k);
+ if(raining){g.save();g.translate(0,p.y);g.scale(1,-.48);g.globalAlpha=.17;g.drawImage(img,p.x-w/2,-.822*k-h/2,w,h);g.restore()}
+ g.drawImage(img,p.x-w/2,mid-h/2,w,h);
+ const point=(x,y,z)=>[p.x+(x*v+z*u)*k,mid-((y-.822)*.99+(z*v-x*u)*.142)*k];
+ lightbar(g,c,point,k,c.id===7?1.57:0);
+ if(u<-.45)for(const s of [-1,1]){
+  const [x,y]=point(c.L,.675,s*.64);
+  glow(g,x,y,k*.81,'#a9eaffc9',k*.35);glow(g,x,y,k*1.22,'#bdfaffb0',k*.052)
+ }
+}
+function addCruisers(objects){
+ for(const o of pursuit.cars){
+  const p=project(o.x,o.y);
+  if(p.z<2.8||p.z>132||p.x< -p.k*3||p.x>viewW+p.k*3||!inSight(o.x,o.y))continue;
+  objects.push({z:p.z,paint:()=>drawPursuer(ctx,o,p)})
+ }
+}
+// A second camera points back along the same street. Sample it at lower
+// resolution so the forward view retains priority on small screens.
+function rearView(){
+ const p=pursuit;
+ if(time>=p.refresh){
+  const saved={...camera},W=viewW,H=viewH,g=$('rearGlass').getContext('2d');
+  p.refresh=time+.069;
+  try{
+   viewW=440;viewH=126;
+   camera.dir=freeCamera+PI;camera.x=me.x;camera.y=me.y;camera.cs=cos(camera.dir);camera.sn=sin(camera.dir);
+   camera.eye=1.32;camera.horizon=48;camera.f=min(398,p.gap*47);
+   g.save();g.setTransform(1,0,0,1,0,0);
+   g.fillStyle='#131930';g.fillRect(0,0,440,126);
+   g.drawImage(skyline,0,-108,440,158);
+   townFloor(g,[]);architecture(g);
+   const carsInView=[];
+   for(const o of [...drivers,...p.cars]){
+    const pos=project(o.x,o.y);
+    if(pos.z<2.6||pos.z>88||pos.x< -pos.k*3||pos.x>440+pos.k*3||!inSight(o.x,o.y))continue;
+    carsInView.push({o,pos})
+   }
+   for(const {o,pos} of carsInView.sort((a,b)=>b.pos.z-a.pos.z)){
+    if(o.c.id>=6)drawPursuer(g,o,pos);else drawTownCar(g,o,pos)
+   }
+   g.fillStyle=grad(g,0,0,440,0,[[0,'#01082494'],[.3,'#07112a00'],[.7,'#07112a00'],[1,'#01082494']]);
+   g.fillRect(0,0,440,126)
+  }finally{
+   g.restore();viewW=W;viewH=H;Object.assign(camera,saved)
+  }
+ }
+ const label=p.capture>0?'BUSTED IN '+(3-p.capture).toFixed(1)+' s':p.clear>0?'LOSING LMPD':round(p.gap)+' m behind';
+ $('gapLabel').textContent=label;
+ $('gapLabel').style.color=p.capture>0?'#ff8199':p.clear>0?'#6dffcc':'#fff';
+ $('risk').style.width=100*(p.capture>0?p.capture/3:p.clear/2)+'%';
+ $('risk').style.background=p.capture>0?'#ff365c':'#29f5dc';
+ $('routes').textContent=$('distance').textContent;
+ $('routes').style.color=$('distance').style.color;
+ $('rank').textContent=p.turns;
+ $('boostText').textContent=p.started?'LMPD · '+clock(time-p.since):'LMPD · Ready'
+}
+function emergencyWash(g){
+ if(!pursuit.lights||(!chase&&!patrol))return;
+ const w=viewW,h=viewH;
+ const t=mutedMotion?0:sin(time*TAU*1.62);
+ const strength=patrol?.36:clamp(1-pursuit.gap/56)*.52;
+ g.save();g.globalCompositeOperation='lighter';
+ for(const s of [-1,1]){
+  g.globalAlpha=strength*(.58+.42*t*s);
+  glow(g,w*(s<0?.06:.94),h*.72,w*.44,s<0?'#fb1249ac':'#126affd9',h*.49);
+  glow(g,w*(.5+s*.22),h*.88,w*.16,s<0?'#ff174276':'#215bffb1',h*.24)
+ }
+ g.restore()
+}
 function initCity(){
  randomCity=seed(83729);drivers=[];visited=new Set();odometer=trafficTick=reverseHold=steering=steerLock=0;
  for(const j of junctions)j.slot=null;
@@ -1245,16 +1677,17 @@ function initCity(){
  roadCache=carriageway(me.x,me.y);
  for(const e of links){
   const first=e.from.j===0&&e.to.j===0&&min(e.from.i,e.to.i)===7;
-  if(!first&&randomCity()>.47)continue;
+  if(!first&&randomCity()>(chase?.31:.47))continue;
   const t=first?(e.u===1?25:117):22+(e.length-44)*randomCity();
   const o={e,t,v:first?7:4+randomCity()*5,cruise:9.8+randomCity()*4,c:cars[(drivers.length+choice+1)%6],braking:false};
   planTurn(o);positionDriver(o);drivers.push(o)
  }
  $('countdown').textContent='';$('tip').hidden=false;
  $('tip').textContent=matchMedia('(pointer:coarse)').matches?'Gas + Drift to burn out · Steer + Drift to slide':'↑ Gas · ← → Steer · X Drift · Gas + X at rest for a burnout';
+ if(chase||patrol)beginWatch();
  mode='run'
 }
-const km=roaming?'Louisville':(finish/1000).toFixed(2)+' km';
+const km=chase||patrol?'KY':roaming?'Louisville':(finish/1000).toFixed(2)+' km';
 $('km').textContent=km;
 $('courseInfo').textContent=roaming?junctions.length+' intersections · Two-way traffic':(highway?'Kentucky → Indiana':'Louisville, KY')+' · '+km;
 $('cityTitle').textContent=courseNames[course];
@@ -1312,8 +1745,8 @@ function cityTraffic(dt){
  }
 }
 // Cars have two circular contact patches each. Check both ends during turns.
-function contact(x,y,a){
- for(const o of drivers){
+function contact(x,y,a,traffic=drivers){
+ for(const o of traffic){
   if(abs(o.x-x)>5.2||abs(o.y-y)>5.2)continue;
   for(const s of [-1.22,1.22])for(const t of [-1.22,1.22]){
    const dx=x+s*cos(a)-o.x-t*cos(o.a),dy=y+s*sin(a)-o.y-t*sin(o.a);
@@ -1328,6 +1761,7 @@ function safeOnRoad(x,y,a){
  return true
 }
 function resetCar(){
+ if(chase){start();return}
  const here=travelLane(roadCache),t=here.u*(me.x-here.from.x)+here.v*(me.y-here.from.y);
  for(const jump of [0,-9,9,-18,18,-27,27,-36,36,-45,45,-60,60]){
   const p=inLane(here,clamp(t+jump,23,here.length-23));
@@ -1393,7 +1827,7 @@ function powerSlide(dt,steer){
  const input=steer||(roaming&&steerLock?.turn&&steerLock.progress>0?steerLock.turn:0);
  const turning=!(roaming&&steerLock===-1)&&input&&lever&&!s.burning&&!start&&impact<=0&&slideSpeed>0;
  // Grip varies by chassis and road surface. Reverse lock catches the rear sooner.
- const balance=[.9,1,1.02,1.06,.81,.92][me.c.id];
+ const balance=[.9,1,1.02,1.06,.81,.92,.87,.75][me.c.id];
  const limit=(roaming?.65:.52)*balance*(raining?1:.87);
  const target=turning?input*limit*slideSpeed:0;
  const catchSlide=input*s.angle<0;
@@ -1439,7 +1873,7 @@ function slideTick(dt){
  const p=roaming?me:route(me.s,me.x);
  const a=p.a+s.angle,cs=cos(a),sn=sin(a),rand=s.rng;
  // The Civic spins its fronts. AWD lights all four tires, RWD spins the rear pair.
- const all=s.burning&&(me.c.id===0||me.c.id===5);
+ const all=s.burning&&(me.c.id===0||me.c.id===5||me.c.id===7);
  const axles=all?[me.c.rearAxle,me.c.frontAxle]:[s.burning&&me.c.id===4?me.c.frontAxle:me.c.rearAxle];
  const now=[];
  for(const ax of axles)for(const side of [-1,1]){
@@ -1580,9 +2014,9 @@ function driveTown(dt){
   x=me.x+r.u*slide;y=me.y+r.v*slide;
   if(!safeOnRoad(x,y,a)){x=me.x;y=me.y;a=me.a;me.v=0}
  }
- const obstacle=contact(x,y,a+slide.angle);
+ const obstacle=contact(x,y,a+slide.angle)||(chase&&contact(x,y,a+slide.angle,pursuit.cars));
  if(obstacle){
-  if(speed>1.5&&impact<=0)bump(0,.23,'Traffic · Brake to reverse');
+  if(speed>1.5&&impact<=0)bump(0,.23,obstacle.c.id>=6?'LMPD · Pull away':'Traffic · Brake to reverse');
   steerLock=0;me.v=0;obstacle.v=0;obstacle.limit=0;obstacle.braking=true
  }else{
   odometer+=Math.hypot(x-me.x,y-me.y);me.x=x;me.y=y;me.a=a
@@ -2052,6 +2486,7 @@ function cameraControls(dt){
  rideLean=mix(rideLean,mutedMotion?0:turn*.041*clamp(speed/12),1-Math.exp(-dt*6));
  ridePitch=mix(ridePitch,mutedMotion?0:brake?-.028*clamp(speed/6):boosting?.021:0,1-Math.exp(-dt*7));
  if(!roaming||bonnet)return;
+ if(hold('lookBack')){orbit=PI;return}
  const spin=+hold('orbitRight')- +hold('orbitLeft');
  if(opening){
   if(spin||dragCamera)opening=0;
@@ -2091,14 +2526,14 @@ function freeLook(){
 }
 function driveModel(g,p,a){
  const c=me.c,u=cos(a),v=sin(a),z=p.z,F=camera.f,eye=camera.eye;
- const ext=c.L+.25;
+ const ext=c.L+.31;
  let left=Infinity,right=-Infinity,top=Infinity,bottom=-Infinity;
  function pt(x,y,s){
   const k=F/(z+x*u-s*v);
   return [p.x+(x*v+s*u)*k,camera.horizon+(eye-y)*k]
  }
  for(const x of [-ext,ext])for(const s of [-1.12,1.12]){
-  const [sx,Y]=pt(x,0,s),[,T]=pt(x,c.H+.19,s);
+  const [sx,Y]=pt(x,0,s),[,T]=pt(x,c.H+.29,s);
   left=min(left,sx);right=max(right,sx);top=min(top,T);bottom=max(bottom,Y)
  }
  const width=right-left+12,height=bottom-top+16;
@@ -2142,14 +2577,14 @@ function driveModel(g,p,a){
  passingLight(g,img,left+width/2,top+.936*height,width);
  for(const s of [-1,1]){
   if(u>.48){
-   const [x,y]=pt(-c.L-.09,[.709,.69,.642,.634,.736,.749][c.id],s*.58);
+   const [x,y]=pt(-c.L-.09,[.709,.69,.642,.634,.736,.749,.7,.7][c.id],s*.58);
    glow(g,x,y,p.k*(nightBrake?1.14:.67),nightBrake?'#ff073ecc':'#ff0a433f',p.k*.39);
    glow(g,x,y,p.k*1.3,nightBrake?'#ff2643df':'#ff2c5052',p.k*.048)
   }
   if(u<-.65){
-   const [x,y]=pt(c.L+.07,[.69,.65,.74,.73,.72,.75][c.id],s*.55);
-   glow(g,x,y,p.k*.66,'#a7eaff87',p.k*.34);
-   glow(g,x,y,p.k*1.4,'#daffffa4',p.k*.034)
+   const [x,y]=pt(c.L+.07,[.69,.65,.74,.73,.72,.75,.67,.67][c.id],s*.55);
+   glow(g,x,y,p.k*(patrol?.48:.66),patrol?'#a7eaff56':'#a7eaff87',p.k*(patrol?.19:.34));
+   glow(g,x,y,p.k*1.4,patrol?'#daffff69':'#daffffa4',p.k*.034)
   }
   if(boosting&&(s===1||[2,5].includes(c.id))){
    const [x,y]=pt(-c.L-.18,.195,s*.607),k=p.k,len=k*(.63+.19*sin(time*49));
@@ -2158,13 +2593,14 @@ function driveModel(g,p,a){
    poly(g,'#cbfeff',x-.071*k,y,x+.071*k,y,x,y+len*.67)
   }
  }
+ if(patrol)lightbar(g,c,pt,p.k);
  g.restore();drawSmoke(g,p.z,true)
 }
 const instruments={gear:1,rpm:920,last:0,shift:-1};
 function transmission(){
  const speed=abs(me.v),id=me.c.id;
  const ratios=roaming?[8.1,14.4,20.8,27,34,42]:[15.7,28.2,42.4,57.6,74.8,100];
- const revLimit=[7900,7350,8200,7350,8350,7650][id];
+ const revLimit=[7900,7350,8200,7350,8350,7650,6550,6800][id];
  const dt=clamp(slide.clock-instruments.last,0,.15);
  instruments.last=slide.clock;
  const previous=instruments.gear;
@@ -2329,6 +2765,7 @@ function townHUD(){
   const [x,y]=xy(o.x,o.y);
   if(x>=0&&x<=W&&y>=0&&y<=H)dot(m,x,y,4.9,o.braking?'#ff916f':'#ffe4ac')
  }
+ if(chase)policeMap(m,xy);
  const r=travelLane(roadCache),node=r.to;
  const rem=max(0,(node.x-me.x)*r.u+(node.y-me.y)*r.v);
  const color=signal(node,r.v!==0),next=r.v?streetNames[node.j]:crossNames[node.i];
@@ -2353,7 +2790,7 @@ function changeCamera(){
 }
 function drawBonnet(g){
  const w=viewW,h=viewH,c=me.c;
- const key=[w,h,c.id,builds[c.id].join('-')].join('/');
+ const key=[w,h,c.id,(builds[c.id]||[]).join('-')].join('/');
  if(key!==hoodKey){
   hoodKey=key;
   hoodView=render(c.id,0,0,1,{w,h,f:camera.f,eye:camera.eye,front:c.L-1.53,horizon:camera.horizon})
@@ -2375,7 +2812,7 @@ function drawTown(){
  camera.x=me.x-back*camera.cs;camera.y=me.y-back*camera.sn;
  if(bonnet){
   camera.dir=me.a+slide.angle;camera.cs=cos(camera.dir);camera.sn=sin(camera.dir);
-  camera.f=min(1.04*h,w*.96);camera.eye=[.87,.851,.803,.795,.897,.91][choice]+.49;
+  camera.f=min(1.04*h,w*.96);camera.eye=[.87,.851,.803,.795,.897,.91,.966,.956][me.c.id]+.49;
   camera.horizon=h*.435;
   camera.x=me.x+(me.c.L-1.53)*camera.cs;camera.y=me.y+(me.c.L-1.53)*camera.sn;
   if(!landscape){camera.eye+=.18;camera.horizon=h*.52}
@@ -2393,10 +2830,12 @@ function drawTown(){
    g.globalAlpha=bonnet?1:clamp((p.z-2.5)/1.2);drawTownCar(g,o,p);g.globalAlpha=1
   }})
  }
+ if(chase)addCruisers(objects);
  wetStreet(g);drawRubber(g);
  objects.sort((a,b)=>b.z-a.z);for(const item of objects)item.paint();
  if(bonnet)drawBonnet(g);else drawTownCar(g,me,project(me.x,me.y));
- g.restore();atmosphere(g);townHUD()
+ emergencyWash(g);
+ g.restore();atmosphere(g);townHUD();if(chase)rearView()
 }
 function exploreMap(g,at,scale,w,h){
  const now=me&&mode!=='garage'?me:{x:1094,y:-laneSide,a:PI};
@@ -2404,6 +2843,7 @@ function exploreMap(g,at,scale,w,h){
   line(g,...at(s.a.x,s.a.y,2),...at(s.b.x,s.b.y,2),'#052a40',max(4,scale*13));
   line(g,...at(s.a.x,s.a.y,2),...at(s.b.x,s.b.y,2),'#43def2',max(1.5,scale*6))
  }
+ if(chase&&mode!=='garage')policeMap(g,(x,y)=>at(x,y,4));
  if(mode!=='garage')for(const o of drivers)dot(g,...at(o.x,o.y,3),max(1.5,scale*4),o.braking?'#ff8d62':'#ffdb92');
  const [x,y]=at(now.x,now.y,4),[X,Y]=at(now.x+cos(now.a)*20,now.y+sin(now.a)*20,4);
  g.save();g.translate(x,y);g.rotate(Math.atan2(Y-y,X-x));
@@ -2517,6 +2957,13 @@ function sizeRace(){
  if(highway)riverPan=riverLight(round(viewW*1.65),round(viewH*.555));
  background(skyline,viewW*1.65,skylineH,skylineH,min(viewH*.94,viewW*.9),false)
 }
+function toggleLights(){
+ if(patrol&&mode==='run'){
+  beaconButton(!pursuit.lights);
+  notify(pursuit.lights?(sound?'Lights + siren':'Lights on · Audio muted'):'Lights off',1)
+ }
+}
+$('beacons').onclick=toggleLights;
 function resetKeys(){
  dragCamera=null;
  if(roaming)track.style.cursor='grab';
@@ -2542,6 +2989,16 @@ if(roaming){
  $('phoneHelp').textContent='Gas + Drift at a stop for a burnout · Steer + Drift at speed';
  $('minimap').height=250;$('minimap').setAttribute('aria-label','Nearby streets and moving traffic');
  $('return').textContent='Garage';
+ if(chase){
+  $('tripLabel').textContent='New streets';$('tripUnit').textContent=' / 3';
+  $('phoneHelp').textContent='Turn onto 3 new streets or get 55 m ahead for 2 seconds.';
+  $('instructions').innerHTML='<span>Arrow keys to drive · Reach 3 new streets or pull 55 m ahead · B look back · X drift · M map · P pause</span>';
+  $('courseInfo').textContent='LMPD Chase · Reach 3 new streets to escape';
+ }else if(patrol){
+  $('phoneHelp').textContent='Tap the lightbar for lights and siren. Tap the speaker to hear it.';
+  $('instructions').innerHTML='<span>Arrow keys to drive · L lights and siren · B look back · X drift · M map · C hood view · P pause</span>';
+  $('courseInfo').textContent='LMPD Patrol · Downtown Louisville'
+ }
 }
 freeLook();
 function start(){
@@ -2551,7 +3008,7 @@ function start(){
  count=3;rank=6;phase=3;
  const slots=highway?[[1,0],[0,6],[2,10],[1,18],[0,24],[2,30]]:[[1,0],[3,5],[0,10],[2,15],[1,24],[3,31]];
  field=cars.map((_,i)=>{
-  const c=i?cars[(i+choice)%6]:specs(cars[choice]),x=lanes[slots[i][0]];
+  const c=i?cars[(i+choice)%6]:specs(fleet[choice]),x=lanes[slots[i][0]];
   return {c,x,home:x,s:slots[i][1],v:0,dx:0,fuel:65,place:i,done:0,pace:highway?[0,60,63,65,67,69.8][i]:[0,64,66.2,67.1,69.9,71.15][i]}
  });
  me=field[0];clearSlide();strips.forEach(p=>p.used=false);
@@ -2574,7 +3031,7 @@ function bump(factor,amount,msg){
 function drive(dt){
  powerSlide(dt,turnInput());
  cameraControls(dt);
- if(roaming){driveTown(dt);slideTick(dt);return}
+ if(roaming){driveTown(dt);slideTick(dt);if(chase)updatePursuit(dt);return}
  if(mode==='count'){
   slideTick(dt);count-=dt;
   if(Math.ceil(count)!==phase){
@@ -3359,7 +3816,7 @@ function pause(){
  if(mode!=='run'&&mode!=='count')return;
  cancelAnimationFrame(frameId);lastMode=mode;mode='paused';hush();resetKeys();
  $('results').replaceChildren();
- overlay('Paused',roaming?'Hold Gas + Drift (X) at a stop for a burnout. At speed, steer and hold Drift. Ease off to bank points. Hold Brake to reverse. Drag to orbit, C for hood view, V to center, M for map, R to reset.':matchMedia('(pointer:coarse)').matches?'Hold Drift during the countdown for a burnout. Steer + Drift to slide. Straighten out to bank points. Blue strips recharge boost.':'Hold X before GO for a burnout. Steer + X to drift, then straighten out to bank points. Space boosts, ↓ brakes, P resumes.','Resume')
+ overlay('Paused',chase?'Escape on 3 new streets or lead by 55 m for 2 seconds. If a cruiser boxes you in at low speed for 3 seconds, you are busted. B looks back. M opens the map. R restarts.':patrol?'Drive your LMPD cruiser. Press L or tap the lightbar for lights and siren. Enable sound with the speaker. B looks back. C changes camera. Drag to orbit.':roaming?'Hold Gas + Drift (X) at a stop for a burnout. At speed, steer and hold Drift. Ease off to bank points. Hold Brake to reverse. Drag to orbit, C for hood view, V to center, M for map, R to reset.':matchMedia('(pointer:coarse)').matches?'Hold Drift during the countdown for a burnout. Steer + Drift to slide. Straighten out to bank points. Blue strips recharge boost.':'Hold X before GO for a burnout. Steer + X to drift, then straighten out to bank points. Space boosts, ↓ brakes, P resumes.','Resume')
 }
 function resume(){
  if(mode!=='paused')return;
@@ -3398,10 +3855,15 @@ addEventListener('keydown',e=>{
   }
   return
  }
- if(roaming&&mode==='run'&&code==='KeyV'){followCamera();return}
+ if(patrol&&mode==='run'&&code==='KeyL'&&!e.repeat){toggleLights();return}
+ if(roaming&&mode==='run'&&code==='KeyB'&&!e.repeat){
+  if(bonnet)changeCamera();
+  followCamera();orbit=PI;keys.add('lookBack');return
+ }
+ if(roaming&&mode==='run'&&code==='KeyV'){keys.delete('lookBack');followCamera();return}
  if(roaming&&mode==='run'&&!e.repeat&&code==='KeyC'){e.preventDefault();changeCamera();return}
  if(roaming&&!e.repeat&&code==='KeyM'){e.preventDefault();showTownMap();return}
- if(roaming&&mode==='run'&&code==='KeyR'){if(!e.repeat)resetCar();return}
+ if(roaming&&mode==='run'&&code==='KeyR'&&!e.repeat){if(!e.repeat)resetCar();return}
  if(code==='Escape'||code==='KeyP'){
   e.preventDefault();if(!e.repeat){if(mode==='paused')resume();else if(mode==='finished')garage();else pause()}return
  }
@@ -3411,7 +3873,10 @@ addEventListener('keydown',e=>{
   e.preventDefault();keys.add(hotkeys[code])
  }
 });
-addEventListener('keyup',e=>keys.delete(hotkeys[e.code]));
+addEventListener('keyup',e=>{
+ if(e.code==='KeyB'&&keys.delete('lookBack'))followCamera();
+ keys.delete(hotkeys[e.code])
+});
 for(const el of document.querySelectorAll('[data-act]')){
  const action=el.dataset.act;
  el.onpointerdown=e=>{
