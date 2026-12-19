@@ -559,7 +559,7 @@ function clock(t){let n=round(t*100);return floor(n/6000)+':'+String(floor(n/100
 function read(key,def){try{return localStorage.getItem('speedparts.sprint.'+key)||def}catch{return def}}
 function save(key,val){try{localStorage.setItem('speedparts.sprint.'+key,String(val))}catch{}}
 const cars=[
-// make, name, chassis, year, engine, paint, accent, half length, roof height, rear roof, front roof, rear axle, front axle, speed, steering, launch
+
  ['Nissan','Skyline GT-R','R34',1999,'RB26DETT','#536a96','#2af6ff',2.31,1.32,-.69,.42,-1.35,1.34,70,10,14],
  ['Toyota','Supra','A80',1997,'2JZ-GTE','#ff600c','#ffdf96',2.26,1.26,-.56,.36,-1.3,1.26,72,9.2,13],
  ['Mazda','RX-7','FD',1994,'13B-REW','#dde7f6','#e92e62',2.14,1.21,-.58,.31,-1.22,1.21,69,11.9,14.6],
@@ -594,9 +594,9 @@ const chosen=fleet.findIndex(c=>c.code===requested);
 let choice=chosen>=0?chosen:patrol?clamp(+read('unit',0)||0,0,1):savedCar,mode='garage',angle=.68;
 if(location.protocol==='file:')document.querySelector('a.store').href='SpeedParts-Afterdark.html';
 
-// Catalog IDs are the same as the store's SP-3140 ... SP-3151.
+
 const stockParts=[["Vertex","T60 Ball Bearing Turbo",[0,1,2,5]],["Apex Line","Street Pro Coilovers",[0,1,2,3,4,5]],["Redline","GT Big Brake Kit",[0,1,3,5]],["Kairo","Titanium Exhaust Tip",[0,1,2,3,4,5]],["Apex Line","Six-Spoke Forged Wheel",[0,1,2,5]],["Kairo","Carbon Intake Kit",[0,1,3,4,5]],["Vertex","Front Mount Intercooler",[0,1,2,5]],["Apex Line","Sport Lowering Springs",[1,2,3,4,5]],["Redline","Sport Brake Pads",[0,1,2,3,4,5]],["Kairo","Stainless Header",[3,4]],["Apex Line","Multi-Spoke Wheel",[0,1,2,3,5]],["Kairo","Panel Air Filter",[0,1,2,3,4,5]]];
-// Arcade effects expressed in km/h and percent changes
+
 const upgrades=[
  ['Turbo',{speed:18}],['Suspension',{turn:18}],['Brakes',{brake:30}],
  ['Exhaust',{boost:8}],['Wheels',{launch:10}],['Intake',{launch:14}],
@@ -710,8 +710,8 @@ function poly(g,c,...v){g.fillStyle=c;g.beginPath();g.moveTo(v[0],v[1]);for(let 
 function dot(g,x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
 
 
-// A car is built in metres along the X axis. Each body station carries the
-// silhouette across the hood, glass, roof, shoulders and wheel arches.
+
+
 function rgb(s){const n=parseInt(s.slice(1),16);return [n>>16,n>>8&255,n&255]}
 function tint(c,m=1,b=0,r=0,g=0){return [c[0]*m+r,c[1]*m+g,c[2]*m+b]}
 function model(car){
@@ -853,7 +853,7 @@ for(let i=0;i<5;i++)box(L+.107,.544+i*.052,0,.022,.009,.818,[44,51,64],steel,[46
 for(let j=-7;j<=7;j++)box(L+.106,.634,j*.055,.022,.21,.008,[38,44,61]);
 box(L+.127,.722,-.259,.03,.029,.14,chrome,chrome,chrome);
 if(!slick)box(L+.175,.634,0,.067,.046,.79,black,steel);
-// Full-width illuminated rear loop and low lip spoiler.
+
 box(-L-.086,.726,0,.045,.221,1.716,black,black,black);
 const scarlet=[255,14,42];
 for(const y of [.632,.816])box(-L-.114,y,0,.015,.026,1.602,scarlet,scarlet,scarlet);
@@ -1097,8 +1097,8 @@ if(!hatch){
  box(-L-.081,.08,0,.054,.021,1.38,black);
  return {m,lamps}
 }
-// Air One uses the same triangle depth buffer as the player's car. Local X
-// points out of the nose, Y up through the rotor mast, Z to starboard.
+
+
 function buildAircraft(){
  const m=[],face=(color,...pts)=>m.push([pts,color]);
  const dark=[9,16,31],ink=[18,31,52],steel=[82,117,151],alloy=[150,185,218],ice=[205,232,250];
@@ -1128,7 +1128,7 @@ for(let i=1;i<stations.length;i++)for(let k=0;k<12;k++){
  pod([[-1.98,.85,0,0],[-1.81,.86,.215,.425],[-1.03,.96,.332,.61],[.36,.96,.298,.58],[.71,.93,.145,.34],[.84,.9,0,0]],paint);
  pod([[-6.92,.61,.105,.07],[-6.26,.545,.143,.124],[-4.65,.42,.168,.18],[-2.27,.217,.326,.344],[-1.62,.16,.39,.42]],paint);
  for(const s of [-1,1]){
-// Tapered fin, horizontal stabilizer, tail stripe and identification bands.
+
 const fin=(x,y)=>[x,y,s*.074];
 face(ink,fin(-6.95,.36),fin(-7.19,2.07),fin(-6.88,2.03),fin(-6.12,.56),fin(-6.63,-.16));
 face(steel,fin(-7.04,1.81),fin(-7.19,2.07),fin(-6.88,2.03),fin(-6.75,1.81));
@@ -1189,10 +1189,10 @@ const meshes=[...cars,...units].map(model);
 if(chase)meshes.push(buildAircraft());
 
 
-// Project the meshes into a depth buffer. The same renderer draws the
-// draggable showroom models and a set of reusable views for the race.
-// Bake the clear coat into each cached view. Approximate surface normals
-// from the Z buffer, avoiding depth jumps between distinct car panels.
+
+
+
+
 function clearCoat(frame,depth,w,h,px,hood){
  const data=frame.data,limit=hood?1.9:.12,step=hood?hood.f*.45:px*.5;
  const slope=(a,b)=>abs(depth[a]-depth[b])<limit?(depth[a]-depth[b])*step:0;
@@ -5584,6 +5584,72 @@ if(style%3!==0){
 rect(0,0,W,H,day?'#dfdfdf10':dusk?'#78233624':'#09194788')
  })
 }
+// Original facade studies based on the street reference package.
+// No Street View pixels are included in the game.
+function districtTile(kind){
+ return art('district-'+kind+'-'+(day?0:dusk?1:2),512,512,(g,W,H)=>{
+ const styles=[
+  ['#a45b43','#dab491','#4c3934','#35576c'], // cast iron and brick
+  ['#a5a09a','#d5c5ae','#756c62','#465c71'], // limestone
+  ['#577589','#b3c8d3','#34495b','#527f97'], // curtain wall
+  ['#855149','#c29778','#403038','#425465'], // warehouse
+  ['#867684','#c6b5af','#544859','#515a77']  // arena cladding
+ ];
+ const [wall,trim,shade,glass]=styles[kind],r=seed(827+kind*315);
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ rect(0,0,W,H,wall);
+ if(kind===0||kind===3){
+  for(let y=0;y<512;y+=7)for(let x=y%2?-16:0;x<W;x+=32){
+   rect(x,y,31,6,r()>.48?'#ffe4c128':'#2f192a38')
+  }
+ }
+ const cols=kind===2?8:kind===4?6:4, cw=W/cols;
+ for(let j=0;j<cols;j++){
+  const x=j*cw;
+  rect(x,0,kind===2?3:9,H,trim);
+  rect(x+9,0,3,H,shade);
+  for(let k=0;k<4;k++){
+   const y=23+k*91,ww=cw-(kind===2?12:27),xx=x+(cw-ww)/2;
+   rect(xx-5,y-5,ww+10,76,trim);rect(xx-2,y-2,ww+4,72,shade);
+   const fill=grad(g,xx,y,xx+ww,y+66,[[0,day?'#94b5c8':dusk?'#b47c76':'#344462'],[.44,glass],[1,!day&&r()>.45?'#cf9356':'#25374a']]);
+   rect(xx,y,ww,67,fill);
+   if(kind===0||kind===1){
+    g.beginPath();g.arc(xx+ww/2,y+3,ww/2,Math.PI,0);g.fillStyle=trim;g.fill();
+    g.beginPath();g.arc(xx+ww/2,y+4,ww/2-4,Math.PI,0);g.fillStyle=glass;g.fill();
+   }
+   rect(xx,y+34,ww,3,shade);rect(xx+ww/2,y+4,3,63,shade);
+   rect(xx,y+3,2,61,'#d2e9f07d');
+   rect(xx-6,y+68,ww+12,5,trim);rect(xx-5,y+73,ww+10,4,shade);
+  }
+  rect(x+11,394,cw-15,106,shade);
+  rect(x+16,402,cw-24,90,grad(g,x,402,x,495,[[0,day?'#9bbacd':'#e2a85d'],[1,glass]]));
+  rect(x+cw*.52,403,4,91,shade);
+  rect(x+13,388,cw-17,8,trim);
+  if(kind<2){rect(x+10,380,cw-11,12,'#264f50');rect(x+10,392,cw-11,3,trim)}
+ }
+ for(const y of [0,12,109,200,291,376]){rect(0,y,W,4,trim);rect(0,y+4,W,4,shade)}
+ if(!day)rect(0,0,W,H,dusk?'#792b2420':'#0d174249')
+ })
+}
+function districtFront(g,x,y,X,Y,H,b){
+ const mx=(x+X)/2,my=(y+Y)/2,len=Math.hypot(X-x,Y-y);
+ let kind=-1;
+ // The reference locations follow the game's downtown metre grid.
+ if(Math.hypot(mx-568,my-140)<68)kind=4;
+ else if(Math.hypot(mx-800,my+100)<85)kind=4;
+ else if(Math.hypot(mx-1596,my+35)<85)kind=3;
+ else if(H>47)kind=2;
+ else if(Math.abs(my)<36||Math.abs(my-156)<30&&mx>1185)kind=mx%2<1?0:3;
+ else if(Math.abs(mx-584)<36||Math.abs(my-311)<30||Math.abs(my-398)<30)kind=1;
+ if(kind<0||len<4)return false;
+ // Split long facades into bays so proportions stay consistent on approach.
+ const n=clamp(round(len/(kind===2?18:22)),1,12);
+ for(let j=0;j<n;j++){
+  const a=j/n,c=(j+1)/n;
+  panel(g,mix(x,X,a),mix(y,Y,a),mix(x,X,c),mix(y,Y,c),H,H,districtTile(kind))
+ }
+ return true
+}
 function heritageFront(g,x,y,X,Y,z,id){
  const len=Math.hypot(X-x,Y-y),parts=clamp(round(len/16),1,10);
  const t=j=>[mix(x,X,j/parts),mix(y,Y,j/parts)];
@@ -5727,7 +5793,7 @@ if(roaming&&depth<120&&wid>14&&len>6&&H>=8){
  const main=abs(ym)<25&&(xm<318||xm>858&&xm<1040);
  const market=abs(ym-156)<28&&(xm>1185||xm<430);
  const side=shade&&xm<460&&ym>24&&ym<288&&H<35;
- if((!shade&&(main||market))||side)heritageFront(g,x,y,X,Y,H,b.id)
+ if(!districtFront(g,x,y,X,Y,H,b)&&((!shade&&(main||market))||side))heritageFront(g,x,y,X,Y,H,b.id)
 }
 if(roaming&&depth<78&&wid>28&&len>5&&H>5)architecturalTrim(g,edge,b.id,H);
 if(depth>65)span((day?'rgba(185,212,227,':dusk?'rgba(237,142,115,':'rgba(62,70,122,')+min(.73,(depth-65)/370)+')',0,H)
