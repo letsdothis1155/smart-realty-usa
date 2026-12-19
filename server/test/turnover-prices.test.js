@@ -148,10 +148,10 @@ test("quote and bundle forms post to Web3Forms only after a real key is set", as
   const src = read("turnover-prices/turnover.js");
   assert.equal((html.match(/name="botcheck"/g) || []).length, 2);
   const uuid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
-  assert.equal((html.match(/name="access_key" value="[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"/g) || []).length, 2);
+  assert.doesNotMatch(html, /name="access_key"/);
   assert.match(read("turnover-prices/config.js"), uuid);
   assert.match(src, /YOUR_WEB3FORMS_ACCESS_KEY/);
-  assert.ok((html.match(/mailto:andrewiredale@smartrealty\.us/g) || []).length >= 2);
+  assert.ok((html.match(/tel:\+15025391090/g) || []).length >= 2);
   assert.match(html, /id="tpQuoteStatus"[^>]*aria-live="polite"/);
   assert.match(html, /id="tpBundleStatus"[^>]*aria-live="polite"/);
   assert.match(html, /name="phone"/);
@@ -166,7 +166,7 @@ test("quote and bundle forms post to Web3Forms only after a real key is set", as
   assert.match(read("apps-privacy.html"), /Web3Forms/);
 
   const vm = require("node:vm");
-  const sandbox = { console, Intl, Date, URLSearchParams, module: { exports: {} }, fetch: () => { throw new Error("fetch should not run"); } };
+  const sandbox = { console, Intl, Date, URLSearchParams, AbortController, setTimeout, clearTimeout, module: { exports: {} }, fetch: () => { throw new Error("fetch should not run"); } };
   sandbox.exports = sandbox.module.exports;
   sandbox.globalThis = sandbox;
   vm.runInNewContext(src, sandbox, { filename: "turnover.js" });

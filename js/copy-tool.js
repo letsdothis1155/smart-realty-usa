@@ -1,79 +1,141 @@
-/* Draft listing copy. You edit it. Not an appraisal. */
-(function () {
-  function val(id) {
-    return (document.getElementById(id)?.value || "").trim();
+// Draft text stays in the editor. Only the labeled facts go into a quote.
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const value = id => byId(id).value.trim();
+  const fields = byId("copyForm");
+  const editor = byId("copyOut");
+  const mode = byId("draftMode");
+  const refresh = byId("refreshDraft");
+  const copy = byId("copyBtn");
+  const feedback = byId("copyMsg");
+  const form = byId("workshopQuote");
+  const send = byId("copyHire");
+  const status = byId("quoteMsg");
+  const budget = byId("noteBudget");
+  const prefix = "Listing copy pack | starting quote USD 150 | /hire/ | Source: workshop";
+  let edited = false;
+  let pending = false;
+  let saved = false;
+
+  function facts() {
+    return {
+      Property: value("cAddr"), City: value("cCity"), Type: value("cType"),
+      Beds: value("cBeds"), Baths: value("cBaths"), "Sq ft": value("cSqft"), Features: value("cFeats"),
+    };
   }
 
-  function bits() {
-    const beds = val("cBeds") || "several";
-    const baths = val("cBaths") || "multiple";
-    const sqft = val("cSqft");
-    const city = val("cCity") || "this market";
-    const type = val("cType") || "home";
-    const feats = val("cFeats");
-    const addr = val("cAddr") || "this property";
-    return { beds, baths, sqft, city, type, feats, addr };
+  function quoteNote() {
+    const parts = Object.entries(facts()).filter(([, v]) => v);
+    return [prefix, ...parts.map(([key, v]) => key + ": " + v)].join(" | ");
   }
 
   function draft() {
-    const b = bits();
-    const size = b.sqft ? `${Number(b.sqft).toLocaleString()} sqft ` : "";
-    const feat = b.feats ? ` Highlights: ${b.feats}.` : "";
-    const h1 = `${b.beds}-bed ${b.type} in ${b.city}`;
-    const h2 = `${size}${b.type} with ${b.baths} baths — ${b.city}`;
-    const h3 = `A ${b.beds}-bedroom ${b.type} built around daily life in ${b.city}`;
-    const p1 = `${b.addr} is a ${b.beds}-bedroom, ${b.baths}-bath ${b.type}${
-      b.sqft ? ` of about ${Number(b.sqft).toLocaleString()} square feet` : ""
-    } in ${b.city}.${feat} Confirm every fact with the owner or listing agent before you publish.`;
-    const p2 = `Use this as a starting draft for ${b.city}. It is not an appraisal, CMA, or offer. SMART REALTY.US LLC is not a licensed brokerage.`;
-    return { h1, h2, h3, p1, p2 };
+    const data = facts();
+    if (!Object.values(data).some(Boolean)) return "";
+    const { Property, Type, City, Beds, Baths, Features } = data;
+    const type = Type || "home";
+    const title = str => str.charAt(0).toUpperCase() + str.slice(1);
+    const place = City ? " in " + City : "";
+    const size = data["Sq ft"] ? Number(data["Sq ft"]).toLocaleString("en-US") + " sq ft" : "";
+    const description = [
+      Beds && Beds + (Number(Beds) === 1 ? " bedroom" : " bedrooms"),
+      Baths && Baths + (Number(Baths) === 1 ? " bath" : " baths"),
+      size,
+    ].filter(Boolean);
+    const highlights = Features.replace(/[.!?]+$/, "");
+    const feature = highlights.split(/[,;\n]/)[0].trim();
+    const topics = [
+      (Beds ? Beds + "-bedroom " : "") + type + place,
+      [Property || title(type) + place, size || feature || description.join(", ")].filter(Boolean).join(" — "),
+      feature ? title(type) + " with " + feature + place :
+        (description.length ? [City || Property || title(type), description.join(", ")].join(" · ") : ""),
+    ];
+    const headlines = [...new Set(topics.filter(Boolean).map(title))];
+    const subject = Property || "This " + type;
+    const body = [
+      description.length ? subject + place + " offers " + new Intl.ListFormat("en-US").format(description) + "." :
+        (City ? subject + " is in " + City + "." : ""),
+      highlights && title(highlights) + ".",
+    ].filter(Boolean).join(" ") || "Add the location, size or a confirmed feature to complete the description.";
+    return ["HEADLINES", ...headlines.map((h, i) => (i + 1) + ". " + h), "", "DESCRIPTION", body].join("\n");
   }
 
-  function paint() {
-    const d = draft();
-    const out = document.getElementById("copyOut");
-    if (!out) return;
-    out.value = `HEADLINES\n1. ${d.h1}\n2. ${d.h2}\n3. ${d.h3}\n\nDESCRIPTION\n${d.p1}\n\n${d.p2}\n`;
+  function updateEditor() {
+    mode.textContent = edited ? "Manual edits" : "Live preview";
+    refresh.textContent = edited ? "Replace edits with new draft" : "Refresh draft";
+    refresh.disabled = !fields.checkValidity() || !Object.values(facts()).some(Boolean);
+    copy.disabled = !editor.value.trim();
   }
 
-  document.getElementById("copyForm")?.addEventListener("input", paint);
-  document.getElementById("copyForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    paint();
+  function updateBudget() {
+    const remaining = 500 - quoteNote().length;
+    budget.classList.toggle("over", remaining < 0);
+    budget.textContent = remaining < 0
+      ? "Shorten the property details by " + -remaining + " characters to send a quote request. Your draft can stay as it is."
+      : remaining + " characters available for property details in this request.";
+    return remaining >= 0;
+  }
+
+  function changed() {
+    updateBudget();
+    if (!saved) return;
+    saved = false;
+    send.disabled = false;
+    send.textContent = "Send quote request";
+    status.textContent = "Your previous request was saved. Sending again creates a new request.";
+  }
+
+  fields.addEventListener("input", () => {
+    if (!edited) editor.value = fields.checkValidity() ? draft() : "";
+    feedback.textContent = edited ? "Your edits are safe. Use the replace button to rebuild from the new details." : "";
+    updateEditor();
+    changed();
   });
-  document.getElementById("copyBtn")?.addEventListener("click", async () => {
-    paint();
-    const t = document.getElementById("copyOut")?.value || "";
+  editor.addEventListener("input", () => {
+    edited = true;
+    feedback.textContent = "";
+    updateEditor();
+  });
+  fields.addEventListener("submit", event => {
+    event.preventDefault();
+    if (refresh.disabled || !fields.reportValidity()) return;
+    if (edited && !window.confirm("Replace your edited text with a new draft from these property details?")) return;
+    edited = false;
+    editor.value = draft();
+    feedback.textContent = "Draft updated. Verify all details before publishing.";
+    updateEditor();
+  });
+
+  copy.addEventListener("click", async () => {
+    if (!editor.value.trim()) return;
     try {
-      await navigator.clipboard.writeText(t);
-      const m = document.getElementById("copyMsg");
-      if (m) m.textContent = "Copied. Edit before you send it to a client.";
+      await navigator.clipboard.writeText(editor.value);
+      feedback.textContent = "Draft copied. Verify the details before publishing.";
     } catch {
-      const m = document.getElementById("copyMsg");
-      if (m) m.textContent = "Copy the box manually.";
+      editor.focus();
+      editor.select();
+      feedback.textContent = "Your text is selected. Use your device’s Copy command.";
     }
   });
-  document.getElementById("copyHire")?.addEventListener("click", async () => {
-    paint();
-    const msg = document.getElementById("copyMsg");
-    const email = val("cEmail");
-    const name = (email.split("@")[0] || "Copy client").replace(/[^\w.\- ]+/g, " ").trim() || "Copy client";
-    if (!email || !document.getElementById("cEmail").reportValidity()) {
-      if (msg) msg.textContent = "Enter your email so Andrew can quote the $150 pack.";
-      document.getElementById("cEmail")?.focus();
+
+  form.addEventListener("input", changed);
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (pending || saved || !form.reportValidity() || !byId("cConsent").checked || !fields.reportValidity()) return;
+    const note = quoteNote();
+    const name = value("cName");
+    if (note === prefix || name.length < 2 || !updateBudget()) {
+      status.textContent = note === prefix ? "Add the property details above before requesting a quote." :
+        name.length < 2 ? "Enter your name so Andrew can reply." : budget.textContent;
+      status.focus();
       return;
     }
-    const note = [
-      "Listing copy pack | starting quote USD 150 | /hire/ | Source: workshop",
-      "Address: " + (val("cAddr") || "(none)"),
-      "City: " + (val("cCity") || "(none)"),
-      "Type: " + (val("cType") || "(none)"),
-      "Beds/baths/sqft: " + [val("cBeds"), val("cBaths"), val("cSqft")].join("/"),
-      "Facts: " + (val("cFeats") || "(none)"),
-    ].join(" | ").slice(0, 500);
-    const button = document.getElementById("copyHire");
-    if (button.disabled) return;
-    button.disabled = true;
+    const body = { name, email: value("cEmail"), intent: "services", note, website: "" };
+    pending = true;
+    const controls = [...fields.elements, ...form.elements].filter(el => !el.disabled);
+    for (const el of controls) el.disabled = true;
+    status.textContent = "Sending request…";
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
@@ -81,21 +143,31 @@
         method: "POST",
         signal: controller.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ name: name.length >= 2 ? name.slice(0, 80) : "Copy client", email, intent: "services", note, website: "" }),
+        body: JSON.stringify(body),
       });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data?.ok !== true || typeof data.id !== "string" || !data.id.trim()) throw new Error(data?.error || "Receipt is unconfirmed.");
-      if (msg) {
-        msg.textContent = data.emailed === true
-          ? "Brief received. Andrew was notified. Pay with Stripe only after he confirms the job."
-          : "Brief saved. Call Andrew at 502-539-1090 and give him reference " + data.id + " so Andrew can follow up.";
+      const data = await res.json().catch(() => null);
+      if (res.status === 429) {
+        status.textContent = "Too many requests. Wait before retrying or call Andrew at the number below.";
+        return;
       }
+      if (!res.ok || data?.ok !== true || typeof data.id !== "string" || !data.id.trim()) throw new Error();
+      saved = true;
+      send.textContent = "Request saved — no charge";
+      status.textContent = "Request saved. Reference: " + data.id.trim().slice(0, 80) + ". " + (data.emailed === true
+        ? "Andrew was notified and will confirm the job before payment."
+        : "We could not confirm email delivery. Call Andrew with this reference.");
     } catch {
-      button.disabled = false;
-      if (msg) msg.textContent = "Receipt is unconfirmed. Please call Andrew at 502-539-1090.";
+      status.textContent = "Receipt is unconfirmed. Your draft and details are still here. Call Andrew before retrying.";
     } finally {
       clearTimeout(timer);
+      pending = false;
+      for (const el of controls) el.disabled = false;
+      send.disabled = saved;
+      status.focus();
     }
   });
-  paint();
+  editor.value = draft();
+  updateEditor();
+  updateBudget();
+  send.disabled = false;
 })();

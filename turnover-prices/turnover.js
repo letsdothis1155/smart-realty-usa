@@ -317,17 +317,42 @@
     if (fields && (fields.botcheck === true || fields.botcheck === "on")) {
       return { ok: false, mode: "bot" };
     }
-    var res = await fetchImpl(WEB3FORMS_URL, {
-      method: "POST",
-      headers: { Accept: "application/json", "Content-Type": "application/json" },
-      body: JSON.stringify(fields),
-    });
-    var data = {};
-    try { data = await res.json(); } catch (e) { data = {}; }
-    if (!res.ok || data.success === false) {
-      throw new Error(data.message || "Web3Forms could not send this form.");
+    var controller = new AbortController();
+    var timer = setTimeout(function () { controller.abort(); }, 15000);
+    try {
+      var res = await fetchImpl(WEB3FORMS_URL, {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify(fields),
+        signal: controller.signal,
+      });
+      var data = await res.json();
+      if (!res.ok || !data || data.success !== true) throw new Error("Receipt unconfirmed.");
+      return { ok: true, mode: "sent" };
+    } finally {
+      clearTimeout(timer);
     }
-    return { ok: true, mode: "sent" };
+  }
+
+  async function sendRequest(form, status, fields, success) {
+    var button = form.querySelector('[type="submit"]');
+    if (button.disabled) return;
+    var controls = Array.from(form.elements).filter(function (el) { return !el.disabled; });
+    controls.forEach(function (el) { el.disabled = true; });
+    setStatus(status, "Sending…", "");
+    try {
+      var result = await submitWeb3Form(fields);
+      if (!result.ok) {
+        setStatus(status, "Nothing was sent. Call Andrew at the number below.", "bad");
+        return;
+      }
+      form.reset();
+      setStatus(status, success, "ok");
+    } catch {
+      setStatus(status, "Receipt unconfirmed. Your details are still here. Call Andrew before retrying.", "bad");
+    } finally {
+      controls.forEach(function (el) { el.disabled = false; });
+    }
   }
 
   function mountMenu() {
@@ -397,6 +422,11 @@
       out.dataset.ebayCents = String(ebay.totalCents);
       out.dataset.walmartCents = String(walmart.totalCents);
       out.dataset.size = size;
+      // Build the quote attachment every time the visible selections change.
+      var items = ebay.lines.map(function (line) {
+        return { qty: line.qty, name: line.product.name };
+      });
+      out.dataset.estimate = bundleEstimateText(size, ebay.totalCents, walmart.totalCents, items);
     }
 
     sizeInputs.forEach(function (input) {
@@ -410,31 +440,20 @@
     });
 
     if (form) {
+      form.querySelector('[type="submit"]').disabled = false;
       form.addEventListener("submit", function (event) {
         event.preventDefault();
         var email = form.querySelector('[name="email"]').value.trim();
         var name = form.querySelector('[name="name"]').value.trim();
         var consent = form.querySelector('[name="consent"]').checked;
         var bot = form.querySelector('[name="botcheck"]');
-        var button = form.querySelector('[type="submit"]');
         if (!consent || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
           setStatus(status, "Add a valid email and confirm Andrew may reply. Nothing was sent.", "bad");
           return;
         }
         var cfg = readConfig();
-        var items = data.products.filter(function (p) { return selected[p.id]; }).map(function (p) {
-          return { id: p.id, name: p.name, qty: p.qty[size] };
-        });
-        var estimate = bundleEstimateText(size, Number(out.dataset.ebayCents || 0), Number(out.dataset.walmartCents || 0), items);
-        var hidden = form.querySelector('[name="bundle_estimate"]');
-        if (hidden) hidden.value = estimate;
-        if (isPlaceholderKey(cfg.web3formsAccessKey)) {
-          setStatus(status, "This form is not set up yet. Please email andrewiredale@smartrealty.us.", "bad");
-          return;
-        }
-        button.disabled = true;
-        setStatus(status, "Sending…", "");
-        submitWeb3Form({
+        var estimate = out.dataset.estimate;
+        sendRequest(form, status, {
           access_key: cfg.web3formsAccessKey,
           subject: "Turnover bundle sample estimate",
           from_name: name || "Smart Realty",
@@ -443,22 +462,7 @@
           message: estimate,
           bundle_estimate: estimate,
           botcheck: !!(bot && bot.checked),
-        }).then(function (result) {
-          if (result.mode === "placeholder") {
-            setStatus(status, "This form is not set up yet. Please email andrewiredale@smartrealty.us.", "bad");
-            return;
-          }
-          if (result.mode === "bot") {
-            setStatus(status, "Thanks. If this was a real note, email andrewiredale@smartrealty.us.", "ok");
-            return;
-          }
-          setStatus(status, "Sent. Andrew will get this sample estimate by email.", "ok");
-          form.reset();
-        }).catch(function (err) {
-          setStatus(status, err.message || "Could not send. Please email andrewiredale@smartrealty.us.", "bad");
-        }).then(function () {
-          button.disabled = false;
-        });
+        }, "Request accepted. Andrew can now reply with the sample bundle.");
       });
     }
     render();
@@ -468,6 +472,7 @@
     var form = document.getElementById("tpQuoteForm");
     if (!form) return;
     var status = document.getElementById("tpQuoteStatus");
+    form.querySelector('[type="submit"]').disabled = false;
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       var data = new FormData(form);
@@ -478,30 +483,14 @@
       var scope = String(data.get("scope") || "").trim();
       var consent = data.get("consent") === "yes";
       var bot = form.querySelector('[name="botcheck"]');
-      var button = form.querySelector('[type="submit"]');
       if (!consent || name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || locationField.length < 2 || scope.length < 2) {
         setStatus(status, "Check name, email, location, scope, and the consent box. Nothing was sent.", "bad");
         return;
       }
       var cfg = readConfig();
       var out = document.getElementById("tpBundleOut");
-      var bundleForm = document.getElementById("tpBundleForm");
-      var stored = bundleForm && bundleForm.querySelector('[name="bundle_estimate"]');
-      var estimate = (stored && stored.value) || bundleEstimateText(
-        (out && out.dataset.size) || "2",
-        Number((out && out.dataset.ebayCents) || 0),
-        Number((out && out.dataset.walmartCents) || 0),
-        []
-      );
-      var quoteEstimate = form.querySelector('[name="bundle_estimate"]');
-      if (quoteEstimate) quoteEstimate.value = estimate;
-      if (isPlaceholderKey(cfg.web3formsAccessKey)) {
-        setStatus(status, "This form is not set up yet. Please email andrewiredale@smartrealty.us.", "bad");
-        return;
-      }
-      button.disabled = true;
-      setStatus(status, "Sending…", "");
-      submitWeb3Form({
+      var estimate = (out && out.dataset.estimate) || "Calculator unavailable. No estimate attached.";
+      sendRequest(form, status, {
         access_key: cfg.web3formsAccessKey,
         subject: "Get 3 quotes",
         from_name: name || "Smart Realty",
@@ -513,22 +502,7 @@
         message: ["Name: " + name, "Email: " + email, "Phone: " + (phone || "not given"), "Location: " + locationField, "Scope: " + scope, "", estimate].join("\n"),
         bundle_estimate: estimate,
         botcheck: !!(bot && bot.checked),
-      }).then(function (result) {
-        if (result.mode === "placeholder") {
-          setStatus(status, "This form is not set up yet. Please email andrewiredale@smartrealty.us.", "bad");
-          return;
-        }
-        if (result.mode === "bot") {
-          setStatus(status, "Thanks. If this was a real request, email andrewiredale@smartrealty.us.", "ok");
-          return;
-        }
-        setStatus(status, "Sent. Andrew will reply about quotes. There is no charge and no paid ranking.", "ok");
-        form.reset();
-      }).catch(function (err) {
-        setStatus(status, err.message || "Could not send. Please email andrewiredale@smartrealty.us.", "bad");
-      }).then(function () {
-        button.disabled = false;
-      });
+      }, "Quote request accepted. No charge was made.");
     });
   }
 
@@ -586,6 +560,12 @@
       paint();
       mountCalculator(data);
       mountCostPage(data);
+      // Anchor targets move when the product list and calculator finish loading.
+      var hash = window.location.hash;
+      if (/^#(calculator|locks|quotes|sku-rekey-kit)$/.test(hash)) {
+        var target = document.getElementById(hash.slice(1));
+        if (target) target.scrollIntoView({ block: "start" });
+      }
       if (status) status.textContent = "";
     }).catch(function (err) {
       if (status) {

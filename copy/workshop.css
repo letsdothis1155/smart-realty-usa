@@ -1,0 +1,40 @@
+.workshop { max-width:1160px; padding-block:48px 84px }
+.heading { margin-bottom:32px }
+.heading .overline { margin-bottom:14px }
+.heading h1 { font-size:clamp(42px,5vw,72px) }
+.workshop p:not(.overline),.editor label { color:var(--muted); margin-top:12px }
+.workshop a,.editing em,#draftMode { color:var(--accent) }
+.desk,.editing { display:grid; grid-template-columns: minmax(0, .9fr) minmax(0,1.1fr); gap:24px }
+.workshop .request { padding:clamp(20px,2.4vw,32px); min-width:0 }
+.workshop .request h2 { font-size:32px }
+.workshop label { min-width:0; margin-top:13px }
+.measurements { display:grid; grid-template-columns:1fr 1fr 1.3fr; gap:12px }
+.secondary { color:var(--accent); border:1px solid var(--field-border); padding:11px; border-radius:6px }
+.secondary:not(:disabled):hover { border-color:var(--accent) }
+.editor { display:flex; flex-direction:column; background:linear-gradient(150deg,var(--layer),var(--panel) 60%) }
+.editor-title,.editor-actions { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between }
+.editor-title small { font-size:14px }
+.editor #copyOut { flex:auto; padding:18px; line-height:1.65; font-family:var(--serif); font-size:18px; min-height:310px }
+.editor-actions { margin-top:20px }
+.editor-actions button { width:auto; margin:0 }
+.editor-actions a,.workshop .request p { font-size:15px }
+.workshop [role=status]:empty { display:none }
+.editing { align-items:start; margin-top:55px; border-top:1px solid var(--line); padding-top:50px }
+.editing>div { padding:20px 8% 0 0 }
+#noteBudget { display:block; margin-top:8px }
+#noteBudget.over { color:var(--bright) }
+@media(max-width:850px) {
+  .desk,.editing { grid-template-columns:minmax(0,1fr); gap:20px }
+  .workshop { padding-block:32px 48px }
+  .workshop .pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px }
+  .editing { padding-top:30px; margin-top:34px }
+  .editing>div { padding:0 }
+}
+@media(max-width:550px) {
+  .editor-actions button { width:100% }
+  .editor-actions { justify-content:center }
+  .editing .pair { grid-template-columns:minmax(0,1fr); gap:0 }
+  .workshop .request { padding:18px 15px }
+  .workshop .request h2 { font-size:28px }
+  .workshop .request input { padding-inline:8px }
+}

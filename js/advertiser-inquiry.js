@@ -14,23 +14,29 @@
     const segments = [
       "Advertising inquiry",
       "Business: " + value("advertiserBusiness"),
-      "Business website: " + (value("advertiserBusinessUrl") || "not supplied"),
+      value("advertiserBusinessUrl"),
       "Placement: " + value("advertiserPlacement"),
-      "Dates: " + (value("advertiserDates") || "flexible"),
-      "Monthly budget: " + (value("advertiserBudget") || "not supplied"),
+      value("advertiserDates") && "Dates: " + value("advertiserDates"),
+      value("advertiserBudget") && "Monthly budget: " + value("advertiserBudget"),
       "Campaign: " + value("advertiserDetails"),
     ];
     return {
       name: value("advertiserName"),
       email: value("advertiserEmail"),
       phone: value("advertiserPhone"),
-      intent: "services",
-      note: segments.join(" | ").slice(0, 500),
+      intent: "advertise",
+      note: segments.filter(Boolean).join(" | "),
       website: value("advertiserWebsite"),
     };
   }
 
-  function updateSummary(body) {
+  const budget = document.getElementById("advertiserBudgetHint");
+  function updateSummary(body, reference = "") {
+    const remaining = 500 - body.note.length;
+    budget.textContent = remaining < 0
+      ? "Shorten the campaign or optional details by " + -remaining + " characters before sending."
+      : remaining + " characters left across the business, placement and campaign fields.";
+    budget.classList.toggle("over", remaining < 0);
     const message = [
       "I would like a written advertising quote for smartrealty.us.",
       "Name: " + body.name,
@@ -40,7 +46,7 @@
       "Please confirm availability, exact placement, dates, and total price before invoicing.",
       "This is an inquiry, not a booking or charge.",
     ].join("\n");
-    summary.value = message;
+    summary.value = reference ? message + "\nSaved inquiry reference: " + reference : message;
   }
 
   form.addEventListener("input", () => {
@@ -59,7 +65,14 @@
     if (!document.getElementById("advertiserConsent").checked) return;
     const body = requestBody();
     updateSummary(body);
+    if (!value("advertiserBusiness") || !value("advertiserDetails") || body.name.length < 2 || body.note.length > 500) {
+      status.textContent = body.note.length > 500 ? budget.textContent : "Enter your name, business and campaign details.";
+      status.focus();
+      return;
+    }
     submitting = true;
+    const pendingFields = Array.from(form.elements || []).filter(el => !el.disabled && !el.readOnly && el !== button);
+    for (const field of pendingFields) field.disabled = true;
     button.disabled = true;
     button.textContent = "Sending inquiry...";
     status.textContent = "";
@@ -83,20 +96,19 @@
       status.textContent = data.emailed === true
         ? "Inquiry received and Andrew's notification was sent. Reference: " + reference + ". No advertisement was booked and no charge was made."
         : "Inquiry saved. Reference: " + reference + ". We could not confirm Andrew's email notification. Use the phone number below and give Andrew this reference. No advertisement was booked and no charge was made.";
-      if (data.emailed !== true) {
-        body.note += " | Saved inquiry reference: " + reference;
-        updateSummary(body);
-      }
+      updateSummary(body, reference);
       completed = true;
       button.textContent = "Inquiry saved - no charge";
     } catch (error) {
       status.textContent = error.name === "AbortError"
         ? "The request timed out. Your receipt is unconfirmed. Your campaign details are still here. Call Andrew at the number below before submitting again."
-        : error.message || "Receipt is unconfirmed. Call Andrew at the number below.";
+        : error.message?.startsWith("Too many requests") ? error.message
+        : "We could not confirm receipt. Your campaign details are still here. Call Andrew at the number below or try again.";
       button.textContent = "Try inquiry again";
     } finally {
       clearTimeout(timer);
       submitting = false;
+      for (const field of pendingFields) field.disabled = false;
       button.disabled = completed;
       status.focus();
     }
