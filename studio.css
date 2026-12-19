@@ -226,3 +226,16 @@ footer { background:var(--deep); border-top:1px solid var(--line) }
 @media(prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
 }
+
+.app-promo { background:var(--panel); border-top:1px solid var(--line) }
+.app-promo .wrap { display:flex; align-items:center; gap:24px; padding-block:46px }
+.app-promo img { width:84px }
+.app-promo h2 { font-size:clamp(30px,3vw,44px) }
+.app-promo p { color:var(--muted); margin-top:8px }
+.app-promo .btn { margin-left:auto; white-space:nowrap }
+@media(max-width:760px) {
+  .app-promo .wrap { display:grid; grid-template-columns:58px 1fr; gap:16px }
+  .app-promo img { width:58px; align-self:start }
+  .app-promo .btn { margin:0; grid-column:1/-1 }
+}
+@media(min-width:921px) and (max-width:1050px) { nav { gap:14px; font-size:13px } }

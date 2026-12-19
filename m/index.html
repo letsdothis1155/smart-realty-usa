@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#0b1220" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=1219m" />
   <script src="../domain-config.js"></script>
   <script src="../js/listings.js"></script>
   <script src="../js/auth-client.js"></script>
@@ -39,13 +39,13 @@
     <section class="screen active" data-screen="home" id="screen-home">
       <header class="top-app-bar">
         <div class="brand-row">
-          <div class="app-icon">SR</div>
+          <img src="/apps/smart-realty.svg" width="40" height="40" alt="">
           <div>
             <div class="app-title">Smart Realty</div>
-            <div class="app-sub">USA · Homes</div>
+            <div class="app-sub">Demo homes · Sample prices</div>
           </div>
         </div>
-        <button type="button" class="icon-btn" id="homeNotif" aria-label="Alerts">🔔</button>
+        <a href="/apps/#smart-realty" class="app-info">App info</a>
       </header>
 
       <!-- Primary search (Android / Material search) -->
@@ -72,13 +72,13 @@
         <div class="chip-row" id="quickCities"></div>
 
         <div class="section-head">
-          <h2>Featured</h2>
+          <h2>Featured demos</h2>
           <button type="button" class="text-btn" data-go="search">See all</button>
         </div>
         <div class="h-scroll" id="featuredRail"></div>
 
         <div class="section-head">
-          <h2>Near popular markets</h2>
+          <h2>More sample homes</h2>
         </div>
         <div class="card-list" id="homeList"></div>
       </div>
@@ -146,7 +146,7 @@
             </select>
           </label>
         </div>
-        <label class="check-row"><input type="checkbox" id="fRent" /> Try-before-buy only</label>
+        <label class="check-row"><input type="checkbox" id="fRent" /> Demo stays only</label>
         <div class="chip-row filters-style" id="styleChips">
           <button type="button" class="chip on" data-tag="all">All</button>
           <button type="button" class="chip" data-tag="mansion">Mansions</button>
@@ -236,11 +236,11 @@
           <button type="button" class="menu-row" id="btnSignOut">
             <span>🚪</span><span>Sign out</span><span class="chev">›</span>
           </button>
-          <a class="menu-row" href="mailto:andrewiredale@smartrealty.us">
-            <span>✉️</span><span>andrewiredale@smartrealty.us</span><span class="chev">›</span>
+          <a class="menu-row" href="/demo.html#contactLeadForm">
+            <span>✉️</span><span>Contact Andrew</span><span class="chev">›</span>
           </a>
           <a class="menu-row" href="../index.html">
-            <span>🖥</span><span>Open full desktop site</span><span class="chev">›</span>
+            <span>🖥</span><span>Smart Realty homepage</span><span class="chev">›</span>
           </a>
         </div>
         <p class="legal">© 2026 Andrew Iredale Jr / SMART REALTY.US LLC. All rights reserved. Not a licensed brokerage. <a href="/terms.html">Terms</a></p>
@@ -263,7 +263,7 @@
       <button type="button" class="nav-item" data-nav="search">
         <span class="nav-ico">🔍</span><span>Search</span>
       </button>
-      <button type="button" class="nav-item" data-nav="saved" data-requires-auth data-gate-title="Sign in to see saved homes">
+      <button type="button" class="nav-item" data-nav="saved">
         <span class="nav-ico">♡</span><span>Saved</span>
         <span class="nav-badge hidden" id="savedBadge">0</span>
       </button>
@@ -277,6 +277,6 @@
   </div>
 
   <div class="toast hidden" id="toast"></div>
-  <script src="app.js?v=20261105a"></script>
+  <script src="app.js?v=1219m"></script>
 </body>
 </html>
