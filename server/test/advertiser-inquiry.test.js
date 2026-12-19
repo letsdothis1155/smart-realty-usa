@@ -25,7 +25,7 @@ function harness(reply) {
   elements.advertiserConsent = { checked: true };
   elements.advertiserSubmit = { disabled: false, textContent: "Send inquiry - no charge" };
   elements.advertiserStatus = { textContent: "", focus() {} };
-  elements.advertiserEmailFallback = { href: "" };
+  elements.advertiserSummary = { value: "" };
   const calls = [];
   vm.runInNewContext(source, {
     document: { getElementById: (id) => elements[id] }, AbortController, setTimeout, clearTimeout,
@@ -59,17 +59,18 @@ test("advertising inquiry uses the saved lead endpoint without claiming a bookin
   assert.equal(h.calls.length, 1, "a completed form must not create a duplicate inquiry");
 });
 
-test("official inbox is used for the email fallback", () => {
+test("advertisers can keep a copy without sending data to a second inbox", () => {
   const h = harness(response({ ok: true, id: "test", emailed: true }));
-  assert.match(h.elements.advertiserEmailFallback.href, /^mailto:andrewiredale@smartrealty\.us/);
-  assert.doesNotMatch(h.elements.advertiserEmailFallback.href, /ai@smartrealty\.us/);
+  assert.match(h.elements.advertiserSummary.value, /Example Company/);
+  assert.doesNotMatch(h.elements.advertiserSummary.value, /mailto:/);
+  assert.equal(h.calls.length, 0);
 });
 
-test("saved inquiry with failed notification preserves a referenced email fallback", async () => {
+test("saved inquiry with failed notification preserves a referenced local summary", async () => {
   const h = harness(response({ ok: true, id: "saved-456", emailed: false }));
   await h.submit();
   assert.match(h.elements.advertiserStatus.textContent, /could not confirm Andrew's email/);
-  assert.match(decodeURIComponent(h.elements.advertiserEmailFallback.href), /Saved inquiry reference: saved-456/);
+  assert.match(h.elements.advertiserSummary.value, /Saved inquiry reference: saved-456/);
 });
 
 for (const [name, reply] of [

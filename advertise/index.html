@@ -9,7 +9,7 @@
 @media print{body{background:white;font-size:11pt}.hero,.strip,.content.offer,.contact,.inquiry,header,footer,.agreement-head .button,.download-note{display:none}.wrap{width:auto}.content{padding:0}.agreement{border:0;padding:0}.term{break-inside:avoid}.term p{font-size:10pt}.agreement h2{font-size:24pt}.notice{border:1px solid #999}a{color:inherit;text-decoration:none}}
 </style></head><body>
 <a class="skip" href="#main">Skip to advertising information</a>
-<header><div class="wrap"><a class="brand" href="https://smartrealty.us/">SMART REALTY / USA</a><nav aria-label="Main"><a href="https://smartrealty.us/">Home</a><a href="#agreement">Agreement</a><a href="mailto:andrewiredale@smartrealty.us">Contact</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="https://smartrealty.us/">SMART REALTY / USA</a><nav aria-label="Main"><a href="https://smartrealty.us/">Home</a><a href="#agreement">Agreement</a><a href="#inquiry">Contact</a></nav></div></header>
 <main id="main" class="wrap"><section class="hero" aria-labelledby="offer-title"><div><p class="eyebrow">Direct website advertising</p><h1 id="offer-title">Give your business a place on Smart Realty.</h1><p class="lead">A clearly labeled ad, a direct link to your business, and a written agreement with the person who runs the website.</p><p class="fine">For businesses seeking placement on smartrealty.us. Availability and creative are reviewed before booking.</p></div>
 <aside class="price-card" aria-label="Starting advertising rate"><span class="eyebrow">Website placements from</span><div class="price">$100 <small>/ month</small></div><p>Exact page, format, dates, and total price confirmed in your campaign order.</p><a class="button" href="#inquiry">Request a written quote</a><p style="margin-top:17px;margin-bottom:0">No automatic renewal. An inquiry is not a booking or a charge.</p></aside></section>
 <div class="strip"><span>Clearly marked as an advertisement</span><span>Campaign dates agreed in writing</span><span>Direct contact with Andrew</span></div>
@@ -32,7 +32,7 @@
 </div></section>
 <section id="inquiry" class="content inquiry" aria-labelledby="inquiry-title">
 <div class="inquiry-intro"><p class="eyebrow">Advertising inquiry</p><h2 id="inquiry-title">Request a written campaign quote</h2><p>Share the basics below. Andrew will confirm availability, exact placement, dates, and total price before any invoice. Submitting this form does not book an advertisement or create a charge.</p><p class="fine">Requests are saved for up to 90 days for follow-up. Do not enter card, bank, government ID, or other sensitive information.</p></div>
-<form id="advertiserForm" class="inquiry-form">
+<form method="post" id="advertiserForm" class="inquiry-form">
 <div class="form-grid">
 <label for="advertiserName">Your name<input id="advertiserName" required minlength="2" maxlength="80" autocomplete="name"></label>
 <label for="advertiserBusiness">Business name<input id="advertiserBusiness" required maxlength="80" autocomplete="organization"></label>
@@ -46,12 +46,14 @@
 </div>
 <div class="honeypot" aria-hidden="true"><label>Leave this blank<input id="advertiserWebsite" tabindex="-1" autocomplete="off"></label></div>
 <label class="consent"><input id="advertiserConsent" type="checkbox" required><span>Andrew may contact me about this advertising inquiry. I understand this is a quote request, not a booking, contract, or charge. <a href="/privacy.html">Privacy policy</a>.</span></label>
-<button type="submit" class="button" id="advertiserSubmit">Send inquiry - no charge</button>
+<button type="submit" class="button" id="advertiserSubmit" disabled>Send inquiry - no charge</button>
 <p class="offer-status" id="advertiserStatus" role="status" aria-live="polite" tabindex="-1"></p>
-<p class="fine">Prefer email? <a id="advertiserEmailFallback" href="mailto:andrewiredale@smartrealty.us?subject=Advertising%20inquiry%20-%20Smart%20Realty&amp;body=Hello%20Andrew%2C%0A%0AI%20would%20like%20a%20written%20advertising%20quote%20for%20smartrealty.us.%0A%0ABusiness%20name%3A%0ABusiness%20website%3A%0APreferred%20page%20or%20placement%3A%0ACampaign%20dates%3A%0ABudget%20in%20USD%3A%0AAd%20copy%20/%20creative%20description%3A%0A%0APlease%20confirm%20availability%2C%20the%20total%20price%2C%20and%20the%20campaign%20order%20before%20invoicing.%0A">Write to andrewiredale@smartrealty.us</a>.</p>
-<noscript><p>Email <a href="mailto:andrewiredale@smartrealty.us?subject=Advertising%20inquiry%20-%20Smart%20Realty&amp;body=Hello%20Andrew%2C%0A%0AI%20would%20like%20a%20written%20advertising%20quote%20for%20smartrealty.us.%0A%0ABusiness%20name%3A%0ABusiness%20website%3A%0APreferred%20page%20or%20placement%3A%0ACampaign%20dates%3A%0ABudget%20in%20USD%3A%0AAd%20copy%20/%20creative%20description%3A%0A%0APlease%20confirm%20availability%2C%20the%20total%20price%2C%20and%20the%20campaign%20order%20before%20invoicing.%0A">andrewiredale@smartrealty.us</a> with your business, website, preferred placement, dates, and budget.</p></noscript>
+<p>Need help? <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>.</p>
+        <details><summary>Keep a copy of your request</summary>
+          <textarea readonly rows="6" aria-label="Your request summary" id="advertiserSummary"></textarea>
+        </details>
 </form>
 </section>
 </main><footer><div class="wrap"><span>&copy; 2026 Andrew Iredale Jr / SMART REALTY.US LLC. All rights reserved.</span><span><a href="/privacy.html">Privacy</a> &nbsp; / &nbsp; <a href="/terms.html">Terms</a></span></div></footer>
-<script src="/js/advertiser-inquiry.js?v=1" defer></script>
+<script src="/js/advertiser-inquiry.js?v=1218b" defer></script>
 </body></html>

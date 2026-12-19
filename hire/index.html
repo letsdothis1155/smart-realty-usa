@@ -64,8 +64,8 @@
         <label for="hireService">Service
           <select id="hireService" name="service" required>
             <option value="listing-copy">Listing copy pack — $150</option>
-            <option value="multi-property">Multiple properties · Custom quote</option>
-            <option value="room-and-copy">Copy + room layout · Custom quote</option>
+            <option value="multi-property">Multiple properties</option>
+            <option value="room-and-copy">Copy + room layout</option>
           </select>
         </label>
         <small id="serviceDetail">Three headlines and an edited description for one property.</small>
@@ -78,15 +78,17 @@
         <label class="consent"><input id="hireConsent" type="checkbox" required /><span>Andrew may contact me about this request. <a href="/privacy.html">Privacy policy</a>.</span></label>
         <button type="submit" class="btn" id="hireSubmit" disabled>Send my request</button>
         <p class="offer-status" id="hireStatus" role="status" aria-live="polite" tabindex="-1"></p>
-        <p><a id="hireEmailFallback" href="mailto:andrewiredale@smartrealty.us?subject=Listing%20services%20quote">Prefer email? Contact Andrew</a></p>
-        <noscript><p>To request a quote by email, send Andrew your name, city, chosen service, and a short brief.</p></noscript>
+        <p>Need help? <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>.</p>
+        <details><summary>Keep a copy of your request</summary>
+          <textarea readonly rows="6" aria-label="Your request summary" id="hireSummary"></textarea>
+        </details>
       </form>
     </div>
   </main>
   <footer>
     <div class="wrap">
       <div class="foot-top">
-        <div><a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a><p>Louisville, KY &amp; Southern Indiana</p><a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a></div>
+        <div><a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a><p>Louisville, KY &amp; Southern Indiana</p><a href="tel:+15025391090">Call Andrew at 502-539-1090</a></div>
         <div><b>Services</b><a href="/hire/">Request a quote</a><a href="/paid/">Already paid? Send facts</a><a href="/services/">All services</a><a href="/advertise/">Advertising</a></div>
         <div><b>Property tools</b><a href="/room-builder/">3D room builder</a><a href="/copy/">Free copy workshop</a><a href="/new-listings/">Property search</a><a href="/demo.html#tools">All demo tools</a></div>
         <div><b>More</b><a href="/apps/">Android apps</a><a href="/speedparts/">Parts store</a><a href="/account.html">Account</a><a href="/demo.html#support">Support</a></div>
@@ -94,6 +96,6 @@
       <div class="fine"><span>© 2026 SMART REALTY.US LLC. Copywriting and visualization only. No brokerage or appraisal services.</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
     </div>
   </footer>
-  <script defer src="/js/hire-request.js?v=1218"></script>
+  <script defer src="/js/hire-request.js?v=1218b"></script>
 </body>
 </html>
