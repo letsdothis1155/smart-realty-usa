@@ -622,10 +622,10 @@ if(Array.isArray(list))for(const part of list){
 const featured=!patrol&&upgrades.find(p=>p.sku===new URLSearchParams(location.search).get('part'));
 if(featured&&!requested&&!featured.fit.includes(choice))choice=featured.fit[0];
 function specs(c){
- if(c.id>=6)return {...c,record:'unit.'+c.code};
+ if(c.id>=6)return {...c,top:c.top*1.18,launch:c.launch*1.22,record:'unit.'+c.code};
  const delta={speed:0,launch:0,turn:0,brake:0,boost:0},ids=builds[c.id];
  for(const i of ids)for(const [key,value] of Object.entries(upgrades[i].fx))delta[key]+=value;
- return {...c,delta,top:c.top+delta.speed/3.6,turn:c.turn*(1+delta.turn/100),launch:c.launch*(1+delta.launch/100),
+ return {...c,delta,top:c.top*1.22+delta.speed/3.6,turn:c.turn*(1+delta.turn/100),launch:c.launch*1.28*(1+delta.launch/100),
 brake:34*(1+delta.brake/100),drain:20/(1+delta.boost/100),record:(highway?'best.'+course+'.':'best.lou.')+c.code+'.'+(ids.slice().sort((a,b)=>a-b).join('-')||'stock')}
 }
 function bonusText(p){
@@ -1215,7 +1215,8 @@ for(let x=1,p=y*w+1;x<w-1;x++,p++){
  const rim=(1-nz)**2,peak=abs(nx*.51+ny*.83-.88);
  const gleam=max(0,1-peak*6.5)**3;
  const front=clamp(.53+ny*.36-.24*fy,.28,1.1);
- const shine=(glass?.61:1)*(.35*band+.23*strip+.48*gleam+.11*rim);
+ const softbox=max(0,1-abs(wave+.34)*8)**4;
+ const shine=(glass?.61:1)*(.35*band+.23*strip+.48*gleam+.11*rim+.13*softbox);
  const gleam2=(glass?.5:1)*side;
  const base=glass?.46+.34*clamp(-fy*2):.31+front*.87;
  const sky=glass&&sin(28*u+cos(u*18))>.32&&wave<-.09&&wave>-.34?15:0;
@@ -1303,11 +1304,16 @@ void main(){
  float spec=max(dot(R,sun),.0);
  vec3 sunGlint=light*(pow(spec,85.0)*.91+pow(spec,15.0)*.24);
  float strip=pow(max(0.0,1.0-abs(R.y-.13)*6.0),3.0);
+ float softbox=pow(max(0.0,1.0-abs(R.y-.47)*4.4),4.0);
+ float edgeLight=pow(max(0.0,dot(R,normalize(vec3(-.8,.32,.38)))),42.0);
+ float ground=1.0-smoothstep(-.8,-.05,R.y);
  float streets=pow(max(0.0,sin(12.0*R.x+position.x*2.0+travel.x)),11.0);
  vec3 highlights=sky*(strip*(.32+.39*streets)+rim*.29);
  float refl=gloss*(.17+.73*grazing);
  if(glass)refl=.37+.36*grazing;
  vec3 rgb=mix(diffuse,env,refl)+(sunGlint+highlights)*gloss;
+ rgb+=gloss*(sky*softbox*.24+light*edgeLight*.31)*(1.0-rubber);
+ rgb*=1.0-.13*ground*(1.0-gloss);
  rgb+=env*gloss*(.19+.14*grazing);
  if(lamp)rgb=color*(1.08+.21*travel.y);
  result=vec4(clamp(rgb,0.0,1.0),1.0);
@@ -2639,14 +2645,14 @@ function driveTown(dt){
  const gas=hold('g'),braking=hold('b'),steer=+hold('r')- +hold('l');
  steering=mix(steering,steer,1-Math.exp(-dt*13));
  if(!braking||gas||me.v>.05)reverseHold=0;else reverseHold+=dt;
- const top=min(25,me.c.top*.285),slowing=me.c.brake*.31;
+ const top=min(33,me.c.top*.32),slowing=me.c.brake*.31;
  if(slide.burning)me.v=0;
  else if(slipInput()&&!steer&&!steerLock?.turn)me.v-=Math.sign(me.v)*min(abs(me.v),dt*14);
  else if(braking){
 if(me.v>0)me.v=max(0,me.v-dt*slowing);
 else if(reverseHold>.34)me.v=max(-6.7,me.v-4.2*dt)
  }else if(gas){
-me.v=me.v<0?min(0,me.v+slowing*dt):min(top,me.v+dt*me.c.launch*.47*(1-.6*me.v/top))
+me.v=me.v<0?min(0,me.v+slowing*dt):min(top,me.v+dt*me.c.launch*.56*(1-.6*me.v/top))
  }else me.v-=Math.sign(me.v)*min(abs(me.v),dt*(2.1+abs(me.v)*.09));
  const speed=abs(me.v);
  if(abs(steering)>.45&&speed>12)me.v-=dt*(7-4*slide.force);
@@ -4979,10 +4985,10 @@ return
  if(active&&!boosting)tone(195,.38,730);
  boosting=active;boostView=mix(boostView,+active,dt*4);
  me.fuel=clamp(me.fuel+(boosting?-me.c.drain:1.4)*dt,0,100);if(me.fuel<=0)nitroLock=true;
- const target=top+(boosting?21:0);
+ const target=top+(boosting?28:0);
  if(brake)me.v=max(0,me.v-me.c.brake*dt);
  else if(me.v>target)me.v=max(target,me.v-10*dt);
- else me.v=min(target,me.v+dt*(launch*(1-.53*min(1,me.v/top))+(boosting?20:0)));
+ else me.v=min(target,me.v+dt*(launch*(1-.53*min(1,me.v/top))+(boosting?26:0)));
  me.v=min(me.v,speedLimit(me.s,me.c.brake));
  const curve=highway?sin(route(me.s+6).a-route(me.s-6).a)/12:route(me.s).turn?-1/radius:0;
  // A slide carries momentum across the road while the driver changes lock.
