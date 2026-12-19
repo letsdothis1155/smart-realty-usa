@@ -2561,8 +2561,8 @@ if(!mutedMotion||rand()<.2){
  if(s.marks.length>420)s.marks.splice(0,s.marks.length-420);
  if(s.puffs.length>124)s.puffs.splice(0,s.puffs.length-124)
 }
-// Draw the strips on the road before traffic. Two softly lit smoke textures
-// are reused across both depth layers of the car, including a reverse orbit.
+
+
 function drawRubber(g){
  if(!slide.marks.length)return;
  g.save();g.lineCap='round';
@@ -2729,7 +2729,7 @@ function forEdge(b,fn){
 }
 const mapBox=$('cityMap'),board=$('board');
 let mapAngle=dash?-.5:highway?-.06:roaming?-.14:-.4,tilt=.69,zoom=1,mapGrab=null,mapRaf=0;
-// The two 800 ft spans share the same deck and hanger stations in both views.
+
 const firstArch=7311,spanLength=244,lastArch=firstArch+2*spanLength;
 function archRise(t){return 4*t*(1-t)}
 function routeSheet(g,w,h){
@@ -2783,7 +2783,7 @@ for(const o of blocks){
  }
  g.lineJoin='round';
  if(dash){
-// The lower eastbound deck is visible under the cyan westbound race line.
+
 const near=on(7555,0,8)[1]>on(7555,0,-8)[1]?1:-1;
 const basins=[7311,7555,7799];
 const beam=(d1,h1,x1,d2,h2,x2,c,t)=>line(g,...on(d1,h1,x1),...on(d2,h2,x2),c,max(.5,t*unit));
@@ -2873,8 +2873,8 @@ for(const dy of d===7555?[-60,45,-90]:[-35,36,-65,65]){
 }
  }
 }
-// Clip the pavement in camera space. Unlike the race strip, a junction can
-// be approached from any angle, including a turn across the centre lines.
+
+
 function ground(g,x1,y1,x2,y2,color){
  const quad=[view(x1,y1),view(x2,y1),view(x2,y2),view(x1,y2)];
  let pts=[];
@@ -2895,8 +2895,8 @@ function nearbyStreet(s,far){
  const t=clamp(f,0,s.length);
  return (s.a.x+s.u*t-camera.x)**2+(s.a.y+s.v*t-camera.y)**2<far*far
 }
-// Place the curbside scenery in metres. The same parked vehicles are visible
-// in both cameras, outside the collision envelope for moving traffic.
+
+
 function curbLife(){
  const parked=[],walkers=[],trees=[];
  for(const s of streets){
@@ -2954,7 +2954,7 @@ segment(shoulder,elbow,jacket,.117);segment(elbow,hand,jacket,.096);dot(g,...han
  dot(g,...loc(1.624+bob,lean+.043,0),R*.112,skin);dot(g,...loc(1.68+bob,lean+.01,0),R*.106,o.shade===2?'#6b4a31':'#231c23');
  g.restore()
 }
-// Twin I-65 decks through east downtown, simplified from local centerlines.
+
 const interstate=[
  [[1091,786],[1120,676],[1178,615],[1219,570],[1349,476],[1449,414],[1529,366],[1619,310],[1707,250],[1773,179],[1850,50]],
  [[1076,771],[1114,649],[1137,614],[1212,543],[1349,458],[1425,399],[1529,329],[1550,316],[1658,251],[1744,165],[1819,39]]
@@ -3045,8 +3045,8 @@ pavement(g,s,t-3.75,t+3.75,side*6.16,side*8.85,day?'#65676c':dusk?'#564655':'#25
 for(const dir of [-1,1])pavement(g,s,t+dir*3.3,t+dir*3.39,side*6.47,side*8.42,'#c5c8d4')
  }
 }
-// Rough asphalt returns a soft vertical smear of the sky and windows. Clip
-// the reflection to the projected road, then draw foreground objects over it.
+
+
 function dryGlints(g,w,h,H,y0,W,H2){
  if(!roaming||H<1||y0>h)return;
  pool.drawImage(g.canvas,0,0,g.canvas.width,g.canvas.height*H/h,0,0,W,H2);
@@ -3186,7 +3186,7 @@ if(close){
 }
  }
 }
-// Objects behind a corner should disappear behind the intervening block.
+
 function inSight(x,y){
  const dx=x-camera.x,dy=y-camera.y,d=Math.hypot(dx,dy);
  if(d<12)return true;
@@ -3257,9 +3257,9 @@ for(const [u,v] of [[1,0],[-1,0],[0,1],[0,-1]]){
 }
  }
 }
-// Sample the visible skyline at reduced resolution, then scatter the
-// reflection across the road in short horizontal strips.
-// Weather is local to this run unless the driver selects a new preset.
+
+
+
 const skies={day:'Daylight',sunset:'Sunset',storm:'Thunderstorm',rain:'Night rain',dry:'Clear night'};
 const climates=Object.keys(skies),preferred=courseQuery.get('weather'),remembered=read('weather','sunset');
 let weather=climates.includes(preferred)?preferred:climates.includes(remembered)?remembered:'sunset';
@@ -3292,7 +3292,7 @@ if(mode==='run')notify(skies[key]+'  ·  F',1.3)
  }
 }
 function rotateWeather(){setWeather(climates[(climates.indexOf(weather)+1)%climates.length])}
-// A single, gradual cloud pulse per strike. No rapid strobing.
+
 function strike(){
  const t=max(0,time-stormEpoch),n=floor(t/10.8),rng=seed(6439+31*n);
  const age=t-n*10.8-(n?1.3+rng()*2:.94);
@@ -3343,8 +3343,8 @@ for(const [k,c] of [[9,'#57abff25'],[3.4,'#78c6ff92'],[1,'#f6fcff']]){
  g.lineJoin='round';g.lineCap='round';fork(X,F*.18,event.x<.5?.005:-.005,36,clamp(h*.0028,1.1,2.8),true);
  g.restore()
 }
-// Render seeded layers of clouds at load or on a weather change. The direction
-// of the lit edges comes from an offset sample toward the sun.
+
+
 let cloudLayer=null,cloudKey='';
 function clouds(){
  if(cloudKey===weather)return cloudLayer;
@@ -3388,7 +3388,7 @@ p[a+3]=opacity*(dusk?214:243)
  }
  g.putImageData(data,0,0);cloudLayer=c;cloudKey=weather;return c
 }
-// Keep the sun at a fixed bearing when the driver turns or orbits.
+
 const sunBearing=-2.56;
 let cloudPan;
 function solarX(width,direction){return width*(.5+.338*angleDiff(sunBearing-direction))}
@@ -3409,7 +3409,7 @@ sunDisc(g,solarX(w,dir),F-S*(dusk?.161:.328),S)
  g.drawImage(skyline,x,y,w*1.65,H);
  if(storm)stormLight(g,w,h,F)
 }
-// Cast the roof and the lower outline onto the road in camera space.
+
 function carShade(g,c,p,a){
  const sun=angleDiff(camera.dir-sunBearing),cs=cos(a),sn=sin(a),len=dusk?1.8:.69;
  const pts=[];
@@ -3611,8 +3611,8 @@ g.drawImage(img,-width/2,-h,width,h);g.restore()
  }
  drawAuto(g,img,x,y,width)
 }
-// Keep the player's body, tires and ground in the same camera space. This is
-// a live perspective pass. Faraway traffic shares cached lower resolution views.
+
+
 let tireSpin=0,opening=0,orbit=0,lift=0,dragCamera=null,wheelAngle=0,rideLean=0,ridePitch=0;
 const playerBuffer=canvas(2,2);
 function cameraControls(dt){
@@ -3824,7 +3824,7 @@ for(let j=0;j<36;j++){
  }
  dashboard(g);driftGauge(g)
 }
-// Double-sided projecting signs anchored at the edge of each block.
+
 function districtLights(g){
  if(highway||day)return;
  const labels=['ARCADE','HOTEL','PARK','CAFE','SPEED','GARAGE','OPEN','VINYL'];
@@ -3990,9 +3990,9 @@ if(p.z>9)objects.push({z:p.z,paint:()=>{rotorWash(g);paintAircraft(g);lampFlare(
  emergencyWash(g);
  g.restore();lens(g);atmosphere(g);townHUD();if(chase)rearView()
 }
-// USGS NAIP supplies the wide area including Indiana. KyFromAbove Phase 3
-// adds downtown detail. Register both images on Main & 8th, then rotate the
-// east/north axes once so the projected roofs follow the same grid as the cars.
+
+
+
 let photoMode=true,drone=false;
 const density=.64;
 const aerialSheets=[['ohioPhoto',-850,-2300,3600,3600],['kyPhoto',-325,-590,2400,1600]];
@@ -4002,7 +4002,7 @@ function geoBasis(g,at,H=0){
 }
 function readySheet(id){return $(id).complete&&$(id).naturalWidth>0}
 for(const [id] of aerialSheets)$(id).onload=()=>{if(mapBox.open)redrawMap()};
-// LOJIC Ohio River outline in the same street coordinates as the building footprints.
+
 const ohioBoundary=[3241, -2713, 3183, -2692, 3144, -2664, 3090, -2611, 3075, -2580, 3002, -2516, 2413, -2039, 2407, -2016, 2342, -1952, 2323, -1953, 2183, -1819, 2020, -1688, 2016, -1670, 1969, -1636, 1947, -1604, 1906, -1583, 1757, -1452, 1724, -1441, 1718, -1447, 1605, -1405, 1466, -1375, 1425, -1343, 1346, -1323, 1232, -1322, 1225, -1311, 1194, -1317, 1170, -1306, 1106, -1332, 876, -1350, 741, -1394, 712, -1389, 691, -1404, 670, -1406, 648, -1427, 620, -1422, 583, -1443, 594, -1466, 521, -1495, 454, -1501, 399, -1521, 261, -1586, 209, -1630, 172, -1608, 114, -1627, 107, -1635, 114, -1668, 103, -1695, 46, -1719, -228, -1333, -261, -1325, -284, -1334, -1279, -2049, -1731, -2581, -1735, -2614, -1879, -2664, -2003, -2506, -1904, -2426, -1868, -2377, -1809, -2325, -1709, -2154, -1543, -1923, -1335, -1663, -1239, -1492, -1197, -1394, -1102, -1258, -804, -944, -459, -635, -391, -589, -399, -587, -354, -546, -354, -536, -370, -529, -421, -537, -428, -524, -435, -537, -462, -545, -713, -692, -1019, -949, -2037, -1912, -2085, -2023, -2078, -2050, -2167, -2126, -2181, -2119, -2247, -2187, -2255, -2182, -2315, -2265, -2312, -2242, -2341, -2264, -2359, -2263, -2464, -2161, -2463, -2151, -2475, -2150, -2614, -2014, -2621, -1984, -2619, -1965, -2374, -1923, -2746, -1982, -2751, -1945, -2693, -1938, -2683, -1912, -2699, -1874, -2759, -1882, -2765, -1845, -2496, -1807, -2490, -1795, -2500, -1791, -2503, -1804, -2706, -1834, -2708, -1822, -2568, -1805, -2558, -1789, -2551, -1799, -2218, -1747, -2071, -1692, -1979, -1624, -1984, -1613, -1977, -1605, -1480, -1143, -1472, -1100, -1413, -1045, -1361, -1032, -1077, -758, -1013, -712, -836, -552, -788, -515, -683, -460, -683, -448, -693, -452, -696, -444, -685, -425, -650, -429, -623, -417, -603, -394, -574, -389, -392, -279, -224, -203, -87, -174, 136, -205, 171, -198, 893, -349, 1144, -475, 1172, -479, 1170, -489, 1175, -479, 1182, -512, 1238, -524, 1238, -544, 1337, -544, 1357, -495, 1393, -453, 1418, -440, 1428, -451, 1403, -569, 1453, -568, 1549, -622, 1606, -620, 1624, -635, 1621, -657, 1687, -664, 1708, -677, 1735, -739, 1811, -792, 1901, -838, 1991, -849, 2025, -870, 2039, -894, 2267, -976, 2361, -1030, 2367, -1020, 2465, -1069, 2475, -1083, 2484, -1072, 2650, -1171, 2759, -1254, 2785, -1247, 2878, -1321, 2913, -1294, 3041, -1393, 3051, -1381, 3058, -1386, 3212, -1504, 3162, -1631, 3166, -1645, 3203, -1649, 3264, -1687, 3315, -1797, 3442, -1936];
 function ohioSurface(g,at){
  g.save();g.beginPath();
@@ -5366,8 +5366,57 @@ if(site.id==='derby'){
 }
  }
 }
+// Fourth Street Live's open steel and glass canopy.
+function fourthStreet(g){
+ if(Math.hypot(camera.x-584,camera.y-487)>150)return;
+ const center=584,start=417,end=560,half=9;
+ const pt=(x,y,z)=>project(center+x,y,z);
+ const beam=(a,b,c,width)=>{
+  if(a.z<1.8||b.z<1.8)return;
+  line(g,a.x,a.y,b.x,b.y,c,max(.6,(a.k+b.k)*.5*width))
+ };
+ const quad=(c,...p)=>{
+  if(p.every(q=>q.z>1.8))poly(g,c,...p.flatMap(q=>[q.x,q.y]))
+ };
+ const arch=x=>8.2+3.3*Math.sqrt(max(0,1-(x/half)**2));
+ const ribs=[];
+ for(let y=start;y<=end;y+=11)ribs.push(y);
+ ribs.sort((a,b)=>view(center,b).z-view(center,a).z);
+ for(const y of ribs){
+  if(y+11<=end){
+   for(let i=0;i<12;i++){
+    const x=-half+i*half/6,X=x+half/6;
+    const a=pt(x,y,arch(x)),b=pt(X,y,arch(X)),c=pt(X,y+11,arch(X)),d=pt(x,y+11,arch(x));
+    quad(day?(i<6?'#7daec15c':'#bcd9dc6c'):dusk?'#a3658a78':'#527da574',a,b,c,d);
+    beam(a,d,'#6b8395',.065);
+    if(i%3===0)beam(b,c,day?'#e4e5d7':'#b3b7db',.09)
+   }
+  }
+  for(let i=0;i<12;i++){
+   const x=-half+i*half/6,X=x+half/6;
+   beam(pt(x,y,arch(x)),pt(X,y,arch(X)),'#39475e',.28);
+   beam(pt(x,y,arch(x)+.12),pt(X,y,arch(X)+.12),day?'#c9d5d4':'#f587d6',.085)
+  }
+  for(const s of [-1,1]){
+   beam(pt(s*half,y,0),pt(s*half,y,8.2),'#364051',.42);
+   beam(pt(s*half,y,.3),pt(s*half,y,8.2),day?'#aab0b2':'#cb79de',.11);
+   beam(pt(s*half,y,6.7),pt(s*(half-2),y,arch(half-2)),'#7f8d9c',.17);
+   if(y+11<=end){
+    beam(pt(s*half,y,8.2),pt(s*half,y+11,8.2),'#778796',.23);
+    if(!day)beam(pt(s*half,y,8.02),pt(s*half,y+11,8.02),'#ff56b6',.1)
+   }
+  }
+ }
+ const sign=art('fourth-live-entry-'+(day?0:1),900,180,(g,w,h)=>{
+  g.fillStyle=grad(g,0,0,0,h,[[0,'#293044'],[.5,'#17213a'],[1,'#4a2847']]);g.fillRect(0,0,w,h);
+  line(g,0,5,w,5,'#f04ab5',7);line(g,0,h-5,w,h-5,'#51e5ff',5);
+  lettering(g,'FOURTH STREET LIVE!',w/2,122,w-55,93,'#fff1fa','#ed48b0','Apex,Arial')
+ });
+ for(const y of [start,end])panel(g,center-half,y,center+half,y,10.15,2.1,sign)
+}
 function storefronts(g){
  if(highway||camera.y< -48)return;
+ fourthStreet(g);
  const wall=(...args)=>panel(g,...args);
  function flare(x,y,z,tint,r){
 const p=project(x,y,z);
