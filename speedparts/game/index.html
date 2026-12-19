@@ -3302,6 +3302,21 @@ function geoBasis(g,at,H=0){
 }
 function readySheet(id){return $(id).complete&&$(id).naturalWidth>0}
 for(const [id] of aerialSheets)$(id).onload=()=>{if(mapBox.open)redrawMap()};
+// LOJIC Ohio River outline in the same street coordinates as the building footprints.
+const ohioBoundary=[3241, -2713, 3183, -2692, 3144, -2664, 3090, -2611, 3075, -2580, 3002, -2516, 2413, -2039, 2407, -2016, 2342, -1952, 2323, -1953, 2183, -1819, 2020, -1688, 2016, -1670, 1969, -1636, 1947, -1604, 1906, -1583, 1757, -1452, 1724, -1441, 1718, -1447, 1605, -1405, 1466, -1375, 1425, -1343, 1346, -1323, 1232, -1322, 1225, -1311, 1194, -1317, 1170, -1306, 1106, -1332, 876, -1350, 741, -1394, 712, -1389, 691, -1404, 670, -1406, 648, -1427, 620, -1422, 583, -1443, 594, -1466, 521, -1495, 454, -1501, 399, -1521, 261, -1586, 209, -1630, 172, -1608, 114, -1627, 107, -1635, 114, -1668, 103, -1695, 46, -1719, -228, -1333, -261, -1325, -284, -1334, -1279, -2049, -1731, -2581, -1735, -2614, -1879, -2664, -2003, -2506, -1904, -2426, -1868, -2377, -1809, -2325, -1709, -2154, -1543, -1923, -1335, -1663, -1239, -1492, -1197, -1394, -1102, -1258, -804, -944, -459, -635, -391, -589, -399, -587, -354, -546, -354, -536, -370, -529, -421, -537, -428, -524, -435, -537, -462, -545, -713, -692, -1019, -949, -2037, -1912, -2085, -2023, -2078, -2050, -2167, -2126, -2181, -2119, -2247, -2187, -2255, -2182, -2315, -2265, -2312, -2242, -2341, -2264, -2359, -2263, -2464, -2161, -2463, -2151, -2475, -2150, -2614, -2014, -2621, -1984, -2619, -1965, -2374, -1923, -2746, -1982, -2751, -1945, -2693, -1938, -2683, -1912, -2699, -1874, -2759, -1882, -2765, -1845, -2496, -1807, -2490, -1795, -2500, -1791, -2503, -1804, -2706, -1834, -2708, -1822, -2568, -1805, -2558, -1789, -2551, -1799, -2218, -1747, -2071, -1692, -1979, -1624, -1984, -1613, -1977, -1605, -1480, -1143, -1472, -1100, -1413, -1045, -1361, -1032, -1077, -758, -1013, -712, -836, -552, -788, -515, -683, -460, -683, -448, -693, -452, -696, -444, -685, -425, -650, -429, -623, -417, -603, -394, -574, -389, -392, -279, -224, -203, -87, -174, 136, -205, 171, -198, 893, -349, 1144, -475, 1172, -479, 1170, -489, 1175, -479, 1182, -512, 1238, -524, 1238, -544, 1337, -544, 1357, -495, 1393, -453, 1418, -440, 1428, -451, 1403, -569, 1453, -568, 1549, -622, 1606, -620, 1624, -635, 1621, -657, 1687, -664, 1708, -677, 1735, -739, 1811, -792, 1901, -838, 1991, -849, 2025, -870, 2039, -894, 2267, -976, 2361, -1030, 2367, -1020, 2465, -1069, 2475, -1083, 2484, -1072, 2650, -1171, 2759, -1254, 2785, -1247, 2878, -1321, 2913, -1294, 3041, -1393, 3051, -1381, 3058, -1386, 3212, -1504, 3162, -1631, 3166, -1645, 3203, -1649, 3264, -1687, 3315, -1797, 3442, -1936];
+function ohioSurface(g,at){
+ g.save();g.beginPath();
+ for(let i=0;i<ohioBoundary.length;i+=2)g.lineTo(...at(ohioBoundary[i],ohioBoundary[i+1]));
+ g.closePath();
+ g.fillStyle=grad(g,...at(870,-320),...at(870,-1420),[[0,'#135676a6'],[.31,'#0b476cef'],[.53,'#0a446ae9'],[1,'#15507ab9']]);
+ g.fill();g.clip();
+ const rand=seed(1082);
+ for(let j=0;j<620;j++){
+  const x=4200*rand()-1150,y=-300-1330*rand();
+  line(g,...at(x,y),...at(x+12+rand()*58,y-4),j%3?'#82ccff28':'#01172940',.7)
+ }
+ g.restore()
+}
 function photoGround(g,at){
  let ready=false;g.save();geoBasis(g,at);
  for(const [id,x,y,w,h] of aerialSheets){
@@ -3357,6 +3372,7 @@ function birdView(){
  }
  g.fillStyle='#102742';g.fillRect(0,0,w,h);
  const texture=photoGround(g,at);
+ if(me.y< -100)ohioSurface(g,at);
  g.fillStyle='#0d19378c';g.fillRect(0,0,w,h);
  const roof=texture?roofShader(g,at,scale*a):null;
  const visible=blocks.filter(o=>{const [x,y]=at(o.x,o.y),r=scale*o.rad;return x>-r&&x<w+r&&y>-r&&y<h+r+scale*o.height*a});
@@ -3391,7 +3407,7 @@ function birdView(){
   }
  }
  for(const o of visible){
-  if(o.id===467||o.id===556)continue;
+  if(o.id===467||o.id===556||(o.y< -365&&o.x<1100))continue;
   const z=o.height;
   const pt=at(o.x,o.y,z*.5);
   const near=abs(pt[0]-w*.5)<scale*o.rad+12&&abs(pt[1]-h*.57)<scale*(o.rad+z*a*.5);
@@ -3491,7 +3507,7 @@ function mapRiver(g,at,scale,w,h){
   }
  }
  g.save();g.font='bold '+(w<550?9:11)+'px Arial';g.textAlign='center';
- for(const [x,y,label] of [[540,-644,'O H I O    R I V E R'],[1130,-989,'O H I O    R I V E R'],[870,-1680,'JEFFERSONVILLE   /   IN']]){
+ for(const [x,y,label] of [[540,-644,'O H I O    R I V E R'],[870,-1680,'JEFFERSONVILLE   /   IN']]){
   const [l,t]=at(x,y);g.fillStyle='#b1e3f2';g.fillText(label,l,t)
  }
  g.restore()
@@ -3577,11 +3593,11 @@ function cityMap(){
   line(g,...at(i,-1300),...at(i,1500),'#20314c',.6);
   line(g,...at(-1500,i),...at(2600,i),'#20314c',.6)
  }
- fillShape([...bank,3000,-1545,-1600,-1545],0,'#105178');
+ fillShape(ohioBoundary,0,'#105178');
  const photo=photoMode&&photoGround(g,at);
  if(photo){
   g.fillStyle='#101c4042';g.fillRect(0,0,w,h);
-  fillShape([...bank,2680,-1160,1950,-1120,1350,-1090,700,-1135,100,-1260,-1600,-1600],0,'#084571cd')
+  ohioSurface(g,at)
  }else if(roaming)mapWater(g,at,scale);
  const roofs=photo?roofShader(g,at,scale*a):null;
  for(const {width,v} of roads){
@@ -3589,7 +3605,7 @@ function cityMap(){
  }
  const order=blocks.slice().sort((p,q)=>(p.x-q.x)*v+(p.y-q.y)*u);
  for(const o of order){
-  if(o.id===467||o.id===556)continue;
+  if(o.id===467||o.id===556||(o.y< -365&&o.x<1100))continue;
   const [X,Y]=at(o.x,o.y),r=scale*o.rad;
   if(X+r<0||X-r>w||Y+r<0||Y-r-o.height*scale>h)continue;
   forEdge(o,(x,y,X,Y)=>{
