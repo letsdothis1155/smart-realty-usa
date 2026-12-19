@@ -3011,6 +3011,84 @@ if(lamp.z>2){glow(g,lamp.x,lamp.y,lamp.k*1.72,'#ffaf625c');dot(g,lamp.x,lamp.y,l
 }
 }
 }
+function lightInk(hex,alpha){
+return hex+Math.round(clamp(alpha)*255).toString(16).padStart(2,'0')
+}
+function groundGlow(g,x,y,color,power=1,radius=4,reflect=true){
+const base=project(x,y);
+if(base.z<2||base.z>92||base.x< -base.k*17||base.x>viewW+base.k*17)return;
+const dist=Math.hypot(camera.x-x,camera.y-y)||1;
+const ux=(camera.x-x)/dist,uy=(camera.y-y)/dist;
+const rng=seed(round(x*31+y*47+80000));
+const P=(a,b)=>project(x+ux*a-uy*b,y+uy*a+ux*b);
+function patch(a,b,A,B,col){
+const p=[P(a,-b),P(a,b),P(A,B),P(A,-B)];
+if(p.every(q=>q.z>1.5))poly(g,col,...p.flatMap(q=>[q.x,q.y]))
+}
+g.save();g.globalCompositeOperation='lighter';
+for(let i=0;i<7;i++){
+const t=i/7,T=(i+1)/7;
+const a=(t*2-1)*radius,A=(T*2-1)*radius;
+const b=radius*sqrt(max(.001,1-(t*2-1)**2)),B=radius*sqrt(max(.001,1-(T*2-1)**2));
+for(let j=0;j<3;j++){
+const u=j/3,U=(j+1)/3,fade=(1-(t*2-1)**2)*(1-((u+U)*.5)**2);
+for(const s of [-1,1]){
+const p=[P(a,s*b*u),P(a,s*b*U),P(A,s*B*U),P(A,s*B*u)];
+if(p.every(q=>q.z>1.5))poly(g,lightInk(color,.085*power*fade),...p.flatMap(q=>[q.x,q.y]))
+}
+}
+}
+if(reflect){
+const len=min(dist*.51,raining?19:7),width=raining?1.15:.62;
+for(let i=0;i<14;i++){
+const t=i/14,T=(i+1)/14,a=t*len,A=T*len;
+const b=width*(.35+t*.68),B=width*(.35+T*.68);
+patch(a,b,A,B,lightInk(color,power*(raining?.115:.055)*(1-t)**1.3))
+}
+if(raining)for(let j=0;j<32;j++){
+const t=rng(),a=t*len,b=(rng()-.5)*width*2.5;
+const p=P(a,b),q=P(a+.015+rng()*.085,b+(.07+rng()*.46)*(1-t*.55));
+if(p.z>1.5&&q.z>1.5)line(g,p.x,p.y,q.x,q.y,lightInk(color,power*(1-t)*(.12+rng()*.35)),max(.55,p.k*.016))
+}
+}
+g.restore()
+}
+function headlightGround(g){
+if(!roaming||day||bonnet&&googleDrive)return;
+const ux=cos(me.a+slide.angle),uy=sin(me.a+slide.angle);
+g.save();g.globalCompositeOperation='lighter';
+for(const s of [-1,1]){
+const x=me.x+ux*(me.c.L+.08)-uy*s*.56,y=me.y+uy*(me.c.L+.08)+ux*s*.56;
+for(let i=0;i<14;i++){
+const t=i/14,T=(i+1)/14;
+const at=(q,d)=>project(x+ux*(q*25+.1)-uy*(s*q*.7+d),y+uy*(q*25+.1)+ux*(s*q*.7+d));
+for(let j=-3;j<3;j++){
+const a=j/3,b=(j+1)/3;
+const p=[at(t,a*(.15+t*3.3)),at(t,b*(.15+t*3.3)),at(T,b*(.15+T*3.3)),at(T,a*(.15+T*3.3))];
+if(p.every(q=>q.z>1.6)){
+const fade=(1-t)**1.55*(1-abs((a+b)*.5)*.72);
+poly(g,lightInk('#c2e5ff',fade*(raining?.125:.09)),...p.flatMap(q=>[q.x,q.y]))
+}
+}
+}
+}
+g.restore()
+}
+function neonReflections(g){
+if(day||highway)return;
+const colors=['#ff487f','#ffb65e','#42d6ff','#fc72b4','#ff456f','#48ffe6','#fe7856','#ab80ff'];
+for(const s of neonStreets){
+if(s.bridge)continue;
+const t=(camera.x-s.a.x)*s.u+(camera.y-s.a.y)*s.v;
+if(t< -45||t>s.length+45)continue;
+for(const side of [-1,1]){
+const j=abs(round(s.a.x*.31+s.a.y*.47)+side*3+10)%8,shift=side<0?.46:.71;
+const x=s.a.x+s.u*s.length*shift-s.v*side*5.15,y=s.a.y+s.v*s.length*shift+s.u*side*5.15;
+if(!nearVenue(x,y))groundGlow(g,x,y,colors[j],raining?.83:.39,2.2,true)
+}
+}
+headlightGround(g)
+}
 function streetFurniture(g,objects){
 for(const s of streets){
 if(s.bridge||!nearbyStreet(s,74))continue;
@@ -3026,19 +3104,8 @@ const Q=(t,d,z)=>point(t,side*d,z);
 const beam=(a,b,c,w)=>{if(a.z>1.8&&b.z>1.8)line(g,a.x,a.y,b.x,b.y,c,max(.7,(a.k+b.k)*w*.5))};
 const face=(c,...v)=>{if(v.every(q=>q.z>1.8))poly(g,c,...v.flatMap(q=>[q.x,q.y]))};
 if(!day){
-const pool=Q(t,5.1,0);
-if(pool.z>2){
-g.save();g.globalCompositeOperation='lighter';
-glow(g,pool.x,pool.y,pool.k*4.6,dusk?'#ffbc7353':'#ffd38a64',pool.k*.92);
-if(raining){
-const rng=seed(round(s.a.x*13+s.a.y*31+t*5+side));
-for(let j=0;j<22;j++){
-const d=1.1+rng()*6.3,tt=t+(rng()-.5)*3.7;
-beam(Q(tt,d,0),Q(tt+.13+rng()*.45,d,0),j%3?'#ffc67a55':'#fff1bd86',.025+rng()*.042)
-}
-}
-g.restore()
-}
+const x=s.a.x+s.u*t-s.v*side*5.1,y=s.a.y+s.v*t+s.u*side*5.1;
+groundGlow(g,x,y,dusk?'#ffad67':'#ffcf8b',1,4.8,true)
 }
 face('#1c223080',Q(t-.34,6.74,0),Q(t+.34,6.74,0),Q(t+.46,7.37,0),Q(t-.46,7.37,0));
 beam(Q(t,7.04,.06),Q(t,7.04,.55),'#39414a',.26);
@@ -4076,7 +4143,7 @@ addCruisers(objects);
 const p=project(aircraft.x,aircraft.y,aircraft.z);
 if(p.z>9)objects.push({z:p.z,paint:()=>{rotorWash(g);paintAircraft(g);lampFlare(g)}})
 }
-wetStreet(g);drawRubber(g);
+wetStreet(g);neonReflections(g);drawRubber(g);
 if(chase)searchLight(g);
 objects.sort((a,b)=>b.z-a.z);for(const item of objects)item.paint();
 if(bonnet)drawBonnet(g);else drawTownCar(g,me,project(me.x,me.y));
@@ -6492,9 +6559,11 @@ function reflectedTail(g,x,y,k,brake){
 for(const s of [-1,1]){
 const X=x+s*.65*k;
 glow(g,X,y+.22*k,k*.54,brake?'#ff2436a4':'#ff1e4542',k*.83);
-for(let j=0;j<11;j++){
-const Y=y+k*(.055+j*.06),size=k*(.29-j*.017);
-line(g,X-size*.55,Y,X+size*.55,Y,brake?'#ff637c58':'#ff406332',1.1)
+const rng=seed(round(x*3+y*7+s*73));
+for(let j=0;j<(raining?26:11);j++){
+const t=j/(raining?26:11),Y=y+k*(.055+t*.67);
+const size=k*(.29-t*.18)*(.45+rng()*.75),shift=(rng()-.5)*k*.13*t;
+line(g,X+shift-size*.55,Y,X+shift+size*.55,Y,brake?'#ff637c58':'#ff406332',max(.7,k*.012))
 }
 }
 }
@@ -6734,7 +6803,7 @@ const z=finish+j*.625;ribbon(g,lanePoint(z),lanePoint(z+.625),i*.625-(highway?6.
 }
 gantry(g,road(s),label,s===finish)
 }
-wetStreet(g);drawRubber(g);
+wetStreet(g);neonReflections(g);drawRubber(g);
 if(highway)tiedArches(g);
 for(const o of [...field].sort((a,b)=>b.s-a.s)){
 if(o.s<first||o.s>points[points.length-1].s||road(o.s,o.x).z<1)continue;
