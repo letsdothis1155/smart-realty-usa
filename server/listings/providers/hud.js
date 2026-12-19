@@ -111,6 +111,7 @@ function mapHudRow(row) {
     beds: Number(row.bedrooms) || 0,
     baths: Number(row.bathroomsdecimal || row.bathrooms) || 0,
     sqft: Number(row.squareFootage) || 0,
+    roomSizes: row.roomSizes,
     yearBuilt: Number(row.yearBuilt) || null,
     listingDate: listed,
     status: LISTING_STATUS.ACTIVE,

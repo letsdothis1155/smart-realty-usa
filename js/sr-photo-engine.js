@@ -9,10 +9,12 @@ async function startPhotoRoom() {
   return;
  }
  const [{loadPropertyPhotoRooms},{resolveStudioRoom}]=await Promise.all([
-  import('/js/room-photo-previews.mjs?v=4'),import('/js/room-models.mjs?v=3'),
+  import('/js/room-photo-previews.mjs?v=4'),import('/js/room-models.mjs?v=4'),
  ]);
  const rooms=await loadPropertyPhotoRooms(listing);
- bootPhotoRoom(await resolveStudioRoom(listing,params.get('room'),params.get('photo'),rooms));
+ bootPhotoRoom(await resolveStudioRoom(listing,params.get('room'),params.get('photo'),rooms,fetch,{
+  widthFt:params.get('widthFt'), lengthFt:params.get('lengthFt')
+ }));
 }
 
 async function showPhotoFallback() {
@@ -27,7 +29,7 @@ async function showPhotoFallback() {
  if(!listing)return;
  document.getElementById('room-fallback-back').href='/room-builder/?listing='+encodeURIComponent(listing)+'&engine=planning';
  try {
-  const {loadStudioProperty}=await import('/js/room-models.mjs?v=3');
+  const {loadStudioProperty}=await import('/js/room-models.mjs?v=4');
   const {listing:record}=await loadStudioProperty(listing);
   const gallery=document.getElementById('room-fallback-photos');
   for(const source of (record?.images||[]).slice(0,12)){
@@ -176,6 +178,19 @@ const furnitureCatalog = {
   label: 'IKEA KIVIK sofa', inches: [89.75, 32.625, 37.375], color: '#a49a8d', model: 'sofa',
   url: 'https://www.ikea.com/us/en/p/kivik-sofa-tibbleby-beige-gray-s39440593/',
  },
+ klippan: {
+  label:'IKEA KLIPPAN loveseat', inches:[70.875,26,34.625], color:'#858789', model:'sofa',
+  url:'https://www.ikea.com/us/en/p/klippan-loveseat-vissle-gray-s09010617/',
+ },
+ micke: {
+  label:'IKEA MICKE desk', inches:[41.375,29.5,19.625], color:'#eeeae4',
+  url:'https://www.ikea.com/us/en/p/micke-desk-white-80213074/',
+ },
+ imac: {
+  label:'Best Buy · Apple iMac M4 on IKEA MICKE', inches:[41.375,47.6,19.625], color:'#eeeae4',
+  product:'Best Buy · Apple iMac M4', companion:'micke',
+  url:'https://www.bestbuy.com/product/6467301/6467301',
+ },
  poang: {
   label: 'IKEA POÄNG armchair', inches: [26.75, 39.375, 32.25], color: '#c9baa2',
   url: 'https://www.ikea.com/us/en/p/poaeng-armchair-birch-veneer-gunnared-beige-s69501981/',
@@ -207,9 +222,11 @@ const furnitureCatalog = {
 
 function furnitureDimensions(item, span) {
  const {size, inches: standard} = furnitureCatalog[item.kind];
- const inches = item.dimensions || standard;
- if(inches && roomScale) return inches.map(value=>value*.0254/roomScale.metersPerUnit*item.scale);
- return (size || inches.map(value => value/280)).map(value => value * span * item.scale);
+ const retail = furnitureCatalog[item.kind].url;
+ const scale = retail ? 1 : item.scale;
+ const inches = retail ? standard : item.dimensions || standard;
+ if(inches && roomScale) return inches.map(value=>value*.0254/roomScale.metersPerUnit*scale);
+ return (size || inches.map(value => value/280)).map(value => value * span * scale);
 }
 
 function isWallItem(item) {
@@ -366,12 +383,30 @@ function furnitureMesh(item, surface, span, selected = false) {
  }
  const model = furnitureCatalog[item.kind].model || item.kind;
  switch(model){
+  case 'micke':
+  case 'imac': {
+   const top=29.5/furnitureCatalog[item.kind].inches[1];
+   box(0,top*.95,0,1,top*.05,1,fabric);
+   box(-.48,0,0,.04,top*.95,.98,fabric);
+   box(.365,0,0,.27,top*.95,.98,fabric);
+   box(-.115,top*.81,0,.68,top*.135,.96,fabric);
+   for(const y of [.15,.76]) box(.365,y*top,.49,.24,.012,.01,dark);
+   if(model==='imac'){
+    const w=21.5/41.375, d=5.8/19.625, h=1-top;
+    box(0,top,-.14,.19,.012,d,'#90b9d1');
+    box(0,top,-.19,.11,h*.48,.04,'#82adc5');
+    box(0,top+h*.17,-.09,w,h*.83,.04,'#bbdbed');
+    box(0,top+h*.28,-.068,w*.96,h*.69,.006,'#23476c');
+    box(0,top,.24,.32,.009,.21,'#e3e7eb');
+   }
+   break;
+  }
   case 'sofa':
   case 'chair': {
    box(0,.09,0,.96,.32,.91,fabric);
    box(0,.35,-.34,.9,.65,.26,fabric,.22);
    for(const side of [-1,1]) box(side*.426,.33,0,.148,.31,.88,fabric,.24);
-   const cushions=model==='sofa'?(item.kind==='kivik'?2:3):1;
+   const cushions=model==='sofa'?(['kivik','klippan'].includes(item.kind)?2:3):1;
    for(let i=0;i<cushions;i++) box(((i+.5)/cushions-.5)*.69,.40,.06,.68/cushions,.14,.59,fabric,.22);
    for(const x of [-.36,.36]) for(const z of [-.32,.32]) box(x,0,z,.07,.12,.075,wood);
    break;
@@ -527,12 +562,33 @@ function placedFurnitureMeshes(visibleSurfaces) {
  return objects;
 }
 
+function updateShoppingList() {
+ const links=el('shop-links');
+ if(!links) return;
+ const counts=new Map();
+ for(const item of furnitureItems()){
+  const product=furnitureCatalog[item.kind];
+  if(!product?.url) continue;
+  for(const key of [item.kind,product.companion]) if(key) counts.set(key,(counts.get(key)||0)+1);
+ }
+ links.replaceChildren();
+ for(const [key,count] of counts){
+  const product=furnitureCatalog[key], link=document.createElement('a');
+  link.href=product.url;
+  link.target='_blank';
+  link.rel='noopener noreferrer';
+  link.textContent=count+' × '+(product.product||product.label)+' ↗';
+  links.append(link);
+ }
+ el('shop-room').hidden=!counts.size;
+}
+
 function productLink(id, catalog) {
  const link = el(id);
  link.hidden = !catalog?.url;
  if (catalog?.url) {
   link.href = catalog.url;
-  link.textContent = 'View ' + catalog.label + ' ↗';
+  link.textContent = 'View ' + (catalog.product || catalog.label) + ' ↗';
  } else link.removeAttribute('href');
 }
 
@@ -686,7 +742,7 @@ function updateFitFeedback() {
    intersects?'Overlaps another furniture piece. ':'Estimated clearance to nearest wall or furniture: '+clearance+'. ')+
    (doorway?'Overlaps modeled doorway clearance.':doors.length?'Clear of modeled doorway clearance.':'No doorways are modeled.');
  }
- el('fit-scale-note').textContent=roomScale?.source==='span entered by user'
+ el('fit-scale-note').textContent=fixedFloor && roomScale ? 'Using '+roomScale.source+'. Verify clearances before ordering.' : roomScale?.source==='span entered by user'
   ? 'Scale uses the floor span you entered.'
   : 'Room scale is estimated. Enter a measured floor span to improve the fit check.';
  if (status.textContent!==message) status.textContent=message;
@@ -845,18 +901,20 @@ function syncFurniture() {
  el('furniture-add').disabled = catalog.mount === 'wall' ? !furnishingWalls().length : !furnishingFloor();
  el('furniture-add').textContent = catalog.mount === 'wall' ? 'Add to wall' : 'Add furniture';
  el('furniture-specs').textContent = catalog.inches ? catalog.inches.join(' × ') + ' in (W × H × D)' : '';
+ if(catalog.companion) el('furniture-specs').textContent+=' combined · iMac 21.5 × 18.1 × 5.8 in · desk sold separately';
+ updateShoppingList();
  productLink('catalog-link',catalog);
  productLink('selected-product-link',furnitureCatalog[item?.kind]);
  el('furniture-move').textContent = wallItem ? 'Move on wall' : 'Move on floor';
  el('furniture-move').disabled = !item || (!wallItem && !surface) || (wallItem && !furnishingWalls().length);
  for (const id of ['furniture-left','furniture-right']) el(id).disabled = !surface || wallItem;
  for (const id of ['furniture-size','furniture-color']) el(id).disabled = !surface;
- el('furniture-size').disabled = !surface || Boolean(furnitureCatalog[item?.kind]?.custom);
+ el('furniture-size').disabled = !surface || Boolean(furnitureCatalog[item?.kind]?.custom || furnitureCatalog[item?.kind]?.url);
  el('furniture-remove').disabled = !item;
  syncFitForm();
  const fitKind=el('fit-kind');
  if (fitKind) el('fit-apply').textContent=furnitureItems().some(entry=>entry.kind===fitKind.value)?'Update piece':'Add piece';
- el('furniture-size').value = item ? Math.round(item.scale*100) : 100;
+ el('furniture-size').value = item && !furnitureCatalog[item.kind].url ? Math.round(item.scale*100) : 100;
  el('furniture-color').value = item?.color || '#7e9886';
  el('furniture-move').setAttribute('aria-pressed', String(placingFurniture));
  cloud.classList.toggle('place-furniture', placingFurniture);
@@ -899,7 +957,7 @@ function findFurniturePosition(item, surfaces, replacedId) {
   const towardsPhoto = sub(camera,world(surface,[midU,midV]));
   const angle = mounted ? 0 : Math.atan2(-dot(towardsPhoto,surface.u),dot(towardsPhoto,surface.v));
   const neighbors = furnitureItems().filter(entry => entry.id!==item.id && entry.id!==replacedId && furnitureSurface(entry) === surface && entry.kind !== 'rug');
-  const custom=furnitureCatalog[item.kind].custom;
+  const custom=furnitureCatalog[item.kind].custom || (!mounted && roomScale && furnitureCatalog[item.kind].url);
   const angles=custom?[0,Math.PI/2,Math.PI,-Math.PI/2]:[angle];
   const footprint=entry=>{
    const [width,,depth]=furnitureDimensions(entry,span);
@@ -967,6 +1025,7 @@ function setupFurniture() {
  el('furniture-kind').replaceChildren();
  for (const [label,match] of [
   ['IKEA furniture',entry=>entry.url?.startsWith('https://www.ikea.com/')],
+  ['Best Buy computers',entry=>entry.url?.startsWith('https://www.bestbuy.com/')],
   ['Wall-mounted TVs',entry=>entry.mount==='wall'],
   ['Other furniture',entry=>!entry.url],
  ]) {
@@ -1086,7 +1145,8 @@ function pixelProjection(usePhoto){
  };
 }
 const automaticSpan = Number(completion?.spanMeters ?? data.scale?.spanMeters);
-const scaleKey = !data.sampleRoom && !sharedFit && data.listingId && 'sru.photo-scale.' + data.listingId + '.' + data.roomId +
+const fixedFloor=['listed-room','user-room'].includes(completion?.source);
+const scaleKey = !fixedFloor && !data.sampleRoom && !sharedFit && data.listingId && 'sru.photo-scale.' + data.listingId + '.' + data.roomId +
  (original.layoutVersion ? '.layout-' + original.layoutVersion : '');
 let roomScale = null;
 let orbitCenter = data.center;
@@ -1103,8 +1163,11 @@ function updateScale(feet, source) {
   ? 'Longest floor span ' + feet.toFixed(1) + ' ft · ' + source
   : 'Relative planning scale';
  if (roomScale && [completion?.widthM,completion?.depthM,completion?.heightM,automaticSpan].every(value=>Number.isFinite(value)&&value>0)) {
+  const format=n=>Number(n.toFixed(3)).toLocaleString('en-US',{maximumFractionDigits:3});
+  const area=completion.widthM*completion.depthM*(feet/automaticSpan)**2;
+  if(el('floor-area')) el('floor-area').textContent=(fixedFloor?'Room floor':'Estimated room floor')+' · '+format(area)+' sq ft (rectangular)';
   const dimensions=[completion.widthM,completion.depthM,completion.heightM]
-   .map(meters=>(meters*feet/automaticSpan).toFixed(1)+' ft');
+   .map(meters=>format(meters*feet/automaticSpan)+' ft');
   const height=completion.ceilingShape==='vaulted'?'peak height':'height';
   status=dimensions.join(' × ')+` (width × depth × ${height}) · `+source;
   if(source!=='span entered by user'&&completion.heightSource&&!['listed-height','photo-vault-peak'].includes(completion.heightSource)) {
@@ -1124,7 +1187,8 @@ function autoScale() {
  }else{
   const source=completion?.source||data.scale?.source;
   const labels={
-   'listed-room':'listed width and depth',
+   'listed-room':'width and length from listing',
+   'user-room':'your measurements',
    'sample-dimensions':'fictional sample dimensions',
    'preset':'typical room estimate',
    'photo-floor-and-typical-area':'photo proportions with typical room area',
@@ -1286,7 +1350,7 @@ function render(timestamp){
  el('surface-note').hidden=overPhoto;
  el('windows-control').style.display=overPhoto||!hasWindowPhotos?'none':'';
  el('orbit').hidden=!photoMode;
- el('mode').textContent=data.referenceOnly?'Editable room · estimated layout':overPhoto?'Listing photo + 3D furniture':photoMode?'Room from the photo camera':completion?'Editable 3D room':'Editable 3D room preview';
+ el('mode').textContent=fixedFloor?'Editable room · rectangular plan':data.referenceOnly?'Editable room · estimated layout':overPhoto?'Listing photo + 3D furniture':photoMode?'Room from the photo camera':completion?'Editable 3D room':'Editable 3D room preview';
  const surfaces=previewSurfaces(),objects=placedFurnitureMeshes(surfaces);
  if(textured){
   if(overPhoto)gc.drawImage(image,0,0,cloud.width,cloud.height);
@@ -1526,6 +1590,32 @@ if(data.sampleRoom){
  el('furniture-save-state').textContent='Save a picture or download the layout to keep your changes.';
 }
 const roomLinks=Array.isArray(data.roomLinks)?data.roomLinks:[];
+if(fixedFloor){
+ el('fit-scale').hidden=true;
+ el('room-scale-form').parentElement.hidden=true;
+}
+if(roomLinks.length && el('measure-room') && data.propertyHref){
+ const form=el('measure-room');
+ el('dimensions-panel').hidden=false;
+ el('home-area').textContent=[data.demoListing?'Demo listing':'',data.homeSqft?Number(data.homeSqft).toLocaleString('en-US')+' sq ft for the whole home':'',
+  fixedFloor?'':'Room dimensions are estimates. Verify before buying.'].filter(Boolean).join(' · ');
+ if(fixedFloor){
+  form.elements.widthFt.value=Number((completion.widthM/.3048).toFixed(6));
+  form.elements.lengthFt.value=Number((completion.depthM/.3048).toFixed(6));
+ }
+ const url=new URL(location.href);
+ url.searchParams.set('room',data.roomId);
+ url.searchParams.delete('widthFt');
+ url.searchParams.delete('lengthFt');
+ url.hash='';
+ el('restore-room').hidden=completion?.source!=='user-room';
+ el('restore-room').onclick=()=>location.assign(url.href);
+ form.onsubmit=event=>{
+  event.preventDefault();
+  for(const [key,value] of new FormData(form))url.searchParams.set(key,value);
+  location.assign(url.href);
+ };
+}
 if(roomLinks.length){
  const selector=el('property-room');
  el('property-room-nav').hidden=false;
@@ -1570,7 +1660,7 @@ if(scaleKey)try{
  const stored=Number(localStorage.getItem(scaleKey));
  if(stored>=2&&stored<=100)updateScale(stored,'span entered by user');
 }catch{}
-if(original.planningScale?.source==='span entered by user'){
+if(!fixedFloor && original.planningScale?.source==='span entered by user'){
  updateScale(Number(original.planningScale.spanFeet),'span entered by user');
 }
  const selectionNote=el('room-selection-note');
@@ -1586,6 +1676,7 @@ const views=`${photoCount} listing ${photoCount===1?'photo':'photos'}`;
 const evidence=el('room-evidence');
 if(evidence)evidence.textContent=data.sampleRoom
  ? 'Fictional room with sample furniture placement.'
+ : fixedFloor ? 'Scaled to room dimensions. Wall openings and finishes are unverified.'
  : data.referenceOnly
   ? photoCount?'Editable estimate with reference photos for this room.':'Editable estimate. No matching photo is available for this room.'
  : completion
@@ -1600,7 +1691,7 @@ const geometryNote=el('geometry-note');
 if(geometryNote)geometryNote.textContent=completion
  ? 'The 3D view hides near walls and the ceiling so you can see inside. Geometry downloads include them.'
  : 'The preview shows estimated surfaces visible in the listing photos.';
-if (sharedFit?.feet!==null && sharedFit?.feet!==undefined) updateScale(sharedFit.feet,'span entered by user');
+if (!fixedFloor && sharedFit?.feet!==null && sharedFit?.feet!==undefined) updateScale(sharedFit.feet,'span entered by user');
 if (sharedFit) {
  shell.furniture=sharedFit.items.filter(item=>{
   const surface=furnitureSurface(item);

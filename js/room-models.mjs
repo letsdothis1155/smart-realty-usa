@@ -37,11 +37,35 @@ function archivedRooms(pack) {
   });
 }
 
+function measuredPlan(room, dimensions, sizeSource) {
+  const w = Number(dimensions?.widthFt), d = Number(dimensions?.lengthFt);
+  if (![w,d].every(n => n >= 2 && n <= 100)) return null;
+  return {...room, width:w*.3048, depth:d*.3048, sizeSource};
+}
+
 export function listingRooms(listing, models = [], archive = []) {
+  const sizes = Array.isArray(listing.roomSizes) ? listing.roomSizes : [];
+  const unique = sizes.filter(size => !size?.id || sizes.filter(s => s?.id === size.id).length === 1)
+    .filter(size => !size?.id || measuredPlan({},size,'listed-room'));
+  listing = {...listing,roomSizes:unique};
   const photos = listing.provider === 'demo' ? [] : listingPhotos(listing);
   const rooms = archive.length ? archive : propertyRoomModel(listing, photos).rooms.map(room => ({
     ...room, id: room.id.replace(/^reference-/, ''), label: roomChoiceLabel(room.label),
   }));
+  for (const size of unique) {
+    if (!validId(size?.id)) continue;
+    let room = rooms.find(r => r.id === size.id);
+    if (!room) {
+      const fallbackId = ['living','kitchen'].includes(size.id) ? 'plan-'+size.id+'-1' : 'plan-'+size.id;
+      room = rooms.find(r => r.id === fallbackId);
+      if (room) room.id = size.id;
+    }
+    if (!room) {
+      room = {id:size.id,label:size.label || size.id.replaceAll('-', ' '),roomType:'other'};
+      rooms.push(room);
+    }
+    Object.assign(room,measuredPlan(room,size,'listed-room'));
+  }
   for (const model of models) {
     const photoFiles = Array.isArray(model.photoFiles) ? model.photoFiles : [];
     // Explicitly named photos for a different room invalidate the model-room association.
@@ -68,7 +92,7 @@ function finish(color, floor) {
 
 /** One complete editable room for any listing; photos remain references until reconstructed. */
 export function planningRoomModel(listing, room) {
-  const span = (value, fallback) => Number.isFinite(Number(value)) && Number(value) >= 1.5 && Number(value) <= 30 ? Number(value) : fallback;
+  const span = (value, fallback) => Number.isFinite(Number(value)) && Number(value) >= .6096 && Number(value) <= 30.48 ? Number(value) : fallback;
   const w = span(room.width, 4.6), d = span(room.depth, 4), h = span(room.height, 2.55);
   const listedRoom = Array.isArray(listing.roomSizes) ? listing.roomSizes.find(size => size?.id === room.id) : null;
   const ceilingFt = Number(listedRoom?.heightFt ?? listedRoom?.ceilingHeightFt ?? listing.ceilingFt ?? listing.ceilingHeightFt);
@@ -101,7 +125,7 @@ export function planningRoomModel(listing, room) {
     views:(sourcePhotos.length ? sourcePhotos : [placeholder]).map((image,i) => ({name:`Photo ${i+1}`,image,
       pose:[[1,0,0,0],[0,1,0,height/2],[0,0,1,Math.max(w,d)*2]],intrinsics:[[850,0,500],[0,850,350],[0,0,1]]})),
     scale:{spanMeters:Math.max(w,d),source},
-    shell:{schemaVersion:1, units:'meters', layoutVersion:'planning-1', surfaces, closedRoom:true, metricVerified:false,
+    shell:{schemaVersion:1, units:'meters', layoutVersion:['listed-room','user-room'].includes(source) ? 'plan-'+source+'-'+[w,d,height].join('-') : 'planning-1', surfaces, closedRoom:true, metricVerified:false,
       completion:{kind:'listing-plan',widthM:w,depthM:d,heightM:height,spanMeters:Math.max(w,d),metersPerUnit:1,
         source,heightSource:ceilingFt>=7&&ceilingFt<=20?'listed-height':'standard',inferredWallCount:4,observedWallCount:0,ceilingShape:'flat'}},
   };
@@ -146,7 +170,7 @@ function matchesPhoto(room, photo, archive) {
     room.sourcePhotoUrls.some(source => new URL('.', source).href === new URL('.', photo).href));
 }
 
-export async function resolveStudioRoom(listingId, requestedRoom, requestedPhoto, models = [], request = globalThis.fetch) {
+export async function resolveStudioRoom(listingId, requestedRoom, requestedPhoto, models = [], request = globalThis.fetch, measurements = null) {
   if (!validId(listingId)) throw new Error('Invalid listing ID');
   const { listing, archive } = await loadStudioProperty(listingId, request);
   const rooms = listing ? listingRooms(listing, models, archive) : models;
@@ -162,7 +186,7 @@ export async function resolveStudioRoom(listingId, requestedRoom, requestedPhoto
   const selectionNote = id && !requested ? 'The linked room is unavailable. Choose from the rooms listed here.' :
     requestedPhoto && !matchedPhoto ? 'The linked photo could not be matched to this room.' : '';
   const context = {
-    roomLinks: rooms, selectionNote,
+    roomLinks: rooms, selectionNote, homeSqft:Number(listing?.sqft)||0, demoListing:listing?.provider==='demo',
     propertyHref: '/new-listings/', propertyLinkText: '← Browse current listings',
   };
   if (listing?.provider === 'demo') {
@@ -172,20 +196,25 @@ export async function resolveStudioRoom(listingId, requestedRoom, requestedPhoto
     context.propertyHref += '?id=' + encodeURIComponent(listingId);
     context.propertyLinkText = '← Property listing';
   }
-  if (room.model) {
+  const measured = requested && measuredPlan(room,measurements,'user-room');
+  if (room.model && !measured) {
     try {
       const response = await request(room.model, { signal:AbortSignal.timeout(8000) });
       if (!response.ok) throw new Error('Model unavailable');
       const data = await response.json();
       if (data.listingId !== listingId || data.roomId !== room.id || !data.views?.length || !data.shell?.surfaces?.length) throw new Error('Incomplete room model');
+      if (room.sizeSource === 'listed-room') {
+        const c = data.shell.completion;
+        if (!c || c.widthM !== room.width || c.depthM !== room.depth || c.source !== 'listed-room') throw new Error('Use listed dimensions');
+      }
       const modelFiles = room.modelPhotoFiles || room.photoFiles;
       const referenceIndex = matchedPhoto && modelFiles?.length === data.views.length
         ? modelFiles.indexOf(fileName(matchedPhoto)) : -1;
       return { ...data, ...context, referenceIndex };
     } catch { /* Fall back in the same studio; keep every other room available. */ }
   }
-  if (!listing) throw new Error('Listing data is unavailable');
-  const data = planningRoomModel(listing, room);
+  if (!listing && !measured) throw new Error('Listing data is unavailable');
+  const data = planningRoomModel(listing || {id:listingId}, measured || room);
   const referenceIndex = matchedPhoto ? data.views.findIndex(view => view.image === matchedPhoto) : -1;
   return { ...data, ...context, referenceIndex };
 }

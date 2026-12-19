@@ -39,6 +39,9 @@ canvas{display:block;width:100%;height:auto;touch-action:none;outline-offset:3px
 #finish-canvas{position:absolute;inset:0;height:100%;pointer-events:none;background:transparent}
 #viewer-loading{position:absolute;inset:0;display:grid;place-items:center;background:#152325;color:#cceca8}
 .scene-help{font-size:12px;margin:12px 0 0}
+#floor-area{font-size:16px;color:#f1d477;margin-bottom:4px}
+#measure-room input{width:9em;max-width:100%;font-size:16px}
+#shop-links a{display:block;padding:9px 0;border-bottom:1px solid #385151;font-size:14px}
 #room-scale-status{color:#d6e7c4;font-weight:600}
 #finish-note{font-size:12px;margin-top:8px}
 #finish-note p{margin:6px 0}
@@ -98,7 +101,18 @@ details[open]>summary{margin-bottom:12px}
 <section class="stage" aria-label="Room preview">
  <div class="stage-title"><h2 id="mode">Editable 3D room</h2><button id="orbit" class="secondary" hidden>Return to 3D</button></div>
  <div class="room-canvas"><canvas id="cloud" tabindex="0" aria-label="Editable room. Drag furniture to move it, or drag empty space to orbit."></canvas><canvas id="finish-canvas" hidden aria-hidden="true"></canvas><div id="viewer-loading" role="status">Loading your room…</div></div>
+ <strong id="floor-area" style="display:block;margin-top:16px"></strong>
  <p id="room-scale-status" class="scene-help"></p>
+ <p id="home-area" class="scene-help"></p>
+ <details id="dimensions-panel" hidden><summary>Use your own room measurements</summary>
+  <p class="scene-help">Enter inside wall measurements in decimal feet. For 12 ft 6 in, enter 12.5. Rebuilding opens a separate rectangular layout for this room.</p>
+  <form class="controls" id="measure-room">
+   <label>Width (ft)<input name="widthFt" inputmode="decimal" type="number" min="2" max="100" step="any" required></label>
+   <label>Length (ft)<input name="lengthFt" inputmode="decimal" type="number" min="2" max="100" step="any" required></label>
+   <button type="submit">Rebuild room</button>
+   <button type="button" class="secondary" id="restore-room">Restore original room</button>
+  </form>
+ </details>
  <div class="controls"><button id="fit-view" class="secondary">Fit 3D view</button><button id="save-picture" class="secondary">Save 3D picture</button></div>
  <p class="scene-help">Drag furniture to move it. Drag empty space to orbit. TVs stay attached to their wall.</p>
  <p class="scene-help"><a id="room-quote-link" style="display:inline-block;padding:12px 16px;background:#dbe9df;color:#153e35;border-radius:6px;text-decoration:none;font-size:15px;font-weight:600" href="https://smartrealty.us/hire/?offer=room-and-copy&amp;utm_source=room-studio#request-title">Get a free quote for listing copy + a room layout ↗</a></p>
@@ -117,6 +131,8 @@ details[open]>summary{margin-bottom:12px}
  <h2>Add furniture</h2>
  <div class="controls catalog-controls"><label>Product<select id="furniture-kind"></select></label><button id="furniture-add">Add furniture</button></div>
  <div class="product-details"><a id="catalog-link" target="_blank" rel="noopener noreferrer" hidden></a><span id="furniture-specs"></span></div>
+ <div class="product-details" id="shop-room" hidden><h2>Shop this room</h2><div id="shop-links"></div>
+ <span>Models approximate appearance. Check dimensions, price and availability at each store.</span></div>
  <div class="item-edits">
   <h2>Edit a placed item</h2>
   <label>Selected item<select id="furniture-list"></select></label>
@@ -165,5 +181,5 @@ details[open]>summary{margin-bottom:12px}
 </main>
 <section id="room-unavailable" hidden><h1>3D unavailable</h1><p id="room-error">This room preview could not load.</p><div id="room-fallback-photos"></div><p><a id="room-fallback-back" href="/room-builder/">Back to property builder</a></p></section>
 <script id="editor-data" type="application/json"></script>
-<script id="room-engine" type="module" src="/js/sr-photo-engine.js?v=11"></script>
+<script id="room-engine" type="module" src="/js/sr-photo-engine.js?v=12"></script>
 </html>
