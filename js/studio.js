@@ -34,9 +34,11 @@
   const caption = document.querySelector("#caption");
   const slides = [
     [photo.getAttribute("src"), photo.alt, caption.textContent],
+    ["/images/gallery/g-06.jpg", "Sunlit living room with tall arched windows and a fireplace", "Sunlight framed by twin arches"],
     ["/images/gallery/g-01.jpg", "Living room with a wood ceiling and corner windows", "A living room wrapped in glass"],
     ["/images/gallery/g-14.jpg", "Covered porch with a blue floor", "A blue porch and a garden out back"]
   ];
+  const number = value => String(value).padStart(2, "0");
   let index = 0;
   document.querySelectorAll(".slide-buttons button").forEach((button, i) => {
     button.addEventListener("click", () => {
@@ -45,7 +47,7 @@
       photo.src = src;
       photo.alt = alt;
       caption.textContent = title;
-      document.querySelector("#count").textContent = "0" + (index + 1) + " of 03";
+      document.querySelector("#count").textContent = number(index + 1) + " of " + number(slides.length);
     });
   });
   const controls = document.querySelectorAll(".switch button");

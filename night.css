@@ -1,0 +1,23 @@
+/* Shared Smart Realty screen colors. Keep the printed agreement on white paper. */
+:root {
+  color-scheme: dark;
+  --page: #0c1016;
+  --panel: #141a23;
+  --layer: #1c2430;
+  --deep: #080b10;
+  --ink: #f7f4ed;
+  --muted: #bbc3ce;
+  --accent: #edc587;
+  --bright: #ffda9d;
+  --line: #303946;
+  --field-border: #657183;
+  --placeholder: #a2adbc;
+  accent-color: var(--accent);
+  background: var(--page);
+  color: var(--ink);
+}
+::selection { background: #f4d39f; color: var(--deep) }
+:focus-visible { outline: 3px solid var(--bright); outline-offset: 4px }
+input, select, textarea, option { background: var(--page); color: var(--ink) }
+input::placeholder, textarea::placeholder { color: var(--placeholder); opacity: 1 }
+input:autofill { -webkit-text-fill-color: var(--ink); box-shadow: 0 0 0 100px var(--layer) inset }
