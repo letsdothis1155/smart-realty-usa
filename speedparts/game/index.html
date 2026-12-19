@@ -441,7 +441,7 @@ body.googleRide #tip{max-width:58vw;white-space:normal} body.googleRide #pauseWe
  <canvas id="sky" aria-hidden="true"></canvas>
  <header>
 <div class="logo">SPEED<b>PARTS</b><small>Arcade</small></div>
-<div class="tools"><button id="openMap" class="store" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>3D Map</button><button class="icon audio" aria-label="Turn sound on"></button><a class="store" href="../"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><div><span>Back to </span>Store</div></a></div>
+<div class="tools"><button id="openMap" class="store" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></svg>3D Map</button><button class="icon audio" aria-label="Turn sound on"></button><a class="store" href="../"><svg viewBox="0 0 24 24"><path d="M20 12H4m7 7-7-7 7-7"/></svg><div><span>Back to </span>Store</div></a><a id="bmwChoice" class="store" href="?course=roam&amp;car=BMW">BMW</a></div>
  </header>
  <section id="hero">
 <canvas id="car" aria-label="3D car preview. Drag sideways to turn the car."></canvas>
@@ -567,6 +567,11 @@ const cars=[
  ['Honda','Civic','EK',1999,'B16A2','#ffc914','#171c39',1.96,1.38,-1.15,.35,-1.25,1.24,68.5,12.2,16.4],
  ['Subaru','WRX STI','GD',2005,'EJ257','#145bfd','#ffdb42',2.22,1.4,-.88,.52,-1.27,1.29,70,10.5,15]
 ].map(([make,name,code,year,engine,paint,accent,L,H,back,front,rearAxle,frontAxle,top,turn,launch],id)=>({make,name,code,year,engine,paint,accent,L,H,back,front,rearAxle,frontAxle,top,turn,launch,id}));
+
+if(new URLSearchParams(location.search).get('car')==='BMW'){
+ Object.assign(cars[0],{demo:'bmw',make:'BMW',name:'Widebody',code:'BMW',year:'Studio',engine:'Street build',
+ paint:'#df0718',accent:'#24232a',L:2.19,H:1.37,back:-.83,front:.39,rearAxle:-1.29,frontAxle:1.27});
+}
 const requested=new URLSearchParams(location.search).get('car');
 const courseQuery=new URLSearchParams(location.search);
 const courseNames={chase:'LMPD Chase',patrol:'LMPD Patrol',roam:'Downtown Free Roam',bridge:'Sherman Minton Bridge',i64:'I-64 West',downtown:'Downtown Louisville'};
@@ -592,6 +597,8 @@ picker.onchange=()=>{
 const savedCar=clamp(parseInt(read('car','0'))||0,0,5);
 const chosen=fleet.findIndex(c=>c.code===requested);
 let choice=chosen>=0?chosen:patrol?clamp(+read('unit',0)||0,0,1):savedCar,mode='garage',angle=.68;
+$('bmwChoice').href=requested==='BMW'?'?course=roam&car=R34':'?course=roam&car=BMW';
+$('bmwChoice').textContent=requested==='BMW'?'Skyline':'BMW';
 if(location.protocol==='file:')document.querySelector('a.store').href='SpeedParts-Afterdark.html';
 
 
@@ -950,7 +957,14 @@ box((fw+rw)/2,e-.025,edge*.996,fw-rw,.023,.025,black);
 box((r+f)/2,.184,edge,f-r-arch*2,.12,.068,paint(.55));
 box((r+f)/2,.127,edge,f-r-arch*2+.061,.046,.108,black);
 box((r+f)/2,.174,edge*1.04,f-r-arch*2,.022,.019,B);
-// painted door graphics
+if(car.demo==='bmw'){
+ const z=s*(W+.024);
+ box(-.61,.49,z,.013,.51,.01,dark);
+ box(-.47,belt-.125,z,.18,.042,.025,black,steel);
+ box(.87,.49,z,.01,.51,.01,dark);
+ box(0,.46,z,4.13,.056,.025,black)
+}else{
+ // painted door graphics
 const v=s*(W+.021),p=(x,y)=>[x,y,v];
 for(let k=0;k<3;k++){
  const x=(k-1)*.213-.39;
@@ -966,6 +980,7 @@ for(let j=0;j<3;j++){
 }
 box(.52,.695,v,.37,.018,.012,B);
 box(.608,.655,v,.193,.011,.012,silver);
+}
 box(fw-.33,belt+.11,edge,.11,.05,.223,black);
 box(fw-.34,belt+.162,edge*1.127,.24,.099,.151,paint(.84),lit,black);
 for(const ax of [r,f]){
@@ -1057,7 +1072,28 @@ if(s===1||sedan||id===2){
  disc(-L-.104,.195,s*.607,.07,black,1)
 }
  }
- if(sedan)box(1.44,.989,0,.49,.116,.673,paint(.83),lit,black);
+ if(car.demo==='bmw'){
+ box(L+.09,.688,0,.10,.218,1.65,black);
+ for(const s of [-1,1]){
+  const z=s*.193;
+  box(L+.151,.719,z,.045,.236,.305,steel);
+  box(L+.177,.718,z,.032,.208,.276,black);
+  for(let j=0;j<7;j++)box(L+.197,.718,z+(j-3)*.036,.018,.178,.012,[56,60,66],silver);
+  box(L+.146,.726,s*.628,.066,.154,.449,black,silver);
+  box(L+.183,.728,s*.628,.027,.115,.402,[134,165,177],light);
+  box(L+.119,.425,s*.643,.056,.069,.263,[228,147,33]);
+  box(L+.134,.315,s*.56,.048,.085,.251,black);
+  for(const ax of [r,f])for(let j=0;j<=12;j+=2){
+   const t=j*PI/12;
+   box(ax+.396*cos(t),cy+.396*sin(t)+.013,s*(W+.055),.016,.014,.012,silver)
+  }
+ }
+ box(L+.113,.191,0,.14,.045,1.88,black);
+ box(L+.19,.187,0,.024,.014,1.79,[231,183,28]);
+ box(-L-.025,.939,0,.18,.059,1.67,paint(.76),lit);
+ return {m,lamps}
+}
+if(sedan)box(1.44,.989,0,.49,.116,.673,paint(.83),lit,black);
  const wingY=[1.134,1.245,.96,.91,1.402,1.31][id],wx=-L+(hatch?.394:.181);
  if(hatch)box(wx-.02,1.353,0,.268,.068,1.41,paint(.9));
  if(sedan)box(wx,.98,0,.241,.051,1.59,lit);
@@ -2419,8 +2455,29 @@ for(const s of [-1.22,1.22])for(const t of [-1.22,1.22]){
  }
 }
 function safeOnRoad(x,y,a){
+ // Curbs are passable at walking speed. Buildings and walkers stay clear.
+ let sidewalk=false;
  for(const f of [-1.22,1.22]){
-if(carriageway(x+f*cos(a),y+f*sin(a)).dist>streetRad-.97)return false
+  const d=carriageway(x+f*cos(a),y+f*sin(a)).dist;
+  if(d>streetRad+1.75)return false;
+  if(d>streetRad-.97)sidewalk=true
+ }
+ if(!sidewalk)return true;
+ for(const b of blocks){
+  if(abs(b.x-x)>b.rad+3||abs(b.y-y)>b.rad+3)continue;
+  for(const f of [-1.8,0,1.8])for(const s of [-.9,.9]){
+   const X=x+f*cos(a)-s*sin(a),Y=y+f*sin(a)+s*cos(a),v=b.v;
+   let inside=false;
+   for(let i=0,j=v.length-2;i<v.length;j=i,i+=2){
+    if((v[i+1]>Y)!==(v[j+1]>Y)&&X<(v[j]-v[i])*(Y-v[i+1])/(v[j+1]-v[i+1])+v[i])inside=!inside
+   }
+   if(inside)return false
+  }
+ }
+ if(cityLife)for(const o of cityLife.walkers){
+  const len=o.s.length-29,cycle=(o.phase*len+(mutedMotion?0:time)*o.pace)%(len*2);
+  const p=o.place(14.5+min(cycle,2*len-cycle),o.dist);
+  if(Math.hypot(p.x-x,p.y-y)<3.1)return false
  }
  return true
 }
@@ -2683,6 +2740,10 @@ r.t=min(PI,r.t+dt*4/laneSide);
 x=870+cos(r.t)*laneSide+(r.side-laneSide)*(1-r.t/PI);
 y=14-clarkLength-sin(r.t)*laneSide;a=angleDiff(-PI/2-r.t);
 if(r.t===PI)returnArc=null
+ }
+ if(carriageway(x,y).dist>streetRad-.9&&abs(me.v)>7){
+  me.v=Math.sign(me.v)*max(0,abs(me.v)-dt*24);
+  x=me.x;y=me.y;a=me.a
  }
  if(!safeOnRoad(x,y,a+slide.angle)){
 steerLock=0;
@@ -4031,8 +4092,8 @@ function roofShader(g,at,alt){
 g.save();g.clip();geoBasis(g,at,z);g.drawImage($('kyPhoto'),-325,-590,2400,1600);g.restore()
  }
 }
-// Keep a small monochrome night projection below the 3D walls and open lots.
-// Derive each scanline from its camera depth, with one read of the source.
+
+
 let nightSurface=null;
 function urbanFloor(g){
  if(camera.y< -40||!readySheet('kyPhoto'))return;
@@ -4055,8 +4116,8 @@ for(let i=0;i<400;i++,u-=sn*step,v+=cs*step){
  }
  gc.putImageData(pixels,0,0);g.save();g.globalAlpha=.21;g.drawImage(plate,0,H,viewW,h);g.restore()
 }
-// Google imagery is an optional, session-only camera. Game roads and physics
-// stay local. No Google library loads until the player explicitly connects.
+
+
 let googleDrive=false,googlePeek=false,worldMap=null,mapLibrary=null,panorama=null,browsingStreet=false;
 let worldLoad=null,connectionId=0,streetId=0,returnAfter=false,connectionError='',lastFollow=null;
 const mapModels=new Map(),vehicleSources=new Map();
@@ -4072,8 +4133,8 @@ function onGrid({lat,lng}){
  const x=(lng+85.763155)*87530,y=(38.257351-lat)*111000;
  const Y=y*cos(gridNorth)-x*sin(gridNorth);return {x:realX(x*cos(gridNorth)+y*sin(gridNorth),Y),y:Y}
 }
-// The local street graph supplies every stop and both directions of travel.
-// No map service is called to populate or advance this list.
+
+
 const tourNames=[...new Set(streets.map(s=>s.name))].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
 const tourBlocks=[...streets].sort((a,b)=>tourNames.indexOf(a.name)-tourNames.indexOf(b.name)||a.a.x-b.a.x||a.a.y-b.a.y);
 let tourIndex=0,tourReverse=false;
@@ -4116,8 +4177,8 @@ function prepareTour(){
  const block=courseQuery.get('block');
  if(block!==null&&/^\d+$/.test(block)&&links[Number(block)])startAt=tourPoint(links[Number(block)])
 }
-// LOJIC centerlines bend on Brook, Ninth and the Ohio River crossing.
-// Piecewise local offsets keep crossings continuous and reversible.
+
+
 function roadX(x,y){
  const bridge=-3.08+clamp(-y/1285.4)*53.95+3.08*clamp(y/156);
  const brook=-8*clamp((y-311)/87)-51.6*clamp((y-398)/217);
@@ -4275,7 +4336,7 @@ $('streetSwitch').textContent='Back to 3D';$('worldNote').textContent='Follow th
 if(id===streetId){exitStreet(false);$('worldNote').textContent='No Street View here or access unavailable. Try a nearby street.'}
  }finally{if(id===streetId)$('streetSwitch').disabled=false}
 }
-// Export the actual tuned mesh. glTF is Y-up with metre units and north along −Z.
+
 function modelSource(id){
  const mesh=meshes[id],old=vehicleSources.get(id);
  if(old?.mesh===mesh)return old.url;
@@ -4396,8 +4457,8 @@ function droneButton(){
  $('minimap').setAttribute('aria-pressed',String(drone));
  followCamera();notify(drone?'Aerial camera  ·  Tap map to return':'Street camera',1.4)
 }
-// Keep road paint, tire tracks and crosswalks registered with the traffic graph.
-// Rebuild a local terrain patch only after travelling a block or changing skies.
+
+
 let aerialPatch=null,groundPass=null,airRange=1;
 const flyingCars=new Map();
 function buildTerrain(){
@@ -5034,8 +5095,8 @@ if(!p.used&&d<=4.3&&d>=-4.3&&abs(me.x-p.x)<1.62){
 
 
 
-// The camera looks down the road's tangent. Clip each wall against the near
-// and side planes in view space, then project both ends at their own depths.
+
+
 function view(x,y){
  const X=x-camera.x,Y=y-camera.y;
  return {u:-camera.sn*X+camera.cs*Y,z:camera.cs*X+camera.sn*Y}
@@ -5110,7 +5171,7 @@ for(let i=0;i<n;i++){
  }
 }
 
-// Storefront atlases are painted once, then perspective mapped onto the street walls.
+
 const streetArt=new Map();
 function art(key,w,h,paint){
  if(streetArt.has(key))return streetArt.get(key);
@@ -5238,7 +5299,7 @@ for(let x=0;x<=w;x+=w/(corner?2:4)){
 }
  })
 }
-// Original architectural studies for the arena and ballpark.
+
 function landmarkSkin(id){
  return art('landmark-'+id+'-'+(day?0:dusk?1:2),1200,420,(g,w,h)=>{
  const arena=id==='yum',r=seed(arena?27:43);
@@ -5366,7 +5427,7 @@ if(site.id==='derby'){
 }
  }
 }
-// Fourth Street Live's open steel and glass canopy.
+
 function fourthStreet(g){
  if(Math.hypot(camera.x-584,camera.y-487)>150)return;
  const center=584,start=417,end=560,half=9;
@@ -5453,7 +5514,7 @@ if(vert?abs(camera.x-x-10)>20||camera.x<=x:abs(camera.y-(id==='mcdonalds'?156:y+
 if(id==='mcdonalds')forecourt(g);
 const h=id==='yum'||id==='field'?12.3:id==='mcdonalds'?7.75:6.9;
 const a=vert?0:width/2,b=vert?width/2:0;
-// Recessed sides, extruded fascia and a continuous lit soffit.
+
 if(!vert&&abs(camera.x-x)>a){
  const end=x+a*Math.sign(camera.x-x),depth=id==='mcdonalds'?26:10;
  const wrap=art('end-'+id,590,300,(g,w,H)=>{
@@ -5510,7 +5571,7 @@ barge(g,project(870+s*(143+drift),-d,-18),s)
  }
  g.restore()
 }
-// The two cantilever crowns rise above the shorter approach spans.
+
 function trussHeight(i){
  const r=min(abs(i-24),abs(i-40),abs(i-56));
  return 10.2+14*max(0,1-r/8)**1.85
@@ -5626,8 +5687,8 @@ if((i===0||i===80||landing||i===-8&&dist===1)&&z>0&&z<230){
  }
  g.globalAlpha=1
 }
-// Original procedural masonry, recessed sash windows, iron piers and cornices.
-// Keep the masonry in the same perspective as the underlying building.
+
+
 function heritageTile(style){
  return art('iron-'+style+'-'+(day?0:dusk?1:2),512,576,(g,W,H)=>{
 const stone=['#ba9f80','#a9a7a0','#eccba2','#c19a7e','#bfb9ab','#b3755c'][style];
@@ -5684,8 +5745,8 @@ if(style%3!==0){
 rect(0,0,W,H,day?'#dfdfdf10':dusk?'#78233624':'#09194788')
  })
 }
-// Original facade studies based on the street reference package.
-// No Street View pixels are included in the game.
+
+
 function districtTile(kind){
  return art('district-'+kind+'-'+(day?0:dusk?1:2),512,512,(g,W,H)=>{
  const styles=[
@@ -5760,8 +5821,8 @@ const h=min(z,14.6+(id+i)%4*1.25);
 panel(g,...a,...b,h,h,heritageTile((i+id)%6))
  }
 }
-// Project raised details in world coordinates. The near and far edges move
-// separately while the camera is orbiting so the awnings have real depth.
+
+
 function architecturalTrim(g,edge,id,height){
  const [x,y,X,Y]=edge,dx=X-x,dy=Y-y,L=Math.hypot(dx,dy);
  const at=(t,out,z)=>project(x+dx*t+dy*out/L,y+dy*t-dx*out/L,z);
@@ -5979,8 +6040,8 @@ poly(g,'#e9f9ff',X-4,Y+6,X+4,Y+6,X,Y+10)
  }
 
 }
-// Upper deck. Project each end of a steel member separately so its width
-// changes with depth. The arch rise is compressed for the low chase camera.
+
+
 function tiedArches(g){
  const pos=me.s+offset;
  if(pos<firstArch-380||pos>lastArch+camera.back)return;
@@ -6067,8 +6128,8 @@ if(j%n===2||j%n===n-2){
 }
  }
 }
-// A repeating asphalt surface anchored in road metres. Make the aggregate and
-// worn wheel tracks once, then project short rows of it into the chase view.
+
+
 function asphalt(){
  const W=768,H=768,tex=canvas(W,H),g=tex.getContext('2d'),r=seed(701);
  const pixels=g.createImageData(W,H),data=pixels.data;
@@ -6150,7 +6211,7 @@ for(let j=0;j<11;j++){
 }
  }
 }
-// Cache the far bank, ripples and light paths. Pan the horizon with the camera.
+
 let riverPan;
 function riverLight(w,h){
  const out=canvas(w,h),g=out.getContext('2d'),rng=seed(35218);
@@ -6236,7 +6297,7 @@ box(X,-4.4,4.85,.23,'#b59790')
  dot(g,-4,-11,.34,'#ff426a');glow(g,-4,-11,2.5,'#ff6b75cc');
  g.restore()
 }
-// Layered crowns in a few variations keep forest detail inexpensive in motion.
+
 function makeTree(id){
  const obj=canvas(228,304),g=obj.getContext('2d'),r=seed(927+id*1137);
  const base=(day?['#234f38','#2a4436','#174538']:dusk?['#292c36','#2c252d','#282e2b']:['#0b1329','#10192e','#10182c'])[id%3];
