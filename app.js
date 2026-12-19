@@ -664,63 +664,6 @@ function initGrowthMarkets() {
   `;
 }
 
-function initWaitlist() {
-  const form = $("#waitlistForm");
-  if (!form) return;
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = $("#waitlistMsg");
-    const btn = $("#waitlistBtn");
-    const email = $("#waitlistEmail")?.value?.trim();
-    const name = $("#waitlistName")?.value?.trim() || "";
-    if (!email || name.length < 2) {
-      if (msg) {
-        msg.textContent = "Enter your name and email so Andrew can reply.";
-        msg.classList.remove("hidden", "ok");
-      }
-      return;
-    }
-    btn.disabled = true;
-    const prev = btn.textContent;
-    btn.textContent = "Sending…";
-    try {
-      if (!window.SRU_AUTH?.submitLead) throw new Error("Signup is not available in this browser.");
-      const data = await window.SRU_AUTH.submitLead({
-        email,
-        name,
-        source: "homepage_waitlist",
-        interest: "other",
-        intent: "other",
-        note: "Homepage waitlist — launch updates",
-      });
-      const sent = !!(data && (data.ok === true || data.emailed === true || data.id));
-      if (!sent) throw new Error("Could not confirm receipt.");
-      try {
-        const key = "sru_waitlist_local";
-        const list = JSON.parse(localStorage.getItem(key) || "[]");
-        if (!list.includes(email)) list.push(email);
-        localStorage.setItem(key, JSON.stringify(list));
-      } catch {
-        /* device backup only */
-      }
-      msg.innerHTML = data.emailed
-        ? "Request received. Andrew was notified."
-        : 'Request saved. Call <a href="tel:+15025391090">502-539-1090</a> to confirm receipt.';
-      msg.classList.remove("hidden");
-      msg.classList.add("ok");
-      form.reset();
-      track("lead_submitted", { source: "homepage_waitlist", emailed: !!data.emailed });
-    } catch (err) {
-      msg.textContent = "Receipt unconfirmed. Please call Andrew at 502-539-1090.";
-      msg.classList.remove("hidden", "ok");
-      track("waitlist_error");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = prev;
-    }
-  });
-}
-
 function openDeepLinkedHome() {
   const params = new URLSearchParams(location.search);
   const home = params.get("home");
@@ -2175,58 +2118,6 @@ function renderRecentViews() {
     .join("");
 }
 
-function initContactLeadForm() {
-  const form = $("#contactLeadForm");
-  if (!form) return;
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const msg = $("#contactLeadMsg");
-    const btn = $("#contactLeadBtn");
-    const email = $("#contactEmail")?.value?.trim();
-    const name = $("#contactName")?.value?.trim() || "";
-    const interest = $("#contactInterest")?.value || "general";
-    const note = $("#contactMsg")?.value?.trim() || "";
-    if (!email) return;
-    btn.disabled = true;
-    const interestLabel = note ? `${interest}: ${note.slice(0, 100)}` : interest;
-    try {
-      if (!name || name.length < 2) throw new Error("Enter your name so Andrew can reply.");
-      if (!window.SRU_AUTH?.submitLead) throw new Error("Signup is not available in this browser.");
-      const data = await window.SRU_AUTH.submitLead({
-        email,
-        name,
-        source: "support_contact",
-        interest,
-        intent: interest,
-        note: interestLabel,
-        message: note,
-      });
-      const sent = !!(data && (data.ok === true || data.emailed === true || data.id));
-      if (!sent) throw new Error("Could not confirm receipt.");
-      try {
-        const key = "sru_contact_local";
-        const list = JSON.parse(localStorage.getItem(key) || "[]");
-        list.push({ email, name, interest: interestLabel, at: new Date().toISOString() });
-        localStorage.setItem(key, JSON.stringify(list.slice(-40)));
-      } catch {
-        /* device backup only */
-      }
-      msg.innerHTML = data.emailed
-        ? "Request received. Andrew was notified."
-        : 'Request saved. Call <a href="tel:+15025391090">502-539-1090</a> to confirm receipt.';
-      msg.classList.remove("hidden");
-      msg.classList.add("ok");
-      form.reset();
-      track("lead_submitted", { source: "support_contact", emailed: !!data.emailed });
-    } catch (err) {
-      msg.textContent = "Receipt unconfirmed. Please call Andrew at 502-539-1090.";
-      msg.classList.remove("hidden", "ok");
-    } finally {
-      btn.disabled = false;
-    }
-  });
-}
-
 // ---------- Partner offers (referral revenue) ----------
 function renderPartnerOffers() {
   const section = $("#partners");
@@ -3341,8 +3232,6 @@ document.addEventListener("DOMContentLoaded", () => {
   if (stat) stat.textContent = `${PROPERTIES.length}+`;
 
   initGrowthMarkets();
-  initWaitlist();
-  initContactLeadForm();
   renderPartnerOffers();
   renderRecentViews();
   $("#clearRecentViews")?.addEventListener("click", () => {

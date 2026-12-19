@@ -1,103 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Listing copy workshop — SMART REALTY.US LLC</title>
-  <meta name="description" content="Draft headlines and a property description. You edit every fact. Starting quote $150. Not an appraisal. Not a brokerage." />
-  <link rel="canonical" href="https://smartrealty.us/copy/" />
-  <meta name="theme-color" content="#0a0c10" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css" />
-  <script src="/domain-config.js"></script>
-  <style>
-    .hire-sheet { max-width: 960px; margin: 0 auto; }
-    .hire-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .hire-sheet input, .hire-sheet textarea {
-      width: 100%;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 0.65rem 0.8rem;
-      color: var(--text);
-    }
-    .hire-sheet label { display: grid; gap: 0.3rem; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.75rem; }
-    .hire-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.75rem; }
-    .hire-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.75rem; }
-    @media (max-width: 800px) {
-      .hire-grid, .hire-row { grid-template-columns: 1fr; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free listing description and headline writer | Smart Realty</title>
+  <meta name="description" content="Turn confirmed property details into editable headlines and a listing description. Copy your draft free or request a quote for a professional edit.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0c1016">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://smartrealty.us/copy/">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/night.css?v=1218d">
+  <link rel="stylesheet" href="/studio.css?v=1218d">
+  <link rel="stylesheet" href="/copy/workshop.css?v=1219">
+  <script defer src="/js/studio.js?v=1218d"></script>
+  <script defer src="/js/copy-tool.js?v=1219"></script>
 </head>
-<body class="legal-page">
-  <header class="legal-header">
-    <div class="container legal-header-inner">
-      <a href="/index.html" class="logo">
-        <span class="logo-mark">SR</span>
-        <span class="logo-text"><strong>Smart Realty</strong><small>USA</small></span>
-      </a>
-      <nav class="legal-nav">
-        <a href="/index.html">Home</a>
-        <a href="/copy/" aria-current="page">$150 copy</a>
-        <a href="/invoice/">Invoice</a>
-        <a href="/apps/daily-cache-wiper/">Daily Cache Wiper</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-head">
+    <div class="wrap bar">
+      <a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a>
+      <nav aria-label="Main" id="menu">
+        <a href="/#services">Services</a>
+        <a href="/#sample">Sample work</a>
+        <a href="/room-builder/studio/?sample=room-copy">3D room planner</a>
+        <details><summary>Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+          <div class="subnav">
+            <a href="/new-listings/">Property search</a>
+            <a href="/demo.html#listings">Demo homes</a>
+            <a href="/copy/" aria-current="page">Free draft tool</a>
+            <a href="/room-builder/">Room builder</a>
+            <a href="/turnover-prices/">Rental turnover costs</a>
+            <a href="/advertise/">Advertise with us</a>
+            <a href="/apps/">Android apps</a>
+            <a href="/speedparts/">Parts store</a>
+            <a href="/account.html">Account</a>
+          </div>
+        </details>
       </nav>
+      <a class="btn small" href="#editing">Free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button class="toggle" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
     </div>
   </header>
-  <main class="container legal-main hire-sheet">
-    <p class="eyebrow">Free template workshop · review every fact</p>
-    <h1>Try a free listing draft</h1>
-    <p class="muted">This template is free; using it does not place an order. The paid $150 editing service includes three headline options and one professionally edited property description, delivered by email. Confirm every fact with the owner before you publish. Copywriting from <strong>SMART REALTY.US LLC</strong> — not an appraisal, CMA, sale, or brokerage listing.</p>
-    <p><a class="btn btn-primary" href="/hire/?utm_source=copy">Request a free quote</a></p>
-    <p class="muted">Already paid? <a href="/paid/">Send your property facts</a> using your Stripe checkout email.</p>
-    <details>
-      <summary>See a fictional sample of the $150 copy pack</summary>
-      <h2>Three headline options</h2>
-      <ul>
-        <li>Two-bedroom Louisville home with a covered front porch</li>
-        <li>Louisville home with a fenced backyard</li>
-        <li>Two bedrooms, one bath, and outdoor space in Louisville</li>
-      </ul>
-      <h2>Edited description</h2>
-      <p>A covered front porch gives this two-bedroom, one-bath Louisville home a spot to sit outside. The fenced backyard adds a second outdoor space. This fictional example shows how the paid edit uses supplied property facts.</p>
-    </details>
-    <div class="hire-grid">
-      <form id="copyForm">
-        <label>Address or nickname <input id="cAddr" placeholder="2611 Harmony Rd" autocomplete="street-address" /></label>
-        <div class="hire-row">
-          <label>City <input id="cCity" value="Louisville" /></label>
-          <label>Type <input id="cType" value="house" /></label>
-          <label>Beds <input id="cBeds" type="number" min="0" value="3" /></label>
-        </div>
-        <div class="hire-row">
-          <label>Baths <input id="cBaths" type="number" min="0" step="0.5" value="2" /></label>
-          <label>Sqft <input id="cSqft" type="number" min="0" value="1800" /></label>
-        </div>
-        <label>Facts the owner confirmed <textarea id="cFeats" rows="3" placeholder="Updated kitchen, fenced yard…"></textarea></label>
-        <label>Your email (for the $150 job) <input id="cEmail" type="email" autocomplete="email" placeholder="you@email.com" /></label>
-        <button type="submit" class="btn btn-outline">Refresh draft</button>
-      </form>
-      <div>
-        <label>Draft
-          <textarea id="copyOut" rows="16"></textarea>
-        </label>
-        <div class="hire-actions">
-          <button type="button" class="btn btn-primary" id="copyBtn">Copy draft</button>
-          <button type="button" class="btn btn-outline" id="copyHire">Request a free quote from this draft</button>
-          <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>
-          <a class="btn btn-ghost" href="/hire/">Ask Andrew a question</a>
-        </div>
-        <p class="muted" id="copyMsg" role="status"></p>
-      </div>
+  <main class="wrap workshop" id="main">
+    <div class="heading">
+      <p class="overline">Free writing tool</p>
+      <h1>Draft your <em>listing.</em></h1>
+      <p>Enter the facts, then edit and copy your draft. No account or email needed.</p>
     </div>
-    <p class="muted">Do not invent square footage, schools, or flood status. If the owner did not confirm it, leave it out. Card details are collected and processed securely by Stripe, not by this site.</p>
+    <noscript>Turn on JavaScript to use the writer or call Andrew at 502-539-1090 for a quote.</noscript>
+    <div class="desk">
+      <form id="copyForm" class="request" aria-labelledby="propertyTitle">
+        <h2 id="propertyTitle">Property details</h2>
+        <label>Address or nickname <input id="cAddr" placeholder="The Oak Street bungalow" autocomplete="off"></label>
+        <div class="pair">
+          <label>City <input id="cCity" placeholder="Louisville" autocomplete="off"></label>
+          <label>Property type <input id="cType" placeholder="Bungalow" autocomplete="off"></label>
+        </div>
+        <div class="measurements">
+          <label>Beds <input id="cBeds" type="number" min="0" placeholder="2" inputmode="numeric"></label>
+          <label>Baths <input id="cBaths" type="number" min="0" step="0.5" placeholder="1" inputmode="decimal"></label>
+          <label>Sq ft <input id="cSqft" type="number" min="1" placeholder="1250" inputmode="numeric"></label>
+        </div>
+        <label>Confirmed features <textarea id="cFeats" rows="3" placeholder="Covered porch, oak floors, fenced garden"></textarea></label>
+        <small>Leave anything you haven’t verified blank.</small>
+        <button type="submit" class="secondary" id="refreshDraft" disabled>Refresh draft</button>
+      </form>
+      <section class="request editor" aria-labelledby="draftTitle">
+        <div class="editor-title"><h2 id="draftTitle">Your draft</h2><small id="draftMode">Live preview</small></div>
+        <label for="copyOut">Edit the headlines and description below.</label>
+        <textarea id="copyOut" rows="13" placeholder="Add your first property detail to start writing." spellcheck="true"></textarea>
+        <div class="editor-actions">
+          <button type="button" class="btn" id="copyBtn" disabled>Copy draft</button>
+          <a href="/#sample">See a finished example</a>
+        </div>
+        <p role="status" id="copyMsg"></p>
+      </section>
+    </div>
+    <section class="editing" id="editing" aria-labelledby="editTitle">
+      <div>
+        <p class="overline">Optional editing service</p>
+        <h2 id="editTitle">Listing copy <em>· $150</em></h2>
+        <p>Andrew writes three headlines and one description for one property. He’ll confirm your price and delivery date by email before you pay.</p>
+        <p>Already paid? <a href="/paid/">Send your property facts</a>.</p>
+      </div>
+      <form class="request" id="workshopQuote" method="post" aria-label="Free editing quote">
+        <h2>Request a free quote</h2>
+        <p>Only your property details and contact information go to Andrew. Your edited draft stays on this page.</p>
+        <small id="noteBudget"></small>
+        <div class="pair">
+          <label>Your name<input id="cName" required minlength="2" maxlength="80" autocomplete="name"></label>
+          <label>Reply email<input id="cEmail" type="email" required maxlength="120" autocomplete="email" pattern=".+@.+[.].+" title="Use a full email address such as name@example.com"></label>
+        </div>
+        <label class="consent"><input id="cConsent" type="checkbox" required><span>Andrew may contact me about this quote. <a href="/privacy.html">Privacy policy</a>.</span></label>
+        <button type="submit" class="btn" id="copyHire" disabled>Send quote request</button>
+        <p id="quoteMsg" role="status" tabindex="-1"></p>
+        <p>Need help? <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>.</p>
+      </form>
+    </section>
   </main>
-  <footer class="legal-footer container">
-    <a href="/">← Home</a>
-    <a href="/terms.html">Terms</a>
-    <a href="/privacy.html">Privacy</a>
-    <span>© 2026 Andrew Iredale Jr / SMART REALTY.US LLC. All rights reserved.</span>
+  <footer>
+    <div class="wrap">
+      <div class="foot-top">
+        <div><a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a><p>Louisville, KY &amp; Southern Indiana</p><a href="tel:+15025391090">Call Andrew at 502-539-1090</a></div>
+        <div><b>Services</b><a href="/hire/">Request a quote</a><a href="/paid/">Already paid? Send facts</a><a href="/services/">All services</a><a href="/advertise/">Advertising</a></div>
+        <div><b>Property tools</b><a href="/room-builder/">3D room builder</a><a href="/copy/">Free copy workshop</a><a href="/new-listings/">Property search</a><a href="/demo.html#tools">All demo tools</a></div>
+        <div><b>More</b><a href="/apps/">Android apps</a><a href="/speedparts/">Parts store</a><a href="/account.html">Account</a><a href="/demo.html#support">Support</a></div>
+      </div>
+      <div class="fine"><span>© 2026 SMART REALTY.US LLC. Copywriting and visualization only. No brokerage or appraisal services.</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
+    </div>
   </footer>
-  <script src="/js/copy-tool.js?v=1218b"></script>
 </body>
 </html>

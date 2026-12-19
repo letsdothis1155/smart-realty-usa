@@ -186,3 +186,6 @@ button.tp-out:disabled {
 @media (max-width: 720px) {
   .tp-table { display: block; overflow-x: auto; }
 }
+
+.tp-section, .tp-product { scroll-margin-top: 6rem; }
+.tp-fallback a { color: var(--gold); text-decoration: underline; }

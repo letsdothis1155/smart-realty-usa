@@ -63,7 +63,7 @@
         <input id="factsName" name="name" required minlength="2" maxlength="80" autocomplete="name" />
       </label>
       <label>Email you used at Stripe checkout
-        <input id="factsEmail" name="email" type="email" required maxlength="120" autocomplete="email" />
+        <input id="factsEmail" name="email" type="email" pattern=".+@.+[.].+" title="Use a full email address such as name@example.com" required maxlength="120" autocomplete="email" />
       </label>
       <label>Property city
         <input id="factsCity" name="city" required maxlength="80" autocomplete="address-level2" placeholder="Louisville" />
@@ -71,11 +71,12 @@
       <label>Facts you confirm
         <textarea id="factsBody" name="facts" required maxlength="400" rows="6" placeholder="Beds, baths, and only the features the owner confirmed. Leave out schools, flood status, and anything you are not sure of."></textarea>
       </label>
+      <small id="factsLimit"></small>
       <div hidden aria-hidden="true">
         <label>Company website <input id="factsSite" name="website" tabindex="-1" autocomplete="off" /></label>
       </div>
       <button type="submit" class="btn btn-primary" id="factsBtn" disabled>Send the facts</button>
-      <p class="status" id="factsStatus" role="status"></p>
+      <p class="status" id="factsStatus" role="status" tabindex="-1"></p>
       <p>Need help? Reply to your original quote email or <a href="tel:+15025391090">call 502-539-1090</a>. Keep your checkout reference private.</p>
     </form>
     </div>
@@ -116,6 +117,12 @@
         : "Paid listing copy brief. Match to Stripe before delivery. Facts: ";
       // The intake service stores up to 500 characters for the complete note.
       factsField.maxLength = Math.min(factsField.maxLength, 500 - notePrefix.length);
+      const limit = document.getElementById("factsLimit");
+      function countFacts() {
+        if (limit) limit.textContent = (factsField.maxLength - factsField.value.length) + " characters left.";
+      }
+      countFacts();
+      form.addEventListener("input", countFacts);
       button.disabled = false;
       let submitting = false;
       let submitted = false;
@@ -140,6 +147,8 @@
         }
 
         submitting = true;
+        const pendingFields = Array.from(form.elements || []).filter(el => !el.disabled && !el.readOnly && el !== button);
+        for (const field of pendingFields) field.disabled = true;
         button.disabled = true;
         status.textContent = "Sending…";
         const controller = new AbortController();
@@ -182,7 +191,9 @@
         } finally {
           clearTimeout(timer);
           submitting = false;
+          for (const field of pendingFields) field.disabled = false;
           button.disabled = submitted;
+          status.focus?.();
         }
       });
     })();

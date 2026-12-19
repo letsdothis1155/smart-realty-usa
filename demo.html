@@ -1129,7 +1129,7 @@
             </a>
           </div>
 
-          <form id="contactLeadForm" class="contact-lead-form glass">
+          <form method="post" id="contactLeadForm" class="contact-lead-form glass">
             <h3>Send a note</h3>
             <p class="contact-lead-sub">Name, email, and what you need. This is not a brokerage desk.</p>
             <div class="form-row">
@@ -1137,7 +1137,7 @@
                 <input type="text" id="contactName" required minlength="2" maxlength="80" autocomplete="name" placeholder="Your name" />
               </label>
               <label>Email
-                <input type="email" id="contactEmail" required autocomplete="email" placeholder="you@email.com" />
+                <input type="email" id="contactEmail" maxlength="120" pattern=".+@.+[.].+" title="Use an email address like name@example.com" required autocomplete="email" placeholder="you@email.com" />
               </label>
             </div>
             <label>What do you need?
@@ -1149,10 +1149,10 @@
                 <option value="other">Something else</option>
               </select>
             </label>
-            <label>Message (optional)
-              <textarea id="contactMsg" rows="3" placeholder="What should Andrew know?"></textarea>
+            <label>Message (optional, 400 characters maximum)
+              <textarea id="contactMsg" maxlength="400" rows="3" placeholder="What should Andrew know?"></textarea>
             </label>
-            <button type="submit" class="btn btn-primary" id="contactLeadBtn">Send to Andrew</button>
+            <button type="submit" class="btn btn-primary" id="contactLeadBtn" disabled>Send to Andrew</button>
             <p class="waitlist-msg hidden" id="contactLeadMsg" role="status"></p>
           </form>
         </div>
@@ -1257,10 +1257,10 @@
           <h3>Get launch updates &amp; Blue Book drops</h3>
           <p class="waitlist-sub">Join the Smart Realty list — new markets, BTC checkout tips, and private demo invites.</p>
         </div>
-        <form id="waitlistForm" class="waitlist-form">
+        <form method="post" id="waitlistForm" class="waitlist-form">
           <input type="text" id="waitlistName" name="name" placeholder="Your name" required minlength="2" maxlength="80" autocomplete="name" />
-          <input type="email" id="waitlistEmail" name="email" placeholder="you@email.com" required autocomplete="email" />
-          <button type="submit" class="btn btn-primary" id="waitlistBtn">Join waitlist</button>
+          <input type="email" id="waitlistEmail" maxlength="120" pattern=".+@.+[.].+" title="Use an email address like name@example.com" name="email" placeholder="you@email.com" required autocomplete="email" />
+          <button type="submit" class="btn btn-primary" id="waitlistBtn" disabled>Join waitlist</button>
         </form>
         <p class="waitlist-msg hidden" id="waitlistMsg" role="status"></p>
       </div>
@@ -1475,6 +1475,7 @@
   <script src="js/smart-score.js?v=20260819t"></script>
   <script src="js/bitcoin.js?v=20260824h"></script>
   <script src="js/bluebook.js?v=20260824a"></script>
-  <script src="app.js?v=1218b"></script>
+  <script src="js/demo-inquiries.js?v=1219"></script>
+  <script src="app.js?v=1219"></script>
 </body>
 </html>

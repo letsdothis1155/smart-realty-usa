@@ -19,6 +19,8 @@
     color:var(--ink); background:var(--page); border:1px solid var(--field-border)
   }
   .inquiry-form textarea[readonly] { width:100%; padding:10px; margin-top:8px; font:inherit }
+  #advertiserBudgetHint { color:var(--muted); font-weight:400 }
+  #advertiserBudgetHint.over { color:var(--bright) }
   .button:not(.secondary) { color:var(--deep) }
   .button:not(.secondary):hover { background:var(--bright) }
   a:focus-visible,summary:focus-visible { outline-color:var(--bright) }
@@ -51,13 +53,13 @@
 <div class="form-grid">
 <label for="advertiserName">Your name<input id="advertiserName" required minlength="2" maxlength="80" autocomplete="name"></label>
 <label for="advertiserBusiness">Business name<input id="advertiserBusiness" required maxlength="80" autocomplete="organization"></label>
-<label for="advertiserEmail">Business email<input id="advertiserEmail" type="email" required maxlength="120" autocomplete="email"></label>
+<label for="advertiserEmail">Business email<input id="advertiserEmail" type="email" pattern=".+@.+[.].+" title="Use a full email address such as name@example.com" required maxlength="120" autocomplete="email"></label>
 <label for="advertiserPhone">Phone (optional)<input id="advertiserPhone" type="tel" maxlength="32" autocomplete="tel"></label>
 <label class="full" for="advertiserBusinessUrl">Business website (optional)<input id="advertiserBusinessUrl" type="url" maxlength="160" inputmode="url" placeholder="https://example.com" autocomplete="url"></label>
 <label for="advertiserPlacement">Preferred placement<select id="advertiserPlacement" required><option value="">Choose a placement</option><option>Homepage</option><option>Property and listing pages</option><option>Apps and tools</option><option>Flexible - recommend one</option></select></label>
 <label for="advertiserDates">Campaign dates (optional)<input id="advertiserDates" maxlength="60" placeholder="For example: October 1-31"></label>
 <label for="advertiserBudget">Monthly budget (optional)<input id="advertiserBudget" maxlength="40" inputmode="decimal" placeholder="For example: $100-$500"></label>
-<label class="full" for="advertiserDetails">Campaign details<textarea id="advertiserDetails" required maxlength="220" rows="5" placeholder="What are you promoting, who should see it, and what action should the ad invite?"></textarea></label>
+<label class="full" for="advertiserDetails">Campaign details<textarea id="advertiserDetails" aria-describedby="advertiserBudgetHint" required maxlength="220" rows="5" placeholder="What are you promoting, who should see it, and what action should the ad invite?"></textarea><small id="advertiserBudgetHint"></small></label>
 </div>
 <div class="honeypot" aria-hidden="true"><label>Leave this blank<input id="advertiserWebsite" tabindex="-1" autocomplete="off"></label></div>
 <label class="consent"><input id="advertiserConsent" type="checkbox" required><span>Andrew may contact me about this advertising inquiry. I understand this is a quote request, not a booking, contract, or charge. <a href="/privacy.html">Privacy policy</a>.</span></label>
@@ -70,5 +72,5 @@
 </form>
 </section>
 </main><footer><div class="wrap"><span>&copy; 2026 Andrew Iredale Jr / SMART REALTY.US LLC. All rights reserved.</span><span><a href="/privacy.html">Privacy</a> &nbsp; / &nbsp; <a href="/terms.html">Terms</a></span></div></footer>
-<script src="/js/advertiser-inquiry.js?v=1218b" defer></script>
+<script src="/js/advertiser-inquiry.js?v=1219" defer></script>
 </body></html>

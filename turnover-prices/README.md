@@ -27,13 +27,7 @@ The prices in `data/prices.example.json` are sample layout data. `dataMode` in `
 
 ## Forms
 
-Both the bundle email and Get 3 quotes post to `https://api.web3forms.com/submit`. The access key lives in one place, `turnover-prices/config.js`:
-
-```js
-web3formsAccessKey: "78c7edf0-8420-4b1a-99f3-601a6ccdb4a5",
-```
-
-A real Web3Forms access key is configured. It is public by design. To rotate it, create a new key at [web3forms.com](https://web3forms.com/) and replace this value in `config.js` and in both hidden `access_key` inputs. If the value is set back to `YOUR_WEB3FORMS_ACCESS_KEY`, the page does not send the request and tells the visitor to email andrewiredale@smartrealty.us. Each form also shows that mailto address as a plain-text fallback. A hidden `botcheck` checkbox is the honeypot. The quote request includes the calculator’s selected items and marks the total as a sample estimate.
+Both forms use Web3Forms. Set the public form key in the `web3formsAccessKey` field of `turnover-prices/config.js`. Keep it out of the HTML and documentation. Use the Web3Forms dashboard to rotate it. The placeholder disables sending. Each form provides a phone number for visitors who cannot confirm receipt. A hidden `botcheck` checkbox is the honeypot. The quote request includes the calculator’s selected items and marks the total as a sample estimate.
 
 There is no contractor billing and no paid ranking.
 

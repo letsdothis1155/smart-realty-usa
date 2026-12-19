@@ -68,7 +68,7 @@
   }
 
   // Only fixed service and channel labels reach analytics. Never include the brief or reference.
-  const channels = new Set(["home", "nav", "copy-pack", "home-layout", "home-batch", "sample", "process", "planner", "demo", "room-planner", "room-studio", "services", "room-sample", "pricing", "buy", "sell", "error", "start", "copy", "paid"]);
+  const channels = new Set(["home", "nav", "copy-pack", "home-layout", "home-batch", "sample", "process", "planner", "demo", "room-planner", "room-studio", "services", "room-sample", "pricing", "buy", "sell", "error", "start", "copy", "paid", "turnover-prices"]);
   function track(event) {
     try {
       window.SRU_ANALYTICS?.track(event, {
@@ -113,7 +113,8 @@
     }
     track("quote_submit");
     submitting = true;
-    serviceField.disabled = true;
+    const pendingFields = Array.from(form.elements || []).filter(el => !el.disabled && !el.readOnly && el !== button);
+    for (const field of pendingFields) field.disabled = true;
     button.disabled = true;
     button.textContent = "Sending request…";
     status.textContent = "";
@@ -137,10 +138,8 @@
       status.textContent = data.emailed === true
         ? "Request received and Andrew's notification was sent. Reference: " + reference + ". No payment has been taken. " + quote.nextStep
         : "Request saved. Reference: " + reference + ". We could not confirm Andrew's email notification. Use the phone number below and give Andrew this reference. No payment has been taken.";
-      if (data.emailed !== true) {
-        body.note += " | Saved request reference: " + reference;
-        updateSummary(body, quote);
-      }
+      body.note += " | Saved request reference: " + reference;
+      updateSummary(body, quote);
       track(data.emailed === true ? "quote_notified" : "quote_saved_email_unconfirmed");
       completed = true;
       button.textContent = "Request saved — no charge";
@@ -154,7 +153,7 @@
     } finally {
       clearTimeout(timer);
       submitting = false;
-      serviceField.disabled = false;
+      for (const field of pendingFields) field.disabled = false;
       button.disabled = completed;
       status.focus();
     }

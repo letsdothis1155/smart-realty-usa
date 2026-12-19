@@ -26,6 +26,7 @@ function harness(reply) {
   elements.advertiserSubmit = { disabled: false, textContent: "Send inquiry - no charge" };
   elements.advertiserStatus = { textContent: "", focus() {} };
   elements.advertiserSummary = { value: "" };
+  elements.advertiserBudgetHint = { classList: { toggle() {} } };
   const calls = [];
   vm.runInNewContext(source, {
     document: { getElementById: (id) => elements[id] }, AbortController, setTimeout, clearTimeout,
@@ -44,7 +45,7 @@ test("advertising inquiry uses the saved lead endpoint without claiming a bookin
   await h.submit();
   assert.equal(h.calls[0].url, "/api/signup");
   const body = JSON.parse(h.calls[0].options.body);
-  assert.equal(body.intent, "services");
+  assert.equal(body.intent, "advertise");
   assert.equal(body.website, "");
   assert.equal(body.phone, "502-555-0100");
   assert.match(body.note, /^Advertising inquiry/);
@@ -108,13 +109,22 @@ test("contact consent is required before transmitting the inquiry", async () => 
   assert.equal(h.calls.length, 0);
 });
 
-test("maximum field lengths fit the backend note limit", async () => {
+test("overlong campaigns are preserved for correction and fit after shortening optional fields", async () => {
   const h = harness(response({ ok: true, id: "test", emailed: true }));
   h.elements.advertiserBusiness.value = "b".repeat(80);
   h.elements.advertiserBusinessUrl.value = "https://example.com/" + "u".repeat(140);
-  h.elements.advertiserDetails.value = "d".repeat(220);
+  h.elements.advertiserDetails.value = "d".repeat(216) + "tail";
+  h.events.input();
+  assert.match(h.elements.advertiserBudgetHint.textContent, /Shorten/);
+  await h.submit();
+  assert.equal(h.calls.length, 0);
+  assert.match(h.elements.advertiserSummary.value, /tail/);
+  assert.match(h.elements.advertiserStatus.textContent, /Shorten/);
+  h.elements.advertiserBusinessUrl.value = "";
+  h.events.input();
   await h.submit();
   const body = JSON.parse(h.calls[0].options.body);
   assert.ok(body.note.length <= 500);
+  assert.ok(body.note.endsWith(h.elements.advertiserDetails.value));
   assert.match(body.note, /^Advertising inquiry/);
 });

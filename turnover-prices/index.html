@@ -17,7 +17,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../growth.css" />
-  <link rel="stylesheet" href="turnover.css" />
+  <link rel="stylesheet" href="turnover.css?v=1219" />
   <script src="../domain-config.js"></script>
   <script src="config.js"></script>
   <script>
@@ -144,10 +144,9 @@
         </div>
         <div id="tpCheckList"></div>
         <div id="tpBundleOut" aria-live="polite"></div>
-        <form id="tpBundleForm" class="tp-form" novalidate>
-          <h3>Email me this bundle</h3>
-          <p>This joins the note Andrew uses for the Yield Map waitlist and landlord-software interest. It does not create an account.</p>
-          <input type="hidden" name="access_key" value="78c7edf0-8420-4b1a-99f3-601a6ccdb4a5" />
+        <form id="tpBundleForm" class="tp-form" method="post" novalidate>
+          <h3>Request this bundle by email</h3>
+          <p>Send your selected items and sample totals to Andrew so he can reply by email.</p>
           <input type="checkbox" name="botcheck" class="tp-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="subject" value="Turnover bundle sample estimate" />
           <input type="hidden" name="from_name" value="Smart Realty" />
@@ -155,19 +154,18 @@
           <label>Name <input name="name" type="text" autocomplete="name" maxlength="80" /></label>
           <label>Email <input name="email" type="email" autocomplete="email" required maxlength="120" /></label>
           <label class="tp-consent"><input name="consent" type="checkbox" value="yes" required /> <span>Andrew may email me this bundle. I understand the prices are a sample estimate until the feeds are connected. <a href="https://smartrealty.us/privacy.html">Privacy</a>.</span></label>
-          <button class="btn btn-primary" type="submit">Email me this bundle</button>
+          <button class="btn btn-primary" type="submit" disabled>Request this bundle by email</button>
           <p id="tpBundleStatus" class="tp-status" role="status" aria-live="polite"></p>
         </form>
-        <p class="tp-fallback">mailto:andrewiredale@smartrealty.us</p>
+        <p class="tp-fallback">Need help? <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>.</p>
       </div>
     </section>
 
     <section class="tp-section" id="quotes" aria-labelledby="quoteTitle">
       <div class="container">
         <h2 id="quoteTitle">Get 3 quotes</h2>
-        <p class="tp-lead">Tell Andrew the trade, ZIP, how many units, and when you need the work. He can ask local painters, flooring installers, appliance installers, locksmiths, cleaners, or handymen. There is no contractor billing on this page and no paid ranking. If a contractor later provides a license or insurance status, that status can be shown next to their name. It is not a placement you can buy.</p>
-        <form id="tpQuoteForm" class="tp-form" novalidate>
-          <input type="hidden" name="access_key" value="78c7edf0-8420-4b1a-99f3-601a6ccdb4a5" />
+        <p class="tp-lead">Tell Andrew the trade, ZIP, number of units and timing. This request includes your current sample bundle from the calculator. He can ask local painters, flooring installers, appliance installers, locksmiths, cleaners, or handymen. There is no contractor billing on this page and no paid ranking. If a contractor later provides a license or insurance status, that status can be shown next to their name. It is not a placement you can buy.</p>
+        <form id="tpQuoteForm" class="tp-form" method="post" novalidate>
           <input type="checkbox" name="botcheck" class="tp-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="subject" value="Get 3 quotes" />
           <input type="hidden" name="from_name" value="Smart Realty" />
@@ -178,10 +176,10 @@
           <label>Location (city or ZIP) <input name="location" type="text" autocomplete="address-level2" required minlength="2" maxlength="80" placeholder="Jeffersonville or 47130" /></label>
           <label>Scope <textarea name="scope" required minlength="2" maxlength="2000" placeholder="Trade, how many units, and when you need the work."></textarea></label>
           <label class="tp-consent"><input name="consent" type="checkbox" value="yes" required /> <span>Andrew may contact me about this request. This is not a contract and not a charge. <a href="https://smartrealty.us/privacy.html">Privacy</a>.</span></label>
-          <button class="btn btn-primary" type="submit">Send quote request</button>
+          <button class="btn btn-primary" type="submit" disabled>Send quote request</button>
           <p id="tpQuoteStatus" class="tp-status" role="status" aria-live="polite"></p>
         </form>
-        <p class="tp-fallback">mailto:andrewiredale@smartrealty.us</p>
+        <p class="tp-fallback">Need help? <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>.</p>
       </div>
     </section>
 
@@ -190,7 +188,7 @@
         <h2 id="moreTitle">Related</h2>
         <p><a href="rental-turnover-cost/?utm_source=turnover-prices&amp;utm_medium=cta&amp;utm_campaign=hub&amp;utm_content=cost-guide">Rental turnover cost in Kentuckiana</a></p>
         <p><a href="smart-locks-for-landlords/?utm_source=turnover-prices&amp;utm_medium=cta&amp;utm_campaign=hub&amp;utm_content=smart-locks">Smart locks for landlords</a></p>
-        <p><a href="https://smartrealty.us/?utm_source=turnover-prices&amp;utm_medium=cta&amp;utm_campaign=hub&amp;utm_content=landlord-waitlist#waitlist">Landlord software interest — the Smart Realty waitlist</a></p>
+        <p><a href="/demo.html?utm_source=turnover-prices&amp;utm_medium=cta&amp;utm_campaign=hub&amp;utm_content=landlord-waitlist#waitlist">Landlord software interest — the Smart Realty waitlist</a></p>
         <div class="tp-placeholder">
           <strong>Placeholder — Kentuckiana Yield Map</strong>
           <p>That page is not on the site yet. Nothing here links to a fake map.</p>
@@ -228,13 +226,13 @@
       </div>
       <div>
         <h5>Contact</h5>
-        <a href="mailto:andrewiredale@smartrealty.us">andrewiredale@smartrealty.us</a>
+        <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>
       </div>
     </div>
     <div class="container g-footer-bottom">
       <p>© 2026 Andrew Iredale Jr / SMART REALTY.US LLC · Louisville, KY · All rights reserved.</p>
     </div>
   </footer>
-  <script src="turnover.js"></script>
+  <script src="turnover.js?v=1219"></script>
 </body>
 </html>
