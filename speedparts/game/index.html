@@ -341,6 +341,34 @@ body:has(#workshop[open]){overflow:hidden}
  .isChase #minimap{width:100px;top:64px}
 }
 @media(max-width:400px){.isPatrol .hudBar .mono,.isPatrol #distance{font-size:8px}.isPatrol .hudBar .tools{gap:1px}.isPatrol .hudBar .icon{width:25px}#mirror .readout{font-size:9px}}
+/* Keep the flight corridor clear of the mirror and chase instructions. */
+@media(min-width:811px),(orientation:landscape) and (max-height:548px){
+ .isChase #mirror{left:4vw;top:max(11px,env(safe-area-inset-top));width:min(25vw,43vh,360px);transform:none}
+ .isChase #minimap{left:4vw;top:calc(min(7.16vw,12.31vh,103px) + 49px);width:min(16.6vw,29vh,220px)}
+ .isChase .hudBar{justify-content:flex-end}
+ .isChase .hudBar>div:first-child{position:absolute;top:clamp(57px,12.6vh,120px);right:4vw;text-align:right}
+ .isChase #tip{top:auto;bottom:8%;max-width:42vw;left:50%;font-size:clamp(10px,1vw,15px);white-space:normal}
+ .isChase #flash{top:39%}
+}
+@media(max-width:810px) and (orientation:portrait){
+ .isChase #mirror{top:60px;width:56vw}
+ .isChase #minimap{top:60px}
+ .isChase #tip{top:auto;bottom:17%;left:50%;max-width:90vw}
+ .isChase #flash{top:43%}
+}
+@media(max-height:548px) and (orientation:landscape){
+ .isChase #tip{top:auto;bottom:calc(env(safe-area-inset-bottom) + 16px);max-width:34vw;white-space:normal}
+ .isChase #minimap{width:min(13vw,25vh)}
+}
+@media(max-width:850px),(pointer:coarse){.isChase #tip{bottom:auto;top:40%;max-width:83vw}}
+@media(max-width:810px) and (orientation:portrait){
+ .isChase #tip{top:calc(96px + 16.1vw);width:max-content;max-width:90vw;font-size:10px}
+ .isChase #flash{top:48%}
+}
+@media(max-height:535px) and (orientation:landscape){
+ .isChase #minimap{top:calc(43px + min(7.16vw,12.31vh));width:min(13vw,20vh)}
+ .isChase #tip{top:40%;max-width:64vw}
+}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -978,7 +1006,96 @@ function model(car){
  box(-L-.081,.08,0,.054,.021,1.38,black);
  return {m,lamps}
 }
+// Air One uses the same triangle depth buffer as the player's car. Local X
+// points out of the nose, Y up through the rotor mast, Z to starboard.
+function buildAircraft(){
+ const m=[],face=(color,...pts)=>m.push([pts,color]);
+ const dark=[9,16,31],ink=[18,31,52],steel=[82,117,151],alloy=[150,185,218],ice=[205,232,250];
+ const marine=[24,82,184],gold=[247,182,57],ruby=[255,57,68];
+ function beam(a,b,r,c){
+  const [x,y,z]=a,[X,Y,Z]=b;
+  const dx=X-x,dy=Y-y,dz=Z-z,n=Math.hypot(dx,dy,dz);
+  const L=Math.hypot(dx,dz),u=L>0?dz/L:1,w=L>0?-dx/L:0;
+  const pt=(p,t)=>{
+   const U=r*cos(t),V=r*sin(t);
+   return [p[0]+u*U+dy*w*V/n,p[1]+(dz*u-dx*w)*V/n,p[2]+w*U-dy*u*V/n]
+  };
+  for(let j=0;j<5;j++){
+   const a0=j*TAU/5,a1=(j+1)*TAU/5;
+   face(tint(c,.82+.24*sin(a0)),pt(a,a0),pt(b,a0),pt(b,a1),pt(a,a1))
+  }
+ }
+ function pod(stations,palette){
+  const ring=([x,y,ry,rz,z=0],k)=>[x,y+ry*sin(k*TAU/12),z+rz*cos(k*TAU/12)];
+  for(let i=1;i<stations.length;i++)for(let k=0;k<12;k++){
+   const a=stations[i-1],b=stations[i];
+   face(palette[k]||palette[0],ring(a,k),ring(b,k),ring(b,k+1),ring(a,k+1))
+  }
+ }
+ const paint=[ink,steel,alloy,ice,steel,ink,ink,dark,[33,43,68],[30,46,68],dark,ink];
+ pod([[-2.54,.27,.29,.28],[-1.92,.05,.68,.66],[-1.32,-.01,.87,.871],[-.77,-.024,1,.986],[.94,-.037,1,.986],[1.68,-.108,.88,.91],[2.14,-.21,.69,.794],[2.49,-.35,.44,.59],[2.64,-.45,.265,.34],[2.69,-.46,0,0]],paint);
+ pod([[-1.98,.85,0,0],[-1.81,.86,.215,.425],[-1.03,.96,.332,.61],[.36,.96,.298,.58],[.71,.93,.145,.34],[.84,.9,0,0]],paint);
+ pod([[-6.92,.61,.105,.07],[-6.26,.545,.143,.124],[-4.65,.42,.168,.18],[-2.27,.217,.326,.344],[-1.62,.16,.39,.42]],paint);
+ for(const s of [-1,1]){
+  // Tapered fin, horizontal stabilizer, tail stripe and identification bands.
+  const fin=(x,y)=>[x,y,s*.074];
+  face(ink,fin(-6.95,.36),fin(-7.19,2.07),fin(-6.88,2.03),fin(-6.12,.56),fin(-6.63,-.16));
+  face(steel,fin(-7.04,1.81),fin(-7.19,2.07),fin(-6.88,2.03),fin(-6.75,1.81));
+  face(gold,fin(-7.13,1.56),fin(-7.16,1.72),fin(-6.71,1.72),fin(-6.65,1.56));
+  face(alloy,[-5.8,.54,0],[-5.19,.55,0],[-5.54,.53,s*1.27],[-5.89,.48,s*1.29]);
+  const band=(x,h)=>[x,.24-(x+2.3)*.076+h,s*(.373+(x+2.3)*.06)];
+  face(marine,band(-6.21,-.02),band(-6.2,.063),band(-1.98,.065),band(-2,-.092));
+  face(gold,band(-6.21,.052),band(-6.2,.099),band(-1.98,.116),band(-2,.067));
+  for(const x of [-4.79,-4.48])face(ice,band(x,-.157),band(x+.108,-.16),band(x+.222,.16),band(x+.119,.16));
+  const side=(x,y)=>[x,y,s*(1.024-.18*max(y,0)-.29*max(0,x-1)-.155*max(0,-x-.75))];
+  // Navy doors with split, reflective glazing.
+  face([28,47,69],side(-1.19,-.55),side(1.47,-.554),side(1.45,.53),side(-1.07,.58));
+  for(const [l,r] of [[-1.01,-.156],[-.047,1.06],[1.13,1.79]]){
+   const win=(u,v)=>{const p=side(mix(l,r,u)-v*(l>1?.186:.026),mix(-.09,.54,v));p[2]+=s*.024;return p};
+   face(dark,win(0,0),win(1,0),win(1,1),win(0,1));
+   face([27,74,117],win(.065,.1),win(.937,.1),win(.91,.91),win(.066,.91));
+   face([61,135,181],win(.065,.37),win(.926,.63),win(.92,.914),win(.066,.914));
+   face([145,210,237],win(.07,.74),win(.923,.81),win(.92,.914),win(.066,.914))
+  }
+  const strip=(x,y)=>[x,y,side(x,y)[2]+s*.013];
+  face(marine,strip(-1.12,-.602),strip(1.33,-.597),strip(1.62,-.421),strip(-1.4,-.42));
+  face(gold,strip(-1.23,-.564),strip(1.405,-.563),strip(1.495,-.514),strip(-1.26,-.522));
+  const A=[1.638,.598,s*.726],B=[1.487,.75,s*.032],C=[2.581,-.223,s*.034],D=[2.312,-.301,s*.699];
+  face([15,53,91],A,B,C,D);
+  face([93,163,207],A,B,[1.82,.471,s*.033],[1.89,.264,s*.725]);
+  beam(B,C,.042,steel);beam(A,D,.042,ink);
+  const skid=(x,y)=>[x,y,s*1.04];
+  beam(skid(-1.51,-1.43),skid(1.62,-1.43),.064,alloy);
+  beam(skid(1.62,-1.43),skid(1.957,-1.24),.062,steel);
+  for(const x of [-.87,1.06])beam([x,-.646,s*.476],skid(x-.083,-1.43),.061,steel);
+  beam([-1.87,.919,s*.428],[-1.324,1.05,s*.519],.155,[65,76,93]);
+  for(let i=0;i<5;i++)beam([-1.16+.121*i,.673,s*.72],[-1.04+.121*i,1.012,s*.61],.032,dark);
+  beam([-.24,.925,s*.24],[.05,1.53,s*.016],.039,alloy)
+ }
+ beam([-.07,1,0],[-.07,1.76,0],.103,steel);
+ beam([-.07,1.64,0],[-.07,1.76,0],.254,alloy);
+ beam([-6.65,.653,-.19],[-6.65,.653,.29],.085,steel);
+ beam([.11,-.78,0],[.11,-1.36,0],.025,steel);
+ beam([1.64,-.73,0],[1.64,-1.113,0],.117,steel);
+ pod([[1.35,-1.072,0,0],[1.47,-1.09,.208,.215],[1.72,-1.11,.249,.245],[1.91,-1.16,.166,.16],[1.99,-1.18,0,0]],paint);
+ // Main shaft and tail shaft use different axes and gearing.
+ for(const tail of [false,true]){
+  const blade=(x,y)=>tail?[-6.65+x,.653+y,.292]:[-.07+x,1.755,y];
+  const length=tail?.987:5.18,width=tail?.097:.153;
+  for(let i=0;i<(tail?2:4);i++){
+   const previous=m.length;
+   const vane=(a,b,c)=>face(c,blade(a,-width),blade(b,-width*.47),blade(b,width*.47),blade(a,width));
+   vane(.035,.55,alloy);
+   vane(.55,length*.91,[115,140,175]);
+   vane(length*.91,length*.975,gold);
+   vane(length*.975,length,ice);
+   for(let j=previous;j<m.length;j++)m[j][2]={rotor:tail?2:1,phase:i*(tail?PI:PI*.5)}
+  }
+ }
+ return {m,lamps:[]}
+}
 const meshes=[...cars,...units].map(model);
+if(chase)meshes.push(buildAircraft());
 
 
 // Project the meshes into a depth buffer. The same renderer draws the
@@ -1020,12 +1137,27 @@ function clearCoat(frame,depth,w,h,px,hood){
 function render(id,yaw,pitch,px,hood,live){
  const {m,lamps}=meshes[id],u=sin(yaw),v=cos(yaw),a=sin(pitch),b=cos(pitch);
  const w=live?live.w:hood?hood.w:round((abs(v)*(id>=6?5.28:4.95)+abs(u)*2.29+.2)*px),h=live?live.h:hood?hood.h:round(((id>=6?1.89:1.74)+(abs(u)*4.8+abs(v)*2)*a)*px);
- const image=live?playerBuffer:canvas(w,h);
+ const image=live?(live.air?aircraft.buffer:playerBuffer):canvas(w,h);
  if(live&&(image.width!==w||image.height!==h)){image.width=w;image.height=h}
- const g=image.getContext('2d'),frame=g.createImageData(w,h);
+ const g=image.getContext('2d');
+ const reuse=live?.air&&aircraft.frame?.width===w&&aircraft.frame.height===h;
+ const frame=reuse?aircraft.frame:g.createImageData(w,h);
+ if(reuse)frame.data.fill(0);
  g.globalCompositeOperation='source-over';let moving=null;
- const pixels=new Uint32Array(frame.data.buffer),depth=new Float32Array(w*h).fill(-100);
+ const pixels=new Uint32Array(frame.data.buffer),depth=(reuse?aircraft.depth:new Float32Array(w*h)).fill(-100);
+ if(live?.air&&!reuse){aircraft.frame=frame;aircraft.depth=depth}
  function project([x,y,z]){
+  if(live?.air){
+   if(moving){
+    const tail=moving.rotor===2,center=tail?-6.65:-.07;
+    const turn=moving.phase+(mutedMotion?.63:time*(tail?-73.6:36.6));
+    const X=x-center,Y=tail?y-.653:z;
+    x=center+X*cos(turn)-Y*sin(turn);
+    const V=X*sin(turn)+Y*cos(turn);
+    if(tail)y=.653+V;else z=V
+   }
+   return live.air(x,y,z)
+  }
   if(live){
    if(moving){
     const X=x-moving.ax,Y=y-moving.cy,Z=z-moving.pivot;
@@ -1069,6 +1201,7 @@ function render(id,yaw,pitch,px,hood,live){
   for(let j=2;j<p.length;j++)tri(p[0],p[j-1],p[j],color)
  }
  moving=null;
+ if(live?.air){g.putImageData(frame,0,0);return image}
  if(px>=60||hood)clearCoat(frame,depth,w,h,px,hood);
  if(hood){g.putImageData(frame,0,0);return image}
  g.putImageData(frame,0,0);g.globalCompositeOperation='lighter';
@@ -1252,7 +1385,7 @@ function choose(id){
  $('number').textContent='0'+(choice+1);
  for(const [i,el] of Array.from($('grid').children).entries())el.setAttribute('aria-pressed',i===choice);
  $('partCount').textContent=builds[choice].length||'';
- const b=+read(specs(c).record,0);$('best').textContent=patrol?'L · Lightbar and siren':chase?'Escape on 3 new streets':roaming?'Downtown · Two-way traffic':b?clock(b):'–:––.––';
+ const b=+read(specs(c).record,0);$('best').textContent=patrol?'L · Lightbar and siren':chase?'Air pursuit · Escape on 3 streets':roaming?'Downtown · Two-way traffic':b?clock(b):'–:––.––';
  if(heroW)preview()
 }
 $('fleetCount').textContent=patrol?'02':'06';
@@ -1282,12 +1415,25 @@ function soundButtons(){
 // The tach and the engine use the same shift points. The lower tone follows
 // crank speed, with a second set of harmonics for exhaust pulses under load.
 let lowEngine,exhaustFilter,tireNoise,noiseGain,scrub,friction;
-let siren,sirenLevel;
+let siren,sirenLevel,rotorLevel,rotorNoise;
 function buildMotor(){
  if(chase||patrol){
   siren=ac.createOscillator();siren.type='triangle';siren.frequency.value=640;
   sirenLevel=ac.createGain();sirenLevel.gain.value=0;
   siren.connect(sirenLevel);sirenLevel.connect(ac.destination);siren.start()
+ }
+ if(chase){
+  const hz=ac.sampleRate,buf=ac.createBuffer(1,hz*2,hz),out=buf.getChannelData(0),rng=seed(319);
+  let rumble=0;
+  for(let i=0;i<out.length;i++){
+   const t=i/hz,w=TAU*23*t;
+   rumble=rumble*.913+.087*(2*rng()-1);
+   const pulse=.18+.82*pow(.5+.5*cos(w),4);
+   out[i]=pulse*(.32*sin(w*3)+.24*sin(w*5)+.71*rumble)+.073*sin(w*2)
+  }
+  rotorNoise=ac.createBufferSource();rotorNoise.buffer=buf;rotorNoise.loop=true;
+  rotorLevel=ac.createGain();rotorLevel.gain.value=0;
+  rotorNoise.connect(rotorLevel);rotorLevel.connect(ac.destination);rotorNoise.start()
  }
  volume=ac.createGain();volume.gain.value=0;volume.connect(ac.destination);
  engine=ac.createOscillator();lowEngine=ac.createOscillator();
@@ -1307,6 +1453,10 @@ function buildMotor(){
 }
 function engineSound(){
  const now=ac.currentTime,rpm=instruments.rpm,rate=rpm/60;
+ if(rotorLevel){
+  const proximity=clamp(24/aircraft.range,.32,1.18);
+  rotorLevel.gain.setTargetAtTime(.062*proximity,now,.15)
+ }
  if(siren){
   const strength=patrol?1:clamp(1-pursuit.gap/68);
   const cycle=sin(time*TAU*(chase&&pursuit.capture>0?2.55:.62));
@@ -1342,6 +1492,7 @@ function tone(f,dur,f2=f){
  v.gain.value=.11;v.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(v);v.connect(ac.destination);o.start();o.stop(t+dur)
 }
 function hush(){
+ if(rotorLevel){rotorLevel.gain.cancelScheduledValues(ac.currentTime);rotorLevel.gain.value=0}
  if(sirenLevel){sirenLevel.gain.cancelScheduledValues(ac.currentTime);sirenLevel.gain.value=0}
  if(volume){volume.gain.cancelScheduledValues(ac.currentTime);volume.gain.value=0}}
 
@@ -1489,6 +1640,173 @@ function positionDriver(o){
 }
 // Pursuers retrace the player's path at their own speed. Distance sampling keeps
 // even tight turns on the street grid without recording a frame-by-frame replay.
+const aircraft=chase?{buffer:canvas(1,1)}:null;
+function flyOver(dt){
+ const h=aircraft,quiet=mutedMotion,now=quiet?0:time;
+ const road=travelLane(roadCache);
+ // While the car is committed to a turn the aircraft banks toward the next
+ // corridor. Limit the aircraft's travel across a corner to the intersection.
+ const exit=steerLock?.out&&steerLock.remaining<13?steerLock.out:null;
+ const e=exit||road;
+ const lead=21+4.1*sin(now*.81)+clamp(me.v,0,24)*.43;
+ const along=(me.x-e.from.x)*e.u+(me.y-e.from.y)*e.v;
+ const thru=e.to.out.some(t=>t.u===e.u&&t.v===e.v);
+ const dest=inLane(e,clamp(along+lead,0,e.length+(thru?41:0)),-.97+1.96*sin(now*.92));
+ const yaw=e.dir+PI+1.02+.23*sin(now*1.23);
+ const alt=8.06+.57*sin(now*.91)+.32*sin(now*1.76);
+ const sweep=sin(now*1.19+.53)*(2.31+.68*cos(now*.75));
+ const ahead=2.4+2.95*sin(now*.88-.61)+clamp(me.v,0,25)*.186;
+ const X=me.x+cos(me.a)*ahead-sin(me.a)*sweep,Y=me.y+sin(me.a)*ahead+cos(me.a)*sweep;
+ if(!dt){
+  Object.assign(h,{x:dest.x,y:dest.y,z:alt,a:yaw,vx:0,vy:0,bank:0,tx:X,ty:Y});
+ }else{
+  const ease=1-Math.exp(-dt*4.9);
+  const ax=dest.x-h.x,ay=dest.y-h.y,rate=min(1.98,37/max(.01,Math.hypot(ax,ay)));
+  h.vx=mix(h.vx,ax*rate,ease);h.vy=mix(h.vy,ay*rate,ease);
+  h.x+=h.vx*dt;h.y+=h.vy*dt;
+  const near=carriageway(h.x,h.y);
+  if(near.dist>2.63){
+   const r=near.seg,p=inLane({from:r.a,u:r.u,v:r.v},clamp(near.along,-2.63,r.length+2.63),clamp(near.side,-2.63,2.63));
+   h.x=p.x;h.y=p.y
+  }
+  const turn=angleDiff(yaw-h.a);
+  h.a=angleDiff(h.a+clamp(turn,-.63,.63)*ease);
+  h.bank=mix(h.bank,clamp(-turn*.33,-.246,.246),ease);
+  h.z=mix(h.z,alt+clamp(abs(turn))*.92,ease);
+  // The gimbal follows the moving car with just enough delay to sweep across the lane.
+  const swivel=1-Math.exp(-dt*7.7);
+  h.tx=mix(h.tx,X,swivel);h.ty=mix(h.ty,Y,swivel)
+ }
+ const pitch=-.079+.031*sin(now*1.9);
+ const roll=quiet?0:h.bank+.075*sin(now*1.48);
+ h.cs=cos(h.a);h.sn=sin(h.a);h.cp=cos(pitch);h.sp=sin(pitch);h.cr=cos(roll);h.sr=sin(roll);
+ h.focus=clamp(1-Math.hypot(me.x-h.tx,me.y-h.ty)/4.1);
+ h.range=Math.hypot(h.x-me.x,h.y-me.y,h.z);
+ h.visible=clearBeam(h.tx,h.ty,h.x,h.y)
+}
+function clearBeam(x,y,X,Y){
+ const n=Math.ceil(Math.hypot(X-x,Y-y)/4);
+ for(let j=1;j<n;j++)if(carriageway(mix(x,X,j/n),mix(y,Y,j/n)).dist>7.3)return false;
+ return true
+}
+function airPoint(x,y,z){
+ const h=aircraft;
+ const l=y*h.cr-z*h.sr,side=y*h.sr+z*h.cr,fwd=x*h.cp-l*h.sp;
+ return project(h.x+h.cs*fwd-h.sn*side,h.y+h.sn*fwd+h.cs*side,h.z+x*h.sp+l*h.cp)
+}
+function paintAircraft(g){
+ const h=aircraft,p=project(h.x,h.y,h.z);
+ if(p.z<10||p.x< -p.k*10||p.x>viewW+p.k*10||p.y< -p.k*4||!inSight(h.x,h.y))return;
+ const pixels=min(1.75,460/(p.k*17)),w=32*Math.ceil(17*p.k*pixels/32),d=32*Math.ceil(9*p.k*pixels/32);
+ const left=p.x-w/(2*pixels),top=p.y-d/(2*pixels);
+ const vertex=(x,y,z)=>{
+  const q=airPoint(x,y,z);
+  return [(q.x-left)*pixels,(q.y-top)*pixels,120/q.z]
+ };
+ const img=render(8,0,0,1,null,{air:vertex,w,h:d});
+ g.save();
+ g.drawImage(img,left,top,w/pixels,d/pixels);
+ const side=Math.sign(sin(h.a-camera.dir))||1;
+ const pt=(x,y,z)=>airPoint(x,y,z);
+ const l=pt(-.036,-.309,side*1.079),r=pt(side*1.934-.036,-.309,side*1.079),b=pt(-.036,-.672,side*1.054);
+ if(abs(r.x-l.x)>11&&abs(sin(h.a-camera.dir))>.38){
+  g.save();g.transform((r.x-l.x)/532,(r.y-l.y)/532,(b.x-l.x)/100,(b.y-l.y)/100,l.x,l.y);
+  g.textBaseline='middle';g.textAlign='center';g.font='900 100px Arial';g.fillStyle='#f7fcff';g.fillText('POLICE',0,0,532);g.restore()
+ }
+ const lamp=(x,y,z,color,size,brightness)=>{
+  const a=pt(x,y,z);
+  g.save();g.globalAlpha=brightness;
+  glow(g,a.x,a.y,a.k*size,color+'d8');glow(g,a.x,a.y,a.k*size*1.42,color+'99',a.k*.065);
+  dot(g,a.x,a.y,max(.85,a.k*.058),'#fcffff');g.restore()
+ };
+ const pulse=mutedMotion?.82:.65+.32*sin(time*4.35);
+ lamp(-7.068,2.059,0,'#ff264a',.83,pulse);
+ lamp(-5.72,.51,side*1.26,side<0?'#fc1648':'#4afac4',.53,.88);
+ lamp(-1.154,-.31,side*.99,'#2a84ff',.71,1.48-pulse);
+ lamp(.52,1.228,0,'#ff3357',.73,pulse);
+ g.restore()
+}
+// A slender translucent sweep on each blade softens motion at low refresh rates.
+function rotorWash(g){
+ if(mutedMotion)return;
+ const h=aircraft,p=project(h.x,h.y,h.z);
+ if(p.z<10||p.y< -p.k*4||!inSight(h.x,h.y))return;
+ g.save();g.lineWidth=1;
+ for(const r of [5.18,4.91,4.12,3.66,2.34]){
+  g.beginPath();
+  for(let i=0;i<=40;i++){
+   const t=i*TAU/40,a=airPoint(-.07+r*cos(t),1.74,r*sin(t));
+   g.lineTo(a.x,a.y)
+  }
+  if(r===5.18){g.fillStyle='#aecfff0c';g.fill()}
+  g.strokeStyle=r===5.18?'#c3e8ff5c':'#afdaff1c';g.stroke()
+ }
+ g.restore()
+}
+function airMark(g,xy){
+ const h=aircraft,[x,y]=xy(h.x,h.y),[X,Y]=xy(h.tx,h.ty);
+ g.save();
+ if(h.visible){
+  line(g,x,y,X,Y,'#ffdd807f',2);
+  dot(g,X,Y,8,'#ffdb774d')
+ }
+ g.translate(x,y);g.rotate(h.a);
+ dot(g,0,0,8.9,'#070e21');
+ line(g,-9,0,5,0,'#ffcf65',2.2);line(g,-8,-3,-8,3,'#ffcf65',2);
+ line(g,0,-7,0,7,'#ffcf65',2);
+ dot(g,1,0,3.8,'#ffecaf');g.restore()
+}
+// Project the footprint onto the road, with the long axis aligned to the
+// searchlight. An oblique beam casts a longer pool than a vertical beam.
+function searchLight(g){
+ const h=aircraft;
+ if(!h.visible)return;
+ const source=airPoint(1.72,-1.234,0),target=project(h.tx,h.ty,.035);
+ if(target.z<1.22||!inSight(h.tx,h.ty))return;
+ const x=h.tx-h.x,y=h.ty-h.y,d=Math.hypot(x,y)||1,u=x/d,v=y/d;
+ const long=clamp(d*.17,2.36,4.45),wide=1.82;
+ const ground=(f,s)=>project(h.tx+u*f*long-v*s*wide,h.ty+v*f*long+u*s*wide,.035);
+ g.save();g.globalCompositeOperation='lighter';
+ for(let i=0;i<12;i++){
+  const r=1.41-i*.105;
+  g.beginPath();
+  for(let j=0;j<26;j++){
+   const a=j*TAU/26,t=ground(r*cos(a),r*sin(a));
+   g.lineTo(t.x,t.y)
+  }
+  g.closePath();g.fillStyle=i<4?'#a3cdff09':'#dcecff12';g.fill()
+ }
+ if(raining)glow(g,target.x,target.y+target.k*.21,target.k*.69,'#b0d6ff55',target.k*1.25);
+ if(source.z>1&&inSight(h.x,h.y)){
+  const light=grad(g,source.x,source.y,target.x,target.y,[[0,'#ddf7ff25'],[.34,'#b0daff10'],[.82,'#cceaff0e'],[1,'#e3f7ff10']]);
+  for(let j=0;j<9;j++){
+   const r=1.22-.113*j,a=ground(0,-r),b=ground(0,r);
+   // A broad fringe, bright narrow core and scatter where the beam meets mist.
+   poly(g,light,source.x,source.y,a.x,a.y,target.x,target.y+target.k*.05,b.x,b.y)
+  }
+  if(!mutedMotion){
+   const rand=seed(409);
+   for(let j=0;j<48;j++){
+    const t=(rand()+time*.27)%1,Q=ground(0,rand()*1.8-.9);
+    const X=mix(source.x,Q.x,t),Y=mix(source.y,Q.y,t);
+    line(g,X,Y,X-.5,Y+(raining?3:.8),'#dcf8ff67',.64)
+   }
+  }
+ }
+ g.restore()
+}
+function lampFlare(g){
+ const h=aircraft;
+ if(!h.visible)return;
+ const p=airPoint(1.73,-1.224,0);
+ if(p.z<7||!inSight(h.x,h.y))return;
+ g.save();g.globalCompositeOperation='lighter';
+ glow(g,p.x,p.y,p.k*2.5,'#90c6ff80');
+ glow(g,p.x,p.y,p.k*.91,'#e3fafff0');
+ glow(g,p.x,p.y,p.k*2.6,'#c8eeffb8',p.k*.064);
+ dot(g,p.x,p.y,max(1.75,p.k*.153),'#ffffff');
+ g.restore()
+}
 const pursuit={cars:[],lights:true,gap:16,started:false,capture:0,clear:0,turns:0};
 function beaconButton(on){
  pursuit.lights=on;
@@ -1504,6 +1822,7 @@ function beginWatch(){
   return
  }
  if(!chase)return;
+ flyOver(0);
  $('tip').textContent='Reach 3 new streets or pull 55 m ahead';
  p.path=[];
  for(let i=-31;i<=0;i++)p.path.push({x:me.x-i,y:me.y,a:me.a,s:i});
@@ -1548,6 +1867,7 @@ function followTrail(o,idx,dt){
  Object.assign(o,{x:X,y:Y,a,s,side})
 }
 function updatePursuit(dt){
+ flyOver(dt);
  const p=pursuit;
  if(!p.started){
   if(odometer<.65)return;
@@ -1567,6 +1887,7 @@ function updatePursuit(dt){
  if(p.turns>=3||p.clear>=2)return finishPursuit(true,p.turns>=3?'Three new streets':'Lost the pursuit')
 }
 function policeMap(g,xy){
+ airMark(g,xy);
  for(const o of pursuit.cars){
   const [x,y]=xy(o.x,o.y);
   dot(g,x,y,8,'#071128');dot(g,x-2.8,y,4.9,'#ff285f');dot(g,x+2.8,y,4.9,'#479bff')
@@ -2464,6 +2785,11 @@ function passingLight(g,img,x,y,width){
  coat.fillRect(0,0,W,H);
  coat.fillStyle=grad(coat,0,0,W,0,[[0,'#fd1b6e6a'],[.23,'#ff365a06'],[.67,'#03c2ff04'],[1,'#18dbff75']]);
  coat.fillRect(0,0,W,H);
+ if(chase&&aircraft.visible&&aircraft.focus>0){
+  coat.globalAlpha=.49*aircraft.focus;
+  coat.fillStyle=grad(coat,0,0,0,H,[[0,'#f2fdff'],[.42,'#c8e8ff99'],[1,'#b0bfff00']]);
+  coat.fillRect(0,0,W,H);coat.globalAlpha=1
+ }
  const h=width*H/W;g.drawImage(lacquer,x-width/2,y-h*.936,width,h)
 }
 function litCar(g,img,x,y,width){
@@ -2493,7 +2819,7 @@ function cameraControls(dt){
   else{
    opening=max(0,opening-dt*(hold('g')||hold('b')||speed>.5?2.25:.39));
    const t=opening*opening*(3-2*opening);
-   orbit=.82*t;lift=-.082*t;
+   orbit=(chase?-.199:.82)*t;lift=-(chase?.033:.082)*t;
    return
   }
  }
@@ -2804,16 +3130,18 @@ function drawBonnet(g){
 function drawTown(){
  const w=viewW,h=viewH,g=ctx;
  const speed=mutedMotion?0:clamp(abs(me.v)/22);
- const f=min(w*.872,h*1.09)*(1-speed*.093);
+ const bend=chase&&!mutedMotion&&steerLock?.turn&&!dragCamera&&abs(orbit)<.01?
+  steerLock.turn*sin(steerLock.progress*2):0;
+ const f=min(w*.872,h*1.09)*(1-speed*.093-.083*abs(bend));
  const back=(landscape?7.48:7.02)+abs(sin(orbit))*(!landscape?1.36:1.02);
- camera.dir=freeCamera+orbit;camera.f=f;camera.cs=cos(camera.dir);camera.sn=sin(camera.dir);
- camera.back=back;camera.horizon=h*((landscape?.415:.454)-lift*.58);
+ camera.dir=freeCamera+orbit+.294*bend;camera.f=f;camera.cs=cos(camera.dir);camera.sn=sin(camera.dir);
+ camera.back=back;camera.horizon=h*((chase?(landscape?.507:.513):(landscape?.415:.454))-lift*.58);
  camera.eye=max(1.16,(h*(landscape?.808:.712)-camera.horizon)*(back-2.15)/f);
  camera.x=me.x-back*camera.cs;camera.y=me.y-back*camera.sn;
  if(bonnet){
   camera.dir=me.a+slide.angle;camera.cs=cos(camera.dir);camera.sn=sin(camera.dir);
   camera.f=min(1.04*h,w*.96);camera.eye=[.87,.851,.803,.795,.897,.91,.966,.956][me.c.id]+.49;
-  camera.horizon=h*.435;
+  camera.horizon=h*(chase?.533:.435);
   camera.x=me.x+(me.c.L-1.53)*camera.cs;camera.y=me.y+(me.c.L-1.53)*camera.sn;
   if(!landscape){camera.eye+=.18;camera.horizon=h*.52}
  }
@@ -2830,8 +3158,13 @@ function drawTown(){
    g.globalAlpha=bonnet?1:clamp((p.z-2.5)/1.2);drawTownCar(g,o,p);g.globalAlpha=1
   }})
  }
- if(chase)addCruisers(objects);
+ if(chase){
+  addCruisers(objects);
+  const p=project(aircraft.x,aircraft.y,aircraft.z);
+  if(p.z>9)objects.push({z:p.z,paint:()=>{rotorWash(g);paintAircraft(g);lampFlare(g)}})
+ }
  wetStreet(g);drawRubber(g);
+ if(chase)searchLight(g);
  objects.sort((a,b)=>b.z-a.z);for(const item of objects)item.paint();
  if(bonnet)drawBonnet(g);else drawTownCar(g,me,project(me.x,me.y));
  emergencyWash(g);
@@ -2993,7 +3326,7 @@ if(roaming){
   $('tripLabel').textContent='New streets';$('tripUnit').textContent=' / 3';
   $('phoneHelp').textContent='Turn onto 3 new streets or get 55 m ahead for 2 seconds.';
   $('instructions').innerHTML='<span>Arrow keys to drive · Reach 3 new streets or pull 55 m ahead · B look back · X drift · M map · P pause</span>';
-  $('courseInfo').textContent='LMPD Chase · Reach 3 new streets to escape';
+  $('courseInfo').textContent='LMPD Chase · Helicopter in gold · Reach 3 new streets to escape';
  }else if(patrol){
   $('phoneHelp').textContent='Tap the lightbar for lights and siren. Tap the speaker to hear it.';
   $('instructions').innerHTML='<span>Arrow keys to drive · L lights and siren · B look back · X drift · M map · C hood view · P pause</span>';
@@ -3016,7 +3349,7 @@ function start(){
  $('tip').hidden=false;$('hud').inert=false;$('flash').textContent='';$('countdown').textContent='3';
  if(roaming){
   initCity();
-  if(!mutedMotion&&!bonnet){opening=1;orbit=.82;lift=-.082}
+  if(!mutedMotion&&!bonnet){opening=1;orbit=chase?-.199:.82;lift=chase?-.033:-.082}
  }
  if(!roaming&&matchMedia('(pointer:coarse)').matches)$('tip').textContent='Hold Drift for a burnout · Steer + Drift to slide';
  sizeRace();tone(390,.16);previous=performance.now();frameId=requestAnimationFrame(loop)
@@ -3816,7 +4149,7 @@ function pause(){
  if(mode!=='run'&&mode!=='count')return;
  cancelAnimationFrame(frameId);lastMode=mode;mode='paused';hush();resetKeys();
  $('results').replaceChildren();
- overlay('Paused',chase?'Escape on 3 new streets or lead by 55 m for 2 seconds. If a cruiser boxes you in at low speed for 3 seconds, you are busted. B looks back. M opens the map. R restarts.':patrol?'Drive your LMPD cruiser. Press L or tap the lightbar for lights and siren. Enable sound with the speaker. B looks back. C changes camera. Drag to orbit.':roaming?'Hold Gas + Drift (X) at a stop for a burnout. At speed, steer and hold Drift. Ease off to bank points. Hold Brake to reverse. Drag to orbit, C for hood view, V to center, M for map, R to reset.':matchMedia('(pointer:coarse)').matches?'Hold Drift during the countdown for a burnout. Steer + Drift to slide. Straighten out to bank points. Blue strips recharge boost.':'Hold X before GO for a burnout. Steer + X to drift, then straighten out to bank points. Space boosts, ↓ brakes, P resumes.','Resume')
+ overlay('Paused',chase?'Escape on 3 new streets or lead by 55 m for 2 seconds. Gold marks the helicopter. Only cruisers can catch you. If a cruiser boxes you in at low speed for 3 seconds, you are busted. B looks back. M opens the map. R restarts.':patrol?'Drive your LMPD cruiser. Press L or tap the lightbar for lights and siren. Enable sound with the speaker. B looks back. C changes camera. Drag to orbit.':roaming?'Hold Gas + Drift (X) at a stop for a burnout. At speed, steer and hold Drift. Ease off to bank points. Hold Brake to reverse. Drag to orbit, C for hood view, V to center, M for map, R to reset.':matchMedia('(pointer:coarse)').matches?'Hold Drift during the countdown for a burnout. Steer + Drift to slide. Straighten out to bank points. Blue strips recharge boost.':'Hold X before GO for a burnout. Steer + X to drift, then straighten out to bank points. Space boosts, ↓ brakes, P resumes.','Resume')
 }
 function resume(){
  if(mode!=='paused')return;
