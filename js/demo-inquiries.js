@@ -51,8 +51,16 @@
     name: value("waitlistName"), email: value("waitlistEmail"),
     intent: "other", note: "Smart Realty waitlist | Launch updates and demo invites",
   }));
+  if (window.location?.search && new URLSearchParams(window.location.search).get("app") === "smart-realty") {
+    byId("contactInterest").value = "smart-realty";
+    byId("contactMsg").placeholder = "Optional details about your Android device";
+  }
   attach("contactLeadForm", "contactLeadBtn", "contactLeadMsg", "support_contact", () => {
     const intent = value("contactInterest");
+    if (intent === "smart-realty") {
+      return { name: value("contactName"), email: value("contactEmail"), intent: "other",
+        note: "Smart Realty Android access request | " + (value("contactMsg") || "Please contact me.") };
+    }
     const prefix = intent === "services"
       ? "Listing copy pack | starting quote USD 150 | /hire/ | Source: support | "
       : "Support | " + intent + " | ";

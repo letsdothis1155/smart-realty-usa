@@ -757,3 +757,7 @@ body {
   border-radius: 6px;
   margin-right: 4px;
 }
+
+.app-info { color:var(--gold); font-size:14px; padding:10px 0 }
+.app-sub { color:var(--text-2) }
+.heart:focus-visible,.nav-item:focus-visible { outline:2px solid var(--gold); outline-offset:-3px }

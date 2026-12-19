@@ -5,7 +5,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const read = file => fs.readFileSync(path.resolve(__dirname, "../..", file), "utf8");
 
-function page(html, script, reply = { ok: true, id: "receipt", emailed: true }) {
+function page(html, script, reply = { ok: true, id: "receipt", emailed: true }, search = "") {
   const fields = {};
   const requests = [];
   const copied = [];
@@ -18,9 +18,9 @@ function page(html, script, reply = { ok: true, id: "receipt", emailed: true }) 
       reset() { this.cleared = true; }, focus() {}, select() {},
     };
   }
-  const window = { confirm: () => false };
+  const window = { location: { search }, confirm: () => false };
   vm.runInNewContext(read(script), {
-    window, document: { getElementById: id => fields[id] },
+    window, URLSearchParams, document: { getElementById: id => fields[id] },
     navigator: { clipboard: { writeText: async text => copied.push(text) } },
     AbortController, setTimeout, clearTimeout,
     fetch: async (url, options) => {
@@ -199,4 +199,30 @@ test("rental quote carries the selected quantities and totals even without a pri
   assert.ok(estimate.includes(api.moneyFromCents(Number(out.dataset.ebayCents))));
   assert.ok(estimate.includes(api.moneyFromCents(Number(out.dataset.walmartCents))));
   assert.match(estimate, /- [1-9].* x /);
+});
+
+test("Smart Realty Android requests are explicit, separate from listing quotes and never automatic", async () => {
+  const apps = read("apps/index.html");
+  assert.match(read("index.html"), /href="\/apps\/#smart-realty"/);
+  assert.match(apps, /href="\/m\/"/);
+  assert.doesNotMatch(apps, /debug\.apk|play\.google\.com/);
+  const link = apps.match(/href="(\/demo\.html\?app=[^"]+)"/)[1];
+  const { f, requests } = page("demo.html", "js/demo-inquiries.js", undefined, new URL(link, "https://smartrealty.us").search);
+  assert.equal(f.contactInterest.value, "smart-realty");
+  assert.equal(requests.length, 0);
+  f.contactName.value = "Example Customer";
+  f.contactEmail.value = "test@example.com";
+  f.contactMsg.value = "Pixel";
+  await f.contactLeadForm.emit("submit");
+  assert.equal(requests.length, 1);
+  assert.equal(requests[0].intent, "other");
+  assert.match(requests[0].note, /Smart Realty Android access request.*Pixel/);
+  assert.doesNotMatch(requests[0].note, /150/);
+});
+
+test("mobile demo keeps local favorites accessible and uses a working contact path", () => {
+  assert.doesNotMatch(read("m/index.html"), /data-nav="saved"[^>]+data-requires-auth/);
+  assert.match(read("m/app.js"), /if \(state.screen === "saved"\) renderSaved\(\)/);
+  assert.match(read("m/index.html"), /href="\/demo.html#contactLeadForm"/);
+  assert.match(read("m/app.js"), /href="\/hire\/\?utm_source=mobile"/);
 });

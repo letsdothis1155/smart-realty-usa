@@ -1,7 +1,7 @@
 {
   "name": "Smart Realty USA",
   "short_name": "Smart Realty",
-  "description": "Search homes with transparent Blue Book pricing and Bitcoin-ready checkout.",
+  "description": "Browse sample homes, save favorites on this device and try a room layout.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

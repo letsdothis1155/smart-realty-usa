@@ -44,13 +44,24 @@
 
   function loadFavs() {
     try {
-      return JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      const ids = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      return Array.isArray(ids) ? ids.filter(id => PROPERTIES.some(p => p.id === id)) : [];
     } catch {
       return [];
     }
   }
   function saveFavs() {
-    localStorage.setItem(FAV_KEY, JSON.stringify([...state.favs]));
+    try {
+      localStorage.setItem(FAV_KEY, JSON.stringify([...state.favs]));
+    } catch {
+      toast("Storage unavailable. Changes last only for this visit.");
+    }
+    $$("[data-fav]").forEach(button => {
+      const active = state.favs.has(button.dataset.fav);
+      button.classList.toggle("on", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    if (state.screen === "saved") renderSaved();
   }
 
   function usd(n) {
@@ -126,7 +137,7 @@
 
   function cardHtml(p, mode = "list") {
     const on = state.favs.has(p.id) ? "on" : "";
-    const heart = `<button type="button" class="heart ${on}" data-fav="${p.id}" aria-label="Save">♥</button>`;
+    const heart = `<button type="button" class="heart ${on}" data-fav="${p.id}" aria-label="Save ${esc(p.title)}" aria-pressed="${!!on}">♥</button>`;
     if (mode === "feat") {
       return `<article class="feat-card" data-id="${p.id}">
         ${heart}
@@ -170,10 +181,10 @@
       (c) => `<button type="button" class="chip" data-q="${esc(c)}">${esc(c)}</button>`
     ).join("");
 
-    const featured = [...PROPERTIES].sort((a, b) => savings(b) - savings(a)).slice(0, 6);
+    const featured = [...PROPERTIES].sort((a, b) => Number(/Louisville/.test(b.location)) - Number(/Louisville/.test(a.location)) || savings(b) - savings(a)).slice(0, 6);
     $("#featuredRail").innerHTML = featured.map((p) => cardHtml(p, "feat")).join("");
 
-    const near = PROPERTIES.slice(0, 8);
+    const near = PROPERTIES.filter(p => !featured.includes(p)).slice(0, 8);
     $("#homeList").innerHTML = near.map((p) => cardHtml(p)).join("");
     bindCards($("#screen-home"));
     updateSavedBadge();
@@ -374,6 +385,7 @@
           <a class="btn-outline" href="/room-builder/?listing=${encodeURIComponent(p.id)}&amp;from=%2Fm%2F">Open 3D room builder</a>
           <button type="button" class="btn-btc" id="dBtc">₿ Buy with Bitcoin (demo)</button>
           <button type="button" class="btn-tonal" id="dFav">${on ? "♥ Saved" : "♡ Save home"}</button>
+          <a class="btn-outline" href="/hire/?utm_source=mobile">Get a listing copy quote</a>
           <button type="button" class="btn-outline" id="dChat">Message support</button>
         </div>
       </div>`;
@@ -389,7 +401,7 @@
       toast(state.favs.has(p.id) ? "Saved" : "Removed");
     };
     $("#dChat").onclick = () => {
-      location.href = "mailto:andrewiredale@smartrealty.us?subject=" + encodeURIComponent("About " + p.title);
+      location.href = "/demo.html#contactLeadForm";
     };
   }
 
@@ -533,7 +545,7 @@
       renderYou();
     });
 
-    $("#homeNotif").addEventListener("click", () => toast("No new alerts"));
+
   }
 
   // boot

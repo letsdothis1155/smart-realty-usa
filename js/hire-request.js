@@ -68,7 +68,7 @@
   }
 
   // Only fixed service and channel labels reach analytics. Never include the brief or reference.
-  const channels = new Set(["home", "nav", "copy-pack", "home-layout", "home-batch", "sample", "process", "planner", "demo", "room-planner", "room-studio", "services", "room-sample", "pricing", "buy", "sell", "error", "start", "copy", "paid", "turnover-prices"]);
+  const channels = new Set(["home", "nav", "copy-pack", "home-layout", "home-batch", "sample", "process", "planner", "demo", "room-planner", "room-studio", "services", "room-sample", "pricing", "buy", "sell", "error", "start", "copy", "paid", "turnover-prices", "mobile"]);
   function track(event) {
     try {
       window.SRU_ANALYTICS?.track(event, {
