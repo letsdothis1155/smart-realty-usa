@@ -57,6 +57,9 @@ function createResoListingsProvider(config = {}) {
     const res = await fetch(`${queryUrl}${pathAndQuery}`, {
       headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
     });
+    if ([400, 501].includes(res.status) && pathAndQuery.endsWith("&$expand=Rooms")) {
+      return odataGet(pathAndQuery.split("&$expand=")[0]);
+    }
     if (!res.ok) throw userError("PROVIDER_UNAVAILABLE");
     return res.json();
   }
@@ -85,7 +88,7 @@ function createResoListingsProvider(config = {}) {
       if (!filter && modifiedSince) {
         resolvedFilter = `ModificationTimestamp gt ${modifiedSince}`;
       }
-      const data = await odataGet(`/Property?$filter=${encodeURIComponent(resolvedFilter)}&$top=${top}&$skip=${skip}`);
+      const data = await odataGet(`/Property?$filter=${encodeURIComponent(resolvedFilter)}&$top=${top}&$skip=${skip}&$expand=Rooms`);
       const records = data.value || [];
       const mediaByKey = await fetchMediaByListingKeys(records.map((r) => r.ListingKey).filter(Boolean));
       return {

@@ -62,7 +62,7 @@ test('every listed room has a complete furniture-ready layout, with optional pho
 
 test('published rooms win and unbuilt rooms remain in the same navigation', async () => {
   const listing=samples[0], models=[{id:'living',label:'Living room',model:'/models/sized/live.json'}];
-  const roomModel={listingId:'sized',roomId:'living',views:[{}],shell:{surfaces:[{}]}};
+  const roomModel={listingId:'sized',roomId:'living',views:[{}],shell:{surfaces:[{}],completion:{source:'listed-room',widthM:20*.3048,depthM:12*.3048}}};
   const request=async url=>({ok:true,json:async()=>url.startsWith('/api/')?{listing}:roomModel});
   const data=await resolveStudioRoom('sized',null,'https://example.com/front.jpg',models,request);
   assert.equal(data.referenceOnly,undefined);
@@ -161,4 +161,42 @@ test('a manifest cannot use a known kitchen filename as bedroom evidence', () =>
  const listing = { id: 'home', beds: 1, baths: 1, images: ['bedroom_1.jpg', 'kitchen.jpg'] };
  const models = [{ id: 'bedroom-1', model: '/wrong-model.json', photoFiles: ['kitchen.jpg'] }];
  assert.equal(listingRooms(listing, models).find(room => room.id === 'bedroom-1').model, undefined);
+});
+
+test('room measurements flow from provider to floor and walls without house area',async()=>{
+  const {mapResoProperty}=await import('../server/listings/mapper.js');
+  const listing=mapResoProperty({ListingKey:'floor-test',Rooms:[
+    {RoomType:'Living Room',RoomWidth:'12.5',RoomLength:16,RoomLengthWidthUnits:'Feet'},
+    {RoomType:'Office',RoomWidth:3,RoomLength:4,RoomLengthWidthUnits:'Meters'},
+    {RoomType:'Kitchen',RoomWidth:12,RoomLength:8},
+    ...[12,18].map(RoomWidth=>({RoomWidth,RoomType:'Dining Room',RoomLength:9,RoomLengthWidthUnits:'Feet'}))
+  ]});
+  assert.deepEqual(listing.roomSizes.map(r=>r.id),['living','office']);
+  const request=async url=>response(url.startsWith('/api/')?{listing}:{
+    listingId:listing.id,roomId:'living',views:[{}],shell:{surfaces:[{}],completion:{widthM:5,depthM:4}}
+  });
+  const model=await resolveStudioRoom(listing.id,'living',null,[{id:'living',model:'/photo'}],request);
+  assert.equal(model.shell.completion.source,'listed-room');
+  const [floor,,north,,east]=model.shell.surfaces;
+  assert.deepEqual(floor.polygon[2],[12.5*.3048/2,16*.3048/2]);
+  assert.equal(north.polygon[2][0],floor.polygon[2][0]);
+  assert.equal(east.polygon[2][0],floor.polygon[2][1]);
+  const office=await resolveStudioRoom(listing.id,'office',null,[],request);
+  assert.equal(office.shell.completion.widthM.toFixed(4),'3.0000');
+  assert.equal(office.shell.completion.depthM.toFixed(4),'4.0000');
+});
+
+test('demo area stays separate from a room-specific manual measurement',async()=>{
+  const request=async()=>response(jsonFile('../data/listings.json'));
+  const open=(size,room='living')=>resolveStudioRoom('sr-011',room,null,[],request,size);
+  const original=await open(), measured=await open({widthFt:12,lengthFt:15});
+  assert.equal(original.homeSqft,1920);
+  assert.notEqual(original.shell.completion.source,'listed-room');
+  assert.equal(measured.shell.completion.source,'user-room');
+  assert.notEqual(original.shell.layoutVersion,measured.shell.layoutVersion);
+  assert.equal(Math.round(measured.shell.completion.widthM*measured.shell.completion.depthM/.3048**2),180);
+  assert.ok(measured.roomLinks.every(room=>!room.href.includes('widthFt')));
+  for(const size of [{widthFt:12},{widthFt:0,lengthFt:14},{widthFt:200,lengthFt:2}]){
+    assert.equal((await open(size)).shell.completion.source,original.shell.completion.source);
+  }
 });

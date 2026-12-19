@@ -120,6 +120,12 @@ function normalizeListing(raw = {}) {
     beds: numberOr(raw.beds, 0),
     baths: numberOr(raw.baths, 0),
     sqft: numberOr(raw.sqft, 0),
+    ...(Array.isArray(raw.roomSizes) ? {roomSizes: raw.roomSizes.map(room => {
+      if (typeof room === "string") return room;
+      const {id, label, name, size, widthFt, lengthFt, heightFt, ceilingHeightFt} = room || {};
+      return {id, label, name, size, widthFt, lengthFt, heightFt, ceilingHeightFt};
+    })} : {}),
+    ...(raw.ceilingFt ? {ceilingFt: numberOr(raw.ceilingFt, 0)} : {}),
     lotSize: raw.lotSize != null ? numberOr(raw.lotSize, null) : null,
     listPrice: numberOr(raw.listPrice, 0),
     status: raw.status || "active",
