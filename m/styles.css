@@ -18,7 +18,7 @@
   --radius: 20px;
   --radius-sm: 12px;
   --nav-h: 64px;
-  --status-h: 28px;
+  --status-h: 0px;
   --bar-h: 56px;
   --safe-b: env(safe-area-inset-bottom, 0px);
   --safe-t: env(safe-area-inset-top, 0px);
@@ -70,40 +70,6 @@ body {
     height: min(92dvh, 900px);
     border: 1px solid rgba(255,255,255,0.08);
   }
-}
-
-/* Fake Android status bar */
-.status-bar {
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  z-index: 50;
-  height: calc(var(--status-h) + var(--safe-t));
-  padding: var(--safe-t) 16px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text);
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(11,18,32,0.95), transparent);
-}
-.sb-icons { display: flex; gap: 6px; align-items: center; }
-.sb-sig, .sb-wifi, .sb-bat {
-  display: inline-block;
-  height: 10px;
-  border-radius: 2px;
-  background: var(--text);
-  opacity: 0.85;
-}
-.sb-sig { width: 14px; clip-path: polygon(0 100%, 25% 60%, 50% 80%, 75% 40%, 100% 100%); }
-.sb-wifi { width: 14px; border-radius: 50% 50% 0 0; height: 8px; }
-.sb-bat { width: 18px; height: 9px; border: 1.5px solid var(--text); background: transparent; position: relative; }
-.sb-bat::after {
-  content: "";
-  position: absolute;
-  inset: 1.5px 40% 1.5px 2px;
-  background: var(--secondary);
 }
 
 .screen {
@@ -761,3 +727,12 @@ body {
 .app-info { color:var(--gold); font-size:14px; padding:10px 0 }
 .app-sub { color:var(--text-2) }
 .heart:focus-visible,.nav-item:focus-visible { outline:2px solid var(--gold); outline-offset:-3px }
+
+#installApp { border:0; background:var(--gold); color:#0b1220; padding:11px 13px; border-radius:24px; font:600 14px var(--font); cursor:pointer }
+#installHelp { width:min(90%,385px); margin:auto; background:var(--surface); color:var(--text); padding:24px; border:1px solid var(--outline); border-radius:22px }
+#installHelp::backdrop { background:#000a }
+#installHelp p,#connectivity { line-height:1.55; margin-block:16px; font-size:15px }
+#installHelp strong,#connectivity { color:var(--gold) }
+#installHelp button { width:100% }
+@media(display-mode:standalone) { #installApp { display:none } }
+@media(max-width:360px) { .brand-row img { display:none } }

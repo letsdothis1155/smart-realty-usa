@@ -80,11 +80,6 @@
     toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
   }
 
-  function tickClock() {
-    const d = new Date();
-    $("#sbTime").textContent = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-  }
-
   function savings(p) {
     return p.listPrice - p.offer;
   }
@@ -117,7 +112,7 @@
   }
 
   function btcFor(usdAmount) {
-    if (!state.btc) return "… BTC";
+    if (!state.btc) return navigator.onLine ? "… BTC" : "Offline";
     return `${(usdAmount / state.btc).toFixed(4)} BTC`;
   }
 
@@ -126,6 +121,8 @@
     $$(".screen").forEach((s) => s.classList.toggle("active", s.dataset.screen === screen));
     $$(".nav-item").forEach((n) => n.classList.toggle("active", n.dataset.nav === screen));
     if (screen === "search") {
+      $("#searchClear").classList.toggle("hidden", !state.query);
+      $("#suggestPanel").classList.add("hidden");
       setTimeout(() => $("#searchInput")?.focus(), 120);
       renderResults();
     }
@@ -412,6 +409,7 @@
 
   async function loadBtc() {
     try {
+      if (!navigator.onLine) throw new Error();
       const r = await fetch("https://api.coinbase.com/v2/prices/BTC-USD/spot", {
         cache: "no-store",
       });
@@ -433,7 +431,10 @@
         if (state.screen === "search") renderResults();
       }
     } catch {
-      $("#btcPrice").textContent = "offline";
+      state.btc = null;
+      $("#btcChg").textContent = "";
+      $("#btcPrice").textContent = $("#btcBig").textContent = "offline";
+      $$(".btc-line, .feat-body .bb").forEach(el => { if (el.textContent.includes("BTC")) el.textContent = "Offline"; });
     }
   }
 
@@ -549,11 +550,12 @@
   }
 
   // boot
-  tickClock();
-  setInterval(tickClock, 30000);
+
   wire();
   renderHome();
   loadBtc();
+  window.addEventListener("online", loadBtc);
+  window.addEventListener("offline", loadBtc);
   setInterval(loadBtc, 30000);
 
   // deep link ?q=
