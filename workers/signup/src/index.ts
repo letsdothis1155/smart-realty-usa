@@ -461,7 +461,13 @@ function safeListingImage(value: unknown): string | null {
   } catch {
     return null;
   }
-  if (url.protocol !== "https:" || !["smartrealty.us", "www.smartrealty.us"].includes(url.hostname)) return null;
+  if (url.protocol !== "https:" || url.username || url.password) return null;
+  // The existing HUD photo feed uses this Yardi image path. Skip missing-photo placeholders.
+  if (url.hostname === "res.cloudinary.com" && /^\/yardi\/image\/upload\/(?:[^/]+\/)*hhs\/[A-Za-z0-9._()-]+\.(?:jpe?g|png|webp)$/i.test(url.pathname)) {
+    if (/^NoImage/i.test(url.pathname.split("/").pop() || "")) return null;
+    return url.toString();
+  }
+  if (!["smartrealty.us", "www.smartrealty.us"].includes(url.hostname)) return null;
   if (!url.pathname.startsWith("/images/") || !/\.(jpe?g|png|webp)$/i.test(url.pathname)) return null;
   url.hostname = "smartrealty.us";
   return url.toString();
