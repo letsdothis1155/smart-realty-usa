@@ -179,8 +179,8 @@ export function modelFor(home, room) {
         box(x,y,back+23,width*.45,5,44,wood);
         for(let j=-2;j<=2;j++) {
           const bx=x+j*width*.078;
-          box(bx,y+5,back+40,12,14,12,(i+j)%2?"#425743":"#693040");
-          box(bx,y+10,back+49,6,6,7,brass);
+          box(bx,y+5,back+40,12,12,12,(i+j)%2?"#425743":"#693040","bottle");
+          box(bx,y+8,back+49,6,6,7,brass,"neck");
         }
       }
     }

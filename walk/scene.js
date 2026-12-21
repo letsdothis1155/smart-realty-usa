@@ -175,7 +175,7 @@ export function createRenderer(canvas, redraw) {
     sun.shadow.bias=-.00015;
     sun.shadow.normalBias=.55;
     scene.add(sun,sun.target);
-    const lamp=new T.PointLight(0xffddb0,windows?22000:49000,spread*1.7,2);
+    const lamp=new T.PointLight(0xffddb0,windows?22000:type==="cellar"?77000:49000,spread*1.7,2);
     lamp.position.set(0,h-43,0);
     scene.add(lamp);
     if(windows) {
@@ -243,9 +243,11 @@ export function createRenderer(canvas, redraw) {
         cylinder(x,y,z,w/2,w/2,h,color,"metal");
         continue;
       }
-      if(type==="cellar" && (w===12 || w===6)) {
+      // Table and chair legs can be just as narrow as a bottle neck.
+      if(detail==="bottle" || detail==="neck") {
         const bottle=cylinder(x,y,z,w/2,w/2,d,color,brass?"metal":"shine");
         bottle.rotation.x=Math.PI/2;
+        bottle.position.y=y+h/2;
         continue;
       }
       const wood=["#915b3f","#674636","#805537","#76503a","#53342c"].includes(color);

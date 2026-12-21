@@ -49,3 +49,16 @@ test("a confirmed quote needs a successful response and request ID", async () =>
   assert.equal(receipt.emailed,false);
   assert.equal(receipt.id,"test");
 });
+
+test("owner emails distinguish the three service quotes, the layout bundle and account requests", async () => {
+  const { quoteServiceFor } = await import("../../workers/signup/src/quote-service.mjs");
+  for (const [service,title] of Object.entries({copy:"Listing copy",page:"Property page",seo:"Search visibility"})) {
+    const q = prepare({...options,service},config,"tour");
+    assert.equal(quoteServiceFor(q.intent,q.note,q.service),title);
+    assert.equal(quoteServiceFor("browse",q.note,q.service),"");
+  }
+  assert.equal(quoteServiceFor("other","Quote: copy + one-room layout | /hire/ | brief"),"Listing copy + one-room visualization");
+  assert.equal(quoteServiceFor("services","Regular signup"),"");
+  assert.equal(quoteServiceFor("other","Other request","page\nextra"),"");
+  assert.equal(quoteServiceFor("other","Other request",["seo"]),"");
+});
