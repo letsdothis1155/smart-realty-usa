@@ -89,11 +89,11 @@ test("post-checkout facts stay within the server limit and require manual paymen
 });
 
 test("customer inquiries provide a phone backup and avoid unverified email destinations", () => {
-  for (const file of ["index.html", "hire/index.html", "paid/index.html", "copy/index.html", "invoice/index.html"]) {
+  for (const file of ["index.html", "hire/index.html", "paid/index.html", "copy/index.html", "invoice/index.html", "services/index.html"]) {
     assert.match(read(file), /tel:\+15025391090/, file);
     assert.doesNotMatch(read(file), /(?:mailto:|cc=)andrewiredale@/i, file);
   }
-  for (const file of ["js/copy-tool.js", "js/hire-request.js", "js/advertiser-inquiry.js"]) {
+  for (const file of ["js/copy-tool.js", "js/hire-request.js", "js/advertiser-inquiry.js", "js/quote-request.js"]) {
     assert.doesNotMatch(read(file), /mailto:/, file);
   }
 });

@@ -131,6 +131,12 @@ window.SRU_CONFIG = {
    * Public prices only. Andrew sends checkout links privately after confirmation.
    * A hire request is not a charge. Bitcoin checkout stays demo.
    */
+  // Starting prices for quote requests. Checkout remains private.
+  serviceSkus: {
+    listing_copy: {cents: 15000},
+    property_site: {cents: 90000},
+    seo_starter: {cents: 25000},
+  },
   payments: {
     copyPriceUsd: 150,
     advertiseFromUsd: 100,

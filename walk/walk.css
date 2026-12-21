@@ -1,0 +1,73 @@
+:root {color-scheme:dark;--aqua:#77ffe1;--line:#6eead63d;--glass:#081824dd;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#07121b;color:#f4fafc}
+* {box-sizing:border-box}
+[hidden]{display:none!important}
+body {margin:0;height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+a,button,select {font:inherit;color:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--glass);min-height:44px;border-radius:12px;padding:0 15px;touch-action:manipulation}
+a,button {display:inline-flex;align-items:center;justify-content:center;white-space:pre;flex-shrink:0}
+a:hover,button:hover,select:hover,button:active {color:var(--aqua);border-color:var(--aqua)}
+:focus-visible {outline:2px solid var(--aqua);outline-offset:2px}
+header,footer,.room-group,.top,.tools {display:flex;align-items:center;gap:12px}
+header,footer {min-width:0;padding:14px 3vw;font-size:.9rem}
+header {border-bottom:1px solid var(--line)}
+header div {min-width:0}
+h1,p {margin:0}
+h1,header p {text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
+h1 {font-size:1.15rem;letter-spacing:-.025em}
+header p {color:#bbccd7;font-size:.81rem}
+.quote {margin-left:auto;color:var(--aqua);box-shadow:0 0 16px #45f4d315;border-color:#7afce488}
+main {position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at center,#244050,#0b1321)}
+canvas,#fallback,#fallbackImage {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+canvas:active {cursor:grabbing}
+canvas:focus-visible {outline-offset:-3px}
+#status,#hint,.top,.pad,#fallback {position:absolute}
+#status,.notice {top:50%;left:50%;transform:translate(-50%,-50%);padding:18px;border-radius:18px;background:var(--glass);text-align:center;max-width:90%}
+.top {top:18px;left:3vw;right:3vw;justify-content:space-between;pointer-events:none;align-items:flex-start}
+.tools {gap:7px;pointer-events:auto}
+.tools button,.pad button {backdrop-filter:blur(14px);box-shadow:0 2px 20px #0a121426}
+.label,#hint {background:var(--glass);padding:10px 16px;border-radius:13px;backdrop-filter:blur(12px);font-size:.83rem;pointer-events:none}
+.label b,#count {display:block;font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
+.label span {display:block;margin-top:3px}
+#hint {left:3vw;bottom:22px}
+.pad {display:grid;grid-template-columns:repeat(3,1fr);bottom:20px;right:3vw;gap:5px}
+.pad button,.room-group button,#full,#reset {width:46px;height:46px;font-size:1.3rem;user-select:none;-webkit-user-select:none;touch-action:none;padding:0}
+#full svg {width:19px}
+.pad button:first-child {grid-column:2}
+.pad button:nth-child(2){grid-column:1}
+.pad button:active {background:var(--aqua);color:#081923}
+.tools #photo {font-size:.85rem}
+footer {border-top:1px solid var(--line);justify-content:center;gap:26px;padding-bottom:max(14px,env(safe-area-inset-bottom))}
+.room-group button {font-size:1.6rem}
+.room-group div {min-width:0}
+select {min-height:30px;border:0;margin-left:-4px;padding:0 5px 0 0;background:#07121b;font-weight:600;font-size:1.05rem;max-width:100%}
+#model,#retry {background:var(--aqua);color:#041b21;font-weight:600}
+#fallback {inset:0;background:#112534;cursor:auto;z-index:2}
+#fallbackImage {background-size:cover;background-position:center;cursor:auto}
+.notice {position:absolute;width:max-content}
+.notice p {margin:6px 0 14px}
+@media(max-width:680px){
+  header,footer {gap:8px;padding:11px}
+  header a,#model {font-size:.8rem;padding:0 10px}
+  header a span,#model span {display:none}
+  #home {font-size:1.2rem}
+  h1 {font-size:.94rem}
+  header p {font-size:.74rem}
+  #hint {bottom:130px;font-size:.72rem;padding:7px 11px}
+  .top {top:10px;gap:4px}
+  .label {padding:8px 9px;font-size:.72rem;max-width:49%}
+  .label b,#count {font-size:.59rem}
+  .tools {gap:4px}
+  .tools #photo {font-size:.75rem;padding:0 8px}
+  .room-group {min-width:0;gap:7px;flex:1;max-width:270px}
+  .room-group div {flex:1}
+  #room {width:100%}
+  .room-group button,#full,#reset {width:40px}
+  select {font-size:.9rem}
+  .pad {bottom:14px}
+  footer {justify-content:space-between;padding-bottom:max(11px,env(safe-area-inset-bottom))}
+}
+@media(max-height:480px){
+  header {display:none}
+  body {grid-template-rows:minmax(0,1fr) auto}
+  #hint {display:none}
+  footer {padding-block:6px}
+}

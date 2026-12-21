@@ -1,0 +1,114 @@
+"use strict";
+const { test } = require("node:test");
+const assert = require("node:assert/strict");
+const path = require("node:path");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const root = path.join(__dirname,"../..");
+const ctx = { window:{} };
+for (const file of ["listings","demo-homes","demo-search"]) {
+  vm.runInNewContext(fs.readFileSync(path.join(root,"js",file+".js"),"utf8"),ctx);
+}
+const homes = Array.from(ctx.window.SRU_PROPERTIES);
+const search = ctx.window.SRUSearch;
+const results = q => search.filterListings(homes,search.parseQuery(q));
+
+test("all states and DC are searchable by name and code without unrelated results", () => {
+  assert.equal(Object.keys(search.states).length,51);
+  assert.equal(new Set(homes.map(p=>p.id)).size,homes.length);
+  assert.equal(results("").length,homes.length);
+  for (const [code,name] of Object.entries(search.states)) {
+    const expected = homes.filter(p => p.state===code).map(p=>p.id);
+    assert.ok(expected.length,code);
+    for (const q of [code,name,code.toLowerCase()]) assert.deepEqual(results(q).map(p=>p.id),expected,q);
+  }
+});
+
+test("city, ZIP, title and combined filters work on the sample inventory", () => {
+  for (const home of homes) {
+    for (const q of [home.location,home.title,home.city+", "+home.state]) assert.ok(results(q).includes(home),q);
+    const zip=home.location.match(/\d{5}/)?.[0];
+    if (zip) assert.ok(results(zip).includes(home),zip);
+  }
+  assert.equal(results("00000").length,0);
+  assert.equal(results("Portland, KY").length,0);
+  assert.deepEqual(results("Portland, ME").map(p=>p.state),["ME"]);
+  assert.deepEqual(results("3 bedroom houses under 250k near Greensboro").map(p=>p.city),["Greensboro"]);
+  assert.equal(results("in Los Angeles").length,1);
+  assert.ok(results("NYC").length);
+});
+
+test("a room search only offers homes with that space and can be combined with location", () => {
+  for (const name of search.roomNames) {
+    const expected = homes.filter(p => p.rooms.some(r => r.type === name.toLowerCase() || (name === "Home office" && r.type === "office") || r.label.replace(/ \d+$/, "") === name));
+    assert.deepEqual(results(name).map(p=>p.id),expected.map(p=>p.id),name);
+  }
+  assert.deepEqual(results("California homes with a wine cellar").map(p=>p.id),["sr-003"]);
+  assert.deepEqual(results("Office loft in Austin").map(p=>p.id),["sr-011"]);
+  assert.equal(results("home theater in Maine").length,0);
+  assert.equal(search.matchingRoom(results("theater in Las Vegas")[0],"theater").id,"theater");
+});
+
+test("each tour has the listing's bed and bath counts, valid photos and a working return URL", () => {
+  for (const home of homes) {
+    const count = type => home.rooms.filter(r=>r.type===type).length;
+    assert.equal(count("bedroom"),home.beds);
+    assert.equal(count("bathroom")+count("powder")*.5,home.baths);
+    assert.equal(new Set(home.rooms.map(r=>r.id)).size,home.rooms.length);
+    assert.equal(home.status,"demo");
+    const link = new URL(search.roomSimulatorHref(home,{from:"/?q=KY#listings"}),"https://example.org");
+    assert.equal(link.searchParams.get("listing"),home.id);
+    assert.equal(link.searchParams.get("from"),"/?q=KY#listings");
+    for (const img of home.images) assert.ok(fs.existsSync(path.join(root,img)),img);
+    for (const room of home.rooms) if (room.photo) assert.ok(home.images.includes(room.photo));
+  }
+  const has = (id,room) => homes.find(p=>p.id===id).rooms.some(r=>r.id===room);
+  assert.ok(has("sr-003","cellar") && !has("sr-003","theater"));
+  assert.ok(has("sr-001","theater") && !has("sr-001","cellar"));
+  assert.ok(has("sr-011","office") && has("sr-019","parlor"));
+});
+
+test("every piece fits the estimated shell and rooms use different geometry", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const shapes = new Map();
+  for (const home of homes) {
+    let floorArea = 0;
+    for (const room of home.rooms) {
+      const {width,depth,height,pieces}=modelFor(home,room);
+      assert.ok(pieces.length>0,room.type);
+      shapes.set(room.type,JSON.stringify(pieces));
+      if (room.type!=="garage") floorArea+=width*depth;
+      for (const p of pieces) {
+        assert.ok(p.w>0 && p.h>0 && p.d>0);
+        assert.ok(p.y>=0 && p.y+p.h<=height);
+        assert.ok(Math.abs(p.x)*2+p.w<=width+.001,home.id+room.id);
+        assert.ok(Math.abs(p.z)*2+p.d<=depth+.001,home.id+room.id);
+      }
+    }
+    assert.ok(floorArea<=home.sqft*929.0304);
+  }
+  assert.ok(shapes.size>=12);
+  assert.equal(new Set(shapes.values()).size,shapes.size);
+});
+
+test("every room has an unobstructed entry, with movement bounded by walls and furniture", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const {canStand,startingView,move}=await import("../../walk/motion.mjs");
+  for (const home of homes) for (const room of home.rooms) {
+    const model=modelFor(home,room);
+    const view=startingView(model);
+    assert.ok(canStand(model,view.x,view.z,view.radius),home.id+room.id);
+    assert.ok(!canStand(model,model.width/2,0));
+    const initial = {...view};
+    let travelled=0;
+    for (const [f,r] of [[1,0],[0,1],[-1,0],[0,-1]]) {
+      for (let i=0;i<75;i++) {
+        move(model,view,f,r,.05);
+        travelled=Math.max(travelled,Math.hypot(initial.x-view.x,initial.z-view.z));
+        assert.ok(canStand(model,view.x,view.z,view.radius),room.id);
+      }
+    }
+    assert.ok(travelled>1,home.id+room.id);
+  }
+});

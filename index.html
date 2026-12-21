@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Real estate listing copy &amp; room layouts in Louisville | Smart Realty</title>
-  <meta name="description" content="Three headlines and an edited listing description for $150 per property. View sample copy, plan a room in 3D or request a free quote from Andrew.">
+  <title>Explore US demo homes, 3D tours &amp; listing services | Smart Realty</title>
+  <meta name="description" content="Explore demo homes in every US state and D.C. Walk through estimated 3D rooms or request listing copy and property pages.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0c1016">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://smartrealty.us/">
-  <meta property="og:title" content="Real estate listing copy &amp; room layouts in Louisville | Smart Realty">
-  <meta property="og:description" content="Three headlines and an edited listing description for $150 per property. View sample copy, plan a room in 3D or request a free quote from Andrew.">
+  <meta property="og:title" content="Explore US demo homes, 3D tours &amp; listing services | Smart Realty">
+  <meta property="og:description" content="Explore demo homes in every US state and D.C. Walk through estimated 3D rooms or request listing copy and property pages.">
   <meta property="og:url" content="https://smartrealty.us/">
-  <meta property="og:image" content="https://smartrealty.us/images/listing-09.jpg">
+  <meta property="og:image" content="https://smartrealty.us/images/mansion-3.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg">
   <script>
     // Preserve bookmarks and saved property searches from the original catalog.
     const filters = new URLSearchParams(location.search);
-    if (/^#(listings|bluebook|bitcoin|tools|room-sim|rentals|support|markets|business|security|waitlist|partners|featured|recent-homes)$/.test(location.hash) ||
+    if (/^#(bluebook|bitcoin|tools|room-sim|rentals|support|markets|business|security|waitlist|partners|featured|recent-homes)$/.test(location.hash) ||
         ["home","q","min","max","beds","baths","type","sort","rent","style"].some(key => filters.has(key))) {
       location.replace("/demo.html" + location.search + (location.hash || "#listings"));
     }
@@ -33,22 +33,38 @@
   </script>
   <link rel="stylesheet" href="/night.css?v=1218d">
   <link rel="stylesheet" href="/studio.css?v=1219m">
+  <link rel="stylesheet" href="/discovery.css?v=walk1">
+  <script defer src="/js/listings.js"></script>
+  <script defer src="/js/demo-homes.js"></script>
+  <script defer src="/js/demo-search.js"></script>
+  <script defer src="/js/discover.js"></script>
   <script defer src="/js/analytics.js?v=1218"></script>
   <script defer src="/js/studio.js?v=1218d"></script>
 </head>
-<body>
+<body class="discovery">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C-7 9 7 -2 12 6c5-8 19 3 0 15Z"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="filters" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/></symbol>
+  </svg>
+
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap bar">
       <a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a>
       <nav aria-label="Main" id="menu">
-        <a href="/#services">Services</a>
+        <a href="#listings">Find homes</a>
+        <a href="/services/">For agents</a>
         <a href="/#sample">Sample work</a>
-        <a href="/apps/#smart-realty">App</a>
+
         <a href="/room-builder/studio/?sample=room-copy">3D room planner</a>
         <details><summary>Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="subnav">
             <a href="/new-listings/">Property search</a>
+            <a href="#services">Listing services</a>
             <a href="/demo.html#listings">Demo homes</a>
             <a href="/copy/">Free draft tool</a>
             <a href="/room-builder/">Room builder</a>
@@ -61,15 +77,125 @@
           </div>
         </details>
       </nav>
-      <a class="btn small" href="/hire/?utm_source=nav">Free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a class="btn small" href="/services/?via=nav#quote">Free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       <button class="toggle" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
     </div>
   </header>
   <main id="main">
+    <section class="showcase" id="home" aria-labelledby="homeTitle">
+      <img class="showcase-image" id="heroPanelImg" src="images/mansion-3.jpg" fetchpriority="high" alt="Mediterranean Hillside Villa" />
+      <div class="container showcase-inner">
+        <div class="showcase-copy">
+          <p class="overline"><i></i> Nationwide demo <span>·</span> 50 states + D.C.</p>
+          <h1 id="homeTitle">Find a home.<br /><em>Step inside.</em></h1>
+          <p class="subheading">Search by location or room and explore each home in 3D.</p>
+          <form id="heroSearchForm" action="/#listings" role="search" aria-label="Search demo homes">
+            <div class="location-bar">
+              <svg class="line-icon" aria-hidden="true"><use href="#pin"/></svg>
+              <input maxlength="110" type="search" id="heroLocation" name="find" placeholder="City, state or ZIP" aria-label="City, state, ZIP or room" list="demoMarkets" autocomplete="off" />
+              <datalist id="demoMarkets"></datalist>
+              <button type="button" id="heroFilterButton" aria-expanded="false" aria-controls="heroFilters" aria-label="Search filters" title="Search filters"><svg class="line-icon" aria-hidden="true"><use href="#filters"/></svg></button>
+              <button class="search-go" type="submit" aria-label="Search homes"><svg class="line-icon" aria-hidden="true"><use href="#lens"/></svg><span>Search</span></button>
+            </div>
+            <div class="market-search-filters" id="heroFilters" hidden>
+            <label>
+              Price
+              <select id="heroPrice" name="maxPrice">
+                <option value="0">Any price</option>
+                <option value="150000">Up to $150k</option>
+                <option value="250000">Up to $250k</option>
+                <option value="500000">Up to $500k</option>
+                <option value="1000000">Up to $1M</option>
+                <option value="5000000">Up to $5M</option>
+              </select>
+            </label>
+            <label>
+              Type
+              <select id="heroType" name="propertyType">
+                <option value="">Any type</option>
+                <option value="house">House</option>
+                <option value="condo">Condo / loft</option>
+                <option value="town">Townhome</option>
+                <option value="estate">Estate</option>
+              </select>
+            </label>
+            <label>
+              Beds
+              <select id="heroBeds" name="beds">
+                <option value="0">Any</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+                <option value="4">4+</option>
+              </select>
+            </label>
+            <label>
+              Baths
+              <select id="heroBaths" name="baths">
+                <option value="0">Any</option>
+                <option value="1">1+</option>
+                <option value="2">2+</option>
+                <option value="3">3+</option>
+              </select>
+            </label>
+            </div>
+          </form>
+          <div class="suggested"><span>Try</span><button type="button">Louisville</button><button type="button">Miami</button><button type="button">Home theater</button></div>
+        </div>
+        <div class="spotlight" aria-label="Featured homes">
+          <div class="spotlight-facts" aria-live="polite">
+            <a id="heroPanelView" href="/showcase/?listing=sr-003"><span id="heroPanelTitle">Mediterranean Hillside Villa</span> ↗</a>
+            <span id="heroPanelLoc">Beverly Hills Adjacent, CA</span>
+          </div>
+          <a id="heroPanel3d" class="tour-link" href="/walk/?listing=sr-003"><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg>Walk inside</a>
+          <div class="spotlight-skip">
+            <button type="button" id="prevSpotlight" aria-label="Previous featured home"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
+            <span id="slideNumber">01 / 04</span>
+            <button type="button" id="nextSpotlight" aria-label="Next featured home"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" id="listings" aria-labelledby="listTitle">
+      <div class="search-head">
+        <div>
+          <p class="overline"><i></i>Sample listings</p>
+          <h2 id="listTitle" tabindex="-1">Explore homes</h2>
+        </div>
+        <div class="result-actions">
+          <select id="statePicker" aria-label="Filter by state"><option value="">All states</option></select>
+          <select id="sortHomes" aria-label="Sort results">
+            <option value="">Featured first</option><option value="low">Price ↑</option><option value="high">Price ↓</option>
+            <option value="space">Most space</option>
+          </select>
+          <a href="#home" class="tour-link">Edit search</a>
+        </div>
+      </div>
+      <p class="result-status"><span id="resultCount" role="status"></span> <button id="resetSearch" hidden>Clear filters</button></p>
+      <p class="demo-note">Stock photos and estimated layouts. These homes illustrate the demo and aren’t for sale here.</p>
+      <noscript>Turn on JavaScript to search the sample listings.</noscript>
+      <div id="resultsGrid"></div>
+      <div class="pagination"><button id="pageBack" aria-label="Previous results">← Previous</button>
+        <span id="pageInfo"></span><button id="pageNext" aria-label="Next results">Next →</button></div>
+    </section>
+    <template id="homeCard">
+      <article class="home-card">
+        <a class="details-link">
+          <img loading="lazy" alt="">
+          <div><span class="value"></span><h3></h3><p class="place"></p><p class="facts"></p></div>
+        </a>
+        <div class="options">
+          <a class="walk"><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg><span>Walk inside</span></a>
+          <a class="overview">3D model ↗</a>
+        </div>
+      </article>
+    </template>
+
     <section class="wrap hero" aria-labelledby="headline">
       <div class="intro">
         <p class="overline">Louisville &amp; Southern Indiana</p>
-        <h1 id="headline">Listing copy that<br><em>feels like home.</em></h1>
+        <h2 id="headline">Listing copy that<br><em>feels like home.</em></h2>
         <p class="lead">Turn your property notes into three headlines and a polished listing description. <strong>$150 per property.</strong></p>
         <div class="actions">
           <a class="btn" href="/hire/?utm_source=home">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
@@ -78,7 +204,7 @@
         <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Pay only after you approve the scope and delivery date.</p>
       </div>
       <figure class="gallery" aria-label="Sample listing headlines">
-        <img src="/images/listing-09.jpg" width="1200" height="800" alt="Warm light spilling from a gabled home surrounded by trees at dusk" fetchpriority="high">
+        <img src="/images/listing-09.jpg" width="1200" height="800" alt="Warm light spilling from a gabled home surrounded by trees at dusk" loading="lazy">
         <figcaption>
           <div aria-live="polite" aria-atomic="true"><span class="kicker">Sample headline &nbsp; / &nbsp; <span id="count">01 of 04</span></span>
             <p id="caption">A woodland home with soaring windows</p>
@@ -159,7 +285,8 @@
       <div class="foot-top">
         <div><a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a><p>Louisville, KY &amp; Southern Indiana</p><a href="tel:+15025391090">Call Andrew at 502-539-1090</a></div>
         <div><b>Services</b><a href="/hire/">Request a quote</a><a href="/paid/">Already paid? Send facts</a><a href="/services/">All services</a><a href="/advertise/">Advertising</a></div>
-        <div><b>Property tools</b><a href="/room-builder/">3D room builder</a><a href="/copy/">Free copy workshop</a><a href="/new-listings/">Property search</a><a href="/demo.html#tools">All demo tools</a></div>
+        <div><b>Property tools</b><a href="/room-builder/">3D room builder</a><a href="/copy/">Free copy workshop</a><a href="/new-listings/">Property search</a>
+            <a href="#services">Listing services</a><a href="/demo.html#tools">All demo tools</a></div>
         <div><b>More</b><a href="/apps/#smart-realty">Smart Realty app</a>
             <a href="/apps/">All apps</a><a href="/speedparts/">Parts store</a><a href="/account.html">Account</a><a href="/demo.html#support">Support</a></div>
       </div>
