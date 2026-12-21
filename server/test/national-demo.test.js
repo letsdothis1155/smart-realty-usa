@@ -112,3 +112,19 @@ test("every room has an unobstructed entry, with movement bounded by walls and f
     assert.ok(travelled>1,home.id+room.id);
   }
 });
+
+test("cellar furniture retains all twelve legs and each bottle has a matching neck", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const villa=homes.find(p=>p.id==="sr-003");
+  const { pieces }=modelFor(villa,villa.rooms.find(r=>r.type==="cellar"));
+  const bottles=pieces.filter(p=>p.detail==="bottle");
+  const necks=pieces.filter(p=>p.detail==="neck");
+  assert.equal(bottles.length,70);
+  assert.equal(necks.length,bottles.length);
+  assert.equal(pieces.filter(p=>p.y===0 && p.w===6 && p.d===6 && !p.detail).length,12);
+  for(const p of bottles) {
+    assert.ok(necks.some(n=>p.x===n.x && p.y+p.h/2===n.y+n.h/2 && n.z>p.z));
+  }
+  const theaters=results("home theater");
+  assert.equal(new Set(theaters.map(p=>p.image)).size,theaters.length);
+});

@@ -1,4 +1,4 @@
-import {modelFor} from "/js/room-model.js?v=1";
+import {modelFor} from "/js/room-model.js?v=2";
 import {startingView,move} from "./motion.mjs";
 
 const $ = id => document.getElementById(id);
@@ -152,7 +152,7 @@ async function start() {
   $("market").textContent=home.location+" · Demo home";
   for (const room of home.rooms) $("room").add(new Option(room.label,room.id));
   try {
-    const {createRenderer}=await import("./scene.js");
+    const {createRenderer}=await import("./scene.js?v=2");
     engine=createRenderer(canvas,schedule);
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));

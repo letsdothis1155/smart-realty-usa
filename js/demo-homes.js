@@ -101,7 +101,10 @@
     return markets.map(([city,state,postalCode,lat,lng,style,price]) => {
       const [name,propertyType,beds,baths,base,file,tag,extra,desc] = styles[style];
       const seed = Number(postalCode);
-      const image = "images/" + file + ".jpg";
+      // Keep featured theater results visually distinct using the stock villa set.
+      const villaCover = {AZ:"mansion-2",CA:"mansion-3",FL:"mansion-4",NM:"mansion-6"};
+      const cover = style==="villa" ? villaCover[state] || file : file;
+      const image = "images/" + cover + ".jpg";
       const original = price * 1000;
       const images = [image, gallery([1,3,4,6,7,8,11,13,15,20,22][seed % 11]),
         gallery([16,18,21,23][seed % 4]), gallery(seed % 2 ? 19 : 24), gallery(9)];

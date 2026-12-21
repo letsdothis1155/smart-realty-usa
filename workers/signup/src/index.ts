@@ -1,4 +1,5 @@
 import { EmailMessage } from "cloudflare:email";
+import { quoteServiceFor } from "./quote-service.mjs";
 
 const ALLOWED_ORIGINS = new Set([
   "https://smartrealty.us",
@@ -81,6 +82,7 @@ type SignupBody = {
   city?: unknown;
   state?: unknown;
   intent?: unknown;
+  service?: unknown;
 };
 
 type ReconstructionBody = {
@@ -873,15 +875,7 @@ export default {
         }),
       );
 
-      // The hire form sends these prefixes before the visitor's brief.
-      let quoteService = "";
-      if (intent === "services" && note.startsWith("Listing copy pack | starting quote USD 150 | /hire/ | ")) {
-        quoteService = "Listing copy";
-      }
-      if (intent === "other" && note.startsWith("Quote: copy + one-room layout | /hire/ | ")) {
-        quoteService = "Listing copy + one-room visualization";
-      }
-
+      const quoteService = quoteServiceFor(intent, note, body.service);
       const intentLabel = intent ? INTENTS[intent] : "(none)";
       const subject = quoteService
         ? `${quoteService} quote: ${name}`
