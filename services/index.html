@@ -1,56 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital services — SMART REALTY.US LLC</title>
-  <meta name="description" content="Louisville listing copy for $150, one-room visualization quotes, and labeled website advertising from Smart Realty." />
-  <link rel="canonical" href="https://smartrealty.us/services/" />
-  <meta name="robots" content="index, follow" />
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Listing copy and property pages for agents | Smart Realty USA</title>
+  <meta name="description" content="See a sample listing, draft your own for free or request a quote for listing copy, a property page or a search visibility review.">
+  <link rel="canonical" href="https://smartrealty.us/services/">
+  <meta name="theme-color" content="#080f17">
+  <link rel="stylesheet" href="/services/offer.css?v=1">
   <script src="/domain-config.js"></script>
+  <script src="/js/analytics.js"></script>
+  <script src="/js/quote-request.js?v=2" defer></script>
 </head>
-<body class="legal-page">
-  <header class="legal-header">
-    <div class="container legal-header-inner">
-      <a href="/index.html" class="logo">
-        <span class="logo-mark">SR</span>
-        <span class="logo-text"><strong>Smart Realty</strong><small>USA</small></span>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="wordmark" href="/">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 35V18L22 5l18 13v17H29V22l-7-5-7 5v13H4Z"/><path d="M22 25v12"/></svg>
+        Smart Realty <b>USA</b>
       </a>
-      <nav class="legal-nav">
-        <a href="/hire/">Request the pack</a>
-        <a href="/copy/">Draft workshop</a>
-        <a href="/invoice/">Invoice</a>
-      </nav>
-    </div>
+      <a class="wide" href="/#listings">Browse homes</a>
+      <a class="wide" href="/copy/">Free listing writer</a>
+      <a class="outline" href="#quote">Get a quote ↗</a>
+    </nav>
   </header>
-  <main class="container legal-main">
-    <p class="eyebrow">Copywriting · Louisville / Kentuckiana</p>
-    <h1>Listing copy pack — $150</h1>
-    <p>Three headline options and one property description from the facts you supply. Review the copy before publishing. This is copywriting, not a CMA, appraisal, or brokerage listing.</p>
-    <p><a class="btn btn-primary" href="/hire/?utm_source=services">Request a free quote</a>
-       <a class="btn btn-outline" href="/#sample">Read sample copy</a>
-       <a class="btn btn-ghost" href="/copy/">Try the free draft</a></p>
-    <p class="muted">Already paid? <a href="/paid/">Send your property facts</a>.</p>
-    <p class="muted">Quotes are free. Andrew confirms scope, price and delivery date before sending a payment link.</p>
-    <section aria-labelledby="batch-offer">
-      <h2 id="batch-offer">Copy for several properties</h2>
-      <p>Get a quote for a set of listings. Include the number of properties and the first deadline so Andrew can price the work and confirm a delivery schedule.</p>
-      <p><a class="btn btn-outline" href="/hire/?offer=multi-property&amp;utm_source=services#request-title">Request a multi-property quote</a></p>
+  <main class="wrap">
+    <section class="pitch">
+      <div>
+        <p class="kicker">For agents and owners</p>
+        <h1>Give your listing<br><em>a sense of place.</em></h1>
+        <p class="lead">Send us the details you’ve confirmed. We’ll write three headlines and a property description that helps buyers picture life in the home.</p>
+        <div class="actions">
+          <a class="primary" href="#quote">Get a quote from <span data-price="copy">$150</span> ↗</a>
+          <a class="quiet" href="/copy/">Draft it free</a>
+        </div>
+      </div>
+      <article class="example">
+        <div class="example-photo">
+          <img src="/images/gallery/g-03.jpg" alt="Stock interior for the sample Louisville listing">
+          <a class="outline" href="/showcase/?listing=sr-019&amp;room=parlor">See the property page ↗</a>
+        </div>
+        <div id="example" class="example-text">
+          <p class="kicker">Sample edit · Louisville, KY</p>
+          <h2>Two parlors in the Highlands</h2>
+          <p>Welcome guests in the front parlor and keep the second for a quiet evening with a book. This four-bedroom brick brownstone has three baths and 2,680 square feet, with restaurants a short walk away.</p>
+        </div>
+      </article>
     </section>
-    <section aria-labelledby="visualization-offer">
-      <h2 id="visualization-offer">Listing copy + one-room visualization</h2>
-      <p>Pair the listing copy pack with a furniture-layout image for one room based on the measurements you share.</p>
-      <p><a href="/services/room-copy-sample/">See sample copy and a furnished room</a></p>
-      <p><a class="btn btn-outline" href="/hire/?offer=room-and-copy&amp;utm_source=services#request-title">Request a combined quote</a></p>
+    <section id="quote" class="split">
+      <div>
+        <p class="kicker">Pricing per project</p>
+        <h2>What do you need?</h2>
+        <fieldset id="offers" form="quoteForm">
+          <legend class="sr-only">Choose a service</legend>
+          <label class="offer">
+            <input type="radio" form="quoteForm" name="service" value="copy" checked>
+            <span><strong>Listing copy</strong><small>Three headline options and one human-edited description for a single property.</small></span>
+            <span class="price">From <b data-price="copy">$150</b></span>
+          </label>
+          <label class="offer">
+            <input type="radio" form="quoteForm" name="service" value="page">
+            <span><strong>Property page</strong><small>One dedicated page with photos, home details and a contact link. Ask about adding a 3D room preview.</small></span>
+            <span class="price">From <b data-price="page">$900</b></span>
+          </label>
+          <label class="offer">
+            <input type="radio" form="quoteForm" name="service" value="seo">
+            <span><strong>Search visibility</strong><small>A revised page title, search description and internal link suggestions for one property or city page.</small></span>
+            <span class="price">From <b data-price="seo">$250</b></span>
+          </label>
+        </fieldset>
+        <a class="quiet" href="/showcase/?listing=sr-001&amp;room=theater#rooms">Explore a sample 3D property page ↗</a>
+        <p class="hint">We agree on the scope, price and delivery date before invoicing. Payment is handled separately. These are marketing services only. We don’t broker sales, appraise properties or guarantee results.</p>
+      </div>
+      <form class="panel" id="quoteForm" method="post">
+        <input hidden name="website" tabindex="-1" autocomplete="off">
+        <h3 id="quoteTitle" aria-live="polite">Request a listing copy quote</h3>
+        <p class="hint" id="quoteTerms">No payment or account required.</p>
+        <div class="fields">
+          <label>Name<input name="name" autocomplete="name" required minlength="2" maxlength="80"></label>
+          <label>Email<input name="email" autocomplete="email" type="email" required maxlength="120"></label>
+          <label>City or market <small>optional</small><input name="city" autocomplete="address-level2" maxlength="80"></label>
+          <label>Phone <small>optional</small><input name="phone" autocomplete="tel" type="tel" maxlength="32"></label>
+        </div>
+        <label>Project details <small>optional</small>
+          <textarea name="note" rows="4" maxlength="360" placeholder="Which details stand out? When do you need the copy?"></textarea>
+        </label>
+        <label class="check" id="tourExtra" hidden><input type="checkbox" name="tour">Include pricing for an illustrative 3D room preview.</label>
+        <label class="check"><input type="checkbox" name="consent" required>I agree to be contacted about this quote.</label>
+        <button class="primary" type="submit" disabled>Request a quote ↗</button>
+        <p id="status" role="status" tabindex="-1"></p>
+        <div id="manual" hidden>
+          <button type="button" class="quiet" id="copyQuote">Copy request</button>
+          <textarea id="requestText" rows="7" aria-label="Request to send manually" readonly></textarea>
+        </div>
+        <noscript>Please enable JavaScript or call Andrew to request a quote.</noscript>
+        <p class="hint">Need help? <a href="tel:+15025391090">Call Andrew at 502-539-1090</a>.</p>
+      </form>
     </section>
-    <p class="muted">Also available: labeled website ads from $100 / month — <a href="/advertise/">advertise</a>.</p>
+    <section aria-label="More services" class="actions other-services">
+      <a href="/services/room-copy-sample/">See a furnished room sample</a>
+      <a href="/hire/?offer=room-and-copy&amp;utm_source=services#request-title">Copy + room layout</a>
+      <a href="/hire/?offer=multi-property&amp;utm_source=services#request-title">Multiple properties</a>
+      <a href="/advertise/">Advertise</a>
+      <a href="/paid/">Already paid? Send property facts</a>
+    </section>
   </main>
-  <footer class="legal-footer container">
-    <a href="/">← Home</a>
-    <a href="/terms.html">Terms</a>
-    <a href="/privacy.html">Privacy</a>
-    <span>© 2026 Andrew Iredale Jr / SMART REALTY.US LLC. All rights reserved.</span>
-  </footer>
+  <footer class="wrap"><span>© SMART REALTY.US LLC</span><a href="/copy/">Free listing writer</a><a href="/invoice/">Invoice</a><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></footer>
 </body>
 </html>

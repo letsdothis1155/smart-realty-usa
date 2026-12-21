@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Room · Shop This Room — SMART REALTY.US LLC</title>
+  <meta name="description" content="Walk a property-inspired room, place planning models from Best Buy, IKEA, Wayfair, and Home Depot, and estimate the staged space before buying a home." />
+  <link rel="stylesheet" href="/tour/room-sim.css" />
+  <link rel="stylesheet" href="/tour/tour.css?v=2" />
+  <script src="/domain-config.js"></script>
+  <script src="/js/analytics.js"></script>
+  <script src="/js/listings.js"></script>
+  <script src="/js/demo-homes.js?v=1"></script>
+</head>
+<body class="room-sim">
+  <main id="homeTour" hidden>
+    <header class="tour-head">
+      <a href="/#listings" id="tourBack">← <span>Back to </span>homes</a>
+      <span class="tour-brand">Smart Realty <b>3D</b></span>
+      <button type="button" id="tourCopy">Copy link</button>
+    </header>
+    <aside class="tour-directory">
+      <div class="tour-summary">
+        <img id="tourCover" alt="" />
+        <div>
+          <h1 id="tourHome"></h1>
+          <span id="tourLocation"></span>
+          <span id="tourFacts"></span>
+        </div>
+      </div>
+      <h2 id="tourCount"></h2>
+      <nav id="tourRooms" aria-label="Rooms in this home"></nav>
+      <a class="tour-service" href="/services/?service=page&amp;via=tour#quote">Get a property page ↗</a>
+    </aside>
+    <section class="tour-view">
+      <div class="room-intro" aria-live="polite">
+        <span id="tourNumber"></span>
+        <h2 id="tourRoom"></h2>
+        <span id="tourSize"></span>
+      </div>
+      <div id="roomStage" tabindex="0" role="img">
+        <div id="roomScene" aria-hidden="true"></div>
+      </div>
+      <div class="tour-bar">
+        <div class="tour-camera">
+          <button type="button" id="tourMinus" aria-label="Zoom out">−</button>
+          <button type="button" id="tourPlus" aria-label="Zoom in">+</button>
+          <button type="button" id="tourReset">Reset</button>
+          <button type="button" id="tourPlan">Top view</button>
+        </div>
+        <div class="tour-nav">
+          <button type="button" id="tourPrev" aria-label="Previous room">‹</button>
+          <select id="roomSelect" aria-label="Choose a room"></select>
+          <button type="button" id="tourNext" aria-label="Next room">›</button>
+        </div>
+        <div class="tour-options">
+          <button type="button" id="tourPhoto" hidden>Room photo</button>
+          <a id="tourEdit">Furnish</a>
+          <a id="walkInside">Walk inside ↗</a>
+        </div>
+        <p>Drag to rotate · Illustrative demo based on listing details. Dimensions are estimated.</p>
+      </div>
+    </section>
+    <dialog id="referenceDialog">
+      <img id="roomReference" alt="" />
+      <form method="dialog"><span>Stock photo from this demo home</span><button>Close</button></form>
+    </dialog>
+    <dialog id="shareDialog">
+      <input id="shareURL" aria-label="Room link" readonly />
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+  </main>
+  <div class="sim-root" hidden>
+    <canvas id="simCanvas" class="sim-canvas" aria-label="3D room canvas"></canvas>
+    <div class="sim-fallback" id="simFallback" hidden>
+      <p id="simFallbackMsg">3D is unavailable on this device. A still visualization is shown instead.</p>
+      <div class="sim-fallback-stage" id="simFallbackStage"></div>
+      <a class="sim-back" id="simFallbackBack" href="/new-listings/">← Back to listings</a>
+    </div>
+    <div class="sim-hud">
+      <header class="sim-top">
+        <a class="sim-back" id="simBack" href="/#listings">← <span id="simBackLabel">Property</span></a>
+        <div class="sim-title">3D ROOM · VISUALIZATION</div>
+        <div class="sim-modes">
+          <button type="button" class="sim-mode-btn is-active" id="simBuild" data-mode="orbit">BUILD</button>
+          <button type="button" class="sim-mode-btn" data-mode="walk">WALK</button>
+          <button type="button" class="sim-mode-btn" id="simReset">RESET</button>
+          <button type="button" class="sim-mode-btn" id="simPause" aria-pressed="false">PAUSE</button>
+          <button type="button" class="sim-mode-btn" id="simFull">FULLSCREEN</button>
+        </div>
+      </header>
+
+      <div class="sim-listing" id="simListingBar" hidden>
+        <strong id="simListingAddr"></strong>
+        <span id="simListingMeta"></span>
+        <div class="sim-photos" id="simPhotos" hidden></div>
+      </div>
+
+      <details class="edit-options">
+        <summary>Room tools</summary>
+        <div class="sim-side">
+        <div class="sim-total">Planning total <strong id="simTotalValue">~$0</strong></div>
+        <button type="button" class="sim-chip" id="simBuyRoom">SHOP THIS ROOM</button>
+        <button type="button" class="sim-chip" id="simAuto">✨ AUTO FURNISH</button>
+        <button type="button" class="sim-chip" id="simUndo">UNDO</button>
+        <button type="button" class="sim-chip" id="simRedo">REDO</button>
+        <button type="button" class="sim-chip" id="simShare">COPY LINK</button>
+        <div class="sim-presets" role="group" aria-label="Room type">
+          <button type="button" class="sim-chip is-on" data-room="living">Living</button>
+          <button type="button" class="sim-chip" data-room="bedroom">Bedroom</button>
+          <button type="button" class="sim-chip" data-room="dining">Dining</button>
+        </div>
+        <div class="sim-presets" role="group" aria-label="Finish">
+          <button type="button" class="sim-chip is-on" data-finish="oak">Oak</button>
+          <button type="button" class="sim-chip" data-finish="linen">Linen</button>
+          <button type="button" class="sim-chip" data-finish="slate">Slate</button>
+        </div>
+        <div class="sim-time">
+          <label>Time of day <span id="simTimeVal">2:00 PM</span></label>
+          <input id="simTime" type="range" min="6" max="20" step="0.5" value="14" />
+        </div>
+      </div>
+
+      </details>
+      <div class="sim-hint" id="simHint">Listing photo projected as a visual reference · dimensions are estimated</div>
+
+      <aside class="sim-float" id="simFloat" hidden>
+        <h3>Item</h3>
+        <p class="price">$0</p>
+        <p class="meta"></p>
+        <div class="sim-actions">
+          <button type="button" data-act="move">MOVE</button>
+          <button type="button" data-act="rotate">ROTATE</button>
+          <button type="button" data-act="replace">REPLACE</button>
+          <button type="button" data-act="delete">DELETE</button>
+          <button type="button" data-act="duplicate">DUPLICATE</button>
+          <a class="buy" data-act="buy" target="_blank" rel="noopener">VIEW PRODUCT</a>
+        </div>
+      </aside>
+
+      <div class="sim-catalog" id="simCatalog">
+        <button type="button" class="sim-cat-toggle" id="simCatToggle">FURNISH <span>▲</span></button>
+        <div class="sim-cats" id="simCats"></div>
+        <div class="sim-groups" id="simGroups"></div>
+        <div class="sim-vendors" id="simVendors" aria-label="Retailer filter"></div>
+        <div class="sim-items" id="simItems"></div>
+      </div>
+    </div>
+
+    <div class="sim-onboard" id="simOnboard" hidden>
+      <div class="sim-onboard-card">
+        <p class="sim-kicker">Estimated 3D preview</p>
+        <h2>Stage a room from a listing photo</h2>
+        <ol>
+          <li>Orbit or walk the estimated shell — not a scan of the property.</li>
+          <li>Place planning furniture. Prices are estimates until you open the retailer.</li>
+          <li>Reset, undo, or copy the link to return to this listing’s room.</li>
+        </ol>
+        <button type="button" class="sim-mode-btn is-active" id="simOnboardGo">Start staging</button>
+      </div>
+    </div>
+    <div class="sim-loading" id="simLoading" hidden>LOADING 3D</div>
+    <div class="sim-sheet" id="simSheet" hidden>
+      <div class="sim-sheet-card">
+        <h2>Shop this room</h2>
+        <p class="grand">PLANNING TOTAL — ~$0</p>
+        <ol class="lines"></ol>
+        <p class="sim-note">Prices are planning estimates, not live quotes. Each item opens a retailer search so you can confirm the exact model, price, delivery, and availability. Smart Realty has no retailer affiliation or commission relationship today.</p>
+        <button type="button" class="sim-mode-btn" id="simSheetClose">Close</button>
+      </div>
+    </div>
+  </div>
+  <noscript><p class="sim-loading">JavaScript is required for the interactive 3D room.</p></noscript>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const home = window.SRU_PROPERTIES?.find(p => p.id === params.get("listing"));
+    async function boot() {
+      if (!home?.rooms) return location.replace("/#listings");
+      if (home?.rooms && params.get("stage") !== "1") {
+        const {startTour} = await import("/js/home-tour.js?v=2");
+        startTour(home, params);
+        return;
+      }
+      document.querySelector(".sim-root").hidden = false;
+      document.getElementById("simLoading").hidden = false;
+      const {bootRoomSim} = await import("/tour/editor.js");
+      await bootRoomSim();
+      document.getElementById("simLoading").hidden = true;
+    }
+    boot().catch(error => {
+      console.error("Room preview failed to start", error);
+      document.getElementById("homeTour").hidden = true;
+      document.querySelector(".sim-root").hidden = false;
+      document.getElementById("simLoading").hidden = true;
+      document.getElementById("simFallback").hidden = false;
+      document.getElementById("simFallbackMsg").textContent = "This view could not load. Try the room tour or return to listings.";
+      const back = document.getElementById("simFallbackBack");
+      back.href = "/#listings";
+      if (home && params.has("stage")) {
+        params.delete("stage");
+        back.href = "?" + params;
+        back.textContent = "Return to 3D tour";
+      }
+    });
+  </script>
+</body>
+</html>

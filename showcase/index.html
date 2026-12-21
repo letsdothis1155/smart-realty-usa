@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample property page | Smart Realty USA</title>
+  <meta name="description" content="Explore a Smart Realty demo property through a gallery, property details and an interactive room tour.">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#080f17">
+  <link rel="stylesheet" href="/services/offer.css?v=1">
+  <link rel="stylesheet" href="/tour/tour.css?v=2">
+  <link rel="stylesheet" href="/showcase/page.css?v=1">
+  <script src="/domain-config.js"></script>
+  <script src="/js/listings.js"></script>
+  <script src="/js/demo-homes.js?v=1"></script>
+  <script type="module" src="/showcase/page.js?v=1"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="wordmark" href="/">
+        <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 35V18L22 5l18 13v17H29V22l-7-5-7 5v13H4Z"/><path d="M22 25v12"/></svg>
+        Smart Realty <b>USA</b>
+      </a>
+      <a class="wide" href="/#listings">All homes</a>
+      <a class="wide" href="/services/">For agents</a>
+      <button class="outline" id="copy" type="button">Copy page link</button>
+    </nav>
+  </header>
+  <main class="wrap">
+    <section id="unavailable" hidden>
+      <h1>Sample home unavailable</h1>
+      <a href="/#listings" class="outline">Explore all homes</a>
+    </section>
+    <noscript>This interactive sample needs JavaScript. <a href="/services/">Review services</a></noscript>
+    <div id="property" hidden>
+      <section class="overview" aria-labelledby="title">
+        <div class="photos">
+          <div class="photo">
+            <button id="openPhoto" aria-label="Enlarge photo"><img id="cover" fetchpriority="high" alt=""></button>
+            <span id="photoCount" aria-live="polite"></span>
+            <button class="round prev" id="previous" aria-label="Previous photo">‹</button>
+            <button class="round next" id="next" aria-label="Next photo">›</button>
+          </div>
+          <div id="thumbnails" aria-label="Choose a photo"></div>
+        </div>
+        <div class="details">
+          <p class="kicker">Sample property · Stock photos</p>
+          <h1 id="title"></h1>
+          <p class="address" id="market"></p>
+          <dl>
+            <div><dt>Bedrooms</dt><dd id="beds"></dd></div>
+            <div><dt>Bathrooms</dt><dd id="baths"></dd></div>
+            <div><dt>Square feet</dt><dd id="area"></dd></div>
+          </dl>
+          <p id="description"></p>
+          <div class="offer-block">
+            <div><small>Demo price</small><strong id="price"></strong></div>
+            <a class="primary" href="#rooms">Explore in 3D ↓</a>
+          </div>
+        </div>
+      </section>
+      <section id="rooms" aria-labelledby="spaceTitle">
+        <div class="directory">
+          <p class="kicker" id="roomCount"></p>
+          <h2 id="spaceTitle">Step inside.</h2>
+          <div class="switcher">
+            <button id="prevRoom" class="round" aria-label="Previous room">‹</button>
+            <select id="space" aria-label="Preview a room"></select>
+            <button id="nextRoom" class="round" aria-label="Next room">›</button>
+          </div>
+          <p class="hint">Drag the model or use the arrow keys to look around. This layout illustrates the demo home’s features. All dimensions are estimates.</p>
+          <a id="walkInside" class="primary">Walk inside ↗</a>
+          <a id="fullTour" class="outline">Full model</a>
+        </div>
+        <div class="model">
+          <div id="roomStage" tabindex="0" role="img">
+            <div id="roomScene" aria-hidden="true"></div>
+          </div>
+          <div class="caption"><span id="dimensions" aria-live="polite"></span><button id="resetView" type="button">Reset view</button></div>
+        </div>
+      </section>
+      <section id="service">
+        <div>
+          <p class="kicker">For agents and owners</p>
+          <h2>Give your property its own page.</h2>
+          <p>Get a dedicated gallery, listing details and a contact link from <span id="pagePrice">$900</span>. We quote 3D room previews separately.</p>
+        </div>
+        <a class="primary" href="/services/?service=page&amp;via=showcase#quote">Request a page quote ↗</a>
+      </section>
+      <section id="samples">
+        <label for="homes">View another demo home</label>
+        <select id="homes"></select>
+        <a href="/#listings" class="quiet">Browse all homes ↗</a>
+      </section>
+    </div>
+  </main>
+  <dialog id="photoDialog">
+    <button class="round close" aria-label="Close photo" autofocus>×</button>
+    <img id="large" alt="">
+    <button class="round prev" aria-label="Previous enlarged photo">‹</button>
+    <button class="round next" aria-label="Next enlarged photo">›</button>
+  </dialog>
+  <dialog id="linkDialog">
+    <label for="shareLink">Copy the link to this page</label><input type="text" id="shareLink" readonly>
+    <form method="dialog"><button class="quiet">Close</button></form>
+  </dialog>
+  <footer class="wrap"><span>Smart Realty USA · This sample home is for demonstration only.</span><a href="/">Home</a><a href="/privacy.html">Privacy</a></footer>
+</body>
+</html>
