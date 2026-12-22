@@ -55,8 +55,174 @@ const songs = [
       '4.64 8.64 b.86 4.1.', '4... ---- 44-4 6.8.'
     ],
     arp:[7,4,2,0,4,2,0,2], bass:[0,2,3,6,7,8,10,11,14], kick:[0,3,8,10,14]
+  },
+  {
+    title:'Sector Zero', bpm:172, root:30, scale:[0,2,3,5,7,8,10], voice:'pulse',
+    chords:[0,6,5,3,0,2,5,4], bridge:[5,6,0,2,3,5,4,4],
+    hook:[
+      '0-47 4-02 7.94 7.4-', '6-13 6-34 8.63 4.1-',
+      '5-07 5-03 7.95 0.3-', '5-31 3.58 7.5- 3-1-',
+      '4-79 b-97 4-20 2-4-', '6-94 6-24 6.97 6.4-',
+      '0-35 7-95 7.53 0.3-', '4.6- 8-64 1.4- 1216'
+    ],
+    break:[
+      '7... ..59 ..75 3.0.', '6... ..38 ..64 3.1.',
+      '7... ..49 ..7. 4.2.', '9... 764. 2... ...-',
+      '8..5 3..1 5..8 a..8', '7..5 3..0 3..5 7..9',
+      'b..8 6..4 8..6 4..1', '4... ---- 1-46 8-b8'
+    ],
+    bass:'0.0- 7-04 0-70 .4-7', arp:[0,7,4,9,2,7,4,2],
+    kick:[0,3,7,10], snare:[4,12], programs:[80,81,38,62,80]
+  },
+  {
+    title:'I-64 Overdrive', bpm:154, root:33, scale:[0,2,3,5,7,9,10], voice:'saw',
+    chords:[0,3,0,6,2,3,5,6], bridge:[2,6,3,0,2,6,1,4],
+    hook:[
+      '-47. -47. 9.7- 4.20', '-58. -58. a.85 3..1',
+      '-47. -47. b.9- 7.4.', '6..3 1.3. 6-86 3.1.',
+      '-46. -49. b.96 4.2.', '-58. -58. a.8- 5.3.',
+      '5.79 a..7 5.30 -35.', '6.8- 3.6- 1-3- 6-8-'
+    ],
+    break:[
+      '2... 46.. 9... ..76', '6... 13.. 6... .31.',
+      '3... 58.. a... ..85', '4... 2.0. 7... ....',
+      '9.6. 4-2- 4.6. 9.b.', '8.6. 3-1- 3.6. 8.a.',
+      '8..5 3..5 1..3 5..8', '6.4. 1.4. 6... ----'
+    ],
+    bass:'0-77 0-74 0-77 0-42', arp:[0,2,7,4,9,11,7,4],
+    kick:[0,4,8,12], snare:[4,12], programs:[81,82,39,89,81]
+  },
+  {
+    title:'Cache Miss', bpm:181, root:36, scale:[0,2,3,5,7,8,11], voice:'laser',
+    chords:[0,5,4,0,3,1,4,4], bridge:[5,2,3,0,5,3,4,0],
+    hook:[
+      '7642 0-24 7..4 20-2', '5303 5-70 3..5 70-3',
+      '6414 6-81 4..6 84-6', '7247 9-74 2..4 70--',
+      '8531 3-58 a..8 53-1', '5135 8-53 1..3 51-3',
+      '4641 6-48 b..8 64-1', '6-4- 1-4- 68b8 6468'
+    ],
+    break:[
+      '5... .... 3..5 7...', '9... ...4 2... .46.',
+      '8... .53. 1..3 5..8', '7... ...4 2... ....',
+      '0-3. 5-7. 9-7. 5-3.', '1-3. 5-8. a-8. 5-3.',
+      '4..1 6..4 8..6 b..8', '7... ..4. 20-- 2-46'
+    ],
+    bass:'0..4 -70. 2-40 -704', arp:[7,4,0,2,4,0,9,4],
+    kick:[0,2,6,9,11,14], snare:[4,12], programs:[87,80,38,50,81]
+  },
+  {
+    title:'Ohio Static', bpm:96, root:36, scale:[0,2,4,5,7,9,11], voice:'keys', swing:.19,
+    chords:[3,2,1,0,3,4,2,5], bridge:[1,4,0,5,3,2,1,4],
+    hook:[
+      '9... 7..5 .3.. ..24', '6... ...4 2..4 .6..',
+      '5..3 1... .3.. 5.8.', '7... .... --24 6.4.',
+      '3..5 7... ..95 7..5', '4..6 8..4 .6.. .8..',
+      '9..6 .4.. 2.4. 6..4', '5... .... ..-2 4.7.'
+    ],
+    break:[
+      '-13. 5... ..87 5.3.', '-14. 6... .8.. a..8',
+      '7... ...4 6..4 .2..', '5... .42. 0... ..-2',
+      '-35. 7..9 .7.. 5.3.', '-24. 6..9 .6.. 4.2.',
+      '1..3 5..8 .... .53.', '4... ..6. 8... ..7.'
+    ],
+    bass:'0... ..4- -7.. .2--', arp:[0,4,7,9,6,4,2,6],
+    kick:[0,7,10], snare:[4,12], programs:[4,10,33,89,11]
+  },
+  {
+    title:'Glass Skyline', bpm:108, root:31, scale:[0,2,3,5,7,8,10], voice:'glass',
+    chords:[0,2,6,3,0,5,3,4], bridge:[5,6,0,0,5,2,4,4],
+    hook:[
+      '4... ..79 ..4. 2...', '2... ..46 ..9. 6...',
+      '1... ..36 ..8. 6..3', '5... .31. 3... ....',
+      '7... ..94 ..2. 0..2', '3... ..57 ..9. 7..5',
+      '3.1. 5... ..8. a.8.', '6... 4.1. 4... ...-'
+    ],
+    break:[
+      '0..3 .50. 7..5 .3..', '1..3 .61. 8..6 .3..',
+      '2..4 .72. 9..7 .4..', '2... 0... -24. 7.9.',
+      '7..5 3... .07. .95.', '6..4 2... .26. .94.',
+      '8.6. 4... 1..4 .6..', '8... .... 6... --14'
+    ],
+    bass:'0... ---4 7..- 2..4', arp:[0,7,9,4,11,4,2,7],
+    kick:[0,4,8,12], snare:[4,12], programs:[98,11,38,91,89]
+  },
+  {
+    title:'Last Exit Home', bpm:88, root:33, scale:[0,2,4,5,7,9,11], voice:'reed', swing:.24,
+    chords:[0,5,1,4,2,5,3,4], bridge:[5,2,3,0,1,2,3,4],
+    hook:[
+      '0..2 4... ...7 6.4.', '5..4 2... ...0 2.4.',
+      '5... .31. .3.. 5.3.', '4... 1... -13. 6.8.',
+      '9... ..6. 4..2 .4..', '5..7 9..7 5... ..2.',
+      '3... .57. 9..7 .5..', '4... 3.1. 0... ----'
+    ],
+    break:[
+      '2... ...5 7..9 .7..', '6..4 2... .4.. .6..',
+      '7..5 3... .0.. .35.', '4... ...2 0... ...-',
+      '1.3. 5... .81. 3..5', '2.4. 6... .92. 4..6',
+      '3.5. 7... .97. 5..3', '4... 6..1 4... ..-2'
+    ],
+    bass:'0... .-24 7... -.4-', arp:[0,4,6,7,9,6,4,2],
+    kick:[0,6,9,15], snare:[4,12], programs:[26,4,32,90,73]
   }
 ];
+const stations=[
+  {name:'Mixtape', title:'MIDNIGHT\nMIXTAPE', first:0, genre:'Original MIDI'},
+  {name:'Redline FM', title:'REDLINE\nFM', first:3, genre:'Fast tracker beats'},
+  {name:'Riverwave', title:'RIVERWAVE\nFM', first:6, genre:'Late night grooves'}
+];
+function stationOf(i){
+  for(let j=stations.length-1;j>0;j--)if(i>=stations[j].first)return j;
+  return 0;
+}
+function noteSteps(pattern,start){
+  let length=1;
+  while(pattern[start+length]==='.')length++;
+  return length;
+}
+// Layer gated chords and fast fills on Redline, long seventh chords and
+// syncopated responses on Riverwave. Leave space after each eight-bar phrase.
+function arrange(song,section,b,chord,add,pitch){
+  const fast=song.bpm>150, middle=section===2, fill=b===7;
+  const bass=song.bass.replaceAll(' ','');
+  const sparse=middle&&b<2;
+  const root=pitch(chord);
+  if(!fast||sparse){
+    for(const d of (fast?[0,2,4]:[0,2,4,6])){
+      add(0,15.8,3,pitch(chord+7+d),fast?57:49);
+    }
+  }else{
+    const strikes=song.voice==='saw'?[2,6,10,14]:[0,6,10];
+    for(const t of strikes){
+      if(fill&&t>9)continue;
+      for(const d of [0,2,4])add(t,1.5,3,pitch(chord+d+7),52);
+    }
+  }
+  if(sparse){
+    add(0,12,2,root,85);
+    return;
+  }
+  for(let j=0;j<16;j++){
+    const offbeat=j%4===2;
+    if(/[0-9]/.test(bass[j])){
+      const degree=Number(bass[j]);
+      add(j,noteSteps(bass,j)*(fast?.84:.93),2,pitch(chord+degree),degree===0?110:89);
+    }
+    const playing=fast?section!==0||b>=4||j%2===0:
+      j%2===0&&(song.voice==='glass'||(j+b*2)%8!==0);
+    if(playing&&!(fill&&j>=12)){
+      const k=(fast?j:j/2)+(section===1?2:0)+(b%2?4:0);
+      add(j,fast?.74:1.7,1,pitch(chord+7+song.arp[k%8]),offbeat?69:51);
+    }
+    if(song.kick.includes(j)&&!(fill&&j>12))add(j,1,9,36,fast?110:99);
+    if(song.snare.includes(j))add(j,1,9,38,fast?96:78);
+    if(fill&&j>12){
+      if(fast||j!==14)add(j,1,9,j===15?45:38,56+10*(j-13));
+    }else if(b%2&&j===7)add(j,1,9,38,36);
+    if(j%2===0||fast&&section===3||!fast&&j===11){
+      add(j,.64,9,offbeat&&(!fast||b%2)?46:42,offbeat?54:31);
+    }
+  }
+}
 const bars = 32, steps = bars*16, ppq = 96;
 function score(song) {
   const notes = [];
@@ -70,14 +236,15 @@ function score(song) {
       notes.push({at:Math.round(start*24), len:Math.round(Math.min(length-late,steps-start)*24), ch,n,v});
     };
     const riff=(middle?song.break:song.hook)[b].replaceAll(' ','');
+    if(song.voice)arrange(song,section,b,chord,add,pitch);
     for(let j=0;j<16;j++){
       if(/[0-9ab]/.test(riff[j])){
-        let len=1;
-        while(riff[j+len]==='.')len++;
+        const len=noteSteps(riff,j);
         const degree=parseInt(riff[j],12);
         add(j,len*.91,0,pitch(degree+14),j%4?90:108);
         if(section===3 && len>1) add(j,len*.78,4,pitch(degree+12),54);
       }
+      if(song.voice)continue;
       if(!(middle&&b<2) && (song.bpm!==116 || j%2===0 || b%2)){
         const arp=song.arp[(j+(section===1?3:0))%8];
         add(j,.76,1,pitch(chord+arp+7),j%4===0?68:48);
@@ -91,7 +258,7 @@ function score(song) {
       if(j===4||j===12||end&&[10,13,15].includes(j))add(j,1,9,38,j%4===0?105:63);
       if(j%2===0||section===1&&j%4===3)add(j,.6,9,j%4===2?46:42,j%4?53:38);
     }
-    if(section!==0||b>=4)for(const degree of [0,2,4])add(0,15.65,3,pitch(chord+degree+7),56);
+    if(!song.voice&&(section!==0||b>=4))for(const degree of [0,2,4])add(0,15.65,3,pitch(chord+degree+7),56);
   }
   return notes.sort((a,b)=>a.at-b.at);
 }
@@ -107,7 +274,7 @@ function midi(song) {
   const tempo=Math.round(60000000/song.bpm);
   const data=[0,255,3,song.title.length,...bytes(song.title),
     0,255,81,3,tempo>>16,(tempo>>8)&255,tempo&255,0,255,88,4,4,2,24,8];
-  [80,81,38,89,80].forEach((program,ch)=>data.push(0,192+ch,program));
+  (song.programs||[80,81,38,89,80]).forEach((program,ch)=>data.push(0,192+ch,program));
   const events=[];
   for(const {at,len,ch,n,v} of score(song)){
     events.push([at,144+ch,n,v],[at+len,128+ch,n,0]);
@@ -123,13 +290,14 @@ function midi(song) {
     size>>>24,(size>>>16)&255,(size>>>8)&255,size&255,...data]);
 }
 
-// Render once per tune in small batches. Buffer playback keeps the beat steady
+// Render in small batches, yielding to driving and station changes. Buffer playback keeps the beat steady
 // even when the street renderer has a slow frame.
 const rate=24000, tau=2*Math.PI;
-async function render(song,buffer) {
+async function render(song,buffer,cancelled=()=>false) {
   const left=buffer.getChannelData(0), right=buffer.getChannelData(1);
   const beat=60/song.bpm, tick=rate*beat/ppq;
   const echo=Math.round(rate*beat*.75), mellow=song===songs[1], rush=song===songs[2];
+  const voice=song.voice, slow=voice&&song.bpm<120;
   let seed=571, last=performance.now();
   const random=()=>((seed=Math.imul(16807,seed)>>>0)/2147483648-1);
   const sine=x=>Math.sin(tau*x);
@@ -139,6 +307,10 @@ async function render(song,buffer) {
     const x=i/2048;
     table[i]=sine(x)+sine(3*x)*(mellow?-.11:.33)+sine(5*x)*(mellow?.04:.18)
       +(rush?.46:.17)*sine(2*x)+.1*sine(7*x);
+    if(voice==='pulse')table[i]=sine(x)+.56*sine(2*x)-.28*sine(4*x)-.16*sine(5*x);
+    if(voice==='saw')table[i]=sine(x)-.46*sine(2*x)+.28*sine(x*3)-.2*sine(x*4)+.13*sine(5*x);
+    if(voice==='laser')table[i]=sine(x)+.55*sine(x*3)+.24*sine(x*5);
+    if(slow)table[i]=sine(x)+.17*sine(2*x)-.08*sine(3*x);
   }
   for(const {at,len,ch,n,v} of score(song)){
     const pos=Math.round(at*tick), sustain=len*tick/rate;
@@ -155,6 +327,7 @@ async function render(song,buffer) {
         const noise=random(),high=noise-prior;
         prior=noise;
         if(n===36)value=.59*sine(48*t+2.9*(1-Math.exp(-40*t)))*Math.exp(-17*t);
+        else if(n===45)value=.39*sine(107*t+1.2*(1-Math.exp(-49*t)))*Math.exp(-13*t);
         else if(n===38)value=(.27*noise+.19*sine(185*t)*Math.exp(-19*t))*Math.exp(-18*t);
         else value=.15*high*Math.exp(-(n===42?72:29)*t);
       }else{
@@ -164,6 +337,16 @@ async function render(song,buffer) {
         else if(ch===1)value=.13*table[(phase*2048)&2047]*Math.exp(-17*t);
         else if(ch===2)value=.255*(sine(phase)+.37*sine(phase*2)+.2*sine(phase*3))*(.68+.32*Math.exp(-16*t));
         else value=.059*(sine(phase)+.61*sine(phase*1.006)+.27*sine(phase*2));
+        if(voice==='saw'&&lead)value=.65*value+.058*table[Math.floor(phase*2059)&2047];
+        if(voice==='laser'&&lead)value*=.84+.16*sine(18*t);
+        if(voice==='pulse'&&ch===2)value+=.05*table[(phase*2048)&2047];
+        if(slow){
+          if(ch===1)value=.114*(sine(phase)+.34*sine(3.001*phase))*Math.exp(-7*t);
+          if(ch===2)value=.23*(sine(phase)+.19*sine(phase*2))*Math.exp(-1.1*t);
+          if(lead&&voice==='keys')value=.175*sine(phase+.21*sine(2*phase)*Math.exp(-9*t))*(.58+.42*Math.exp(-8*t));
+          if(lead&&voice==='glass')value=.121*(sine(phase)+.41*sine(phase*2.003)+.24*sine(phase*3.99)*Math.exp(-6*t));
+          if(lead&&voice==='reed')value=.153*(sine(phase)+.3*sine(3*phase)*Math.exp(-4*t))*(.6+.4*Math.exp(-6*t));
+        }
         value*=env;
       }
       const k=pos+i;
@@ -178,6 +361,7 @@ async function render(song,buffer) {
     }
     if(performance.now()-last>7){
       await new Promise(resolve=>setTimeout(resolve,0));
+      if(cancelled())return null;
       last=performance.now();
     }
   }
@@ -255,6 +439,26 @@ function mount({pauseDriving,resumeDriving,read,save}) {
   @media(max-width:375px){header .tools .audio{width:26px}header .tools{gap:3px}header .logo{font-size:11px}header .logo:before{display:none}
     .isTown .hudBar .icon{width:25px}.isTown #hud{padding-inline:7px}
     #sprintRadio .rplay small{display:none}}
+  #sprintRadio .rcover strong{white-space:pre-line;letter-spacing:.025em}
+  #sprintRadio[data-station="1"]{--ice:#ff976c}
+  #sprintRadio[data-station="2"]{--ice:#64f5ce}
+  #sprintRadio .rcover svg{display:none}
+  #sprintRadio[data-station="0"] .rmix,#sprintRadio[data-station="1"] .rfast,#sprintRadio[data-station="2"] .rslow{display:block}
+  #sprintRadio .rstations{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:11px}
+  #sprintRadio .rstations button{min-height:39px;border:1px solid var(--edge);color:#dce9ff;font:bold 13px Arial;letter-spacing:.015em}
+  #sprintRadio .rstations [aria-pressed=true]{background:var(--ice);color:#040f24;border-color:transparent}
+  #sprintRadio .rmeta{margin:0 0 5px;text-transform:uppercase;letter-spacing:.08em}
+  #sprintRadio .rmeta label{cursor:pointer;display:flex;align-items:center;gap:5px;min-height:26px;
+    letter-spacing:0;text-transform:none;font:bold 12px Arial;color:var(--ice)}
+  #sprintRadio #allSongs{min-width:0;width:16px;height:16px;margin:0;cursor:pointer}
+  #sprintRadio .rstatus{font-size:clamp(10px,3vw,12px)}
+  #sprintRadio .rlevel{padding:9px 0 11px}
+  @media(max-width:360px){
+    #sprintRadio .rstations button{font-size:12px}
+    #sprintRadio .rmeta{font-size:9px}
+    #sprintRadio .rcover strong{font-size:22px;left:14px}
+    #sprintRadio .rstatus{padding-inline:12px}
+  }
   @media(max-height:560px){#sprintRadio .rcover{height:31px}#sprintRadio .rcover strong{display:none}}
   `;
   document.head.append(style);
@@ -268,7 +472,7 @@ function mount({pauseDriving,resumeDriving,read,save}) {
       <button class="rclose" aria-label="Close radio" autofocus>×</button>
     </div>
     <div class="rcover">
-      <svg viewBox="0 0 420 122" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg class="rmix" viewBox="0 0 420 122" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs>
           <linearGradient id="rsun" x2="0" y2="1"><stop stop-color="#fff5af"/><stop offset=".6" stop-color="#ff7c63"/><stop offset="1" stop-color="#ff258e"/></linearGradient>
           <pattern id="rshine" width="9" height="5" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#6d9bfe" stroke-width="1.4"/></pattern>
@@ -281,11 +485,55 @@ function mount({pauseDriving,resumeDriving,read,save}) {
         <g stroke="#65edff" stroke-width="1.3" fill="none"><path d="M175 92l245-20M198 89l30-19 39 14 39-32 41 26 43-32 30 13M228 70l78-18 84-6M228 70v17m39-23v20m39-32v29m41-32v29m43-32v28"/></g>
         <path d="M0 85l160 2m-124-7 149 5" stroke="#ff66bd" stroke-width="1.4"/>
       </svg>
-      <strong>MIDNIGHT<br>MIXTAPE</strong>
+      <svg class="rfast" viewBox="0 0 420 122" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="redlineHorizon" x2="0" y2="1">
+            <stop stop-color="#100b23"/><stop offset=".44" stop-color="#a1224e"/>
+            <stop offset=".65" stop-color="#ff692b"/><stop offset="1" stop-color="#ffa62e"/>
+          </linearGradient>
+          <pattern id="rgrid" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="skewX(-25)">
+            <path d="M0 0h7v7H0zM7 7h7v7H7z" fill="#ffb980" opacity=".26"/>
+          </pattern>
+        </defs>
+        <rect width="420" height="122" fill="url(#redlineHorizon)"/>
+        <path d="M0 0h220l-68 94H0z" fill="#210e2f"/>
+        <path d="M165 0h74l-68 94H99z" fill="url(#rgrid)"/>
+        <path d="M159 72h28V51h6V30h17v36h7V40h6v-7h9v27h16V27h21v33h7V43h13v20h13V52h9v14h13V48h8v12h10V42h13v18h10V32h18v12h14V16h23v90H126z" fill="#340f30"/>
+        <path d="M161 85l112-17 51-4 96 1v53H141z" fill="#140b24"/>
+        <path d="M140 93l170-28-62 29m80-29 47 27M329 65l99 18M321 66l-4 12-5 16" stroke="#ff9845" stroke-width="1.5"/>
+        <path d="M191 71l119-7M181 75l118-9m8 1-134 22M336 62l84-16M337 65l83-4M338 66l82 3" stroke="#ff3d67" stroke-width="2"/>
+        <path d="M296 65L175 72m79 0-105 11m195-21 76-12M343 67l77 9" stroke="#fff292" stroke-width="1.3"/>
+        <path d="M264 84l4-12 10-4 9-12 34-3 13 12 5 2 2 13-5 5-63 5z" fill="#130c19" stroke="#fa566e" stroke-width="1.6"/>
+        <path d="M282 67l8-10 29-2 9 9z" fill="#623359"/>
+        <path d="M265 66l72-5" stroke="#280922" stroke-width="3"/>
+        <path d="M277 67v3m53-6v3" stroke="#080d19" stroke-width="2"/>
+        <path d="M268 77l23-2m24-2 21-2" stroke="#ff003b" stroke-width="6"/>
+        <path d="M268 76l23-2m24-2 21-2" stroke="#ffa28e" stroke-width="2"/>
+        <path d="M282 84l-21 11m68-13 31 10" stroke="#ff165d" stroke-width="3" opacity=".6"/>
+      </svg>
+      <svg class="rslow" viewBox="0 0 420 122" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="riverNight" x2="0" y2="1">
+            <stop stop-color="#131449"/><stop offset=".46" stop-color="#256b99"/>
+            <stop offset=".6" stop-color="#46ccc5"/><stop offset=".61" stop-color="#163168"/><stop offset="1" stop-color="#12092e"/>
+          </linearGradient>
+        </defs>
+        <rect width="420" height="122" fill="url(#riverNight)"/>
+        <circle cx="311" cy="39" r="33" fill="#77ffdf" opacity=".1"/>
+        <circle cx="311" cy="39" r="25" fill="#cbfff9"/>
+        <g stroke="#acffed" stroke-width="1.6"><path d="M62 12h1m59 3h1m31 21h1m70-11h1m26-16h1m16 15h1m98 5h1m14-18h1m11 32h1"/></g>
+        <path d="M0 67l45-9 39 3 19-3 86 6 45-7 36 3 31-11 24 4 22-13 45 5 31-9v38H0z" fill="#10506b"/>
+        <path d="M0 74h133V59h18v9h8V42h7v-5h5v20h13v-8h11v25h118l45-16 14 3 27-7 25 4v17H0z" fill="#121b49"/>
+        <g stroke="#171747" stroke-width="2"><path d="M170 61h260M232 31v45m6-45v45m116-55v54m6-54v54M232 36q52 46 122-10m-122 10q-22 20-67 23m195-33q26 22 70 26"/></g>
+        <path d="M173 62h247m-250-4q40-2 62-23 56 44 122-10 32 23 72 26" stroke="#ffe29b" stroke-width="1.7" stroke-dasharray="1 5"/>
+        <path d="M292 73h34m-19 4h33m-59 1h16m-3 3h38m-49 5h51m-40 3h22m-150-8h29m-23 3h33m25-5h23m-47 8h56m90-9h41m-28 8h54" stroke="#76f5e7" stroke-width="1.5" opacity=".72"/>
+      </svg>
+      <strong></strong>
       <div class="rstatus" role="status">Select a track to play</div>
     </div>
     <div class="rinner">
-      <div class="rmeta"><span>ORIGINAL MIDI</span><span>OFFLINE &nbsp; / &nbsp; 03</span></div>
+      <div role="group" aria-label="Play an offline station" class="rstations"></div>
+      <div class="rmeta"><span></span><label><input type="checkbox" id="allSongs">Play all 9</label></div>
       <div class="rlist"></div>
       <div class="rlevel"><label for="midiLevel">MIDI vol</label><input id="midiLevel" type="range" min="0" max="100" step="1"><button class="rnext">Next ▸▸</button></div>
       <div class="rorion">
@@ -300,7 +548,9 @@ function mount({pauseDriving,resumeDriving,read,save}) {
   document.body.append(panel);
   const find=selector=>panel.querySelector(selector);
   const level=find('#midiLevel'), stream=find('.rstream'), load=find('.rload');
-  const status=find('.rstatus'), buttons=[], plays=[], cache=[];
+  const status=find('.rstatus'), buttons=[], plays=[];
+  // Cache only two full stereo buffers. Cancel any unfinished render on a retune.
+  const cache=new Map();
   const cue=document.createElement('div');
   cue.id='radioCue';
   cue.hidden=true;
@@ -343,6 +593,7 @@ function mount({pauseDriving,resumeDriving,read,save}) {
   async function play(i) {
     stop();
     const id=version, song=songs[i];
+    showStation(stationOf(i));
     current=i;
     update('Tuning in · '+song.title);
     try{
@@ -352,14 +603,19 @@ function mount({pauseDriving,resumeDriving,read,save}) {
         gain.gain.value=level.value/100;
         gain.connect(context.destination);
       }
+      // Coalesce back-to-back selections, even when a cached track is ready.
       if(context.state!=='running')await context.resume();
+      else await Promise.resolve();
       if(id!==version)return;
-      if(!cache[i]){
+      let buffer=cache.get(i);
+      if(!buffer){
+        if(cache.size>=2)cache.delete(cache.keys().next().value);
         const count=Math.round(rate*steps*15/song.bpm);
-        cache[i]=render(song,context.createBuffer(2,count,rate));
+        buffer=await render(song,context.createBuffer(2,count,rate),()=>id!==version);
+        if(id!==version||!buffer)return;
       }
-      const buffer=await cache[i];
-      if(id!==version)return;
+      cache.delete(i);
+      cache.set(i,buffer);
       source=context.createBufferSource();
       source.buffer=buffer;
       source.connect(gain);
@@ -373,14 +629,43 @@ function mount({pauseDriving,resumeDriving,read,save}) {
         cueTimeout=setTimeout(()=>{cue.hidden=true},2400);
       }
     }catch{
-      cache[i]=null;
       if(id===version){
+        cache.delete(i);
         stop();
         update('Audio unavailable · Download the MIDI below');
       }
     }
   }
-  function next(){play((current+1)%songs.length)}
+  const all=find('#allSongs');
+  all.checked=read('allStations','1')!=='0';
+  all.onchange=()=>save('allStations',all.checked?'1':'0');
+  let station=Number(read('radioStation','0'));
+  if(!Number.isInteger(station)||!stations[station])station=0;
+  const tuners=stations.map((entry,index)=>{
+    const button=document.createElement('button');
+    button.textContent=entry.name;
+    button.title='Play '+entry.name;
+    button.onclick=()=>{
+      if(station!==index||current<0)play(entry.first);
+    };
+    find('.rstations').append(button);
+    return button;
+  });
+  function showStation(index) {
+    if(station!==index)save('radioStation',index);
+    station=index;
+    panel.dataset.station=String(index);
+    find('.rcover strong').textContent=stations[index].title;
+    find('.rmeta span').textContent=stations[index].genre;
+    tuners.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+    plays.forEach((button,i)=>button.parentElement.hidden=stationOf(i)!==index);
+  }
+  function next(){
+    const first=stations[station].first;
+    let i=current<0?first:(current+1)%songs.length;
+    if(!all.checked&&stationOf(i)!==station)i=first;
+    play(i);
+  }
   songs.forEach((song,i)=>{
     const row=document.createElement('div');
     row.className='rrow';
@@ -442,7 +727,8 @@ function mount({pauseDriving,resumeDriving,read,save}) {
     toolbar.querySelector('.audio').before(button);
     buttons.push(button);
   }
-  update('Select a track to play');
+  showStation(station);
+  update('Select a station or track to play');
   window.addEventListener('pagehide',stop);
   return {panel,toggle,next};
 }
