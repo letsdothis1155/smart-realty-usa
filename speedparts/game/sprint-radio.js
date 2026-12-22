@@ -459,6 +459,23 @@ function mount({pauseDriving,resumeDriving,read,save}) {
     #sprintRadio .rcover strong{font-size:22px;left:14px}
     #sprintRadio .rstatus{padding-inline:12px}
   }
+  #sprintRadio .rair{border:1px solid var(--edge);background:#14213a8f;border-radius:11px;padding:10px 12px;margin:0 0 11px}
+  #sprintRadio .rairline{display:flex;align-items:center;gap:6px}
+  #sprintRadio .rair label{display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:bold;margin-right:auto}
+  #sprintRadio #onAir{accent-color:var(--ice);width:16px;height:16px;min-width:0;margin:0}
+  #sprintRadio .rair small{display:block;color:#b9c9e2;margin-top:2px;font:11px/1.3 Arial;font-weight:400}
+  #sprintRadio .rair button{transition:none;font:700 12px Arial;border:1px solid var(--edge);padding:9px 7px;min-width:53px;color:var(--ice)}
+  #sprintRadio .rair button[aria-pressed=true]{background:var(--ice);color:#11182a}
+  #sprintRadio .rair button:disabled{opacity:.4;cursor:default}
+  #sprintRadio .rcaption{color:#eef5ff;border-top:1px solid var(--edge);margin:9px 0 0;padding:9px 0 2px;
+    font:13px/1.36 Arial}
+  #sprintRadio .rcaption b{display:block;color:var(--ice);font:700 11px/1.4 var(--mono);margin-bottom:4px}
+  @media(max-width:360px){
+    #sprintRadio .rair{padding:9px}
+    #sprintRadio .rair label{font-size:13px;gap:5px}
+    #sprintRadio .rair small{font-size:10px}
+    #sprintRadio .rair button{min-width:45px;padding-inline:4px}
+  }
   @media(max-height:560px){#sprintRadio .rcover{height:31px}#sprintRadio .rcover strong{display:none}}
   `;
   document.head.append(style);
@@ -535,7 +552,15 @@ function mount({pauseDriving,resumeDriving,read,save}) {
       <div role="group" aria-label="Play an offline station" class="rstations"></div>
       <div class="rmeta"><span></span><label><input type="checkbox" id="allSongs">Play all 9</label></div>
       <div class="rlist"></div>
-      <div class="rlevel"><label for="midiLevel">MIDI vol</label><input id="midiLevel" type="range" min="0" max="100" step="1"><button class="rnext">Next ▸▸</button></div>
+      <div class="rlevel"><label for="midiLevel">Volume</label><input id="midiLevel" type="range" min="0" max="100" step="1"><button class="rnext">Next ▸▸</button></div>
+      <div class="rair">
+        <div class="rairline">
+          <label><input id="onAir" type="checkbox"><span>DJ Exit Nine<small>DJ breaks &amp; fictional ads</small></span></label>
+          <button class="hearDJ" title="Play a DJ break">▶ DJ</button>
+          <button class="hearAd" title="Play a fictional local ad">▶ Ad</button>
+        </div>
+        <div class="rcaption" hidden><b></b><span></span></div>
+      </div>
       <div class="rorion">
         <b>TRACKER ARCHIVE &nbsp; / &nbsp; 2001–04</b>
         <strong>Dualtrax · Best of Orion</strong>
@@ -543,7 +568,7 @@ function mount({pauseDriving,resumeDriving,read,save}) {
         <button class="rload">Load SoundCloud</button>
         <div class="rstream" hidden></div>
       </div>
-      <div class="rhelp">T · Radio &nbsp; N · Next MIDI &nbsp; × · Back to game</div>
+      <div class="rhelp">T · Radio &nbsp; N · Skip &nbsp; × · Back to game</div>
     </div>`;
   document.body.append(panel);
   const find=selector=>panel.querySelector(selector);
@@ -563,9 +588,156 @@ function mount({pauseDriving,resumeDriving,read,save}) {
     save('musicVolume',level.value);
     if(gain)gain.gain.setTargetAtTime(level.value/100,context.currentTime,.018);
   };
+  // One locally produced reel. Entries are [start, duration, label, transcript].
+  const segments=[
+    [0.058,6.619,"Midnight Mixtape","Hey Louisville! DJ Exit Nine here. Windows down, volume up. This is Midnight Mixtape."],
+    [6.793,6.384,"Redline FM","If your shift just ended, mine just started. DJ Exit Nine, on Redline FM."],
+    [13.293,6.277,"Riverwave","Lights on the water, city in the mirror. I’m DJ Exit Nine, and this is Riverwave."],
+    [19.686,4.379,"Second Street","Hear that echo on Second Street? That’s the bridge singing back."],
+    [24.181,4.358,"Night crew","To the night crew rolling down Main, I saved this one for you."],
+    [28.655,5.638,"Across the river","Somebody in Jeffersonville just requested more bass. Kentucky, you heard ’em."],
+    [34.409,5.659,"Fourth Street","The request line’s still blinking. Okay, one more for the folks on Fourth Street."],
+    [40.185,7.568,"Crankshaft Coffee","At Crankshaft Coffee on Main, cold brew comes in three sizes. Regular, large, and “I can see sound.”"],
+    [47.869,6.864,"Rattle & Roll Garage","Got a mystery rattle? Try Rattle and Roll Garage, off Fourth Street. If it’s a loose quarter, you can keep it."],
+    [54.849,6.523,"Second Street Slice Pit","Second Street Slice Pit. From zero to pepperoni in six minutes flat. Pit stops welcome!"],
+    [61.487,7.184,"River Fog Car Wash","River Fog Car Wash. We clean every inch of your ride. Even that one french fry between the seats."]
+  ];
+  const voices=find('#onAir'), hearDJ=find('.hearDJ'), hearAd=find('.hearAd');
+  const caption=find('.rcaption');
+  voices.checked=read('radioVoices','1')!=='0';
+  let reel, air=null, started=0, completed=0;
+  const intros=new Set();
+  function syncAir(){
+    const spot=air&&air.index>=7;
+    for(const button of [hearDJ,hearAd]){
+      const isAd=button===hearAd;
+      const active=!!air&&isAd===spot;
+      button.disabled=!voices.checked||!stream.hidden;
+      button.setAttribute('aria-pressed',String(active));
+      button.textContent=active?(isAd?'Ad ›':'DJ ›'):(isAd?'▶ Ad':'▶ DJ');
+      button.title=isAd?'Play a fictional local ad':'Play a DJ break';
+      button.setAttribute('aria-label',button.title);
+    }
+    caption.hidden=!air;
+    find('.rnext').textContent=air?'Skip ▸▸':'Next ▸▸';
+    if(air){
+      const [,,name,words]=segments[air.index];
+      find('.rcaption b').textContent=(spot?'LOCAL AD · ':'DJ EXIT NINE · ')+name;
+      find('.rcaption span').textContent=words;
+    }
+  }
+  async function audioReady(){
+    if(!context){
+      context=new (window.AudioContext||window.webkitAudioContext)();
+      gain=context.createGain();
+      gain.gain.value=level.value/100;
+      gain.connect(context.destination);
+    }
+    if(context.state!=='running')await context.resume();
+  }
+  // A missing or slow reel must never strand playback between songs.
+  function loadReel(){
+    if(!reel){
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),4000);
+      reel=fetch('./sprint-airtime.mp3',{signal:controller.signal})
+        .then(response=>{
+          if(!response.ok)throw Error('Radio reel unavailable');
+          return response.arrayBuffer();
+        })
+        .then(data=>context.decodeAudioData(data))
+        .then(buffer=>{
+          const last=segments[segments.length-1];
+          if(buffer.duration<last[0]+last[1])throw Error('Incomplete radio reel');
+          return buffer;
+        })
+        .catch(()=>{reel=null;return null})
+        .finally(()=>clearTimeout(timeout));
+    }
+    return reel;
+  }
+  function rotateClip(key,first,count){
+    const cursor=parseInt(read(key,'0'),10);
+    const index=Number.isInteger(cursor)&&cursor>=0&&cursor<count?cursor:0;
+    save(key,(index+1)%count);
+    return first+index;
+  }
+  const djClip=()=>rotateClip('radioTalk',3,4);
+  const adClip=()=>rotateClip('radioSpot',7,4);
+  function flash(message,duration){
+    if(panel.open)return;
+    clearTimeout(cueTimeout);
+    cue.textContent=message;
+    cue.hidden=false;
+    cueTimeout=setTimeout(()=>{cue.hidden=true},duration);
+  }
+  function finishBreak(failed=false){
+    const pending=air?.pending;
+    if(pending)play(pending.track,pending.offset);
+    else{
+      stop();
+      if(failed)update('Voice unavailable · Music still works');
+    }
+  }
+  // One source at a time. A preview returns to the exact playhead it interrupted.
+  async function broadcast(index,pending){
+    stop();
+    const id=version;
+    air={index,pending};
+    const [from,duration,name]=segments[index];
+    const label=(index>=7?'Ad · ':'DJ · ')+name;
+    update('Tuning in · '+name);
+    try{
+      await audioReady();
+      if(id!==version)return;
+      const buffer=await loadReel();
+      if(id!==version)return;
+      if(!buffer){finishBreak(true);return}
+      source=context.createBufferSource();
+      source.buffer=buffer;
+      source.connect(gain);
+      source.onended=()=>{if(id===version)finishBreak()};
+      source.start(0,from,duration);
+      if(index<3)intros.add(index);
+      update(label);
+      flash(label,duration*1000);
+    }catch{
+      if(id===version)finishBreak(true);
+    }
+  }
+  function preview(ad){
+    const pending=air?air.pending:current<0?null:{
+      track:current,offset:source?Math.max(0,context.currentTime-started):0
+    };
+    broadcast(ad?adClip():intros.has(station)?djClip():station,pending);
+  }
+  function afterSong(){
+    const track=nextTrack(), upcoming=stationOf(track);
+    if(voices.checked){
+      completed++;
+      let clip;
+      if(completed%3===2)clip=adClip();
+      else if(upcoming!==station)clip=upcoming;
+      else if(completed%3===1)clip=djClip();
+      if(clip!==undefined){
+        showStation(upcoming);
+        broadcast(clip,{track,offset:0});
+        return;
+      }
+    }
+    play(track);
+  }
+  hearDJ.onclick=()=>preview(false);
+  hearAd.onclick=()=>preview(true);
+  voices.onchange=()=>{
+    save('radioVoices',voices.checked?'1':'0');
+    if(!voices.checked&&air)finishBreak();
+    else syncAir();
+  };
   function update(message) {
     status.textContent=message;
-    const playing=current>=0||!stream.hidden;
+    syncAir();
+    const playing=current>=0||!!air||!stream.hidden;
     for(const button of buttons){
       button.classList.toggle('live',playing);
       button.title=playing?'Sprint Radio · '+message:'Sprint Radio (T)';
@@ -577,6 +749,7 @@ function mount({pauseDriving,resumeDriving,read,save}) {
   }
   function stop(){
     version++;
+    air=null;
     cue.hidden=true;
     if(source){
       source.onended=null;
@@ -590,22 +763,14 @@ function mount({pauseDriving,resumeDriving,read,save}) {
     current=-1;
     update('Select a track to play');
   }
-  async function play(i) {
+  async function play(i,offset=0) {
     stop();
     const id=version, song=songs[i];
     showStation(stationOf(i));
     current=i;
     update('Tuning in · '+song.title);
     try{
-      if(!context){
-        context=new (window.AudioContext||window.webkitAudioContext)();
-        gain=context.createGain();
-        gain.gain.value=level.value/100;
-        gain.connect(context.destination);
-      }
-      // Coalesce back-to-back selections, even when a cached track is ready.
-      if(context.state!=='running')await context.resume();
-      else await Promise.resolve();
+      await audioReady();
       if(id!==version)return;
       let buffer=cache.get(i);
       if(!buffer){
@@ -619,15 +784,12 @@ function mount({pauseDriving,resumeDriving,read,save}) {
       source=context.createBufferSource();
       source.buffer=buffer;
       source.connect(gain);
-      source.onended=()=>{if(id===version)next()};
-      source.start();
+      source.onended=()=>{if(id===version)afterSong()};
+      started=context.currentTime-offset;
+      source.start(0,offset);
       update('0'+(i+1)+'  /  '+song.title+'  ·  '+song.bpm+' BPM');
-      if(!panel.open){
-        clearTimeout(cueTimeout);
-        cue.textContent='♫  '+song.title;
-        cue.hidden=false;
-        cueTimeout=setTimeout(()=>{cue.hidden=true},2400);
-      }
+      flash('♫  '+song.title,2400);
+      if(voices.checked)loadReel();
     }catch{
       if(id===version){
         cache.delete(i);
@@ -646,7 +808,10 @@ function mount({pauseDriving,resumeDriving,read,save}) {
     button.textContent=entry.name;
     button.title='Play '+entry.name;
     button.onclick=()=>{
-      if(station!==index||current<0)play(entry.first);
+      if(station===index&&current>=0)return;
+      showStation(index);
+      if(voices.checked)broadcast(index,{track:entry.first,offset:0});
+      else play(entry.first);
     };
     find('.rstations').append(button);
     return button;
@@ -660,11 +825,15 @@ function mount({pauseDriving,resumeDriving,read,save}) {
     tuners.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
     plays.forEach((button,i)=>button.parentElement.hidden=stationOf(i)!==index);
   }
-  function next(){
+  function nextTrack(){
     const first=stations[station].first;
     let i=current<0?first:(current+1)%songs.length;
     if(!all.checked&&stationOf(i)!==station)i=first;
-    play(i);
+    return i;
+  }
+  function next(){
+    if(air)finishBreak();
+    else play(nextTrack());
   }
   songs.forEach((song,i)=>{
     const row=document.createElement('div');
