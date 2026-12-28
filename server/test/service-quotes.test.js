@@ -27,6 +27,16 @@ test("agents see the configured price and the quote preserves the requested serv
   }
 });
 
+test("homepage quote links preselect the service and retain the source without saved listing data", () => {
+  const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
+  for (const [via,service] of [["sample","copy"],["saved","page"]]) {
+    assert.ok(html.includes(`/services/?service=${service}&amp;via=${via}#quote`));
+    const quote = prepare({...options,service},config,via);
+    assert.equal(quote.campaign,"services_"+via);
+    assert.equal(quote.service,service);
+  }
+});
+
 test("invalid requests and unrecognized tracking values are handled without submission", () => {
   for (const bad of [{website:"spam"},{consent:false},{email:"bad"},{name:"  "},{service:"other"},{note:"x".repeat(550)}]) {
     assert.throws(()=>prepare({...options,...bad},config,"nav"));

@@ -4,15 +4,165 @@
   const homes = window.SRU_PROPERTIES;
   const search = window.SRUSearch;
   const slides = ["sr-003","sr-001","sr-009","sr-011"].map(id => homes.find(p=>p.id===id)).filter(Boolean);
+  // Demo saves stay separate from account favorites and live provider inventory.
+  const storageKey = "sru_demo_shortlist_v1";
+  const byId = new Map(homes.map(home => [home.id,home]));
+  const dialog = $("savedHomes");
+  const price = home => "$"+home.offer.toLocaleString("en-US");
+  let persistent = true;
+  function readSaved() {
+    try {
+      const ids = JSON.parse(localStorage.getItem(storageKey) || "[]");
+      return new Set(Array.isArray(ids) ? ids.filter(id=>byId.has(id)) : []);
+    } catch {
+      persistent = false;
+      return new Set();
+    }
+  }
+  let saved = readSaved();
+  let noticeTimer;
+  function syncButton(button) {
+    const home = byId.get(button.dataset.home);
+    const active = saved.has(home.id);
+    button.setAttribute("aria-pressed", String(active));
+    button.setAttribute("aria-label", (active ? "Unsave " : "Save ")+home.title);
+    button.title = active ? "Remove from saved homes" : "Save for comparison";
+  }
+  function bindSave(button,home) {
+    button.dataset.home = home.id;
+    button.onclick = () => toggleSave(home);
+    syncButton(button);
+  }
+  function syncSaved() {
+    $("savedCount").textContent = saved.size;
+    $("savedCount").hidden = !saved.size;
+    $("savedButton").setAttribute("aria-label","Saved homes ("+saved.size+"). Compare homes");
+    document.querySelectorAll(".save-home[data-home]").forEach(syncButton);
+  }
+  function toggleSave(home) {
+    const remove = saved.has(home.id);
+    if (remove) saved.delete(home.id);
+    else saved.add(home.id);
+    try {
+      localStorage.setItem(storageKey, JSON.stringify([...saved]));
+      persistent = true;
+    } catch { persistent = false; }
+    syncSaved();
+    if (dialog.open) return;
+    const notice = $("saveNotice");
+    clearTimeout(noticeTimer);
+    notice.textContent = remove ? "Home removed" : persistent ? "Home saved" : "Saved for this visit";
+    if (saved.size) {
+      const button = document.createElement("button");
+      button.textContent = saved.size > 1 ? "Compare homes" : "View saved";
+      button.onclick = openSaved;
+      button.onblur = () => { if (notice.contains(button)) notice.replaceChildren(); };
+      notice.append(button);
+    }
+    noticeTimer = setTimeout(() => { if (!notice.matches(":focus-within")) notice.replaceChildren(); },4500);
+  }
+  // Keep starting rooms in sync within this page. Only home IDs are persisted.
+  const chosenRooms = new Map();
+  const updateLinks = new WeakMap();
+  function bindRooms(card,home,room,from) {
+    const select = card.querySelector(".start-room");
+    const walk = card.querySelector(".walk");
+    const overview = card.querySelector(".overview");
+    const details = card.querySelector(".details-link");
+    select.setAttribute("aria-label","Starting room for "+home.title);
+    for (const r of home.rooms) select.add(new Option(r.label,r.id));
+    select.value = chosenRooms.get(home.id) || room.id;
+    select.dataset.listing = home.id;
+    function setRoom() {
+      const link = new URLSearchParams({listing:home.id,room:select.value});
+      const label = select.selectedOptions[0].text;
+      walk.href = "/walk/?"+link;
+      walk.setAttribute("aria-label","Start tour of "+home.title+" in "+label);
+      details.href = "/showcase/?"+link;
+      if (overview) {
+        overview.href = "/tour/?"+link+"&from="+encodeURIComponent(from);
+        overview.setAttribute("aria-label","3D model of "+home.title+" — "+label);
+      }
+    }
+    updateLinks.set(select, setRoom);
+    select.onchange = () => {
+      chosenRooms.set(home.id, select.value);
+      setRoom();
+      for (const other of document.querySelectorAll(".start-room")) {
+        if (other.dataset.listing === home.id && other.value !== select.value) {
+          other.value = select.value;
+          updateLinks.get(other)();
+        }
+      }
+    };
+    setRoom();
+  }
+  function renderSaved() {
+    const panel = $("comparison");
+    const offset = panel.scrollLeft;
+    panel.replaceChildren();
+    $("savedTitle").textContent = saved.size>1 ? "Compare homes" : "Saved homes";
+    $("savedNote").textContent = saved.size ?
+      (persistent ? "Saved in this browser." : "Saved until this page closes.")+" Demo prices and estimated rooms." :
+      "Tap the heart on any demo home to save it here. Save two or more to compare them.";
+    panel.hidden = !saved.size;
+    for (const id of saved) {
+      const home = byId.get(id);
+      const card = $("compareCard").content.cloneNode(true);
+      const el = selector => card.querySelector(selector);
+      el("img").src = home.image;
+      el("h3").textContent = home.title;
+      el(".place").textContent = home.location;
+      const features = home.rooms.filter(r=>!["living","kitchen","bedroom","bathroom","powder"].includes(r.type));
+      const facts = [price(home),home.beds,home.baths,home.sqft.toLocaleString("en-US")+" sq ft",features.map(r=>r.label).join(", ") || "—"];
+      card.querySelectorAll("dd").forEach((node,i)=>node.textContent=facts[i]);
+      bindRooms(card,home,features[0] || home.rooms[0]);
+      const remove = el(".remove-home");
+      remove.setAttribute("aria-label","Remove "+home.title+" from saved homes");
+      remove.onclick = () => {
+        const index = [...saved].indexOf(id);
+        toggleSave(home);
+        renderSaved();
+        const remaining = panel.querySelectorAll(".remove-home");
+        (remaining[index] || remaining[index-1] || $("keepBrowsing")).focus();
+      };
+      panel.append(card);
+    }
+    panel.scrollLeft = offset;
+  }
+  function openSaved() {
+    clearTimeout(noticeTimer);
+    $("saveNotice").replaceChildren();
+    renderSaved();
+    dialog.showModal();
+  }
+  $("savedButton").onclick = openSaved;
+  $("keepBrowsing").onclick = () => {
+    dialog.close();
+    $("listTitle").focus({preventScroll:true});
+    $("listings").scrollIntoView();
+  };
+  function refreshSaved() {
+    if (!persistent) return;
+    saved = readSaved();
+    syncSaved();
+    if (dialog.open) renderSaved();
+  }
+  addEventListener("storage",e=>{ if (!e.key || e.key===storageKey) refreshSaved(); });
+  addEventListener("pageshow",e=>{ if (e.persisted) refreshSaved(); });
+  syncSaved();
+
   let slide = 0;
   function feature(step) {
     slide = (slide+step+slides.length)%slides.length;
     const p = slides[slide];
+    bindSave($("saveFeatured"),p);
     $("heroPanelImg").src = p.image;
     $("heroPanelImg").alt = $("heroPanelTitle").textContent = p.title;
     $("heroPanelLoc").textContent = p.location+" · "+p.beds+" bd · "+p.baths+" ba";
     $("heroPanelView").href = "/showcase/?listing="+p.id;
     $("heroPanel3d").href = "/walk/?listing="+p.id;
+    $("heroPanel3d").setAttribute("aria-label","Start 3D tour of "+p.title);
     $("slideNumber").textContent = "0"+(slide+1)+" / 0"+slides.length;
   }
   $("prevSpotlight").onclick = () => feature(-1);
@@ -26,6 +176,8 @@
   for (const value of new Set([...search.roomNames,...Object.values(search.states),...homes.map(p=>p.city+", "+p.state)])) {
     $("demoMarkets").append(new Option(value,value));
   }
+  const featured = ["sr-001","sr-009","sr-011","sr-003","sr-010","sr-019"];
+  const catalog = [...featured.map(id=>byId.get(id)).filter(Boolean), ...homes.filter(h=>!featured.includes(h.id))];
   const perPage = 6;
   let page = 1;
   function filters(open) {
@@ -41,11 +193,12 @@
     }
     const query = $("heroLocation").value.trim();
     const parsed = search.parseQuery(query);
+
     const region = $("statePicker").value;
     const extra = {priceMax:+$("heroPrice").value, beds:+$("heroBeds").value,
       baths:+$("heroBaths").value, propertyType:$("heroType").value};
     filters(Object.values(extra).some(Boolean));
-    const results = search.filterListings(homes,parsed,extra).filter(p=>!region || p.state===region);
+    const results = search.filterListings(catalog,parsed,extra).filter(p=>!region || p.state===region);
     const compare = {low:(a,b)=>a.offer-b.offer, high:(a,b)=>b.offer-a.offer, space:(a,b)=>b.sqft-a.sqft};
     if ($("sortHomes").value) results.sort(compare[$("sortHomes").value]);
     const pages = Math.max(1,Math.ceil(results.length/perPage));
@@ -63,16 +216,14 @@
       const card = $("homeCard").content.cloneNode(true);
       const el = selector => card.querySelector(selector);
       const room = search.matchingRoom(home,parsed.room) || home.rooms[0];
-      const link = new URLSearchParams({listing:home.id,room:room.id});
-      el(".details-link").href = "/showcase/?"+link;
+      if (parsed.room) chosenRooms.set(home.id,room.id);
+      bindSave(el(".save-home"),home);
+      bindRooms(card,home,room,url.pathname+url.search+"#listings");
       el("img").src = home.image;
       el("h3").textContent = home.title;
-      el(".value").textContent = "$"+home.offer.toLocaleString("en-US");
+      el(".value").textContent = price(home);
       el(".place").textContent = home.location;
       el(".facts").textContent = home.beds+" bd  ·  "+home.baths+" ba  ·  "+home.sqft.toLocaleString("en-US")+" sq ft";
-      el(".walk").href = "/walk/?"+link;
-      if (parsed.room) el(".walk span").textContent = room.label+" ↗";
-      el(".overview").href = "/tour/?"+link+"&from="+encodeURIComponent(url.pathname+url.search+"#listings");
       $("resultsGrid").append(card);
     }
     if (scroll) {
@@ -93,8 +244,14 @@
     history.pushState(null,"",url);
     render(url,true);
   }
+  $("editSearch").onclick = event => {
+    event.preventDefault();
+    filters(true);
+    $("heroPrice").focus({preventScroll:true});
+    $("heroSearchForm").scrollIntoView({block:"center"});
+  };
   $("heroFilterButton").onclick = () => filters($("heroFilters").hidden);
-  $("heroSearchForm").onsubmit = e => { e.preventDefault(); $("statePicker").value=""; update(); };
+  $("heroSearchForm").onsubmit = e => { e.preventDefault(); if ($("heroLocation").value.trim()) $("statePicker").value=""; update(); };
   for(const button of document.querySelectorAll(".suggested button")) button.onclick = () => {
     $("heroLocation").value = button.textContent;
     $("heroSearchForm").requestSubmit();

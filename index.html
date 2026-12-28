@@ -33,11 +33,11 @@
   </script>
   <link rel="stylesheet" href="/night.css?v=1218d">
   <link rel="stylesheet" href="/studio.css?v=1219m">
-  <link rel="stylesheet" href="/discovery.css?v=walk1">
+  <link rel="stylesheet" href="/discovery.css?v=compare1">
   <script defer src="/js/listings.js"></script>
   <script defer src="/js/demo-homes.js"></script>
   <script defer src="/js/demo-search.js"></script>
-  <script defer src="/js/discover.js"></script>
+  <script defer src="/js/discover.js?v=compare1"></script>
   <script defer src="/js/analytics.js?v=1218"></script>
   <script defer src="/js/studio.js?v=1218d"></script>
 </head>
@@ -59,8 +59,7 @@
         <a href="#listings">Find homes</a>
         <a href="/services/">For agents</a>
         <a href="/#sample">Sample work</a>
-
-        <a href="/room-builder/studio/?sample=room-copy">3D room planner</a>
+        <a href="/room-builder/studio/?sample=room-copy">Room planner</a>
         <details><summary>Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="subnav">
             <a href="/new-listings/">Property search</a>
@@ -77,6 +76,9 @@
           </div>
         </details>
       </nav>
+      <button id="savedButton" aria-haspopup="dialog" aria-controls="savedHomes" aria-label="Saved homes">
+        <svg class="line-icon" aria-hidden="true"><use href="#heart"/></svg><span>Saved</span><b id="savedCount" hidden>0</b>
+      </button>
       <a class="btn small" href="/services/?via=nav#quote">Free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       <button class="toggle" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
     </div>
@@ -87,12 +89,12 @@
       <div class="container showcase-inner">
         <div class="showcase-copy">
           <p class="overline"><i></i> Nationwide demo <span>·</span> 50 states + D.C.</p>
-          <h1 id="homeTitle">Find a home.<br /><em>Step inside.</em></h1>
-          <p class="subheading">Search by location or room and explore each home in 3D.</p>
+          <h1 id="homeTitle">Find a home.<br /><em>Tour it in 3D.</em></h1>
+          <p class="subheading">Search by location or room, then walk through a home at your own pace.</p>
           <form id="heroSearchForm" action="/#listings" role="search" aria-label="Search demo homes">
             <div class="location-bar">
               <svg class="line-icon" aria-hidden="true"><use href="#pin"/></svg>
-              <input maxlength="110" type="search" id="heroLocation" name="find" placeholder="City, state or ZIP" aria-label="City, state, ZIP or room" list="demoMarkets" autocomplete="off" />
+              <input maxlength="110" type="search" id="heroLocation" name="find" placeholder="City, state, ZIP or room" aria-label="City, state, ZIP or room" list="demoMarkets" autocomplete="off" />
               <datalist id="demoMarkets"></datalist>
               <button type="button" id="heroFilterButton" aria-expanded="false" aria-controls="heroFilters" aria-label="Search filters" title="Search filters"><svg class="line-icon" aria-hidden="true"><use href="#filters"/></svg></button>
               <button class="search-go" type="submit" aria-label="Search homes"><svg class="line-icon" aria-hidden="true"><use href="#lens"/></svg><span>Search</span></button>
@@ -140,14 +142,17 @@
             </label>
             </div>
           </form>
-          <div class="suggested"><span>Try</span><button type="button">Louisville</button><button type="button">Miami</button><button type="button">Home theater</button></div>
+          <div class="suggested"><span>Try</span><button type="button">Louisville</button><button type="button">Home theater</button><button type="button">Wine cellar</button></div>
         </div>
+        <a id="heroPanel3d" class="tour-link tour-point" href="/walk/?listing=sr-003">
+          <span class="beacon"></span><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg>Start 3D tour
+        </a>
         <div class="spotlight" aria-label="Featured homes">
           <div class="spotlight-facts" aria-live="polite">
             <a id="heroPanelView" href="/showcase/?listing=sr-003"><span id="heroPanelTitle">Mediterranean Hillside Villa</span> ↗</a>
             <span id="heroPanelLoc">Beverly Hills Adjacent, CA</span>
           </div>
-          <a id="heroPanel3d" class="tour-link" href="/walk/?listing=sr-003"><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg>Walk inside</a>
+          <button id="saveFeatured" class="save-home" type="button" aria-label="Save featured home"><svg class="line-icon" aria-hidden="true"><use href="#heart"/></svg></button>
           <div class="spotlight-skip">
             <button type="button" id="prevSpotlight" aria-label="Previous featured home"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
             <span id="slideNumber">01 / 04</span>
@@ -159,21 +164,18 @@
 
     <section class="container" id="listings" aria-labelledby="listTitle">
       <div class="search-head">
-        <div>
-          <p class="overline"><i></i>Sample listings</p>
-          <h2 id="listTitle" tabindex="-1">Explore homes</h2>
-        </div>
+        <h2 id="listTitle" tabindex="-1">Explore homes</h2>
         <div class="result-actions">
           <select id="statePicker" aria-label="Filter by state"><option value="">All states</option></select>
           <select id="sortHomes" aria-label="Sort results">
             <option value="">Featured first</option><option value="low">Price ↑</option><option value="high">Price ↓</option>
             <option value="space">Most space</option>
           </select>
-          <a href="#home" class="tour-link">Edit search</a>
+          <a href="#home" class="tour-link" id="editSearch"><svg class="line-icon" aria-hidden="true"><use href="#filters"/></svg>Filters</a>
         </div>
       </div>
-      <p class="result-status"><span id="resultCount" role="status"></span> <button id="resetSearch" hidden>Clear filters</button></p>
-      <p class="demo-note">Stock photos and estimated layouts. These homes illustrate the demo and aren’t for sale here.</p>
+      <div class="results-info"><p class="result-status"><span id="resultCount" role="status"></span> <button id="resetSearch" hidden>Clear filters</button></p>
+      <p class="demo-note">Stock photos and estimated layouts. Demo only.</p></div>
       <noscript>Turn on JavaScript to search the sample listings.</noscript>
       <div id="resultsGrid"></div>
       <div class="pagination"><button id="pageBack" aria-label="Previous results">← Previous</button>
@@ -181,21 +183,54 @@
     </section>
     <template id="homeCard">
       <article class="home-card">
+        <button class="save-home" type="button" aria-label="Save home"><svg class="line-icon" aria-hidden="true"><use href="#heart"/></svg></button>
+        <a class="overview"><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg>3D model</a>
         <a class="details-link">
           <img loading="lazy" alt="">
           <div><span class="value"></span><h3></h3><p class="place"></p><p class="facts"></p></div>
         </a>
         <div class="options">
-          <a class="walk"><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg><span>Walk inside</span></a>
-          <a class="overview">3D model ↗</a>
+          <select class="start-room" aria-label="Starting room"></select>
+          <a class="walk">Start tour ↗</a>
         </div>
       </article>
     </template>
 
+    <template id="compareCard">
+      <article class="compare-home">
+        <a class="details-link">
+          <img loading="lazy" alt="">
+          <h3></h3><p class="place"></p>
+        </a>
+        <dl>
+          <div><dt>Price</dt><dd></dd></div>
+          <div><dt>Beds</dt><dd></dd></div>
+          <div><dt>Baths</dt><dd></dd></div>
+          <div><dt>Size</dt><dd></dd></div>
+          <div><dt>Extra rooms</dt><dd></dd></div>
+        </dl>
+        <select class="start-room" aria-label="Starting room"></select>
+        <a class="walk">Start tour ↗</a>
+        <button type="button" class="remove-home">Remove</button>
+      </article>
+    </template>
+    <dialog id="savedHomes" aria-labelledby="savedTitle" aria-describedby="savedNote">
+      <div class="saved-head">
+        <div><h2 id="savedTitle">Saved homes</h2><p id="savedNote"></p></div>
+        <form method="dialog"><button aria-label="Close saved homes" autofocus>×</button></form>
+      </div>
+      <div id="comparison" role="region" aria-label="Compare saved demo homes" tabindex="0"></div>
+      <form method="dialog" class="saved-actions">
+        <button class="btn small" type="button" id="keepBrowsing">Explore homes</button>
+        <a href="/services/?service=page&amp;via=saved#quote">Get a page for your property ↗</a>
+      </form>
+    </dialog>
+    <div id="saveNotice" role="status"></div>
+
     <section class="wrap hero" aria-labelledby="headline">
       <div class="intro">
         <p class="overline">Louisville &amp; Southern Indiana</p>
-        <h2 id="headline">Listing copy that<br><em>feels like home.</em></h2>
+        <h2 id="headline">Your listing, <em>in the right words.</em></h2>
         <p class="lead">Turn your property notes into three headlines and a polished listing description. <strong>$150 per property.</strong></p>
         <div class="actions">
           <a class="btn" href="/hire/?utm_source=home">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
@@ -248,8 +283,9 @@
           <details><summary>See two more headlines</summary><ul><li>Original oak floors and built-ins in a Louisville bungalow</li><li>From the kitchen door to a fenced garden</li></ul></details>
         </div>
         <div class="sample-links">
-          <a class="textlink" href="/hire/?utm_source=sample">Request my listing copy <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn small" href="/services/?service=copy&amp;via=sample#quote">Get listing copy for $150 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
           <a class="textlink" href="/copy/">Draft yours free</a>
+          <a class="textlink" href="/showcase/?listing=sr-019&amp;room=parlor">View a sample 3D property page ↗</a>
         </div>
       </div>
     </section>
