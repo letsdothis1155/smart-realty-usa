@@ -418,6 +418,50 @@ body.googleRide #tip{max-width:58vw;white-space:normal} body.googleRide #pauseWe
 #tourBar .mapsButtons{flex:1;justify-content:center}
 @media(max-width:800px){#tourBar:not([hidden]){padding:6px 9px}#tourBar .mapsButtons{order:3;flex:1 1 100%;justify-content:space-between}#roadName{width:37%}#tourStatus,#tourBar a,#tourBar button,#roadName{font-size:12px}#finder #destination{flex:1 1 100%}}
 @media(max-height:445px){#tourBar:not([hidden]){gap:3px}#tourBar .mapsButtons{flex:1;order:0}#roadName{width:100px}#finder #destination{flex:1 1 100px}#tourBar #tourStatus{font-size:10px}}
+#closet{width:min(810px,96vw);max-width:96vw;max-height:94dvh;padding:0;overflow:auto;color:#f3faff;background:#0a1021;border:1px solid #40617d;border-radius:18px;margin:auto}
+#closet::backdrop{background:#04071be6;backdrop-filter:blur(8px)}
+#lockerForm{display:grid;grid-template-columns:47% 53%;width:100%}
+.lockerModel{position:relative;display:grid;place-items:center;isolation:isolate;background:linear-gradient(123deg,#08ddff17,transparent 35%),repeating-linear-gradient(125deg,#ffffff04 0 1px,transparent 1px 14px),radial-gradient(ellipse at 50% 53%,#254765,#070c1a 80%)}
+.lockerModel:after{content:"";position:absolute;width:70%;height:6%;bottom:10%;border-radius:100%;background:#04091d99;box-shadow:0 0 27px var(--kit,#17defa);border:1px solid var(--kit);z-index:-1}
+.lockerModel>span{position:absolute;top:6%;color:#9ab5d2;font-size:11px}
+#tryOn{width:100%;max-height:min(75dvh,455px);object-fit:contain;cursor:grab;touch-action:none}
+.lockerModel>div{position:absolute;bottom:1.3%;display:flex;align-items:center;gap:8px}
+#closet button:not(.button){font-size:13px;padding:9px;background:none;color:#c7e4fa;border:0;font-weight:700}
+#closet #rightSpin,#closet #leftSpin,#closet #discard{font:26px/1 Arial;padding:4px 12px}
+.lockerFields{padding:clamp(15px,3vw,34px)}
+#lockerTitle{font-size:clamp(20px,3.5vw,32px);margin:8px 0 14px}
+.wearGrid,.kit{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.wearGrid label{font:700 11px var(--mono);color:#8bb1cf;text-transform:uppercase;min-width:0}
+.wearGrid input,.wearGrid select{width:100%;display:block;font:700 15px Arial;height:40px;margin-top:6px;color:#f7fcff;background:#141e35;border:1px solid #34445f;border-radius:6px;padding:6px 10px}
+#inks{display:flex;justify-content:space-around;margin:20px 0}
+#closet #inks button{height:29px;width:29px;border-radius:50%}
+#closet #inks [aria-pressed=true]{outline:2px solid white;outline-offset:4px}
+#closet .kit button{background:#151f34;border:1px solid #50647d;border-radius:6px}
+#closet .kit [aria-pressed=true]{color:#61faff;border-color:#30e9ff;background:#0b324a}
+#closet #wear{width:100%;margin:18px 0 0;min-width:0}
+#wearWalk{display:block;margin:6px auto 0}
+#driverChip,#onFoot,#weaponSwitch{background:linear-gradient(117deg,#041126eb,#0c243ae3);border:1px solid #7393ac8c;border-radius:9px;color:white;display:flex;align-items:center;cursor:pointer;pointer-events:auto;text-align:left;line-height:1.2;gap:8px;padding:1px 13px 1px 4px;position:absolute;font:italic 900 15px var(--display);text-transform:uppercase}
+#driverChip{right:var(--gutter);top:5%;z-index:1}
+#driverChip canvas,#onFoot canvas{height:58px;width:58px;object-fit:contain}
+#driverChip small,#onFoot small,#weaponSwitch small{display:block;letter-spacing:1px;color:#75efff;font:700 10px var(--mono);margin-bottom:3px;white-space:nowrap}
+#onFoot{position:relative;align-self:center;margin-right:8px;padding-right:9px;min-height:48px}
+#onFoot canvas{height:43px;width:43px}.ride{justify-content:flex-start}
+#weaponSwitch{right:4%;bottom:6%;padding:12px 18px}
+#walkSight{pointer-events:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;border:2px solid #f5fffcd9;box-shadow:0 0 6px #081633}
+#walkSight:after{content:"";position:absolute;inset:7px;background:#fff;border-radius:100%;box-shadow:0 0 4px #031e24}
+#walkSight.lock{border-color:#ffbf39;box-shadow:0 0 8px #ff4822}
+body.onFoot #nitro #fuel{background:linear-gradient(90deg,#15b97c,#8effdc)}
+.onFoot #boostText{color:#98ffce}.onFoot .pedals .drift{color:#ffc5b1;background:#701837bb}
+.onFoot #tip{white-space:normal;width:max-content;max-width:77%;text-align:center;line-height:1.4}
+@media(pointer:coarse),(max-width:850px){#weaponSwitch{bottom:max(100px,calc(env(safe-area-inset-bottom) + 90px));font-size:13px;padding:10px}}
+@media(max-width:700px),(max-aspect-ratio:1/1){#driverChip{top:15%;font-size:12px;padding-right:7px;gap:3px}#driverChip canvas{height:46px;width:43px}#driverChip small,#onFoot small,#weaponSwitch small{font-size:8px;letter-spacing:0}#driverChip b{display:block;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#onFoot{font-size:11px;padding-right:6px;gap:2px}#onFoot canvas{height:29px;width:28px}.ride{align-items:center}#onFoot+#charge{max-width:32vw}#onFoot+#charge #nitro{width:100%}#onFoot+#charge #boostText{font-size:9px;white-space:nowrap}#onFoot+#charge{width:29vw}}
+@media(max-width:620px) and (orientation:portrait){#lockerForm{display:block}#tryOn{height:clamp(232px,35svh,350px)}.lockerModel>span{left:8px;top:9px;font-size:8px}.lockerModel>div{right:4px;bottom:4px;gap:0}.lockerModel:after{bottom:5%;width:42%}.lockerFields{padding:12px 18px}#lockerTitle{margin:0}.wearGrid{gap:8px 12px}.wearGrid select,.wearGrid input{height:34px;font-size:16px}#inks{margin:13px 0}#closet #inks button{height:24px;width:24px}#closet #wear{height:40px;margin-top:10px}#closet #spinGuide{display:none}}
+@media(max-height:560px) and (orientation:landscape){#weaponSwitch{bottom:79px}#driverChip{top:2%;font-size:11px}#driverChip canvas{height:38px;width:38px}.lockerModel{position:sticky;top:0;height:92dvh}}
+#tryOn:focus{outline:0}#tryOn:focus-visible{box-shadow:inset 0 0 0 1px #a5eaff40}
+#driverChip:is(:focus-visible,:hover),#onFoot:is(:focus-visible,:hover),#weaponSwitch:is(:focus-visible,:hover){border-color:var(--ice)}
+#closet .kit{gap:7px}#closet .kit button{padding:8px 5px}
+@media(max-width:520px){#closet .kit button{font-size:12px}.onFoot #tip{max-width:92%}}
+@media(max-width:350px){#weaponSwitch{font-size:11px;padding:8px 6px}#onFoot canvas{display:none}}
 .pedals .spray{align-items:center;justify-content:center;font-style:italic;color:#8af9ff;box-shadow:inset 0 -12px 22px #00bfff39;border-color:#3dcfeb;background:#042847db}
 #nitro{background:#87cbff47}#nitro #fuel{background:linear-gradient(90deg,#027aff,#26ecff 68%,#d7ffff)}
 #boostText{color:#b4f7ff}
@@ -442,6 +486,7 @@ body.googleRide #tip{max-width:58vw;white-space:normal} body.googleRide #pauseWe
 </header>
 <section id="hero">
 <canvas id="car" aria-label="3D car preview. Drag sideways to turn the car."></canvas>
+<button id="driverChip" type="button" aria-label="Edit driver and outfit" aria-haspopup="dialog" hidden><canvas id="profile" width="140" height="140"></canvas><span><small id="driverNo"></small><b id="driverName"></b></span></button>
 <div class="intro">
 <div class="tag"><i class="flag"></i><label class="coursePick"><select id="course" aria-label="Race course"><option value="roam">Free Roam</option><option value="chase">LMPD Chase</option><option value="patrol">LMPD Patrol</option><option value="bridge">Bridge Dash</option><option value="i64">I-64 West</option><option value="downtown">Downtown</option></select></label><i></i><span id="km"></span><select id="climate" aria-label="Time of day and weather"><option value="day">Daylight</option><option value="sunset">Sunset</option><option value="storm">Thunderstorm</option><option value="rain">Night rain</option><option value="dry">Clear night</option></select></div>
 <h1><span>Midnight</span> <span>Sprint</span></h1>
@@ -457,6 +502,28 @@ body.googleRide #tip{max-width:58vw;white-space:normal} body.googleRide #pauseWe
 <p class="touchHelp" id="phoneHelp">Steer + Drift to slide · Hold Drift before GO for a burnout</p>
 </section>
 </main>
+<dialog id="closet" aria-labelledby="lockerTitle">
+<form id="lockerForm">
+<div class="lockerModel">
+<span class="mono">SpeedParts &nbsp; / &nbsp; KY</span>
+<canvas id="tryOn" width="560" height="800" aria-label="Driver preview. Drag to rotate." tabindex="0"></canvas>
+<div><button id="leftSpin" type="button" aria-label="Rotate left">‹</button><button type="button" id="spinGuide">360° · Drag to turn</button><button id="rightSpin" type="button" aria-label="Rotate right">›</button></div>
+</div>
+<div class="lockerFields">
+<div class="row"><h2 id="lockerTitle">Your driver</h2><button id="discard" type="button" aria-label="Cancel changes">×</button></div>
+<div class="wearGrid">
+<label>Name<input id="callSign" maxlength="14" autocomplete="off" spellcheck="false"></label>
+<label>Number<input id="raceNo" inputmode="numeric" maxlength="2" pattern="[0-9]{1,2}" required></label>
+<label>Character<select id="face"><option>Jett</option><option>Rae</option><option>Mateo</option></select></label>
+<label>Outfit<select id="look"><option>Race suit</option><option>Varsity</option><option>Hoodie</option><option>Pit crew</option><option>Neon armor</option></select></label>
+<label>Headwear<select id="hat"><option>None</option><option>Flat brim</option><option>Beanie</option><option>Race helmet</option></select></label>
+<label>Shoes<select id="shoe"><option>Race boots</option><option>White lows</option><option>High tops</option></select></label>
+</div>
+<div id="inks" aria-label="Outfit color"></div>
+<div class="kit"><button type="button" id="pulse">Pulse pistol</button><button type="button" id="scatter">Scatter blaster</button><button type="button" id="rapid">Arc carbine</button><button type="button" id="shock">Shock launcher</button></div>
+<button class="button" type="submit" id="wear">Save driver</button>
+<button class="flat" type="button" id="wearWalk">Save &amp; explore on foot →</button>
+</div></form></dialog>
 <dialog id="cityMap" aria-labelledby="cityTitle">
 <div class="row shopTop"><div><div class="small" id="courseInfo"></div><h2 id="cityTitle">Downtown Louisville</h2></div>
 <button class="icon" id="closeMap" aria-label="Close map">✕</button></div>
@@ -531,8 +598,9 @@ body.googleRide #tip{max-width:58vw;white-space:normal} body.googleRide #pauseWe
 <div class="tools"><button class="icon audio" aria-label="Turn sound on"></button><button class="icon" id="beacons" title="Lights and siren (L)" aria-label="Lights and siren" aria-pressed="true"></button><button class="icon townOnly" id="viewMode" title="Camera (C)" aria-label="Hood camera" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button><button class="icon townOnly" id="townMap" aria-label="View 3D map" title="Map (M)"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg></button><button class="icon townOnly" id="resetCity" aria-label="Return car to lane" title="Return to lane (R)">↺</button><button class="icon" id="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path stroke-width="5" d="M8 5v14m8-14v14"/></svg></button></div>
 </div>
 <div id="mirror"><canvas id="rearGlass" width="440" height="126" aria-label="Live rearview mirror"></canvas><div class="readout"><span id="gapLabel"></span><span id="routes"></span></div><div id="risk"></div></div>
-<div id="street"></div><canvas id="minimap" width="432" height="136" aria-label="Race positions"></canvas><div class="ride"><div><div class="speed" id="velocity">0</div><b class="small">KM/H</b></div><div><b class="small" id="boostText">NOS</b><div id="nitro"><div id="fuel"></div></div></div></div>
-<div class="pedals"><button data-act="l" aria-label="Steer left"><svg><use href="#back"/></svg></button><button data-act="r" aria-label="Steer right"><svg><use href="#next"/></svg></button><button class="drift" data-act="drift" aria-label="Hold for drift or burnout">Drift</button><button class="brake" data-act="b" id="brakePedal">Brake</button><button class="boost" data-act="n" id="gasPedal">NOS</button><button class="townOnly spray" data-act="n" aria-label="Hold for nitrous boost">NOS</button></div>
+<div id="street"></div><canvas id="minimap" width="432" height="136" aria-label="Race positions"></canvas><div class="ride"><div><div class="speed" id="velocity">0</div><b class="small">KM/H</b></div><button type="button" id="onFoot" hidden><canvas id="miniDriver" width="140" height="140"></canvas><span><small id="footKey">G · Walk</small><b id="footText">Get out</b></span></button><div id="charge"><b class="small" id="boostText">NOS</b><div id="nitro"><div id="fuel"></div></div></div></div>
+<div id="walkSight" hidden></div><button id="weaponSwitch" type="button" hidden><span><small id="weaponKey"></small><b id="weaponText"></b></span></button>
+<div class="pedals"><button data-act="l" aria-label="Steer left"><svg><use href="#back"/></svg></button><button data-act="r" aria-label="Steer right"><svg><use href="#next"/></svg></button><button class="drift" data-act="drift" aria-label="Hold for drift or burnout">Drift</button><button class="brake" data-act="b" id="brakePedal">Brake</button><button class="boost" data-act="n" id="gasPedal">NOS</button><button id="nitrousPedal" class="townOnly spray" data-act="n" aria-label="Hold for nitrous boost">NOS</button></div>
 </div>
 <div id="countdown" aria-live="polite"></div><div id="tip">Auto throttle · Hold X for a burnout · Steer + X to drift</div><div id="flash"></div>
 <div id="overlay" hidden>
@@ -543,6 +611,7 @@ body.googleRide #tip{max-width:58vw;white-space:normal} body.googleRide #pauseWe
 </div>
 </div>
 </section>
+<script src="./sprint-driver.js"></script>
 <script src="./sprint-radio.js"></script>
 <script>
 "use strict";
@@ -1811,7 +1880,7 @@ turboGain.gain.setTargetAtTime(turboSpool*.19,now,.075);
 airFilter.frequency.setTargetAtTime(1150+turboSpool*1900+airRelease*900,now,.065);
 airGain.gain.setTargetAtTime(airRelease*.84+turboSpool*.055,now,.045)
 }
-volume.gain.setTargetAtTime(mode==='count'&&!slide.burning?0:shift?.009:.032+.028*load,now,.03)
+volume.gain.setTargetAtTime(foot||mode==='count'&&!slide.burning?0:shift?.009:.032+.028*load,now,.03)
 }
 function initAudio(){
 if(!sound)return;
@@ -2441,7 +2510,7 @@ for(const o of drivers){
 o.v+=clamp(o.limit-o.v,-5.8*dt,2.65*dt);
 const step=min(o.v*dt,max(0,o.room));o.t+=step;o.room-=step;
 positionDriver(o);
-if(abs(me.x-o.x)<5.2&&abs(me.y-o.y)<5.2&&contact(me.x,me.y,me.a+slide.angle,[o])){
+if(foot?(nearCar(me.x,me.y,o)||contact(foot.park.x,foot.park.y,foot.park.a,[o])):abs(me.x-o.x)<5.2&&abs(me.y-o.y)<5.2&&contact(me.x,me.y,me.a+slide.angle,[o])){
 o.t-=step;o.v=0;o.limit=0;o.braking=true;positionDriver(o);continue
 }
 if(o.pass&&o.t>=o.e.length-gate+o.crossLength){
@@ -2484,6 +2553,7 @@ if(inside)return false
 return true
 }
 function resetCar(){
+if(foot){toggleFoot();return}
 returnArc=null;
 if(chase){start();return}
 const here=travelLane(roadCache),t=here.u*(me.x-here.from.x)+here.v*(me.y-here.from.y);
@@ -2741,6 +2811,334 @@ if(active&&!burn){g.textAlign='right';g.fillText('×'+s.combo.toFixed(1),167,-48
 g.font='italic 900 '+(active||burn?25:17)+'px Arial';g.fillStyle='#f5fbff';g.fillText(value,13,-24,150);
 g.fillStyle='#57718a';g.fillRect(14,-6,149,2);g.fillStyle=c;g.fillRect(14,-6,149*fill,2);
 g.restore()
+}
+const roster=window.makeSprintRoster?.();
+let foot=null,driver={face:0,skin:0,hat:1,look:1,shoe:1,name:'Jett',code:'07',gun:0};
+const footEnabled=course==='roam'&&!!roster;
+const weapons=['Pulse pistol','Scatter blaster','Arc carbine','Shock launcher'];
+const gunButtons=['pulse','scatter','rapid','shock'];
+function wardrobe(){
+ if(!roster)return;
+ const panel=$('closet'),model=$('tryOn'),keys=['face','hat','look','shoe'];
+ const names=['Jett','Rae','Mateo'];
+ try{
+  const saved=JSON.parse(read('roster','{}'));
+  for(const [k,n] of Object.entries({face:3,hat:4,shoe:3,look:5,skin:6,gun:4})){
+   if(Number.isInteger(saved[k])&&saved[k]>=0&&saved[k]<n)driver[k]=saved[k]
+  }
+  if(typeof saved.name==='string'&&saved.name.trim())driver.name=saved.name.slice(0,14);
+  if(/^[0-9]{2}$/.test(saved.code))driver.code=String(saved.code)
+ }catch{}
+ let draft,angle=-.42,drag,showGear=false;
+ const badge=()=>{
+  $('miniDriver').getContext('2d').clearRect(0,0,140,140);
+  $('driverName').textContent=driver.name;
+  $('driverNo').textContent='Driver '+driver.code;
+  roster.render($('profile'),{...driver,angle:-.38,center:1.625,height:.605,gun:-1});
+  $('miniDriver').getContext('2d').drawImage($('profile'),0,0);
+  $('onFoot').hidden=!footEnabled;
+  $('driverChip').hidden=false
+ };
+ const preview=()=>{
+  panel.style.setProperty('--kit',roster.inks[draft.skin]);
+  for(const [i,el] of Array.from($('inks').children).entries())el.setAttribute('aria-pressed',i===draft.skin);
+  gunButtons.forEach((key,i)=>$(key).setAttribute('aria-pressed',draft.gun===i));
+  roster.render(model,{...draft,angle,gun:showGear?draft.gun:-1,height:showGear?2.1:1.99})
+ };
+ roster.inks.forEach((ink,i)=>{
+  const b=document.createElement('button');b.type='button';b.style.background=ink;
+  b.setAttribute('aria-label',['Cyan','Crimson','Amber','Purple','Green','White'][i]);
+  b.onclick=()=>{draft.skin=i;preview()};$('inks').append(b)
+ });
+ for(const key of keys)$(key).onchange=()=>{
+  draft[key]=$(key).selectedIndex;showGear=false;
+  if(key==='face'&&names.includes($('callSign').value))$('callSign').value=names[draft.face];
+  preview()
+ };
+ $('raceNo').oninput=()=>{draft.code=$('raceNo').value.replace(/\D/g,'').slice(0,2).padStart(2,'0');preview()};
+ gunButtons.forEach((key,i)=>$(key).onclick=()=>{draft.gun=i;showGear=true;angle=-.79;preview()});
+ $('driverChip').onclick=()=>{
+  draft={...driver};drag=null;showGear=false;angle=-.42;
+  for(const key of keys)$(key).selectedIndex=draft[key];
+  $('callSign').value=draft.name;$('raceNo').value=draft.code;
+  $('wearWalk').hidden=!footEnabled;
+  panel.showModal();preview()
+ };
+ $('leftSpin').onclick=()=>{angle-=Math.PI/4;preview()};
+ $('rightSpin').onclick=()=>{angle+=Math.PI/4;preview()};
+ $('spinGuide').onclick=()=>{angle+=Math.PI;preview()};
+ model.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){angle+=e.key==='ArrowLeft'?-.22:.22;preview();e.preventDefault()}};
+ model.onpointerdown=e=>{drag={id:e.pointerId,x:e.clientX,angle};model.setPointerCapture(e.pointerId)};
+ model.onpointermove=e=>{if(drag?.id===e.pointerId){angle=drag.angle+(e.clientX-drag.x)*TAU/model.clientWidth;preview()}};
+ model.onlostpointercapture=model.onpointerup=model.onpointercancel=()=>drag=null;
+ $('discard').onclick=()=>panel.close();
+ function apply(walk){
+  if(!$('lockerForm').reportValidity())return;
+  draft.name=$('callSign').value.trim().slice(0,14)||names[draft.face];
+  draft.code=$('raceNo').value.padStart(2,'0');
+  driver={...draft};save('roster',JSON.stringify(driver));badge();panel.close();
+  
+  if(walk){start();if(!foot)toggleFoot()}
+ }
+ $('wearWalk').onclick=()=>apply(true);
+ $('lockerForm').onsubmit=e=>{e.preventDefault();apply(false)};
+ $('onFoot').onclick=toggleFoot;
+ $('driverChip').title='Customize driver, outfit and gear';
+ $('weaponSwitch').onclick=()=>{if(foot&&mode==='run')arm((foot.gun+1)%4)};
+ badge()
+}
+
+function walkUI(active){
+ if(!footEnabled)return;
+ document.body.classList.toggle('onFoot',active);
+ $('walkSight').hidden=$('weaponSwitch').hidden=!active;
+ $('footText').textContent=active?'Return':'Get out';
+ $('footKey').textContent=active?'G · Car':'G · Walk';
+ $('gasPedal').textContent=active?'Walk':'Gas';$('brakePedal').textContent=active?'Back':'Brake / R';
+ $('nitrousPedal').textContent=active?'Run':'NOS';
+ $('nitrousPedal').setAttribute('aria-label',active?'Hold to sprint':'Hold for nitrous boost');
+ const fire=document.querySelector('.pedals .drift');
+ fire.textContent=active?'Fire':'Drift';fire.setAttribute('aria-label',active?'Fire equipped weapon':'Hold for drift or burnout');
+ hotkeys.Space=active?'drift':'n';
+ $('viewMode').title=active?'Orbit camera':'Change camera'
+}
+function arm(id){
+ foot.gun=id;
+ $('weaponText').textContent=weapons[id];$('weaponKey').textContent='0'+(id+1)+' / 04 · Switch'
+}
+function nearCar(x,y,o){
+ const dx=x-o.x,dy=y-o.y;
+ if(abs(dx)>4||abs(dy)>4)return false;
+ const a=cos(o.a),b=sin(o.a);
+ return abs(dx*a+dy*b)<o.c.L+.32&&abs(dx*b-dy*a)<1.29
+}
+function walkable(x,y){
+ const r=carriageway(x,y);
+ if(r.dist>(r.seg.bridge?5.6:10.1))return false;
+ if(r.dist<6)return true;
+ for(const b of blocks){
+  if(abs(b.x-x)>b.rad+.5||abs(b.y-y)>b.rad+.5)continue;
+  let hit=false;const v=b.v;
+  for(let i=0,j=v.length-2;i<v.length;j=i,i+=2){
+   if((v[i+1]>y)!==(v[j+1]>y)&&x<(v[j]-v[i])*(y-v[i+1])/(v[j+1]-v[i+1])+v[i])hit=!hit
+  }
+  if(hit)return false
+ }
+ return true
+}
+function canStep(x,y){
+ return walkable(x,y)&&!nearCar(x,y,foot.park)&&!drivers.some(o=>nearCar(x,y,o))
+}
+function toggleFoot(){
+ if(!footEnabled||mode!=='run')return;
+ if(foot){
+  const state=foot;foot=null;walkUI(false);resetKeys();followCamera();
+  Object.assign(me,state.park);freeCamera=me.a;roadCache=carriageway(me.x,me.y);
+  $('tip').hidden=true;notify('Back in the car');return
+ }
+ if(googleDrive||googlePeek){notify('Return to the street camera first');return}
+ if(abs(me.v)>1||returnArc){notify('Stop the car to get out');return}
+ const park={x:me.x,y:me.y,a:me.a,v:0,c:me.c};
+ let p;
+ for(const [side,front] of [[-2.2,0],[2.2,0],[0,3],[0,-3]]){
+  const x=me.x-sin(me.a)*side+cos(me.a)*front,y=me.y+cos(me.a)*side+sin(me.a)*front;
+  if(walkable(x,y)&&!drivers.some(o=>nearCar(x,y,o))){p={x,y};break}
+ }
+ if(!p){notify('Move to a clear spot');return}
+ resetKeys();followCamera();clearSlide(false);steering=steerLock=reverseHold=0;bonnet=drone=skylineMode=false;
+ $('minimap').setAttribute('aria-pressed','false');$('viewMode').setAttribute('aria-pressed','false');
+ freeCamera=park.a;Object.assign(me,p,{v:0,a:park.a});roadCache=carriageway(me.x,me.y);
+ foot={park,bots:[],shots:[],born:time,last:-10,phase:0,face:me.a+PI-.47,shield:100,tags:0,lastHit:-9,immune:0,
+  player:canvas(330,448),distance:0};
+ walkUI(true);arm(driver.gun);
+ $('tip').textContent=innerWidth<730||matchMedia('(pointer:coarse)').matches?'Drag to look around · Walk or Run · Fire to tag rivals':'WASD move · Drag or Q / E to look · Shift sprint · Space fire · 1–4 switch · G return';
+ $('tip').hidden=false;
+ for(let i=0;i<5;i++)spawnRival(i)
+}
+
+// Free Roam tag arena. Rival runners patrol their block until challenged.
+// Civilian street life and vehicle collisions stay separate from the match.
+function spawnRival(i){
+ const r=roadCache,e=r.seg,u=e.u,v=e.v,side=cos(freeCamera)*u+sin(freeCamera)*v<0?-1:1;
+ const n=[11,18,-15,27,-29][i],off=[r.side,4,-4,-1.2,2.1][i];
+ let t=clamp(r.along+side*n,1,e.length-1);
+ if(abs(t-r.along)<6)t=clamp(r.along-side*n,1,e.length-1);
+ const p={id:i,x:e.a.x+u*t-v*off,y:e.a.y+v*t+u*off,u,v,
+  a:Math.atan2(v,u)+(i%2?0:PI),dir:i%2?1:-1,step:i*.9,shield:100,
+  name:['Nova','Axel','Cruz','Val','Sage'][i],alert:0,reload:0,hit:-1,
+  skin:i+1,hat:[2,0,1,3,0][i],shoe:i%3,face:[1,2,0,1,2][i],code:String(21+i),look:[1,3,4,0,2][i]};
+ for(let j=0;j<9&&!canStep(p.x,p.y);j++){p.x-=v*.72*(off>0?-1:1);p.y+=u*.72*(off>0?-1:1)}
+ p.homeX=p.x;p.homeY=p.y;
+ foot.bots[i]=p
+}
+function rivalDistance(p){return Math.hypot(p.x-me.x,p.y-me.y)}
+function tagSight(p){
+ const d=rivalDistance(p),dx=p.x-me.x,dy=p.y-me.y;
+ for(let t=1;t<d-.6;t+=1.6){
+  const x=me.x+dx*t/d,y=me.y+dy*t/d;
+  if(carriageway(x,y).dist>10.1||nearCar(x,y,foot.park))return false
+ }
+ return true
+}
+function findRival(){
+ const dir=freeCamera+orbit;let best=null,score=Infinity;
+ for(const p of foot.bots){
+  if(p.out)continue;
+  const d=rivalDistance(p),error=abs(angleDiff(Math.atan2(p.y-me.y,p.x-me.x)-dir));
+  const k=error+d*.003;
+  if(d<=[48,17,34,26][foot.gun]&&error<.16+.38/max(d,1)&&k<score&&tagSight(p)){score=k;best=p}
+ }
+ return best
+}
+function tagBot(p,damage){
+ if(p.out)return;
+ if(time>=p.alert)p.reload=time+1.4;
+ p.alert=time+8;p.hit=time;p.shield=max(0,p.shield-damage);
+ if(!p.shield){
+  p.out=time+5;foot.tags++;
+  notify(p.name+' tagged · '+foot.tags+(foot.tags===1?' point':' points'),1);
+  tone(620,.14,1030)
+ }
+}
+function beam(from,to,color,blast=false){
+ foot.shots.push({x:from.x,y:from.y,X:to.x,Y:to.y,t:time,color,blast})
+}
+function fireGun(){
+ const f=foot,n=f.gun,delay=[.31,.72,.095,1.21][n];
+ if(time<f.last+delay)return;
+ const target=findRival(),dir=target?Math.atan2(target.y-me.y,target.x-me.x):freeCamera+orbit;
+ const color=['#37edff','#ffa038','#8bff70','#e57aff'][n],reach=[48,17,34,26][n];
+ const origin={x:me.x+cos(dir)*.81-sin(dir)*.26,y:me.y+sin(dir)*.81+cos(dir)*.26};
+ f.last=time;f.face=dir;
+ tone([540,176,371,121][n],min(.2,delay*.83),n===3?42:94);
+ const d=target?min(reach,rivalDistance(target)):reach;
+ const goal={x:me.x+cos(dir)*d,y:me.y+sin(dir)*d};
+ if(n===1){
+  for(let j=-3;j<=3;j++){
+   const a=dir+.052*j;
+   beam(origin,{x:me.x+cos(a)*d,y:me.y+sin(a)*d},color)
+  }
+  for(const p of f.bots)if(!p.out&&rivalDistance(p)<=reach&&abs(angleDiff(Math.atan2(p.y-me.y,p.x-me.x)-dir))<.21&&tagSight(p))tagBot(p,rivalDistance(p)<8?100:52)
+ }else{
+  beam(origin,goal,color,n===3);
+  if(n===3){
+   for(const p of f.bots)if(!p.out&&Math.hypot(p.x-goal.x,p.y-goal.y)<5&&tagSight(p))tagBot(p,85)
+  }else if(target&&rivalDistance(target)<=reach)tagBot(target,n===0?36:15)
+ }
+}
+function walkTick(dt){
+ time+=dt;slide.clock+=dt;
+ if(notice>0&&(notice-=dt)<=0)$('flash').textContent='';
+ const f=foot;
+ const sprint=hold('n'),v=+hold('g')-+hold('b')+(sprint&&!hold('g')&&!hold('b')&&!hold('l')&&!hold('r')?1:0);
+ const u=+hold('r')-+hold('l'),go=v||u,dir=freeCamera+orbit+Math.atan2(u,v);
+ const speed=go?(sprint?5.9:2.65):0;
+ const dx=cos(dir)*speed*dt,dy=sin(dir)*speed*dt;
+ const x0=me.x,y0=me.y;
+ if(dx&&canStep(me.x+dx,me.y))me.x+=dx;
+ if(dy&&canStep(me.x,me.y+dy))me.y+=dy;
+ const step=Math.hypot(me.x-x0,me.y-y0);
+ me.v=step/dt||0;f.distance+=step;f.phase+=step*(sprint?3.54:4.72);
+ me.a=angleDiff(freeCamera+orbit);roadCache=carriageway(me.x,me.y);
+ if(go&&time>f.last+.27)f.face=angleDiff(f.face+angleDiff(dir-f.face)*(1-Math.exp(-dt*15)));
+ if(time-f.born>8||f.distance>4)$('tip').hidden=true;
+ if(hold('drift'))fireGun();
+ if(time-f.lastHit>3)f.shield=min(100,f.shield+dt*13);
+ f.shots=f.shots.filter(s=>time-s.t<(s.blast?.49:.16));
+ for(const p of f.bots){
+  const d=rivalDistance(p);
+  if(p.out){if(time>p.out)spawnRival(p.id);continue}
+  if(d>59){spawnRival(p.id);continue}
+  const duel=p.alert>time;
+  const a=Math.atan2(me.y-p.y,me.x-p.x);
+  const walk=duel?(d>12?a:a+PI*.5*p.dir):Math.atan2(p.v*p.dir,p.u*p.dir);
+  const stride=dt*(duel?2.72:1.15+.14*p.id);
+  const x=p.x+cos(walk)*stride,y=p.y+sin(walk)*stride;
+  if((!duel&&Math.hypot(x-p.homeX,y-p.homeY)>7.4)||!canStep(x,y)||Math.hypot(me.x-x,me.y-y)<1.45){
+   p.dir*=-1;p.homeX=p.x;p.homeY=p.y
+  }else{p.x=x;p.y=y;p.step+=stride*4.4}
+  p.a=duel?a:walk;
+  if(duel&&d<24&&time>p.reload&&tagSight(p)){
+   p.reload=time+1.55;
+   const dodge=me.v>4;
+   beam(p,{x:me.x+(dodge?1.7:0),y:me.y},'#ff475f');
+   if(!dodge&&time>f.immune){
+    f.shield-=18;f.lastHit=time;
+    if(f.shield<=0){
+     f.shield=100;f.immune=time+4;
+     for(const rival of f.bots)rival.alert=0;
+     notify('Shield reset · Sprint to dodge',2)
+    }
+   }
+  }
+ }
+ cityTraffic(dt)
+}
+function drawRunner(g,p,pos,self){
+ const f=foot,angle=angleDiff(PI+(camera.dir-(self?f.face:p.a)));
+ const moving=self?me.v>.1:true,step=moving?(self?f.phase:p.step):0;
+ const lift=mutedMotion?0:moving?.032*abs(sin(step)):0;
+ const pitch=Math.atan2(camera.eye-.95,pos.z);
+ const snap=self?98:9,stance=round(angle*snap),phase=round(step*(self?5:1.4));
+ const fire=self&&!mutedMotion?clamp(1-(time-f.last)/.15):0;
+ const gun=self?f.gun:p.alert>time?p.id%4:-1;
+ const code=[self?'me':p.id,stance,phase,round(pitch*24),gun,round(fire*4),moving].join('/');
+ const sprite=self?f.player:p.sprite||(p.sprite=canvas(106,144));
+ if(sprite.pose!==code){
+  roster.render(sprite,{...(self?driver:p),angle,move:moving?(self&&me.v>4?1:.63):0,step,fire,gun,tilt:pitch});
+  sprite.pose=code
+ }
+ const h=pos.k*1.99,w=h*sprite.width/sprite.height;
+ glow(g,pos.x,pos.y,pos.k*.59,'#010414d9',pos.k*.14);
+ if(raining){
+  g.save();g.translate(pos.x,pos.y);g.scale(1,-.45);g.globalAlpha=.135;
+  g.drawImage(sprite,-w/2,-h,w,h);g.restore()
+ }
+ if(!self&&time-p.hit<.2)glow(g,pos.x,pos.y-h*.5,h*.66,'#f37a64cf');
+ g.drawImage(sprite,pos.x-w/2,pos.y-h*(.976+lift*.5),w,h);
+ if(self||pos.z>36)return;
+ const y=pos.y-h-16,t=roster.inks[p.skin];
+ g.save();g.textAlign='center';g.font='bold 11px Arial';
+ g.fillStyle='#020919dc';g.fillRect(pos.x-31,y-12,62,18);
+ g.fillStyle=t;g.fillText(p.name.toUpperCase(),pos.x,y);
+ g.fillRect(pos.x-31,y+4,.62*p.shield,2);g.restore()
+}
+function walkObjects(g,list){
+ const f=foot;
+ for(const p of f.bots){
+  if(p.out)continue;
+  const pos=project(p.x,p.y);
+  if(pos.z>1.6&&pos.z<54&&abs(pos.x-viewW/2)<viewW/2+pos.k&&inSight(p.x,p.y))list.push({z:pos.z,paint:()=>drawRunner(g,p,pos,false)})
+ }
+ const pos=project(f.park.x,f.park.y);
+ if(pos.z>2.5&&pos.z<80&&inSight(f.park.x,f.park.y))list.push({z:pos.z,paint:()=>drawTownCar(g,f.park,pos)});
+}
+function walkEffects(g){
+ const f=foot,pos=project(me.x,me.y);
+ drawRunner(g,driver,pos,true);
+ const aim=findRival();
+ const point=aim?project(aim.x,aim.y,1.19):project(me.x+camera.cs*22,me.y+camera.sn*22,1.19);
+ const sight=$('walkSight');
+ sight.style.left=point.x+'px';sight.style.top=point.y+'px';sight.classList.toggle('lock',!!aim);
+ if(!mutedMotion&&time-f.lastHit<.45){
+  g.save();g.globalAlpha=clamp(1-(time-f.lastHit)/.45);
+  g.fillStyle=grad(g,0,0,viewW,0,[[0,'#ff193696'],[.17,'#fa314000'],[.82,'#ff193600'],[1,'#ff193696']]);g.fillRect(0,0,viewW,viewH);
+  g.restore()
+ }
+ g.save();g.globalCompositeOperation='lighter';
+ for(const s of f.shots){
+  const a=project(s.x,s.y,1.34),b=project(s.X,s.Y,1.18);
+  if(b.z<1)continue;
+  const age=time-s.t;
+  g.globalAlpha=clamp(1-age/.16);
+  if(a.z>1){line(g,a.x,a.y,b.x,b.y,s.color,3.1);line(g,a.x,a.y,b.x,b.y,'#ffffff',1)}
+  glow(g,b.x,b.y,clamp(.69*b.k,12,79),s.color);
+  if(s.blast&&!mutedMotion){
+   g.globalAlpha=.73*clamp(1-age/.49);g.strokeStyle=s.color;g.lineWidth=3;
+   g.beginPath();g.arc(b.x,b.y,b.k*age*10,0,TAU);g.stroke()
+  }
+ }
+ g.restore()
 }
 function driveTown(dt){
 time+=dt;impact=max(0,impact-dt);shake=max(0,shake-dt*1.45);
@@ -3249,6 +3647,7 @@ if(p.z>1.5&&q.z>1.5)line(g,p.x,p.y,q.x,q.y,lightInk(color,power*(1-t)*(.12+rng()
 g.restore()
 }
 function headlightGround(g){
+if(foot)return;
 if(!roaming||day||bonnet&&googleDrive)return;
 const ux=cos(me.a+slide.angle),uy=sin(me.a+slide.angle);
 g.save();g.globalCompositeOperation='lighter';
@@ -4160,7 +4559,7 @@ return
 }
 }
 if(spin)orbit=angleDiff(orbit+spin*dt*2.5);
-else if(!dragCamera&&speed>1.2){
+else if(!foot&&!dragCamera&&speed>1.2){
 orbit*=Math.exp(-dt*3.4);lift*=Math.exp(-dt*3.4)
 }
 }
@@ -4177,12 +4576,14 @@ opening=0;dragCamera={id:e.pointerId,x:e.clientX,y:e.clientY,angle:orbit,height:
 track.setPointerCapture(e.pointerId);track.style.cursor='grabbing'
 };
 track.onpointermove=e=>{
+if(dragCamera?.id===e.pointerId&&Math.hypot(e.clientX-dragCamera.x,e.clientY-dragCamera.y)>5)dragCamera.moved=true;
 if(dragCamera?.id!==e.pointerId)return;
 orbit=angleDiff(dragCamera.angle-TAU*(e.clientX-dragCamera.x)/viewW);
 lift=clamp(dragCamera.height+(e.clientY-dragCamera.y)/viewH,-.13,.35)
 };
 track.onpointerup=track.onpointercancel=track.onlostpointercapture=e=>{
 if(dragCamera?.id!==e.pointerId)return;
+if(foot&&e.type==='pointerup'&&!dragCamera.moved)fireGun();
 dragCamera=null;track.style.cursor='grab'
 }
 }
@@ -4311,6 +4712,7 @@ const rolling=890+raw*(revLimit-935)+load*275+(boosting?350:0);
 const goal=min(revLimit+150,max(rolling+slide.force*1550,slide.spin*revLimit*(.94+.038*sin(slide.clock*33))));
 instruments.rpm=mix(instruments.rpm,goal,1-Math.exp(-dt*15));
 const throttle=roaming?+(hold('g')||boosting):+(mode==='run'&&!hold('b'));
+if(foot){turboSpool=airRelease=flameBurst=0;return}
 const spoolDemand=clamp((instruments.rpm-1500)/5100)*throttle;
 const previousSpool=turboSpool;
 turboSpool=mix(turboSpool,boosting?1:spoolDemand,1-Math.exp(-dt*(throttle?3.6:6)));
@@ -4441,7 +4843,7 @@ const s=.78+t*.48;
 line(g,w*.5+u*s,F+v*s,w*.5+u*(s+.12),F+v*(s+.12),'rgba(156,233,255,'+((speed-.67)*.36*t)+')',1.4)
 }
 }
-dashboard(g);driftGauge(g)
+if(!foot){dashboard(g);driftGauge(g)}
 }
 function districtLights(g){
 if(highway||day)return;
@@ -4509,7 +4911,7 @@ function townHUD(){
 const m=$('minimap').getContext('2d'),W=432,H=250;
 m.clearRect(0,0,W,H);
 m.lineCap='round';
-const xy=(x,y)=>[W/2+(x-me.x)*.87,H/2+(y-me.y)*.87];
+const xy=(x,y)=>[W/2+(x-me.x)*(foot?2.27:.87),H/2+(y-me.y)*(foot?2.27:.87)];
 for(const size of [14,9]){
 for(const s of streets){
 if(!s.bridge&&(abs(s.a.x-me.x)>570||abs(s.a.y-me.y)>500))continue;
@@ -4531,18 +4933,35 @@ const r=travelLane(roadCache),node=r.to;
 const rem=max(0,(node.x-me.x)*r.u+(node.y-me.y)*r.v);
 const color=node.landing?0:signal(node,r.v!==0),next=r.v?streetNames[node.j]:crossNames[node.i];
 dot(m,...xy(node.x,node.y),9,['#31faaa','#ffc861','#ff5d6c'][color]);
+if(foot){
+ for(const rival of foot.bots){
+  if(rival.out)continue;
+  const x=W/2+(rival.x-me.x)*2.27,y=H/2+(rival.y-me.y)*2.27;
+  dot(m,x,y,11,'#041229');dot(m,x,y,7,roster.inks[rival.skin])
+ }
+ const pt=xy(foot.park.x,foot.park.y);
+ m.fillStyle='#ffffff';m.fillRect(pt[0]-6,pt[1]-6,12,12)
+}
 m.save();m.translate(W/2,H/2);m.rotate(me.a+slide.angle);
-dot(m,0,0,20,'#051025');poly(m,'#2ffaff',18,0,-12,12,-6,0,-12,-12);m.restore();
+dot(m,0,0,foot?10:20,'#051025');if(foot)m.scale(.55,.55);poly(m,'#2ffaff',18,0,-12,12,-6,0,-12,-12);m.restore();
 m.fillStyle='#d5e7ff';m.textAlign='center';m.font='bold 23px Arial';m.fillText('N',W-22,29);
 $('clock').textContent=roadCache.seg.name;
 $('distance').textContent=next+' · '+round(rem)+' m';
 $('distance').style.color=['#7af9bc','#ffda89','#ff879a'][color];
 $('rank').textContent=(odometer/1000).toFixed(2);
 $('velocity').textContent=round(abs(me.v)*3.6);
+if(foot){
+ $('rank').textContent=foot.tags;$('tripLabel').textContent='Tags';$('tripUnit').textContent='';
+ $('boostText').textContent='Shield '+round(foot.shield)+'%';
+ $('fuel').style.width=foot.shield+'%';
+ $('boostText').classList.remove('firing');return
+}
+if(footEnabled){$('tripLabel').textContent='Trip';$('tripUnit').textContent=' km'}
 nosGauge(me.v<-.02?'Reverse · NOS '+round(me.fuel)+'%':'')
 }
 let bonnet=false,hoodView=null,hoodKey='';
 function changeCamera(){
+if(foot){orbit=angleDiff(orbit+PI);return}
 if(googleDrive){leaveRide();return}
 if(drone){drone=skylineMode=false;$('minimap').setAttribute('aria-pressed','false');changeCamera();return}
 followCamera();
@@ -4575,6 +4994,15 @@ camera.dir=freeCamera+orbit+bias+.294*bend+(mutedMotion?0:rideLean*.88+slide.ang
 camera.back=back;camera.horizon=h*((chase?(landscape?.507:.513):(landscape?.476:.47))-lift*.58);
 camera.eye=max(1.16,(h*(landscape?.826:.712)-camera.horizon)*(back-2.15)/f);
 camera.x=me.x-back*camera.cs;camera.y=me.y-back*camera.sn;
+if(foot){
+ camera.dir=freeCamera+orbit;camera.cs=cos(camera.dir);camera.sn=sin(camera.dir);
+ camera.f=min(w*1.18,h*.99);camera.back=landscape?4.02:3.16;
+ camera.horizon=h*((landscape?.418:.445)-lift*.52);
+ camera.eye=max(1.12,(h*(landscape?.832:.722)-camera.horizon)*camera.back/camera.f);
+ const offset=landscape?.59:.36;
+ camera.x=me.x-camera.back*camera.cs-camera.sn*offset;
+ camera.y=me.y-camera.back*camera.sn+camera.cs*offset
+}
 if(bonnet){
 camera.dir=me.a+slide.angle;camera.cs=cos(camera.dir);camera.sn=sin(camera.dir);
 camera.f=min(1.04*h,w*.96)*(1-boostView*.065);camera.eye=[.87,.851,.803,.795,.897,.91,.966,.956][me.c.id]+.49;
@@ -4588,6 +5016,7 @@ g.fillStyle='#101636';g.fillRect(-4,-4,w+8,h+8);
 backdrop(g,w,h,camera.horizon,skylineH,camera.dir);
 const objects=[];objects.front=[];
 townFloor(g,objects);if(day||dusk)spanShadows(g);architecture(g);signs(g);districtLights(g);storefronts(g);riverCrossing(g);townSignals(g,objects);streetLife(g,objects);
+if(foot)walkObjects(g,objects);
 for(const o of drivers){
 const p=project(o.x,o.y);
 if(p.z<2.5||p.z>198||p.x< -p.k*3||p.x>w+p.k*3||!inSight(o.x,o.y))continue;
@@ -4604,7 +5033,7 @@ wetStreet(g);puddleSurface(g);waterRings(g);neonReflections(g);drawRubber(g);
 if(chase)searchLight(g);
 objects.sort((a,b)=>b.z-a.z);for(const item of objects)item.paint();
 drawWater(g);
-if(bonnet)drawBonnet(g);else drawTownCar(g,me,project(me.x,me.y));
+if(foot)walkEffects(g);else if(bonnet)drawBonnet(g);else drawTownCar(g,me,project(me.x,me.y));
 for(const paint of objects.front)paint();
 emergencyWash(g);
 g.restore();lens(g);atmosphere(g);townHUD();if(chase)rearView()
@@ -4997,6 +5426,7 @@ e.preventDefault();airRange=clamp(airRange*Math.exp(clamp(e.deltaY,-240,240)*.00
 }
 }
 function droneButton(){
+if(foot){notify('Return to the car for aerial view');return}
 if(googleDrive)leaveRide();
 if(!drone){drone=true;skylineMode=false}
 else if(!skylineMode){skylineMode=true}
@@ -5705,6 +6135,7 @@ $('flash').textContent=msg;notice=duration
 let afterCityMap=false;
 function showTownMap(){
 if(googleDrive)leaveRide();
+if(foot){notify('Return to the car to change locations');return}
 if(!roaming||mapBox.open)return;
 afterCityMap=mode==='run';
 if(afterCityMap)pause();
@@ -5737,6 +6168,7 @@ $('courseInfo').textContent='LMPD Patrol · Downtown Louisville'
 }
 freeLook();
 function start(){
+if(foot){foot=null;walkUI(false)}
 followCamera();tireSpin=wheelAngle=rideLean=ridePitch=rideHeave=heaveVelocity=0;curbRaised=false;
 turboSpool=airRelease=flameBurst=lastThrottle=0;
 cancelAnimationFrame(frameId);initAudio();resetKeys();hush();mode='count';
@@ -5770,6 +6202,7 @@ notify(msg,.72);tone(96,.19,32)
 function drive(dt){
 waterTick(dt);powerSlide(dt,turnInput());
 cameraControls(dt);
+if(foot){walkTick(dt);return}
 if(roaming){driveTown(dt);slideTick(dt);if(chase)updatePursuit(dt);return}
 if(mode==='count'){
 slideTick(dt);count-=dt;
@@ -7408,7 +7841,7 @@ if(googleDrive)$('googleLayer').hidden=true;
 if(mode!=='run'&&mode!=='count')return;
 cancelAnimationFrame(frameId);lastMode=mode;mode='paused';hush();resetKeys();
 $('results').replaceChildren();
-overlay('Paused',chase?'Escape on 3 new streets or lead by 55 m for 2 seconds. Gold marks the helicopter. Only cruisers can catch you. If a cruiser boxes you in at low speed for 3 seconds, you are busted. B looks back. M opens the map. R restarts.':patrol?'Drive your LMPD cruiser. Press L or tap the lightbar for lights and siren. Enable sound with the speaker. B looks back. C changes camera. Drag to orbit.':roaming?'Hold Shift, Space or NOS for nitrous. Hold Gas + Drift (X) at a stop for a burnout. At speed, steer and hold Drift. Ease off to bank points. Hold Brake to reverse. Drag to orbit, C for hood view, V to center, M for map, R to reset.':matchMedia('(pointer:coarse)').matches?'Hold Drift during the countdown for a burnout. Steer + Drift to slide. Straighten out to bank points. Blue strips recharge NOS.':'Hold X before GO for a burnout. Steer + X to drift, then straighten out to bank points. Space fires NOS, ↓ brakes, P resumes.','Resume')
+overlay('Paused',foot?'Tag rival runners to score. Sprint to dodge shots. Drag to look around or press Q and E. Tap Fire or press Space. Tap your weapon or press 1–4 to switch. Press G to return to your car.':chase?'Escape on 3 new streets or lead by 55 m for 2 seconds. Gold marks the helicopter. Only cruisers can catch you. If a cruiser boxes you in at low speed for 3 seconds, you are busted. B looks back. M opens the map. R restarts.':patrol?'Drive your LMPD cruiser. Press L or tap the lightbar for lights and siren. Enable sound with the speaker. B looks back. C changes camera. Drag to orbit.':roaming?'Hold Shift, Space or NOS for nitrous. Hold Gas + Drift (X) at a stop for a burnout. At speed, steer and hold Drift. Ease off to bank points. Hold Brake to reverse. Drag to orbit, C for hood view, V to center, M for map, R to reset.':matchMedia('(pointer:coarse)').matches?'Hold Drift during the countdown for a burnout. Steer + Drift to slide. Straighten out to bank points. Blue strips recharge NOS.':'Hold X before GO for a burnout. Steer + X to drift, then straighten out to bank points. Space fires NOS, ↓ brakes, P resumes.','Resume')
 }
 function resume(){
 if(mode!=='paused')return;
@@ -7426,6 +7859,7 @@ $('results').innerHTML=order.map((a,i)=>'<div class="racer '+(a===me?'me':'')+'"
 overlay(place===1?'Victory!':ordinal+' place',clock(time)+' · '+(record?'New '+me.c.code+' best':'Best '+clock(best)),'Race again')
 }
 function garage(){
+if(foot){foot=null;walkUI(false)}
 if(googleDrive)leaveRide();
 cancelAnimationFrame(frameId);resetKeys();hush();mode='garage';$('garage').hidden=false;$('overlay').hidden=true;$('race').hidden=true;
 choose(choice);layout();$('go').focus({preventScroll:true})
@@ -7440,6 +7874,7 @@ const radio=window.createSprintRadio?.({read,save,resumeDriving:resume,pauseDriv
 }});
 const hotkeys={KeyX:'drift',KeyQ:'orbitLeft',KeyE:'orbitRight',ArrowUp:'g',KeyW:'g',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',ArrowDown:'b',KeyS:'b',Space:'n',ShiftLeft:'n',ShiftRight:'n'};
 addEventListener('keydown',e=>{
+if($('closet').open)return;
 if(radio?.panel.open){
  if(!e.metaKey&&!e.altKey&&!e.ctrlKey&&!e.repeat){
   if(e.code==='KeyT'){e.preventDefault();radio.toggle()}
@@ -7468,6 +7903,9 @@ e.preventDefault();if(!e.repeat)start()
 }
 return
 }
+if(footEnabled&&mode==='run'&&code==='KeyG'){e.preventDefault();if(!e.repeat)toggleFoot();return}
+if(foot&&mode==='run'&&/^Digit[1-4]$/.test(code)){e.preventDefault();if(!e.repeat)arm(Number(code.slice(-1))-1);return}
+if(foot&&mode==='run'&&code==='KeyR'){e.preventDefault();if(!e.repeat)toggleFoot();return}
 if(patrol&&mode==='run'&&code==='KeyL'&&!e.repeat){toggleLights();return}
 if(roaming&&mode==='run'&&code==='KeyB'&&!e.repeat){
 if(bonnet)changeCamera();
@@ -7509,8 +7947,11 @@ resizeId=requestAnimationFrame(()=>{if(mode==='garage'){layout();if(mapBox.open)
 });
 if(roaming)setupWorld();
 weatherControls();buildGrid();layout();soundButtons();initWorkshop();
+wardrobe();
+if(roster&&courseQuery.get('view')==='driver')$('driverChip').click();
 if(roaming&&!chase&&courseQuery.get('view')==='tour'){$('openMap').click();streetTour()}
 if(roaming&&courseQuery.get('camera')==='aerial'){drone=true;$('minimap').setAttribute('aria-pressed','true')}
 if(roaming&&courseQuery.get('drive')==='1'&&!courseQuery.has('view')&&!featured){start();if(courseQuery.get('camera')==='street')followCamera()}
+if(footEnabled&&mode==='run'&&courseQuery.get('walk')==='1')toggleFoot();
 })();
 </script></body></html>
