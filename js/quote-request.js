@@ -6,7 +6,7 @@
     page: { sku: "property_site", title: "Property page", prompt: "What should the page include? Do you have photos you can use?" },
     seo: { sku: "seo_starter", title: "Search visibility", prompt: "Which page and market should we focus on?" },
   };
-  const sources = ["nav", "home", "footer", "draft", "tour", "showcase", "direct"];
+  const sources = ["nav", "home", "footer", "draft", "tour", "showcase", "sample", "saved", "direct"];
 
   function priceFor(config, choice) {
     const cents = config.serviceSkus?.[services[choice].sku]?.cents;
