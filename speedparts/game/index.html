@@ -436,6 +436,7 @@ body.googleRide #tip{max-width:58vw;white-space:normal} body.googleRide #pauseWe
 #districtNav button{flex:none;padding:6px 11px;background:#192c45;border:1px solid #496484;color:#e0ecff;border-radius:20px;font:700 12px Arial}
 #districtNav button[aria-pressed=true]{background:#6af4e5;color:#092332;border-color:#a2fff5}
 @media(max-width:640px){#districtNav:not([hidden]){padding:5px 8px;gap:4px}#districtNav button{padding:5px 8px;font-size:11px}}
+#finder #depart:not([hidden]){display:inline-block}
 #garageTabs{display:flex;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 #garageTabs button,#closeCustom,#starRide{color:#d3ebff;background:#0b1b33aa;border:1px solid #556c83;border-radius:6px;padding:8px 14px;font:700 12px Arial}
 #garageTabs button[aria-pressed=true],#starRide[aria-pressed=true]{background:#15384a;border-color:var(--ice);color:#88faff}
@@ -586,7 +587,7 @@ body.onFoot #nitro #fuel{background:linear-gradient(90deg,#15b97c,#8effdc)}
 <dialog id="cityMap" aria-labelledby="cityTitle">
 <div class="row shopTop"><div><div class="small" id="courseInfo"></div><h2 id="cityTitle">Downtown Louisville</h2></div>
 <button class="icon" id="closeMap" aria-label="Close map">✕</button></div>
-<div id="finder" hidden><select id="destination" aria-label="Choose a Louisville destination"></select><button id="layer" aria-pressed="true" title="Toggle aerial photos">Aerial</button><span id="address"></span><button id="tourToggle" aria-pressed="false">Street tour</button><button id="google3d">Google 3D</button><button id="drive3d">Drive 3D</button><button id="depart" disabled>Start here ↗</button></div>
+<div id="finder" hidden><select id="destination" aria-label="Choose a Louisville destination"></select><button id="layer" aria-pressed="true" title="Toggle aerial photos">Aerial</button><span id="address"></span><button id="tourToggle" aria-pressed="false">Street tour</button><button id="google3d">Google 3D</button><button id="drive3d">Drive 3D</button><button id="depart" hidden disabled>Start here ↗</button></div>
 <div id="tourBar" hidden>
 <select id="roadName" aria-label="Tour street"></select>
 <div class="mapsButtons"><button id="tourBack" aria-label="Previous block">‹</button><span id="tourStatus" aria-live="polite"></span><button id="tourNext" aria-label="Next block">›</button></div>
@@ -6546,7 +6547,7 @@ function pickVenue(p){
 if(!p?.link){$('tourBar').hidden=true;$('tourToggle').setAttribute('aria-pressed','false')}
 mapTarget=p;syncDistrictNav(p);$('destination').value=p?.id||'';
 $('address').textContent=p?p.street:'Choose a destination or tap a pin';
-$('depart').disabled=!p;
+$('depart').disabled=!p;$('depart').hidden=!p||chase;
 if(p?.id==='second'){mapAngle=board.clientWidth>board.clientHeight?-1.15:-.14;tilt=.56}
 zoom=p?(p.id==='second'?1.03:2.12):1;
 redrawMap()
