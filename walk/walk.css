@@ -30,7 +30,9 @@ canvas:focus-visible {outline-offset:-3px}
 #hint {left:3vw;bottom:22px}
 .pad {display:grid;grid-template-columns:repeat(3,1fr);bottom:20px;right:3vw;gap:5px}
 .pad button,.room-group button,#full,#reset {width:46px;height:46px;font-size:1.3rem;user-select:none;-webkit-user-select:none;touch-action:none;padding:0}
-#full svg {width:19px}
+#full svg,#evening svg {width:19px}
+#evening {gap:7px;font-size:.85rem}
+#evening[aria-pressed=true] {color:#ffe4ae;border-color:#ffc67a;box-shadow:0 0 16px #ffbc5a45}
 .pad button:first-child {grid-column:2}
 .pad button:nth-child(2){grid-column:1}
 .pad button:active {background:var(--aqua);color:#081923}
@@ -56,6 +58,8 @@ select {min-height:30px;border:0;margin-left:-4px;padding:0 5px 0 0;background:#
   .label {padding:8px 9px;font-size:.72rem;max-width:49%}
   .label b,#count {font-size:.59rem}
   .tools {gap:4px}
+  #evening {width:40px;padding:0}
+  #evening span {display:none}
   .tools #photo {font-size:.75rem;padding:0 8px}
   .room-group {min-width:0;gap:7px;flex:1;max-width:270px}
   .room-group div {flex:1}
@@ -64,6 +68,15 @@ select {min-height:30px;border:0;margin-left:-4px;padding:0 5px 0 0;background:#
   select {font-size:.9rem}
   .pad {bottom:14px}
   footer {justify-content:space-between;padding-bottom:max(11px,env(safe-area-inset-bottom))}
+}
+@media(max-width:390px){
+  .label {padding:7px;font-size:.67rem}
+  .label b {font-size:.54rem;letter-spacing:.07em}
+  .tools #photo {padding:0 6px;font-size:.72rem}
+}
+@media(max-width:346px){
+  .top {flex-wrap:wrap}
+  .tools {margin-left:auto}
 }
 @media(max-height:480px){
   header {display:none}

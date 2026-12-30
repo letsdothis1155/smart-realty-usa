@@ -1,4 +1,4 @@
-import {modelFor} from "/js/room-model.js?v=2";
+import {modelFor} from "/js/room-model.js?v=twilight1";
 import {startingView,move} from "./motion.mjs";
 
 const $ = id => document.getElementById(id);
@@ -52,6 +52,7 @@ function changePhoto(enabled) {
   $("photo").textContent=enabled?"Walk in 3D":"360° photo";
   $("photo").hidden=!source;
   $("hint").textContent=enabled?"Drag or use arrows to look around":matchMedia("(pointer:coarse), (max-width:680px)").matches?"Drag to look · Hold arrows to walk":label;
+  $("evening").hidden=enabled;
   pad.hidden=enabled;
   if(enabled) $("status").hidden=false;
   engine.panorama(enabled?source:null,()=>{
@@ -86,6 +87,13 @@ function controls() {
   $("next").onclick=()=>select(index+1);
   $("room").onchange=()=>select($("room").selectedIndex);
   $("photo").onclick=()=>changePhoto(!panorama);
+  $("evening").onclick=()=>{
+    const button=$("evening");
+    const enabled=button.getAttribute("aria-pressed")!=="true";
+    button.setAttribute("aria-pressed",String(enabled));
+    button.title=enabled?"Restore daytime lighting":"Switch to evening light";
+    engine.setEvening(enabled);
+  };
   $("reset").onclick=reset;
   if (document.fullscreenEnabled) {
     $("full").hidden=false;
@@ -152,7 +160,7 @@ async function start() {
   $("market").textContent=home.location+" · Demo home";
   for (const room of home.rooms) $("room").add(new Option(room.label,room.id));
   try {
-    const {createRenderer}=await import("./scene.js?v=2");
+    const {createRenderer}=await import("./scene.js?v=twilight1");
     engine=createRenderer(canvas,schedule);
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));
