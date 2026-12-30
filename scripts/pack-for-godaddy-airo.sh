@@ -35,7 +35,6 @@ window.SRU_CONFIG = {
   phoneDisplay: "1-800-SMART-USA",
   phoneTel: "+18007627879",
   legalName: "Smart Realty USA LLC",
-  organizerName: "Andrew Iredale",
   formationState: "Kentucky",
   dunsNumber: "",
   ein: "",
@@ -44,7 +43,6 @@ window.SRU_CONFIG = {
   seo: {
     index: true,
     ogImage: "https://smartrealty.us/images/hero-bg.jpg",
-    twitterHandle: "@JrIredale43143",
   },
   presenterMode: true,
   demoPasswordHint: false,

@@ -30,8 +30,6 @@ window.SRU_CONFIG = {
    */
   legalName: "SMART REALTY.US LLC",
   tradeName: "Smart Realty USA",
-  organizerName: "Andrew Iredale Jr",
-  registeredAgent: "Andrew Iredale",
   formationState: "Kentucky",
   entityType: "Kentucky limited liability company",
   management: "member-managed",
@@ -55,7 +53,6 @@ window.SRU_CONFIG = {
   seo: {
     index: true,
     ogImage: "https://smartrealty.us/images/hero-bg.jpg",
-    twitterHandle: "@JrIredale43143",
   },
 
   /**
