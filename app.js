@@ -3121,7 +3121,7 @@ Suggested walkthrough (5–7 minutes):
 Official contact: ${cfg.contactEmail || "andrewiredale@smartrealty.us"}
 
 —
-© 2026 Andrew Iredale Jr / SMART REALTY.US LLC. All rights reserved.
+© 2026 SMART REALTY.US LLC and its sole member. All rights reserved.
 Not a live brokerage transaction platform. For demonstration only.
 `;
 }

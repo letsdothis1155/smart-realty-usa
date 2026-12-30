@@ -1,2 +1,25 @@
 include:
   - .well-known
+
+# Keep internal setup notes and app source copies off the public website.
+exclude:
+  - CUSTOM-DOMAIN-WALKTHROUGH.md
+  - DEPLOY-GODADDY.md
+  - DUNS-AND-COMPANY-SETUP.md
+  - DUNS-APPLICATION-WORKSHEET.md
+  - GO-LIVE-CLOUDFLARE.md
+  - GODADDY-ORGANIZER.md
+  - KENTUCKY-LLC-GUIDE.md
+  - README.md
+  - SHIP-NOW.md
+  - UPLOAD-GODADDY-AIRO.md
+  - room-builder/RIGHTS.md
+  - turnover-prices/README.md
+  - SHARE-EMAIL.txt
+  - android/app/src/main/assets/www
+  - scripts/pack-for-godaddy-airo.sh
+  - node_modules
+  - vendor/bundle
+  - vendor/cache
+  - vendor/gems
+  - vendor/ruby

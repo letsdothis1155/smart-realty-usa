@@ -52,7 +52,7 @@
             <span class="logo-text"><strong>Smart Realty</strong><small>USA</small></span>
           </a>
           <p class="g-footer-tag">Homes, a 3D room preview, and owner tools from a Louisville LLC.</p>
-          <p class="g-fine">© 2026 Andrew Iredale Jr. All rights reserved. SMART REALTY.US LLC operates this site and is not a bank or a licensed brokerage. Copying the original writing, design, or software needs his written permission.</p>
+          <p class="g-fine">© 2026 by the sole member of SMART REALTY.US LLC. All rights reserved. SMART REALTY.US LLC operates this site and is not a bank or a licensed brokerage. Copying the original writing, design, or software needs the owner’s written permission.</p>
         </div>
         <div>
           <h5>Homes</h5>
@@ -82,7 +82,7 @@
         </div>
       </div>
       <div class="container g-footer-bottom">
-        <p>© 2026 Andrew Iredale Jr / SMART REALTY.US LLC · Louisville, KY · All rights reserved. <a href="/terms.html#ownership">Ownership terms</a></p>
+        <p>© 2026 SMART REALTY.US LLC and its sole member · Louisville, KY · All rights reserved. <a href="/terms.html#ownership">Ownership terms</a></p>
       </div>
     </footer>`;
   }
