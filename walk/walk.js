@@ -160,7 +160,7 @@ async function start() {
   $("market").textContent=home.location+" · Demo home";
   for (const room of home.rooms) $("room").add(new Option(room.label,room.id));
   try {
-    const {createRenderer}=await import("./scene.js?v=twilight1");
+    const {createRenderer}=await import("./scene.js?v=twilight2");
     engine=createRenderer(canvas,schedule);
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));

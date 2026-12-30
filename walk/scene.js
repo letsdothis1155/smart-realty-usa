@@ -17,6 +17,35 @@ export function createRenderer(canvas, redraw) {
   const textures=new Map();
   let scene, photo, room, materials, geometries, lights;
   let evening=false;
+  let pending=[];
+  const skyColor=new T.Color();
+  // Unloaded maps sample as black. Show the base materials until their images
+  // arrive, tracking only meshes from the current room during navigation.
+  function prepareMaps() {
+    pending=[];
+    for(const mat of materials.values()) {
+      for(const key of ["map","normalMap"]) {
+        const map=mat[key];
+        if(!map || map.image) continue;
+        pending.push({mat,key,map,color:mat.color.clone()});
+        mat[key]=null;
+        if(map===oak) mat.color.multiply(new T.Color("#bd9571"));
+        if(map===wallArt) mat.color.set("#8c9da8");
+      }
+    }
+  }
+  function updateMaps() {
+    if(pending.length) pending=pending.filter(({mat,key,map,color})=>{
+      if(!map.image) return true;
+      mat[key]=map;
+      if(key==="map") mat.color.copy(color);
+      mat.needsUpdate=true;
+      return false;
+    });
+    scene.environment=daylight.image ? daylight : null;
+    skyColor.set(evening ? "#354564" : "#c4d9ed");
+    scene.background=photo?.image ? photo : scene.environment || skyColor;
+  }
   function texture(path, color=true) {
     if (!textures.has(path)) {
       const map=loader.load(path.split("?")[0],redraw);
@@ -488,13 +517,12 @@ export function createRenderer(canvas, redraw) {
     scene.add(room);
     materials=new Map();
     geometries=new Set();
-    scene.environment=daylight;
-    scene.background=daylight;
     scene.backgroundBlurriness=.008;
     lights={model:m,type,bulbs:[],accents:[]};
     photo=null;
     architecture(m,type);
     furnish(m,type);
+    prepareMaps();
     renderer.shadowMap.needsUpdate=true;
     setEvening(evening);
   }
@@ -508,12 +536,12 @@ export function createRenderer(canvas, redraw) {
       photo.mapping=T.EquirectangularReflectionMapping;
     }
     scene.backgroundBlurriness=photo?0:.008;
-    scene.background=photo||daylight;
     scene.backgroundIntensity=photo?1:lightingFor(lights.model,lights.type,evening).sky;
     redraw();
   }
   function draw(view) {
     if (!scene) return;
+    updateMaps();
     camera.position.set(view.x,view.eye,view.z);
     camera.rotation.set(view.pitch,view.yaw,0,"YXZ");
     renderer.toneMapping=photo?T.NoToneMapping:T.ACESFilmicToneMapping;
