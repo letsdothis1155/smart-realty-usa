@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free listing copy quote | Smart Realty</title>
-  <meta name="description" content="Request a $150 listing copy pack or a custom quote for a furnished layout or several properties. Andrew confirms the job by email before payment.">
+  <meta name="description" content="Request a $150 listing copy pack or a quote for monthly copy, a furnished layout or several properties. Andrew confirms the job by email before payment.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0c1016">
   <meta name="color-scheme" content="dark">
@@ -18,6 +18,12 @@
 
   <link rel="stylesheet" href="/night.css?v=1218d">
   <link rel="stylesheet" href="/studio.css?v=1218d">
+  <style>
+    body { --accent:#72f9e4; --bright:#b0fff2 }
+    .quote .request { border-color:#62efd66b; border-radius:18px; box-shadow:0 0 28px #47f7dd12 }
+    .request #monthlyCost:not(:empty) { color:var(--accent); border-radius:6px; background:#102c30; margin-bottom:6px; font-weight:600 }
+    #request-title { scroll-margin-top:10px }
+  </style>
   <script defer src="/js/analytics.js?v=1218"></script>
   <script defer src="/js/studio.js?v=1218d"></script>
 </head>
@@ -58,7 +64,7 @@
         <div class="package"><h2>Listing copy <span>$150</span></h2>
           <p>Three headline options and one edited description for a single property, delivered by email.</p>
           <a href="/#sample">Read sample copy</a></div>
-        <div class="package"><h2>Custom quotes</h2><p>Add a furnished room layout or request copy for several properties.</p><a href="/services/room-copy-sample/">See a room layout with copy</a></div>
+        <div class="package"><h2>Custom quotes</h2><p>Plan a month of new listings, request a one-time batch or add a furnished room layout.</p><a href="/services/room-copy-sample/">See a room layout with copy</a></div>
         <p>Already paid? <a href="/paid/">Send your property facts</a></p>
       </section>
       <form class="request" method="post" id="hireForm" aria-labelledby="request-title">
@@ -67,11 +73,30 @@
         <label for="hireService">Service
           <select id="hireService" name="service" required>
             <option value="listing-copy">Listing copy pack — $150</option>
-            <option value="multi-property">Multiple properties</option>
+            <option value="monthly-copy">Monthly listing copy</option>
+            <option value="multi-property">Multiple properties · one batch</option>
             <option value="room-and-copy">Copy + room layout</option>
           </select>
         </label>
         <small id="serviceDetail">Three headlines and an edited description for one property.</small>
+        <div id="monthlyPlan" hidden>
+          <label for="monthlyVolume">Expected listings per month
+            <select id="monthlyVolume" aria-describedby="monthlyCost">
+              <option value="">Choose a volume</option>
+              <option value="1">1 listing</option>
+              <option value="2">2 listings</option>
+              <option value="3">3 listings</option>
+              <option value="4">4 listings</option>
+              <option value="5">5 listings</option>
+              <option value="6">6 listings</option>
+              <option value="7">7 listings</option>
+              <option value="8">8 listings</option>
+              <option value="custom">Other or varies</option>
+            </select>
+          </label>
+          <p id="monthlyCost" role="status"></p>
+          <small>Based on $150 per property. Andrew confirms the price and schedule with you. No automatic billing or renewal.</small>
+        </div>
         <div class="pair"><label for="hireName">Your name<input id="hireName" name="name" required minlength="2" maxlength="80" autocomplete="name" /></label>
         <label for="hireEmail">Email for the quote<input id="hireEmail" name="email" type="email" pattern=".+@.+[.].+" title="Use a full email address such as name@example.com" required maxlength="120" autocomplete="email" /></label></div>
         <label for="hireCity">Property city (optional)<input id="hireCity" name="city" maxlength="80" autocomplete="address-level2" /></label>
@@ -100,6 +125,6 @@
       <div class="fine"><span>© 2026 SMART REALTY.US LLC. Copywriting and visualization only. No brokerage or appraisal services.</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
     </div>
   </footer>
-  <script defer src="/js/hire-request.js?v=1219m"></script>
+  <script defer src="/js/hire-request.js?v=monthly-01"></script>
 </body>
 </html>

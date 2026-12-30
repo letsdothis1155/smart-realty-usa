@@ -39,23 +39,40 @@
     placeholder: "How many properties are you marketing, where are they, and when do you need the first description?",
     nextStep: "Andrew will confirm the batch price and delivery schedule by email.",
   };
+  const monthlyQuote = {
+    ...copyQuote,
+    detail: "Get three headline options and one edited description for each listing, delivered on an agreed schedule.",
+    title: "Monthly listing copy",
+    placeholder: "Which markets do you cover? When will the first listing be ready, and when do you need the copy?",
+    nextStep: "Andrew will confirm the monthly scope, price and first delivery date by email.",
+  };
+  const plan = document.getElementById("monthlyPlan");
+  const volume = document.getElementById("monthlyVolume");
+  const estimate = document.getElementById("monthlyCost");
+  function monthlyCount() {
+    return /^[1-8]$/.test(volume.value) ? Number(volume.value) : 0;
+  }
   const offers = new Map([
     ["listing-copy", copyQuote],
     ["room-and-copy", roomQuote],
     ["multi-property", batchQuote],
+    ["monthly-copy", monthlyQuote],
   ]);
   const requestedOffer = params.get("offer");
   if (offers.has(requestedOffer)) serviceField.value = requestedOffer;
   const selectedQuote = () => offers.get(serviceField.value) || copyQuote;
 
   function requestBody(quote) {
+    // At most 11 characters here keeps a 400-character brief within the 500-character limit.
+    const prefix = quote === monthlyQuote ? (monthlyCount() ? "Monthly " + monthlyCount() + ": " : "Monthly: ") :
+      quote === batchQuote ? "Batch job: " : "Brief: ";
     return {
       name: value("hireName"),
       email: value("hireEmail"),
       city: value("hireCity"),
       intent: quote.intent,
       // Keep the listing-copy prefix used by the notification worker to route quotes.
-      note: quote.note + sourceNote + (quote === batchQuote ? "Batch job: " : "Brief: ") + value("hireBrief"),
+      note: quote.note + sourceNote + prefix + value("hireBrief"),
       website: value("hireWebsite"),
     };
   }
@@ -68,7 +85,7 @@
   }
 
   // Only fixed service and channel labels reach analytics. Never include the brief or reference.
-  const channels = new Set(["home", "nav", "copy-pack", "home-layout", "home-batch", "sample", "process", "planner", "demo", "room-planner", "room-studio", "services", "room-sample", "pricing", "buy", "sell", "error", "start", "copy", "paid", "turnover-prices", "mobile"]);
+  const channels = new Set(["home", "nav", "copy-pack", "home-layout", "home-batch", "home-monthly", "sample", "process", "planner", "demo", "room-planner", "room-studio", "services", "room-sample", "pricing", "buy", "sell", "error", "start", "copy", "paid", "turnover-prices", "mobile"]);
   function track(event) {
     try {
       window.SRU_ANALYTICS?.track(event, {
@@ -79,18 +96,27 @@
   }
   let started = false;
   track("quote_view");
-  const initial = selectedQuote();
   const detail = document.getElementById("serviceDetail");
-  if (detail) detail.textContent = initial.detail;
-  briefField.placeholder = initial.placeholder;
-  updateSummary(requestBody(initial), initial);
+  function refreshOffer() {
+    const quote = selectedQuote();
+    const monthly = quote === monthlyQuote;
+    if (detail) detail.textContent = quote.detail;
+    briefField.placeholder = quote.placeholder;
+    plan.hidden = !monthly;
+    volume.required = monthly;
+    if (monthly) {
+      const count = monthlyCount();
+      const message = count ? "Estimated monthly cost of $" + (count * 150).toLocaleString("en-US") :
+        volume.value === "custom" ? "Include your typical monthly range in the brief." : "";
+      if (estimate.textContent !== message) estimate.textContent = message;
+    }
+    updateSummary(requestBody(quote), quote);
+  }
+  refreshOffer();
 
   form.addEventListener("input", () => {
     if (!started) { started = true; track("quote_start"); }
-    const quote = selectedQuote();
-    if (detail) detail.textContent = quote.detail;
-    briefField.placeholder = quote.placeholder;
-    updateSummary(requestBody(quote), quote);
+    refreshOffer();
     if (completed) {
       completed = false;
       button.disabled = false;

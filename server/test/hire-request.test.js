@@ -10,6 +10,9 @@ function harness(reply, search = "") {
   const events = {};
   const values = { hireName: "Example Customer", hireEmail: "customer@example.com", hireCity: "Louisville", hireBrief: "Three bedrooms and an updated kitchen.", hireWebsite: "" };
   const elements = Object.fromEntries(Object.entries(values).map(([id, value]) => [id, { value }]));
+  elements.monthlyPlan = { hidden: true };
+  elements.monthlyVolume = { value: "", required: false };
+  elements.monthlyCost = { textContent: "" };
   elements.hireService = { value: "listing-copy", disabled: false };
   elements.hireForm = { reportValidity: () => true, addEventListener: (event, handler) => { events[event] = handler; } };
   elements.hireConsent = { checked: true };
@@ -158,4 +161,41 @@ test("multi-property referrals keep the entire batch brief and use the copy quot
   assert.ok(body.note.length <= 500);
   assert.match(h.elements.hireStatus.textContent, /batch price and delivery schedule/);
   assert.doesNotMatch(h.elements.hireStatus.textContent, /Stripe|\$150/);
+});
+
+test("monthly estimates use the per-property rate and the complete brief reaches the copy route", async () => {
+  const h = harness(response({ok:true, id:"monthly-demo", emailed:true}),
+    "?offer=monthly-copy&utm_source=" + "a".repeat(24));
+  const el = h.elements;
+  assert.equal(el.monthlyPlan.hidden, false);
+  assert.equal(el.monthlyVolume.required, true);
+  assert.equal(h.calls.length, 0);
+  el.hireBrief.value = "x".repeat(400);
+  for (const [count, price] of [["2","$300"], ["8","$1,200"], ["4","$600"]]) {
+    el.monthlyVolume.value = count;
+    h.events.input();
+    assert.ok(el.monthlyCost.textContent.includes(price));
+  }
+  await h.submit();
+  const body = JSON.parse(h.calls[0].options.body);
+  assert.equal(body.intent,"services");
+  assert.ok(body.note.endsWith("Monthly 4: " + el.hireBrief.value));
+  assert.ok(body.note.length <= 500);
+  assert.match(el.hireStatus.textContent, /No payment has been taken/);
+  const {quoteServiceFor} = await import("../../workers/signup/src/quote-service.mjs");
+  assert.equal(quoteServiceFor(body.intent, body.note),"Listing copy");
+});
+
+test("variable volumes request a custom quote and changing services clears monthly details", () => {
+  const h = harness(null, "?offer=monthly-copy&utm_source=home-monthly");
+  const el = h.elements;
+  el.monthlyVolume.value = "custom";
+  h.events.input();
+  assert.match(el.monthlyCost.textContent, /range/);
+  assert.match(el.hireSummary.value, /Source: home-monthly .*Monthly:/);
+  el.hireService.value = "listing-copy";
+  h.events.input();
+  assert.equal(el.monthlyPlan.hidden,true);
+  assert.equal(el.monthlyVolume.required,false);
+  assert.doesNotMatch(el.hireSummary.value,/Monthly/);
 });
