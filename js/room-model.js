@@ -40,8 +40,8 @@ export function modelFor(home, room) {
   function box(x,y,z,w,h,d,color,detail="") {
     pieces.push({x,y,z,w,h,d,color,detail});
   }
-  function table(x,z,w,d,h,color) {
-    box(x,h-6,z,w,6,d,color);
+  function table(x,z,w,d,h,color,detail) {
+    box(x,h-6,z,w,6,d,color,detail);
     for (const dx of [-1,1]) for (const dz of [-1,1]) box(x+dx*(w/2-7),0,z+dz*(d/2-7),6,h-6,6,walnut);
   }
   function chair(x,z,face) {
@@ -53,17 +53,17 @@ export function modelFor(home, room) {
     for (const side of [-1,1]) box(x+side*(w/2-9),1.6,z,3,.4,d-10,accent);
   }
   function sofa(x,z,w,face) {
-    box(x,5,z,w,28,83,linen);
+    box(x,5,z,w,28,83,linen,"sofa");
     box(x,31,z+face*36,w,50,17,pale);
     for (const side of [-1,1]) {
       box(x+side*(w/2-9),24,z,18,38,83,pale);
       box(x+side*(w-36)/4,33,z-face*8,(w-40)/2,12,61,white);
-      box(x+side*(w/2-42),45,z+face*16,37,33,16,side===1 ? accent : linen);
+      box(x+side*(w/2-42),45,z+face*16,37,33,16,side===1 ? accent : linen,"cushion");
     }
   }
   function plant(x,z,y=0,k=1) {
-    box(x,y,z,32*k,38*k,32*k,pale);
-    box(x,y+38*k,z,5*k,59*k,5*k,walnut);
+    box(x,y,z,32*k,38*k,32*k,pale,"planter");
+    box(x,y+38*k,z,5*k,59*k,5*k,walnut,"stem");
     for (let i=0; i<6; i++) {
       box(x+Math.sin(i*2.4)*14*k,y+(51+i*9)*k,z+Math.cos(i*2.4)*14*k,23*k,32*k,22*k,["#46634c","#6c8e59","#365845"][i%3],"leaf");
     }
@@ -83,7 +83,7 @@ export function modelFor(home, room) {
     rug(0,2,width*.71,depth*.6);
     sofa(0,back+62,wide,-1);
     artwork(0,124,Math.min(156,wide*.69));
-    table(0,0,wide*.52,62,38,walnut);
+    table(0,0,wide*.52,62,38,walnut,"coffee-table");
     box(-16,38,0,29,4,19,accent);
     box(-14,42,0,25,3,18,white);
     plant(right-44,back+47);
@@ -103,15 +103,15 @@ export function modelFor(home, room) {
     const length = Math.min(depth-45,208);
     const z = back+length/2+16;
     rug(0,z+28,bedW+62,length-8);
-    box(0,0,back+8,bedW+14,114,14,walnut);
-    box(0,10,z,bedW+6,27,length,walnut);
+    box(0,0,back+8,bedW+14,114,14,walnut,"headboard");
+    box(0,10,z,bedW+6,27,length,walnut,"bed-base");
     box(0,37,z,bedW,19,length,white);
-    box(0,56,z+26,bedW+3,9,length-52,linen);
-    box(0,65,z+length*.33,bedW+5,5,39,accent);
+    box(0,56,z+26,bedW+3,9,length-52,linen,"duvet");
+    box(0,65,z+length*.33,bedW+5,5,39,accent,"runner");
     for (const side of [-1,1]) {
-      box(side*bedW*.235,56,back+44,bedW*.43,14,39,pale);
+      box(side*bedW*.235,56,back+44,bedW*.43,14,39,pale,"pillow");
       const x=side*(bedW/2+28);
-      box(x,0,back+36,40,49,42,walnut);
+      box(x,0,back+36,40,49,42,walnut,"nightstand");
       lamp(x,back+36,49);
     }
     artwork(0,138,bedW*.75);
@@ -126,11 +126,11 @@ export function modelFor(home, room) {
     box(start+run/2,89,back+36,run+4,5,71,white);
     for(let i=0;i<5;i++) {
       const x=start+(i+.5)*run/5;
-      box(x,8,back+67,run/5-2,79,2,i===3 ? iron : wood);
+      box(x,8,back+67,run/5-2,79,2,i===3 ? iron : wood,"cabinet");
       box(x,73,back+69,18,3,3,brass);
       box(x,150,back+21,run/5-2,68,39,i===3 ? "#939fa4" : pale);
     }
-    box(start+run*.7,94,back+39,run*.18,2,47,iron);
+    box(start+run*.7,94,back+39,run*.18,2,47,iron,"cooktop");
     box(start+run*.25,94,back+39,run*.21,2,41,"#79929a");
     box(start+run*.25,94,back+14,4,32,4,iron);
     box(start+run*.25,122,back+23,4,4,22,iron);
@@ -167,7 +167,7 @@ export function modelFor(home, room) {
     for(const row of [0,1]) for(const i of [-1,0,1]) {
       const x=i*width*.25,z=depth*(row*.31-.04);
       box(x,0,z,95,45,85,"#834137");
-      box(x,45,z+38,95,60,18,"#703735");
+      box(x,45,z+38,95,60,18,"#703735","recliner");
       for(const side of [-1,1]) box(x+side*42,44,z,12,21,73,"#552738");
     }
   } else if (type==="cellar") {

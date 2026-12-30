@@ -128,3 +128,53 @@ test("cellar furniture retains all twelve legs and each bottle has a matching ne
   const theaters=results("home theater");
   assert.equal(new Set(theaters.map(p=>p.image)).size,theaters.length);
 });
+
+test("light presets follow the windows and fixtures in every walkthrough", async () => {
+  const {lightingFor}=await import("../../walk/lighting.mjs");
+  const {modelFor}=await import("../../js/room-model.js");
+  for(const home of homes) for(const room of home.rooms) {
+    const model=modelFor(home,room);
+    const day=lightingFor(model,room.type,false);
+    const night=lightingFor(model,room.type,true);
+    for(const level of [day,night]) {
+      assert.ok(Object.values(level).every(n=>Number.isFinite(n) && n>=0));
+      assert.equal(level.sun>0,model.windows);
+      assert.equal(level.fill>0,model.windows);
+      assert.equal(level.screen>0,room.type==="theater");
+    }
+    assert.ok(day.ambient>night.ambient && day.sky>night.sky);
+    assert.ok(night.table>day.table && night.wall>day.wall);
+  }
+});
+
+test("each bed has fitted bedding and each sofa has its own cushions", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const {bedding,cushion,blade}=await import("../../walk/fabrics.js");
+  const samples=new Map();
+  for(const home of homes) for(const room of home.rooms) {
+    const {pieces}=modelFor(home,room);
+    const parts=name=>pieces.filter(p=>p.detail===name);
+    if(room.type==="bedroom") {
+      const [bed]=parts("bed-base");
+      assert.equal(parts("pillow").length,2);
+      for(const name of ["duvet","runner"]) {
+        assert.equal(parts(name).length,1);
+        const [layer]=parts(name);
+        assert.ok(Math.abs(layer.w-bed.w)<=4);
+        assert.ok(Math.abs(layer.z-bed.z)+layer.d/2<=bed.d/2+.001);
+        samples.set(name+layer.w,layer);
+      }
+    }
+    if(["living","lounge","parlor"].includes(room.type)) {
+      assert.ok(parts("sofa").length>0);
+      assert.equal(parts("cushion").length,2*parts("sofa").length);
+    }
+  }
+  const meshes=[cushion(37,33,16),blade(40,13,.64),...Array.from(samples.values(),bedding)];
+  for(const mesh of meshes) {
+    for(const key of ["position","normal","uv"]) assert.ok(mesh.attributes[key].array.every(Number.isFinite));
+    mesh.computeBoundingBox();
+    assert.ok(!mesh.boundingBox.isEmpty());
+    mesh.dispose();
+  }
+});

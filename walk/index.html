@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#07121b">
   <meta name="robots" content="noindex,follow">
   <title>Walk inside · Smart Realty</title>
-  <link rel="stylesheet" href="./walk.css">
+  <link rel="stylesheet" href="./walk.css?v=twilight1">
   <script src="/js/listings.js"></script>
   <script src="/js/demo-homes.js"></script>
-  <script type="module" src="./walk.js?v=2"></script>
+  <script type="module" src="./walk.js?v=twilight1"></script>
 </head>
 <body>
   <header>
@@ -23,6 +23,10 @@
     <div class="top">
       <div class="label"><b id="mode">Illustrative 3D</b><span id="size"></span></div>
       <div class="tools">
+        <button id="evening" type="button" aria-label="Evening lighting" aria-pressed="false" title="Switch to evening light" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 13A9.2 9.2 0 0 1 11 3a9.2 9.2 0 1 0 10 10Z"/></svg>
+          <span>Evening</span>
+        </button>
         <button id="photo" type="button" hidden>360° photo</button>
         <button id="reset" type="button" aria-label="Reset view" title="Reset view">↺</button>
         <button id="full" type="button" aria-label="Full screen" title="Full screen" hidden>
