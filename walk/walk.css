@@ -10,6 +10,10 @@ header,footer,.room-group,.top,.tools {display:flex;align-items:center;gap:12px}
 header,footer {min-width:0;padding:14px 3vw;font-size:.9rem}
 header {border-bottom:1px solid var(--line)}
 header div {min-width:0}
+#results:not([hidden]) + #home {display:none}
+#property {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0;background:none;border:none;border-radius:0;min-height:0}
+#property:hover {text-decoration:underline}
+#property:focus-visible {outline-offset:-2px}
 h1,p {margin:0}
 h1,header p {text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 h1 {font-size:1.15rem;letter-spacing:-.025em}

@@ -63,38 +63,62 @@
   }
   // Keep starting rooms in sync within this page. Only home IDs are persisted.
   const chosenRooms = new Map();
-  const updateLinks = new WeakMap();
-  function bindRooms(card,home,room,from) {
+  const refreshCard = new WeakMap();
+  function bindRooms(card,home,from) {
     const select = card.querySelector(".start-room");
     const walk = card.querySelector(".walk");
     const overview = card.querySelector(".overview");
     const details = card.querySelector(".details-link");
+    const image = card.querySelector("img");
+    const caption = card.querySelector(".photo-caption");
+    const coverRoom = home.rooms.find(r=>r.photo===home.image);
+    const gallery = [coverRoom, ...home.rooms.filter(r=>r.photo && r.photo!==home.image)];
     select.setAttribute("aria-label","Starting room for "+home.title);
     for (const r of home.rooms) select.add(new Option(r.label,r.id));
-    select.value = chosenRooms.get(home.id) || room.id;
     select.dataset.listing = home.id;
+    let index;
     function setRoom() {
-      const link = new URLSearchParams({listing:home.id,room:select.value});
-      const label = select.selectedOptions[0].text;
-      walk.href = "/walk/?"+link;
-      walk.setAttribute("aria-label","Start tour of "+home.title+" in "+label);
-      details.href = "/showcase/?"+link;
+      const chosen = chosenRooms.get(home.id);
+      const room = chosen || coverRoom || home.rooms[0];
+      select.value = room.id;
+      const link = new URLSearchParams({listing:home.id,room:room.id});
+      walk.href = "/walk/?"+link+(from ? "#results="+encodeURIComponent(from.toString()) : "");
+      walk.setAttribute("aria-label","Start tour of "+home.title+" in "+room.label);
+      details.href = "/showcase/?"+(chosen || coverRoom ? link : "listing="+home.id);
       if (overview) {
-        overview.href = "/tour/?"+link+"&from="+encodeURIComponent(from);
-        overview.setAttribute("aria-label","3D model of "+home.title+" — "+label);
+        overview.href = "/tour/?"+link+"&from="+encodeURIComponent(location.pathname+location.search+"#listings");
+        overview.setAttribute("aria-label","3D model of "+home.title+" — "+room.label);
       }
+      index = Math.max(0,gallery.indexOf(chosen));
+      const photo = chosen ? chosen.photo : home.image;
+      const label = (chosen || coverRoom)?.label || "Cover";
+      image.onerror = () => {
+        image.onerror = null;
+        image.src = photo && photo!==home.image ? home.image : "/images/photo-unavailable.svg";
+        caption.textContent = "Photo unavailable";
+      };
+      image.src = photo || home.image;
+      caption.textContent = photo ? label+(overview ? " · "+(index+1)+" / "+gallery.length : "") : "Cover · No room photo";
     }
-    updateLinks.set(select, setRoom);
-    select.onchange = () => {
-      chosenRooms.set(home.id, select.value);
+    function choose(room) {
+      if (room) chosenRooms.set(home.id,room);
+      else chosenRooms.delete(home.id);
       setRoom();
       for (const other of document.querySelectorAll(".start-room")) {
-        if (other.dataset.listing === home.id && other.value !== select.value) {
-          other.value = select.value;
-          updateLinks.get(other)();
-        }
+        if (other!==select && other.dataset.listing===home.id) refreshCard.get(other)();
       }
-    };
+    }
+    refreshCard.set(select,setRoom);
+    select.onchange = () => choose(home.rooms[select.selectedIndex]);
+    if (overview) {
+      const nav = card.querySelector(".photo-nav");
+      nav.hidden = gallery.length<2;
+      for (const [step,name] of [[-1,"Previous"],[1,"Next"]]) {
+        const button = nav.querySelector(step===1 ? ".next-photo" : ".prev-photo");
+        button.setAttribute("aria-label",name+" photo of "+home.title);
+        button.onclick = () => choose(gallery[(index+step+gallery.length)%gallery.length]);
+      }
+    }
     setRoom();
   }
   function renderSaved() {
@@ -110,13 +134,12 @@
       const home = byId.get(id);
       const card = $("compareCard").content.cloneNode(true);
       const el = selector => card.querySelector(selector);
-      el("img").src = home.image;
       el("h3").textContent = home.title;
       el(".place").textContent = home.location;
       const features = home.rooms.filter(r=>!["living","kitchen","bedroom","bathroom","powder"].includes(r.type));
       const facts = [price(home),home.beds,home.baths,home.sqft.toLocaleString("en-US")+" sq ft",features.map(r=>r.label).join(", ") || "—"];
       card.querySelectorAll("dd").forEach((node,i)=>node.textContent=facts[i]);
-      bindRooms(card,home,features[0] || home.rooms[0]);
+      bindRooms(card,home);
       const remove = el(".remove-home");
       remove.setAttribute("aria-label","Remove "+home.title+" from saved homes");
       remove.onclick = () => {
@@ -179,6 +202,22 @@
   const featured = ["sr-001","sr-009","sr-011","sr-003","sr-010","sr-019"];
   const catalog = [...featured.map(id=>byId.get(id)).filter(Boolean), ...homes.filter(h=>!featured.includes(h.id))];
   const perPage = 6;
+  // Demo homes share stock photos. Lead each page with distinct room
+  // previews, keeping the original order for ties and explicit sorts.
+  function roomOrder(homes,name) {
+    const pending = homes.map(home=>({home,photo:search.matchingRoom(home,name)?.photo}));
+    const ordered = [];
+    const seen = new Set();
+    while (pending.length) {
+      if (ordered.length%perPage===0) seen.clear();
+      let index = pending.findIndex(item=>item.photo && !seen.has(item.photo));
+      if (index<0) index = pending.findIndex(item=>!seen.has(item.photo || item.home.image));
+      const [item] = pending.splice(Math.max(index,0),1);
+      seen.add(item.photo || item.home.image);
+      ordered.push(item.home);
+    }
+    return ordered;
+  }
   let page = 1;
   function filters(open) {
     $("heroFilters").hidden = !open;
@@ -198,9 +237,10 @@
     const extra = {priceMax:+$("heroPrice").value, beds:+$("heroBeds").value,
       baths:+$("heroBaths").value, propertyType:$("heroType").value};
     filters(Object.values(extra).some(Boolean));
-    const results = search.filterListings(catalog,parsed,extra).filter(p=>!region || p.state===region);
+    let results = search.filterListings(catalog,parsed,extra).filter(p=>!region || p.state===region);
     const compare = {low:(a,b)=>a.offer-b.offer, high:(a,b)=>b.offer-a.offer, space:(a,b)=>b.sqft-a.sqft};
     if ($("sortHomes").value) results.sort(compare[$("sortHomes").value]);
+    else if (parsed.room) results = roomOrder(results,parsed.room);
     const pages = Math.max(1,Math.ceil(results.length/perPage));
     page = Math.min(pages,Math.max(1,parseInt(params.get("pg"),10)||1));
     $("pageInfo").textContent = page+" of "+pages;
@@ -211,22 +251,39 @@
     $("resultCount").textContent = (results.length || "No")+" sample home"+(results.length===1?"":"s")+
       (query?" matching “"+query+"”":"")+(region?" in "+search.states[region]:"")+
       (results.length?"":" · Try another location or clear filters.");
+    // Carry only discovery filters in the tour fragment, never a return URL.
+    const from = new URLSearchParams();
+    for (const key of [...Object.keys(fields),"pg"]) {
+      if (params.has(key)) from.set(key,params.get(key));
+    }
+    const resume = new URLSearchParams(url.hash.slice(1));
+    let returning;
     $("resultsGrid").replaceChildren();
     for (const home of results.slice((page-1)*perPage,page*perPage)) {
       const card = $("homeCard").content.cloneNode(true);
       const el = selector => card.querySelector(selector);
-      const room = search.matchingRoom(home,parsed.room) || home.rooms[0];
-      if (parsed.room) chosenRooms.set(home.id,room.id);
+      const room = search.matchingRoom(home,parsed.room);
+      if (room) chosenRooms.set(home.id,room);
+      if (resume.get("resume")===home.id) {
+        const lastRoom = home.rooms.find(r=>r.id===resume.get("room"));
+        if (lastRoom) chosenRooms.set(home.id,lastRoom);
+        returning = el(".details-link");
+      }
       bindSave(el(".save-home"),home);
-      bindRooms(card,home,room,url.pathname+url.search+"#listings");
-      el("img").src = home.image;
+      bindRooms(card,home,from);
       el("h3").textContent = home.title;
       el(".value").textContent = price(home);
       el(".place").textContent = home.location;
       el(".facts").textContent = home.beds+" bd  ·  "+home.baths+" ba  ·  "+home.sqft.toLocaleString("en-US")+" sq ft";
       $("resultsGrid").append(card);
     }
-    if (scroll) {
+    if (returning) {
+      history.replaceState(null,"",url.pathname+url.search+"#listings");
+      requestAnimationFrame(()=>{
+        returning.focus({preventScroll:true});
+        returning.closest(".home-card").scrollIntoView({block:"center",behavior:"instant"});
+      });
+    } else if (scroll) {
       $("listTitle").focus({preventScroll:true});
       $("listings").scrollIntoView();
     }

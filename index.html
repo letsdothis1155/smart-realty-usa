@@ -33,11 +33,11 @@
   </script>
   <link rel="stylesheet" href="/night.css?v=1218d">
   <link rel="stylesheet" href="/studio.css?v=1219m">
-  <link rel="stylesheet" href="/discovery.css?v=d5f04cd">
+  <link rel="stylesheet" href="/discovery.css?v=roomcards1">
   <script defer src="/js/listings.js"></script>
   <script defer src="/js/demo-homes.js"></script>
   <script defer src="/js/demo-search.js"></script>
-  <script defer src="/js/discover.js?v=d5f04cd"></script>
+  <script defer src="/js/discover.js?v=roomcards1"></script>
   <script defer src="/js/analytics.js?v=1218"></script>
   <script defer src="/js/studio.js?v=1218d"></script>
 </head>
@@ -186,9 +186,13 @@
         <button class="save-home" type="button" aria-label="Save home"><svg class="line-icon" aria-hidden="true"><use href="#heart"/></svg></button>
         <a class="overview"><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg>3D model</a>
         <a class="details-link">
-          <img loading="lazy" alt="">
+          <span class="card-photo"><img loading="lazy" alt=""><span class="photo-caption" aria-live="polite"></span></span>
           <div><span class="value"></span><h3></h3><p class="place"></p><p class="facts"></p></div>
         </a>
+        <div class="photo-nav">
+          <button class="prev-photo" type="button" aria-label="Previous photo"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
+          <button class="next-photo" type="button" aria-label="Next photo"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
+        </div>
         <div class="options">
           <select class="start-room" aria-label="Starting room"></select>
           <a class="walk">Start tour ↗</a>
@@ -199,7 +203,7 @@
     <template id="compareCard">
       <article class="compare-home">
         <a class="details-link">
-          <img loading="lazy" alt="">
+          <span class="card-photo"><img loading="lazy" alt=""><span class="photo-caption" aria-live="polite"></span></span>
           <h3></h3><p class="place"></p>
         </a>
         <dl>

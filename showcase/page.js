@@ -52,7 +52,8 @@ function startGallery() {
       if (event.key === "ArrowLeft") show(index-1);
     };
   }
-  show(0);
+  const room = home.rooms.find(r=>r.id===query.get("room"));
+  show(Math.max(0,photos.indexOf(room?.photo)));
 }
 
 function startPreview() {

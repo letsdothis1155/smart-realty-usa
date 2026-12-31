@@ -6,6 +6,14 @@ import {startingView,floorPlan,routeTo,walk,advance} from "./motion.mjs?v=map1";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const filters = new URLSearchParams(location.hash.slice(1)).get("results");
+const results = new URLSearchParams();
+if (filters!==null) {
+  const input = new URLSearchParams(filters);
+  for (const key of ["find","region","ceiling","kind","bedrooms","bathrooms","order","pg"]) {
+    if (input.has(key)) results.set(key,input.get(key));
+  }
+}
 const home = window.SRU_PROPERTIES.find(p => p.id===(params.get("listing")||"sr-001"));
 const photos = {living:"wooden_lounge",kitchen:"kiara_interior",bedroom:"lythwood_room",
   bathroom:"modern_bathroom",parlor:"reading_room",lounge:"lythwood_lounge"};
@@ -147,8 +155,13 @@ function select(n,crossing=false) {
   $("count").textContent="Room "+(index+1)+" of "+home.rooms.length;
   document.title=room.label+" · "+home.title+" | Smart Realty";
   const link=new URLSearchParams({listing:home.id,room:room.id});
-  history.replaceState(null,"","?"+link);
+  history.replaceState(null,"","?"+link+location.hash);
   $("home").href="/showcase/?"+link+"#rooms";
+  if (filters!==null) {
+    const resume = new URLSearchParams({resume:home.id,room:room.id});
+    $("results").href="/"+(results.size ? "?"+results : "")+"#"+resume;
+    $("property").href=$("home").href;
+  }
   $("model").href=$("retry").href="/tour/?"+link+"&from="+encodeURIComponent(location.pathname+location.search);
   source=photos[room.type]?"./panoramas/"+photos[room.type]+".jpg":null;
   model=plan.doors[index].model;
@@ -241,7 +254,14 @@ export async function start() {
     document.querySelector("footer").hidden=true;
     return;
   }
-  $("title").textContent=home.title;
+  if (filters!==null) {
+    $("results").hidden=false;
+    const property=document.createElement("a");
+    property.id="property";
+    property.textContent=home.title;
+    property.title="View property";
+    $("title").replaceChildren(property);
+  } else $("title").textContent=home.title;
   $("market").textContent=home.location+" · Demo home";
   plan=floorPlan(home.rooms.map(r=>({...modelFor(home,r),label:r.label})));
   floorMap=createMap(plan,target=>{
