@@ -21,6 +21,10 @@ canvas:active {cursor:grabbing}
 canvas:focus-visible {outline-offset:-3px}
 #status,#hint,.top,.pad,#fallback {position:absolute}
 #status,.notice {top:50%;left:50%;transform:translate(-50%,-50%);padding:18px;border-radius:18px;background:var(--glass);text-align:center;max-width:90%}
+header[inert] a,footer[inert] {visibility:hidden}
+#status {width:max-content;z-index:3}
+#status a {margin:14px 3px 0}
+#resume {background:var(--aqua);color:#041b21;font-weight:600}
 .top {top:18px;left:3vw;right:3vw;justify-content:space-between;pointer-events:none;align-items:flex-start}
 .tools {gap:7px;pointer-events:auto}
 .tools button,.pad button {backdrop-filter:blur(14px);box-shadow:0 2px 20px #0a121426}

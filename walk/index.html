@@ -6,21 +6,23 @@
   <meta name="theme-color" content="#07121b">
   <meta name="robots" content="noindex,follow">
   <title>Walk inside · Smart Realty</title>
-  <link rel="stylesheet" href="./walk.css?v=twilight1">
-  <script src="/js/listings.js"></script>
-  <script src="/js/demo-homes.js"></script>
-  <script type="module" src="./walk.js?v=twilight2"></script>
+  <link rel="stylesheet" href="./walk.css?v=access1">
 </head>
 <body>
-  <header>
+  <header inert>
     <a id="home" href="/#listings" aria-label="View property">← <span>Property</span></a>
     <div><h1 id="title">Smart Realty</h1><p id="market"></p></div>
     <a class="quote" href="/services/?service=page&amp;via=tour#quote">Get a page <span>like this</span> ↗</a>
   </header>
   <main>
-    <canvas id="view" tabindex="0" aria-label="Walk through a sample room. Drag to look around. Use WASD or the arrow keys to move."></canvas>
-    <div id="status" role="status">Preparing your room…</div>
-    <div class="top">
+    <canvas id="view" inert tabindex="0" aria-label="Walk through a sample room. Drag to look around. Use WASD or the arrow keys to move."></canvas>
+    <div id="status" role="status">
+      <p id="loading">Preparing your room…</p>
+      <a href="https://smartrealty.us/walk/" id="resume" hidden>Try again</a>
+      <a href="/tour/" id="backup" hidden>Open room model ↗</a>
+      <noscript>Enable JavaScript to walk through this home. <a href="https://smartrealty.us/#listings">Browse homes</a></noscript>
+    </div>
+    <div class="top" hidden>
       <div class="label"><b id="mode">Illustrative 3D</b><span id="size"></span></div>
       <div class="tools">
         <button id="evening" type="button" aria-label="Evening lighting" aria-pressed="false" title="Switch to evening light" hidden>
@@ -34,8 +36,8 @@
         </button>
       </div>
     </div>
-    <p id="hint">Drag to look around · WASD or arrows to move</p>
-    <div class="pad" aria-label="Movement controls">
+    <p id="hint" hidden>Drag to look around · WASD or arrows to move</p>
+    <div class="pad" hidden aria-label="Movement controls">
       <button aria-label="Move forward" data-key="KeyW">↑</button>
       <button aria-label="Move left" data-key="KeyA">←</button>
       <button aria-label="Move back" data-key="KeyS">↓</button>
@@ -49,7 +51,7 @@
       </div>
     </aside>
   </main>
-  <footer>
+  <footer inert>
     <div class="room-group">
       <button id="prev" aria-label="Previous room">‹</button>
       <div><label id="count" for="room">Choose a room</label><select id="room" aria-label="Choose room"></select></div>
@@ -57,6 +59,40 @@
     </div>
     <a id="model" href="/#listings"><span>View </span>3D model ↗</a>
   </footer>
-  <noscript><a href="/#listings">Turn on JavaScript to walk through this sample home. Back to Smart Realty.</a></noscript>
+  <script id="boot">
+    (function () {
+      const get=id=>document.getElementById(id);
+      const input=new URLSearchParams(location.search);
+      const query=new URLSearchParams();
+      const listing=input.get("listing");
+      const room=input.get("room");
+      query.set("listing",/^(sr-\d{3}|demo-[a-z]{2}-\d{5}-[a-z]+)$/.test(listing||"") ? listing : "sr-001");
+      if (/^[a-z]+(-\d+)?$/.test(room||"")) query.set("room",room);
+      // A file URL cannot load the site's root-relative modules. Only pass
+      // catalog identifiers to Smart Realty, never the machine's local path.
+      if (location.protocol==="file:") {
+        const target="https://smartrealty.us/walk/?"+query;
+        get("loading").textContent="Opening Smart Realty online…";
+        get("resume").href=target;
+        get("resume").textContent="Open live tour ↗";
+        get("resume").hidden=false;
+        location.replace(target);
+        return;
+      }
+
+      get("backup").href="/tour/?"+query;
+      get("resume").href="/walk/?"+query;
+      const delayed=setTimeout(()=>{
+        if(!get("status").hidden) {
+          get("loading").textContent="This room is taking longer to load.";
+          get("backup").hidden=get("resume").hidden=false;
+        }
+      },12000);
+      import("./walk.js?v=access1").then(module=>module.start()).catch(()=>{
+        get("loading").textContent="The walkthrough couldn’t load. Check your connection or open the room model.";
+        get("backup").hidden=get("resume").hidden=false;
+      }).finally(()=>clearTimeout(delayed));
+    })();
+  </script>
 </body>
 </html>
