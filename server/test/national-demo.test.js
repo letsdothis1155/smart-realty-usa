@@ -202,3 +202,60 @@ test("opening the walkthrough file launches the live room without forwarding loc
     assert.equal(launch("?"+search+"&from=private&extra=unused"),"https://smartrealty.us/walk/?"+search);
   }
 });
+
+test("guided walks reach adjoining rooms and return without cutting through furniture", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const {floorPlan,startingView,routeTo,advance,canStand}=await import("../../walk/motion.mjs");
+  for(const home of homes) {
+    const plan=floorPlan(home.rooms.map(r=>modelFor(home,r)));
+    for(const [i,d] of plan.doors.entries()) {
+      const name=home.id+"/"+home.rooms[i].id;
+      assert.ok(d.span>=80,name);
+      for(const target of [i-1,i+1]) {
+        if(!plan.doors[target]) continue;
+        let current=i;
+        const view=startingView(d.model);
+        for(const dest of [target,i]) {
+          const route=routeTo(plan,current,view,dest);
+          assert.ok(route?.length,name);
+          let inHall=false;
+          for(let frame=0;route.length && frame<1500;frame++) {
+            current=advance(plan,current,view,route,.05);
+            const room=plan.doors[current];
+            if(view.x>room.edge) inHall=true;
+            if(view.x<=room.edge-view.radius) assert.ok(canStand(room.model,view.x,view.z,view.radius),name);
+          }
+          assert.equal(current,dest,name);
+          assert.equal(route.length,0,name);
+          assert.ok(inHall,name);
+          assert.ok(Math.abs(view.x-plan.doors[dest].edge+46)<.1,name);
+          assert.ok(Math.abs(view.z-plan.doors[dest].z)<.1,name);
+        }
+      }
+    }
+  }
+});
+
+test("manual movement crosses a doorway in both directions but stops at solid walls", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const {floorPlan,walk,toHall,passage}=await import("../../walk/motion.mjs");
+  for(const home of homes) {
+    const plan=floorPlan(home.rooms.map(r=>modelFor(home,r)));
+    const a=plan.doors[0];
+    const view={x:a.edge-46,z:a.z,radius:14,yaw:-Math.PI/2};
+    for(const z of [a.z-a.span/2,a.z+a.span/2]) {
+      assert.equal(passage(plan,0,{x:a.edge,z}),-1);
+    }
+    let index=0;
+    for(const dest of [1,0]) {
+      for(let i=0;i<42;i++) {
+        const before=toHall(plan,index,view);
+        index=walk(plan,index,view,1,0,.05);
+        const after=toHall(plan,index,view);
+        assert.ok(Math.hypot(after.x-before.x,after.z-before.z)<7.26);
+      }
+      assert.equal(index,dest,home.id);
+      view.yaw+=Math.PI;
+    }
+  }
+});
