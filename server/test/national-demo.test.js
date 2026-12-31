@@ -341,3 +341,39 @@ test("sofa throws reach from the seat over the leading edge without hitting the 
     for(const key of ["position","normal","uv"]) assert.ok(mesh.attributes[key].array.every(Number.isFinite));
   }
 });
+
+test("every gallery interior opens a single room with a photo-specific, walkable camera", async()=>{
+  const {modelFor}=await import("../../js/room-model.js");
+  const {startingView,canStand}=await import("../../walk/motion.mjs");
+  const outdoor=new Set(["g-05.jpg","g-10.jpg","g-14.jpg"]);
+  for(const home of homes) {
+    const refs=home.rooms.filter(room=>room.photo);
+    assert.ok(refs.length,home.id);
+    assert.equal(new Set(refs.map(r=>r.photo)).size,refs.length);
+    for(const path of home.images) {
+      if(path===home.image || outdoor.has(path.split("/").pop())) continue;
+      assert.ok(refs.some(r=>r.photo===path),home.id+" "+path);
+    }
+    for(const room of refs) {
+      const model=modelFor(home,room);
+      const view=startingView(model);
+      assert.ok(view.fov>=40 && view.fov<=75,home.id+" "+room.id);
+      assert.ok(canStand(model,view.x,view.z,view.radius));
+    }
+  }
+});
+
+test("the gallery wall, facing seating and kitchen fixtures follow the selected reference", async()=>{
+  const {modelFor}=await import("../../js/room-model.js");
+  const parts=(id,room,detail)=>{
+    const home=homes.find(h=>h.id===id);
+    return modelFor(home,home.rooms.find(r=>r.id===room)).pieces.filter(p=>p.detail===detail);
+  };
+  assert.equal(parts("sr-013","living","print").length,16);
+  assert.equal(parts("sr-003","living","sofa").length,2);
+  assert.equal(parts("sr-013","living","armchair").length,2);
+  assert.ok(parts("sr-003","living","sofa")[0].x<0);
+  assert.equal(parts("sr-019","kitchen","stool").length,4);
+  assert.equal(parts("sr-002","kitchen","appliance").length,2);
+  assert.equal(parts("sr-001","kitchen","cooktop")[0].z,parts("sr-001","kitchen","counter").at(-1).z);
+});

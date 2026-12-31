@@ -131,15 +131,21 @@
     living: [1,3,4,6,7,8,11,13,15,20,22], kitchen: [16,17,18,21,23], bedroom: [19,24], bathroom: [9], dining:[2,12],
   };
   const interiors = {living:["mansion-5","listing-11","listing-12","listing-13","listing-21"],kitchen:["listing-19"]};
-  function roomPhoto(home, type) {
-    const suitable = [...(references[type] || []).map(gallery), ...(interiors[type] || []).map(file => "images/"+file+".jpg")];
-    return (home.images || []).find(src => suitable.includes(src)) || "";
+  const photoTypes=new Map();
+  for (const [type,ids] of Object.entries(references)) {
+    for(const id of ids) photoTypes.set(gallery(id),type);
+    for(const file of interiors[type] || []) photoTypes.set("images/"+file+".jpg",type);
+  }
+  function roomPhoto(home,type,used=[]) {
+    return (home.images || []).find(src=>photoTypes.get(src)===type && !used.some(room=>room.photo===src)) || "";
   }
   function roomsFor(home) {
     const rooms = [];
     const add = (type, label, index = 0) => {
       const id = index ? type + "-" + index : type;
-      const photo = index <= 1 ? roomPhoto(home, type) : "";
+      const photo = type==="parlor"
+        ? roomPhoto(home,"living",rooms)
+        : index <= 1 ? roomPhoto(home, type) : "";
       rooms.push({id, type, label, index, photo});
     };
     add("living", home.id === "sr-019" ? "Front parlor" : "Living room");
@@ -147,6 +153,7 @@
     for (const type of home.extraRooms || features[home.id] || []) {
       add(type, home.id === "sr-019" ? "Rear parlor" : home.id === "sr-011" ? "Office loft" : labels[type]);
     }
+    if (roomPhoto(home,"dining") && !rooms.some(r=>r.type==="dining")) add("dining","Dining room");
     for (let i = 1; i <= home.beds; i++) {
       const primary = i === 1 || (home.id === "sr-002" && i === 2);
       add("bedroom", primary ? (home.id === "sr-002" ? "Primary suite " + i : "Primary bedroom") : "Bedroom " + i, i);
@@ -160,7 +167,12 @@
       const state = home.location.match(/, ([A-Z]{2})(?: |$)/)?.[1];
       const city = home.city || home.location.split(", ").at(-2);
       const rooms = roomsFor(home);
-      return {...home, state, city, rooms, amenities: [...new Set(rooms.map(r => r.label.replace(/ \d+$/, "")))].slice(0,6)};
+      // One reference per modeled room. Keep outdoor shots but omit
+      // alternate interiors that depict a different home.
+      const interiorsInUse = new Set(rooms.map(r=>r.photo).filter(Boolean));
+      const images = home.images.filter(src=>src===home.image || interiorsInUse.has(src) ||
+        !photoTypes.has(src));
+      return {...home, state, city, rooms, images, amenities: [...new Set(rooms.map(r => r.label.replace(/ \d+$/, "")))].slice(0,6)};
     });
   }
   if (typeof module !== "undefined") module.exports = {catalog,roomsFor};

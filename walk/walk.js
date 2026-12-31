@@ -1,8 +1,8 @@
 import {createMap} from "./floor-map.js?v=map1";
 import "/js/listings.js";
-import "/js/demo-homes.js";
-import {modelFor} from "/js/room-model.js?v=decor1";
-import {startingView,floorPlan,routeTo,walk,advance} from "./motion.mjs?v=map1";
+import "/js/demo-homes.js?v=roommatch2";
+import {modelFor} from "/js/room-model.js?v=roommatch2";
+import {startingView,floorPlan,routeTo,walk,advance} from "./motion.mjs?v=roommatch2";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -15,19 +15,17 @@ if (filters!==null) {
   }
 }
 const home = window.SRU_PROPERTIES.find(p => p.id===(params.get("listing")||"sr-001"));
-const photos = {living:"wooden_lounge",kitchen:"kiara_interior",bedroom:"lythwood_room",
-  bathroom:"modern_bathroom",parlor:"reading_room",lounge:"lythwood_lounge"};
 const label = "Drag to look around · WASD or arrows to move";
 const pad = document.querySelector(".pad");
 const canvas = $("view");
 const keys = new Set();
-let engine, index, model, view, last, frame, dragging, panorama, source;
+let engine, index, model, view, last, frame, dragging;
 const clamp = angle => Math.min(1.43,Math.max(-1.43,angle));
 let plan,route,goal,back,floorMap;
 function destinations() {
   const inHall=view.x>plan.doors[index].edge;
   floorMap.setRoom(home.rooms[index],false,!inHall);
-  $("photo").hidden=inHall || !source;
+  $("photo").hidden=inHall || !home.rooms[index].photo;
   $("hint").hidden=Boolean(route);
   $("mode").textContent=inHall?"Hallway":"Illustrative 3D";
   $("size").textContent=inHall?"Walk through a door":
@@ -49,7 +47,7 @@ function destinations() {
 }
 function stop() {
   route=null;
-  if(!panorama && view && $("fallback").hidden) {
+  if(view && $("fallback").hidden) {
     destinations();
     schedule();
   }
@@ -88,14 +86,11 @@ function draw(time) {
   const held = (...names) => +names.some(n=>keys.has(n));
   const forward=held("KeyW","ArrowUp")-held("KeyS","ArrowDown");
   const right=held("KeyD","ArrowRight")-held("KeyA","ArrowLeft");
-  if(panorama) {
-    view.yaw-=right*elapsed*1.3;
-    view.pitch=clamp(view.pitch+forward*elapsed);
-  } else step(forward,right,elapsed);
+  step(forward,right,elapsed);
   if(!$("fallback").hidden) return;
   try { engine.draw(view); $("status").hidden=true; }
   catch { fallback(); return; }
-  if(!panorama) floorMap.update(index,view,route,goal);
+  floorMap.update(index,view,route,goal);
   if(keys.size || route) schedule();
 }
 function fallback() {
@@ -118,34 +113,10 @@ function reset(keepPosition=false) {
   if(!keepPosition) {
     route=null;
     keys.clear();
-    view=panorama?{x:0,eye:0,z:0,pitch:-.03,yaw:0}:startingView(model);
+    view=startingView(model);
   }
-  if(panorama) {
-    $("passages").hidden=true;
-    floorMap.setRoom(home.rooms[index],true,false);
-  }
-  else destinations();
+  destinations();
   schedule();
-}
-function changePhoto(enabled,keepPosition=false) {
-  panorama=enabled;
-  $("mode").textContent=enabled?"360° inspiration":"Illustrative 3D";
-  $("size").textContent=enabled?"Stock photo · Separate space":
-    "Est. "+Math.round(model.width/30.48)+" × "+Math.round(model.depth/30.48)+" ft";
-  $("photo").textContent=enabled?"Walk in 3D":"360° photo";
-  $("photo").hidden=!source;
-  $("hint").hidden=false;
-  $("hint").textContent=enabled?"Drag or use arrows to look around":matchMedia("(pointer:coarse), (max-width:680px)").matches?"Drag to look · Hold arrows to walk":label;
-  $("evening").hidden=enabled;
-  pad.hidden=enabled;
-  if(enabled) $("status").hidden=false;
-  engine.panorama(enabled?source:null,()=>{
-    if (panorama) {
-      changePhoto(false);
-      $("hint").textContent="Photo unavailable. You can still walk through the room.";
-    }
-  });
-  reset(keepPosition);
 }
 function select(n,crossing=false) {
   if(!crossing) back=null;
@@ -163,19 +134,29 @@ function select(n,crossing=false) {
     $("property").href=$("home").href;
   }
   $("model").href=$("retry").href="/tour/?"+link+"&from="+encodeURIComponent(location.pathname+location.search);
-  source=photos[room.type]?"./panoramas/"+photos[room.type]+".jpg":null;
   model=plan.doors[index].model;
   if (!engine || !$("fallback").hidden) return fallback();
   try {
     engine.build(model,room.type,plan,index);
-    changePhoto(false,crossing);
+    $("evening").hidden=false;
+    $("hint").textContent=matchMedia("(pointer:coarse), (max-width:680px)").matches?"Drag to look · Hold arrows to walk":label;
+    reset(crossing);
   } catch { fallback(); }
 }
 function controls() {
   $("prev").onclick=()=>select(index-1);
   $("next").onclick=()=>select(index+1);
   $("room").onchange=()=>select($("room").selectedIndex);
-  $("photo").onclick=()=>changePhoto(!panorama);
+  $("photo").onclick=()=>{
+    const room=home.rooms[index];
+    if(!room.photo) return;
+    stop();
+    keys.clear();
+    $("photoTitle").textContent=room.label+" · Listing photo";
+    $("fullPhoto").src="/"+room.photo;
+    $("fullPhoto").alt=home.title+" · "+room.label;
+    $("listingPhoto").showModal();
+  };
   $("evening").onclick=()=>{
     const button=$("evening");
     const enabled=button.getAttribute("aria-pressed")!=="true";
@@ -230,6 +211,7 @@ function controls() {
     button.oncontextmenu=e=>e.preventDefault();
   }
   addEventListener("keydown",e=>{
+    if($("listingPhoto").open) return;
     if(!e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName!=="SELECT" && floorMap.key(e)) return;
     if(e.key==="Escape" && route) return stop();
     if(!$("fallback").hidden || e.target.tagName==="SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -270,7 +252,7 @@ export async function start() {
   });
   for (const room of home.rooms) $("room").add(new Option(room.label,room.id));
   try {
-    const {createRenderer}=await import("./scene.js?v=decor1");
+    const {createRenderer}=await import("./scene.js?v=roommatch2");
     engine=createRenderer(canvas,schedule);
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));

@@ -17,7 +17,7 @@ export function createRenderer(canvas, redraw) {
   const camera=new T.PerspectiveCamera(69,1,2,9000);
   const loader=new T.TextureLoader();
   const textures=new Map();
-  let scene, photo, room, materials, geometries, lights, hall, door;
+  let scene, room, materials, geometries, lights, hall, door;
   let evening=false;
   let pending=[];
   const skyColor=new T.Color();
@@ -46,7 +46,7 @@ export function createRenderer(canvas, redraw) {
     });
     scene.environment=daylight.image ? daylight : null;
     skyColor.set(evening ? "#354564" : "#c4d9ed");
-    scene.background=photo?.image ? photo : scene.environment || skyColor;
+    scene.background=scene.environment || skyColor;
   }
   function texture(path, color=true) {
     if (!textures.has(path)) {
@@ -110,6 +110,7 @@ export function createRenderer(canvas, redraw) {
       if (kind==="oak") Object.assign(properties,{map:oak,normalMap:oakNormal,roughness:.48});
       if (kind==="stone") Object.assign(properties,{map:texture("./materials/marble.jpg"),
         normalMap:texture("./materials/marble-normal.jpg",false),roughness:.26});
+      if (kind==="quartz") Object.assign(properties,{normalMap:texture("./materials/marble-normal.jpg",false),roughness:.23});
       if (kind==="wall") Object.assign(properties,{normalMap:plaster,normalScale:new T.Vector2(.12,.12),roughness:.96});
       if (kind==="cloth") Object.assign(properties,{normalMap:weave,normalScale:new T.Vector2(.21,.21),roughness:.94});
       if (kind==="rug") Object.assign(properties,{map:pattern,normalMap:weave,normalScale:new T.Vector2(.32,.32),roughness:1});
@@ -167,7 +168,7 @@ export function createRenderer(canvas, redraw) {
       }
       if(mat.userData.reflection) mat.envMapIntensity=mat.userData.reflection*level.environment;
     }
-    if(!photo) scene.backgroundIntensity=level.sky;
+    scene.backgroundIntensity=level.sky;
     redraw();
   }
 
@@ -195,7 +196,9 @@ export function createRenderer(canvas, redraw) {
   // arched lights and corner panes stay continuous as the viewer moves.
   function glazing() {
     if(materials.has("glazing")) return materials.get("glazing");
-    const {landscape,rotation}=lights.model.design;
+    const {rotation}=lights.model.design;
+    const s=lights.model.style;
+    const landscape=s.beams || s.clerestory || s.feature==="garden-dining" || s.feature==="fireplace" ? "forest_grove" : lights.model.design.landscape;
     const city=landscape==="hotel_rooftop_balcony";
     const coast=landscape==="coastal_dusk_aerial";
     const grove=landscape==="forest_grove";
@@ -232,8 +235,63 @@ export function createRenderer(canvas, redraw) {
   function photoDetails(m) {
     const {style:s,width:w,height:h,depth:d}=m;
     const back=-d/2;
+    if(s.twinWindows || s.bay || s.clerestory || s.feature?.includes("dining")) {
+      const frame=s.frame || "#fffaf2";
+      const sill=s.clerestory ? 143 : 62;
+      const top=s.clerestory ? 198 : h-29;
+      const span=w*(s.clerestory ? .93 : s.twinWindows ? .18 : .54);
+      for(const x of (s.twinWindows ? [-w*.23,w*.06] : [s.bay ? -w*.06 : 0])) {
+        garden(x,(top+sill)/2,back+2,span,top-sill);
+        for (const dy of [sill,top]) block(x,dy-3,back+6,span+12,7,11,frame);
+        const count=s.twinWindows ? 2 : 4;
+        for(let i=0;i<=count;i++) block(x+span*(i/count-.5),sill,back+6,6,top-sill,6,frame);
+        if(!s.clerestory) {
+          block(x,sill+(top-sill)*.68,back+6,span,4,5,frame);
+          for (const side of [-1,1]) for(let i=0;i<5;i++) {
+            cylinder(x+side*(span/2+5*i),18,back+12,4,5,top-9,i%2 ? "#d5d2cd" : "#ece8e1","cloth");
+          }
+        }
+      }
+    }
+    if(s.bookcases) {
+      for(const x of [w/2-203,w/2-29]) {
+        block(x,0,back+19,36,207,34,"#2b292b");
+        for(let i=0;i<5;i++){
+          block(x,8+i*39,back+25,36,3,31,"#53494a");
+          if(i%2) cylinder(x,11+i*39,back+32,6,10,14,"#f3efe4");
+          else for(let j=0;j<5;j++) block(x-12+j*6,11+i*39,back+31,5,17+j*2,14,j%2?"#8f8375":"#e6ded0");
+        }
+      }
+    }
+    if(s.feature==="garden-dining") {
+      for(const x of [-43,43]) {
+        cylinder(x,181,0,1,1,h-181,"#393431");
+        cylinder(x,146,0,11,13,36,"#eba14a","glow");
+      }
+    }
+    if(s.clock) {
+      const x=-w*.24;
+      const dial=cylinder(x,152,back+5,26,26,6,"#b89768","metal");
+      dial.rotation.x=Math.PI/2;
+      const face=cylinder(x,153,back+9,24,24,4,"#f4e9d5");
+      face.rotation.x=Math.PI/2;
+      block(x,155,back+12,1,19,1,"#222222");
+      block(x,155,back+12,26,1,1,"#222222");
+    }
+    if(s.stairs || s.feature==="loft-dining") {
+      for(let i=0;i<12;i++) {
+        const x=-w*.425+i*13;
+        block(x,16+i*18,back+25,15,5,45,"#b78352","oak");
+        block(x,21+i*18,back+48,2,Math.min(70,h-22-i*18),2,"#2d3032","metal");
+      }
+    }
     if(s.beams) {
       for(const t of [-.38,-.13,.13,.38]) block(w*t,h-17,0,18,17,d,"#ebcb9f","oak",1);
+    }
+    if(s.bench) {
+      for(const side of [-1,1]) {
+        for(let j=0;j<5;j++) cylinder(side*(w*.39+j*5),13,back+10,4,5,h-36,j%2?"#ab9b91":"#d9c6bb","cloth");
+      }
     }
     if(s.feature==="hearth" || s.bench) {
       const arch=s.feature==="hearth";
@@ -271,6 +329,21 @@ export function createRenderer(canvas, redraw) {
       for(let i=0;i<6;i++) block((i-2.5)*span/6,7,back+3,span/6-1,190,3,s.bed,"cloth",1);
     }
     if(s.feature==="slate") {
+      // The glass shower sits below the high window across from the entry.
+      const sx=-w/2+31, span=d*.62;
+      const pane=new T.MeshPhysicalMaterial({color:0xc4d2db,transparent:true,opacity:.24,roughness:.1,depthWrite:false,side:T.DoubleSide});
+      materials.set("shower",pane);
+      const screen=place(new T.PlaneGeometry(span,168),pane,sx,84,0,false);
+      screen.rotation.y=Math.PI/2;
+      for(const z of [-span/2,0,span/2]) block(sx,0,z,2,168,2,"#676c70","metal");
+      for(const y of [1,166]) block(sx,y,0,3,2,span,"#303437","metal");
+      block(sx+1,66,11,3,37,3,"#232728","metal");
+      block(sx-13,125,-span*.29,25,2,2,"#27282b","metal");
+      cylinder(sx-6,122,-span*.29,11,11,3,"#303334","metal");
+      for(const y of [104,140]) {
+        block(-w*.19,y,d/2-10,w*.54,3,19,"#393838");
+        for(let j=0;j<4;j++) cylinder(-w*.3+j*14,y+3,d/2-10,4,4,11+3*j,j%2?"#23232b":"#d1c7bb");
+      }
       const glass=m.pieces.find(p=>p.detail==="glass");
       const light=place(new T.TorusGeometry(Math.min(36,glass.w*.47),1.3,8,60),
         finish("#ecf9ff","glow"),glass.x,163,back+7);
@@ -344,13 +417,16 @@ export function createRenderer(canvas, redraw) {
       cylinder(x,h-2,z,8,8,2,"#b9aa92","metal");
       cylinder(x,h-2.3,z,6,6,1,"#fff1d0","glow");
     }
-    if (!wet && type!=="garage" && type!=="theater") {
-      const z=type==="kitchen"?dz-115:0;
-      const drop=Math.max(38,h-224);
+    if (!wet && type!=="garage" && type!=="theater" && !s.bed && s.lamps!==0 && s.feature!=="garden-dining") {
+      const z=type==="kitchen" ? m.pieces.find(p=>p.h===88).z : 0;
+      const drop=Math.max(38,h-(s.oakTower?189:224));
       const offsets=type!=="kitchen"?[0]:s.lamps===3?[-85,0,85]:[-w*.135,w*.135];
       for (const x of offsets) {
         cylinder(x,h-drop,z,.6,.6,drop,"#373230","metal");
-        if(s.woodCeiling) {
+        if(s.oakTower) {
+          cylinder(x,h-drop-15,z,7,12,17,"#24262c","metal");
+          cylinder(x,h-drop-16,z,11,11,1,"#fff0cb","glow");
+        } else if(s.woodCeiling) {
           for(let i=0;i<5;i++) cylinder(x,h-drop-i*7,z,8+i*2,19+i*2,7,"#a67742","matte");
           cylinder(x,h-drop-29,z,19,19,1,"#ffeacc","glow");
         } else if(!s.globe && !s.pendant && m.design.lamp==="orbit") {
@@ -469,6 +545,10 @@ export function createRenderer(canvas, redraw) {
         shadow(x,z,w,d,onRug?1.95:.24);
       }
       if(detail==="coffee-table") shadow(x,z,w,d,1.88);
+      if(detail==="woven" && s.bookcases) {
+        block(x,y,z,w,h,d,"#ebe9e4","cloth",.65);
+        continue;
+      }
       if(detail==="woven") {
         const rug=block(x,y,z,w,h,d,color,"rug",.65);
         const repeat=m.design.repeat;
@@ -498,9 +578,20 @@ export function createRenderer(canvas, redraw) {
         }
         continue;
       }
+      if(detail==="armchair") {
+        block(x,y,z,w,h,d,color,"cloth",8);
+        block(x,y+h-3,z,w-14,10,d-10,color,"cloth",4);
+        block(x+Math.sign(x)*22,y+h+8,z,16,33,d-10,color,"cloth",7);
+        continue;
+      }
       if(detail==="cushion" && d>w) {
         const throwPillow=place(cushion(d,h,w),finish(color,"cloth"),x,y+h/2,z);
         throwPillow.rotation.set(0,Math.PI/2,Math.sign(x)*-.18);
+        continue;
+      }
+      if(detail==="pouf") {
+        block(x,y,z,w,h,d,color,"cloth",7);
+        block(x,y+h-6,z,w+1,8,d+1,color,"cloth",3);
         continue;
       }
       if(detail==="pillow" || detail==="cushion") {
@@ -558,7 +649,7 @@ export function createRenderer(canvas, redraw) {
         }
       }
       if(detail==="print") {
-        const mat=new T.MeshStandardMaterial({map:artwork,roughness:.89});
+        const mat=new T.MeshStandardMaterial({map:artwork,roughness:.89,color:s.prints?"#716b63":"#ffffff"});
         materials.set(p,mat);
         const g=new T.PlaneGeometry(w,h);
         const uv=g.attributes.uv;
@@ -586,12 +677,17 @@ export function createRenderer(canvas, redraw) {
           continue;
         }
         const face=-Math.sign(z);
-        if(face>0 && w>=175 && (s.woodCeiling || m.design.edging!=="single")) {
+        if(face>0 && w>=175 && (s.woodCeiling || (!s.reference && m.design.edging!=="single"))) {
           const fabric=finish(s.woodCeiling ? "#f7eddf" : m.design.secondary,"rug");
           fabric.side=T.DoubleSide;
           place(sofaThrow(Math.min(59,w*.245)),fabric,w*.119,0,z);
         }
-        for(const side of [-1,1]) {
+        if(s.feature==="tufted") {
+          block(x,45,z-30,w-8,54,16,color,"cloth",7);
+          for(let i=-6;i<=6;i++) for(const y of [61,79,91]) {
+            place(new T.SphereGeometry(1.5,8,6),finish("#595550"),i*w/15,y,z-21);
+          }
+        } else for(const side of [-1,1]) {
           const back=place(cushion((w-36)/2,48,22),finish(s.sofa || "#faf3e5","cloth"),
             x+side*(w-36)/4,67,z-face*16);
           back.rotation.x=-.18*face;
@@ -682,6 +778,12 @@ export function createRenderer(canvas, redraw) {
           cylinder(cx,112,z,10,14,3,s.cookware);
           cylinder(cx,115,z,3,3,3,"#292728","metal");
           block(cx,107,z,35,2,4,s.cookware,"matte",.9);
+          if(s.tile) {
+            cylinder(x+20,96,z,15,14,13,"#ece8de");
+            cylinder(x+20,109,z,11,15,3,"#ece8de");
+            cylinder(x+20,112,z,3,3,4,"#989187","metal");
+            block(x+20,105,z,37,2,3,"#ece8de","matte",.9);
+          }
         }
         for(const dx of [-1,1]) for(const dz of [-1,1]) {
           const ring=place(new T.TorusGeometry(dx===dz?8:6,.36,6,32),
@@ -705,7 +807,7 @@ export function createRenderer(canvas, redraw) {
       if (color==="#fff1bf") {
         const base=place(new T.SphereGeometry(10,24,16),finish(m.design.ceramic,"matte"),x,y-15,z);
         base.scale.y=1.27;
-        cylinder(x,y,z,12,15,h,"#fff1d6","cloth");
+        cylinder(x,y,z,12,15,h,s.bench?"#9d8c7d":"#fff1d6","cloth");
         cylinder(x,y-.4,z,14.5,14.5,1,color,"glow");
         cylinder(x,y+h,z,12,12.3,.7,m.design.metal,"metal");
         const bulb=new T.PointLight(0xffbd77,1250,110,2);
@@ -729,9 +831,13 @@ export function createRenderer(canvas, redraw) {
       const fabric=(soft && !wood && y<116 && w>9 && d>=10 && h<=60);
       const counter=detail==="counter" || (type==="kitchen" || m.wet) && w>48 && h<=7 && d>32 && color==="#fbf9ef";
       const appliance=brass||["#9ea8ae","#939fa4","#293339"].includes(color);
-      const material=detail==="screen" || detail==="glass"?"shine":appliance?"metal":counter?"stone":fabric?"cloth":wood?"oak":"matte";
+      const material=detail==="screen" || detail==="glass"?"shine":appliance?"metal":counter?(s.lower?"quartz":"stone"):fabric?"cloth":wood?"oak":"matte";
       block(x,y,z,w,h,d,color==="#caa466"?m.design.metal:color,material,fabric?Math.min(8,h*.41):m.wet?4:1.1);
       if(type==="kitchen" && h===89) {
+        if(s.tile) {
+          garden(x-w*.26,124,z-24,w*.29,57);
+          for(const side of [-1,1]) block(x-w*.26+side*w*.145,94,z-21,4,57,5,"#f8f8f2");
+        }
         block(x,94,z-29,w,56,3,s.splash || "#ece7dc",s.splash?"matte":"stone");
         if(s.tile) for(let dy=1;dy<6;dy++) block(x,94+dy*9,z-27,w,.55,1,"#bfb8b2");
         block(x,148,z,w,1.5,4,"#ffd297","glow");
@@ -749,6 +855,7 @@ export function createRenderer(canvas, redraw) {
       }
       if(type==="kitchen" && h===88) {
         if(!s.island) for (let i=0;i<Math.floor(w/4);i++) block(x-w/2+2+i*4,5,z+d/2,2,82,2,color,"matte",.8);
+        if(s.oakTower || s.shelves || s.tile) continue;
         const bowlX=x+w*.24;
         cylinder(bowlX,94,z,17,8,9,"#faf3e2");
         for(let i=0;i<5;i++) {
@@ -769,7 +876,6 @@ export function createRenderer(canvas, redraw) {
   }
   function clear() {
     if (!scene) return;
-    photo?.dispose();
     hall?.dispose();
     scene.traverse(obj=>obj.shadow?.dispose());
     for (const item of geometries) item.dispose();
@@ -787,7 +893,6 @@ export function createRenderer(canvas, redraw) {
     geometries=new Set();
     scene.backgroundBlurriness=.008;
     lights={model:m,type,bulbs:[],accents:[]};
-    photo=null;
     door=plan.doors[index];
     printArt(print,m.design);
     artwork.needsUpdate=true;
@@ -801,26 +906,20 @@ export function createRenderer(canvas, redraw) {
     renderer.shadowMap.needsUpdate=true;
     setEvening(evening);
   }
-  function panorama(src,failed) {
-    if (photo) photo.dispose();
-    photo=null;
-    room.visible=!src;
-    if(src) {
-      photo=loader.load(src,redraw,undefined,failed);
-      photo.colorSpace=T.SRGBColorSpace;
-      photo.mapping=T.EquirectangularReflectionMapping;
-    }
-    scene.backgroundBlurriness=photo?0:.008;
-    scene.backgroundIntensity=photo?1:lightingFor(lights.model,lights.type,evening).sky;
-    redraw();
-  }
   function draw(view) {
     if (!scene) return;
     updateMaps();
     camera.position.set(view.x,view.eye,view.z);
     camera.rotation.set(view.pitch,view.yaw,0,"YXZ");
-    renderer.toneMapping=photo?T.NoToneMapping:T.ACESFilmicToneMapping;
+    // Preserve the photo composition on wide screens and allow extra
+    // vertical space for portrait screens and walking through doors.
+    const base=Math.max(56,Math.min(88,76-(camera.aspect-1)*15));
+    const fov=view.fov && view.x<door.edge ? Math.min(91,view.fov+Math.max(0,1.7-camera.aspect)*29) : base;
+    if (camera.fov!==fov) {
+      camera.fov=fov;
+      camera.updateProjectionMatrix();
+    }
     renderer.render(scene,camera);
   }
-  return {build,draw,panorama,setEvening};
+  return {build,draw,setEvening};
 }
