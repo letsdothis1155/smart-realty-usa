@@ -56,3 +56,23 @@ export function blade(length,width,tilt) {
   mesh.computeVertexNormals();
   return mesh;
 }
+
+// A folded throw runs across the seat, rolls over its leading edge and
+// hangs free of the sofa base. Crosswise pleats continue around the bend.
+export function sofaThrow(span) {
+  const mesh=new T.PlaneGeometry(2,2,44,52);
+  const pos=mesh.attributes.position;
+  for(let i=0;i<pos.count;i++) {
+    const u=pos.getX(i);
+    const t=(1-pos.getY(i))*.5;
+    const angle=Math.max(0,Math.min(1,(t-.49)/.15))*Math.PI/2;
+    const fold=1.3+Math.sin(u*11+t*2)*.99+Math.sin(u*22-t)*.52;
+    const x=u*span*.5+2*Math.sin(t*5);
+    const y=45.4-6*(1-Math.cos(angle))+fold*Math.cos(angle)-
+      Math.max(0,t-.64)*(88+6*Math.sin(u*3));
+    const z=4+Math.min(t,.49)*66+(8+fold)*Math.sin(angle);
+    pos.setXYZ(i,x,y,z);
+  }
+  mesh.computeVertexNormals();
+  return mesh;
+}

@@ -1,5 +1,6 @@
+import {weaveTile,printArt} from "./decor.js?v=decor1";
 import { buildHall } from "./hall.js?v=doors1";
-import { bedding, blade, cushion } from "./fabrics.js?v=twilight1";
+import { bedding, blade, cushion, sofaThrow } from "./fabrics.js?v=decor1";
 import { lightingFor } from "./lighting.mjs?v=twilight1";
 import * as T from "./three/three.module.min.js";
 import { RoundedBoxGeometry } from "./three/RoundedBoxGeometry.js";
@@ -39,7 +40,7 @@ export function createRenderer(canvas, redraw) {
     if(pending.length) pending=pending.filter(({mat,key,map,color})=>{
       if(!map.image) return true;
       mat[key]=map;
-      if(key==="map") mat.color.copy(color);
+      if(key==="map" && !mat.userData.glazing) mat.color.copy(color);
       mat.needsUpdate=true;
       return false;
     });
@@ -79,22 +80,13 @@ export function createRenderer(canvas, redraw) {
   brush.fillRect(0,0,128,128);
   const fade=new T.CanvasTexture(shade);
 
-  // One seamless woven motif shared by every rug. Tile it in centimetres.
+  const print=document.createElement("canvas");
+  print.width=512;
+  print.height=192;
+  const artwork=new T.CanvasTexture(print);
+  artwork.colorSpace=T.SRGBColorSpace;
   const clothTile=document.createElement("canvas");
   clothTile.width=clothTile.height=256;
-  const weaveBrush=clothTile.getContext("2d");
-  weaveBrush.fillStyle="#faf8f4";
-  weaveBrush.fillRect(0,0,256,256);
-  weaveBrush.translate(128,128);
-  weaveBrush.rotate(Math.PI/4);
-  for(const side of [48,116,136,175]) {
-    weaveBrush.strokeStyle=side===136?"#b3a99d":"#d1c9c0";
-    weaveBrush.lineWidth=side===136?9:4;
-    weaveBrush.strokeRect(-side/2,-side/2,side,side);
-  }
-  weaveBrush.resetTransform();
-  weaveBrush.fillStyle="#6c584824";
-  for(let i=0;i<256;i+=4) weaveBrush.fillRect(0,i,256,1);
   const pattern=new T.CanvasTexture(clothTile);
   pattern.wrapS=pattern.wrapT=T.RepeatWrapping;
   pattern.colorSpace=T.SRGBColorSpace;
@@ -169,7 +161,10 @@ export function createRenderer(canvas, redraw) {
     for(const bulb of bulbs) bulb.intensity=level.table;
     for(const accent of accents) accent.intensity=level.wall;
     for(const mat of materials.values()) {
-      if(mat.userData.glazing) mat.color.set(evening?"#364568":"#ffffff");
+      if(mat.userData.glazing) {
+        if(evening) mat.color.set("#424f72");
+        else mat.color.setScalar(mat.userData.day);
+      }
       if(mat.userData.reflection) mat.envMapIntensity=mat.userData.reflection*level.environment;
     }
     if(!photo) scene.backgroundIntensity=level.sky;
@@ -196,19 +191,42 @@ export function createRenderer(canvas, redraw) {
     return place(geometry,material,x,y+h/2,z);
   }
 
-  // Use a small foliage-only crop of the catalog's corner-window image
-  // behind the glazing. The frames and furnishings remain walkable geometry.
-  function garden(x,y,z,w,h,side=false) {
-    const leafy=texture("../images/gallery/g-01.jpg");
-    const mat=new T.MeshBasicMaterial({map:leafy,toneMapped:false});
-    const geo=new T.PlaneGeometry(w,h);
-    const uv=geo.attributes.uv;
-    for(let i=0;i<uv.count;i++) {
-      uv.setXY(i,.438+.153*uv.getX(i),.524+.156*uv.getY(i));
-    }
-    materials.set(geo,mat);
+  // All panes sample the same distant landscape by sightline. Even the
+  // arched lights and corner panes stay continuous as the viewer moves.
+  function glazing() {
+    if(materials.has("glazing")) return materials.get("glazing");
+    const {landscape,rotation}=lights.model.design;
+    const city=landscape==="hotel_rooftop_balcony";
+    const coast=landscape==="coastal_dusk_aerial";
+    const grove=landscape==="forest_grove";
+    const azimuth=rotation/(2*Math.PI);
+    const center=city ? .80+.09*azimuth : coast ? .49+.17*azimuth :
+      landscape==="meadow_2" ? .70+.23*azimuth : azimuth;
+    const zoom=city ? .44 : grove ? .86 : .72;
+    const mat=new T.MeshBasicMaterial({map:texture("./panoramas/"+landscape+".jpg?view")});
     mat.userData.glazing=true;
-    const pane=place(geo,mat,x,y,z,false);
+    mat.userData.day=city ? 1.9 : grove ? 2.3 : 1.75;
+    mat.onBeforeCompile=shader=>{
+      shader.uniforms.windowView={value:new T.Vector3(center,zoom,coast ? .06 : city ? .012 : .015)};
+      shader.vertexShader="varying vec3 sightline;\n"+shader.vertexShader.replace(
+        "#include <project_vertex>",
+        "#include <project_vertex>\nsightline=(modelMatrix*vec4(transformed,1.)).xyz-cameraPosition;");
+      shader.fragmentShader="varying vec3 sightline; uniform vec3 windowView;\n"+shader.fragmentShader.replace(
+        "#include <map_fragment>",`
+          #ifdef USE_MAP
+            vec3 ray=normalize(sightline);
+            float u=atan(ray.z,-ray.x)*0.15915494;
+            float v=asin(clamp(ray.y,-1.,1.))*0.31830989;
+            vec2 panoUV=vec2(windowView.x,0.5-windowView.z)+windowView.y*vec2(u,v);
+            diffuseColor.rgb*=texture2D(map,panoUV).rgb;
+          #endif
+        `);
+    };
+    materials.set("glazing",mat);
+    return mat;
+  }
+  function garden(x,y,z,w,h,side=false) {
+    const pane=place(new T.PlaneGeometry(w,h),glazing(),x,y,z,false);
     if(side) pane.rotation.y=Math.PI/2;
   }
   function photoDetails(m) {
@@ -229,12 +247,7 @@ export function createRenderer(canvas, redraw) {
         for(const yy of [y,y+rise*.55,y+rise]) block(x,yy,back+6,width+3,4,5,trim);
         if(arch) {
           const half=new T.CircleGeometry(r,32,0,Math.PI);
-          const uv=half.attributes.uv;
-          for(let i=0;i<uv.count;i++) uv.setXY(i,.438+.153*uv.getX(i),.524+.156*uv.getY(i));
-          const mat=new T.MeshBasicMaterial({map:texture("../images/gallery/g-01.jpg"),toneMapped:false});
-          mat.userData.glazing=true;
-          materials.set(half,mat);
-          place(half,mat,x,y+rise,back+3,false);
+          place(half,glazing(),x,y+rise,back+3,false);
           place(new T.TorusGeometry(r,2,8,40,Math.PI),finish(trim),x,y+rise,back+6);
           block(x,y+rise,back+6,4,r,4,trim);
         }
@@ -245,9 +258,7 @@ export function createRenderer(canvas, redraw) {
       const left=s.feature==="tufted"?-width/2:-w/2+5;
       const frame=s.frame || "#292623";
       const top=h-14,low=13;
-      for(let i=0;i<3;i++) {
-        garden(left+(i+.5)*width/3,(top+low)/2,back+3,width/3,top-low);
-      }
+      garden(left+width/2,(top+low)/2,back+3,width,top-low);
       for(let i=0;i<=3;i++) block(left+i*width/3,low,back+6,7,top-low,6,frame);
       for(const y of [low,top-6,112]) block(left+width/2,y,back+6,width,6,6,frame);
     }
@@ -280,7 +291,7 @@ export function createRenderer(canvas, redraw) {
     const s=m.style;
     const tiled=wet || s.stone;
     const floor=surface(0,-8,0,w,8,d,s.stone?"#d5d0c9":s.floor || (wet?"#fcfaf7":windows?"#ffefdf":m.floor),
-      s.stone?"matte":s.carpet?"cloth":tiled?"stone":"oak");
+      s.stone?"wall":s.carpet?"cloth":tiled?"stone":"oak");
     floor.castShadow=false;
     // Tile in physical units on the floor's horizontal faces.
     const uv=floor.geometry.attributes.uv;
@@ -302,10 +313,8 @@ export function createRenderer(canvas, redraw) {
     if (windows) {
       const wide=s.feature==="corner";
       const opening=d*(wide ? .96 : .57), sill=wet?158:wide?12:35, top=h-(wide?14:28);
-      const frame=s.frame || "#433f39";
-      if(s.reference) {
-        for(let i=0;i<3;i++) garden(-wx-1,(top+sill)/2,opening*((i+.5)/3-.5),opening/3,top-sill,true);
-      }
+      const frame=s.frame || m.design.walnut;
+      garden(-wx-1,(top+sill)/2,0,opening,top-sill,true);
       surface(-wx-4,0,0,8,sill,d,paint,"wall");
       surface(-wx-4,top,0,8,h-top,d,paint,"wall");
       for(const side of [-1,1]) {
@@ -325,7 +334,7 @@ export function createRenderer(canvas, redraw) {
           const pos=cloth.attributes.position;
           for(let i=0;i<pos.count;i++) pos.setZ(i,Math.sin(pos.getX(i)*.7)*4.4+Math.sin(pos.getY(i)*.03)*1.2);
           cloth.computeVertexNormals();
-          const curtain=place(cloth,finish("#eee3cf","cloth"),-wx+13,h/2-6,side*(opening/2+7));
+          const curtain=place(cloth,finish(m.design.curtain,"cloth"),-wx+13,h/2-6,side*(opening/2+7));
           curtain.material.side=T.DoubleSide;
           curtain.rotation.y=Math.PI/2;
         }
@@ -344,10 +353,34 @@ export function createRenderer(canvas, redraw) {
         if(s.woodCeiling) {
           for(let i=0;i<5;i++) cylinder(x,h-drop-i*7,z,8+i*2,19+i*2,7,"#a67742","matte");
           cylinder(x,h-drop-29,z,19,19,1,"#ffeacc","glow");
-        } else if(s.globe) {
+        } else if(!s.globe && !s.pendant && m.design.lamp==="orbit") {
+          const y=h-drop;
+          const r=type==="kitchen"?21:43;
+          cylinder(x,y-5,z,4,4,6,m.design.metal,"metal");
+          for(const [dy,tint] of [[0,m.design.metal],[-1.6,"#ffebc9"]]) {
+            const rim=place(new T.TorusGeometry(r,1.2,8,64),
+              finish(tint,dy===0?"metal":"glow"),x,y+dy,z);
+            rim.rotation.x=Math.PI/2;
+          }
+          for(let a=0;a<6;a++) {
+            const stem=cylinder(x,y,z,.55,.55,r,m.design.metal,"metal");
+            const end=new T.Vector3(Math.sin(a*Math.PI/3),0,Math.cos(a*Math.PI/3));
+            stem.position.copy(end).multiplyScalar(r/2).add(new T.Vector3(x,y,z));
+            stem.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),end);
+          }
+        } else if(!s.globe && !s.pendant && ["drum","linen"].includes(m.design.lamp)) {
+          const wide=m.design.lamp==="drum";
+          const r=type==="kitchen"?18:wide?31:26;
+          const y=h-drop-18;
+          cylinder(x,y,z,wide?r:r*.56,r,24,m.design.curtain,"cloth");
+          cylinder(x,y-.5,z,r-.6,r-.6,1,"#ffedcf","glow");
+          cylinder(x,y,z,r+.3,r+.3,1.1,m.design.metal,"metal");
+          cylinder(x,y+24,z,3,3,4,m.design.metal,"metal");
+        } else if(s.globe || (!s.pendant && m.design.lamp==="opal")) {
+          cylinder(x,h-drop,z,5,5,9,m.design.metal,"metal");
           place(new T.SphereGeometry(15,24,16),finish("#fff3d5","glow"),x,h-drop-8,z);
         } else {
-          cylinder(x,h-drop-14,z,6,20,15,s.pendant || "#b69060",s.pendant?"matte":"metal");
+          cylinder(x,h-drop-14,z,6,20,15,s.pendant || m.design.metal,s.pendant?"matte":"metal");
           cylinder(x,h-drop-15,z,18,18,1,"#ffefd0","glow");
         }
       }
@@ -356,7 +389,7 @@ export function createRenderer(canvas, redraw) {
     scene.add(ambient);
     const sun=new T.DirectionalLight();
     const spread=Math.max(w,d,h);
-    sun.position.set(-spread,h*.6+spread*.23,spread*.24);
+    sun.position.set(-spread,h*.52+spread*.23,spread*Math.tan(m.design.sunAngle));
     sun.target.position.set(0,65,0);
     sun.castShadow=windows;
     Object.assign(sun.shadow.camera,{left:-spread*.8,right:spread*.8,top:spread*.8,bottom:-spread*.8,near:1,far:spread*3});
@@ -384,15 +417,34 @@ export function createRenderer(canvas, redraw) {
     // Accent panels, shallow coves and lighting sit inside the wall trim.
     const s=m.style;
     photoDetails(m);
-    if (!s.feature && ["living","bedroom","parlor","lounge","theater"].includes(type)) {
+    const {wallDetail,panel}=m.design;
+    if(!s.feature && type!=="theater" && ["living","bedroom","parlor","lounge","office","dining"].includes(type)
+        && wallDetail!=="slats") {
+      const back=-m.depth/2;
+      const h=wallDetail==="wainscot"?107:m.height-17;
+      const face=wallDetail==="molding"?m.paint:panel;
+      block(0,10,back+.6,m.width,h,1.2,face,"wall");
+      if(wallDetail==="wainscot") block(0,115,back+2,m.width,4,4,face);
+      if(wallDetail!=="paint") {
+        const count=wallDetail==="wainscot"?5:3;
+        const span=m.width/count;
+        for(let i=0;i<count;i++) {
+          const x=(i+.5)*span-m.width/2;
+          for(const side of [-1,1]) {
+            block(x+side*(span/2-10),22,back+1.8,2.6,h-24,1.5,face,"matte",.6);
+            block(x,side===1? h-4:21,back+1.8,span-18,2.6,1.5,face,"matte",.6);
+          }
+        }
+      }
+    } else if (!s.feature && ["living","bedroom","parlor","lounge","theater"].includes(type)) {
       const dark=type==="theater";
       const span=Math.min(95,m.width*.145);
       for(const side of [-1,1]) {
         const x=side*(m.width/2-span/2);
         const back=-m.depth/2;
-        block(x,10,back+.7,span,m.height-17,1.4,dark?"#29272c":"#6c4f3b");
+        block(x,10,back+.7,span,m.height-17,1.4,dark?"#29272c":m.design.walnut);
         for(let i=0;i<span/5-1;i++) {
-          block(x+side*(i*5+3-span/2),10,back+2,3.5,m.height-17,2.5,dark?"#464047":"#dbaf84",dark?"cloth":"oak");
+          block(x+side*(i*5+3-span/2),10,back+2,3.5,m.height-17,2.5,dark?"#464047":m.design.wood,dark?"cloth":"oak");
         }
         block(x-side*(span/2-1),10,back+2,1.5,m.height-17,1.5,"#ffcd92","glow");
         if(dark) {
@@ -418,9 +470,13 @@ export function createRenderer(canvas, redraw) {
       }
       if(detail==="coffee-table") shadow(x,z,w,d,1.88);
       if(detail==="woven") {
-        const rug=block(x,y,z,w,h,d,color,s.reference?"cloth":"rug",.65);
+        const rug=block(x,y,z,w,h,d,color,"rug",.65);
+        const repeat=m.design.repeat;
+        if(m.design.edging==="double") for(const sign of [-1,1]) {
+          block(x+sign*(w/2-14),1.65,z,1,.22,d-10,m.design.secondary,"cloth");
+        }
         const uv=rug.geometry.attributes.uv;
-        for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*w/54,uv.getY(i)*d/54);
+        for(let i=0;i<uv.count;i++) uv.setXY(i,uv.getX(i)*w/repeat,uv.getY(i)*d/repeat);
         continue;
       }
       if (detail==="stem" || detail==="leaf") continue;
@@ -429,13 +485,16 @@ export function createRenderer(canvas, redraw) {
         cylinder(x,y+h-3,z,w*.52,w*.52,3,color);
         cylinder(x,y+h,z,w*.45,w*.45,.5,"#442e1c");
         const k=h/38;
+        const palm=m.design.scheme==="coast" || m.design.scheme==="desert";
+        const angle=m.design.rotation+(x<0?1:0);
+        const spread=palm?1.26:1+.15*Math.sin(angle);
         cylinder(x,y+h,z,.6*k,2*k,46*k,"#495637");
         for(let i=0;i<18;i++) {
           const green=finish(["#577143","#6f8c4d","#365339","#557457"][i%4]);
           green.side=T.DoubleSide;
-          const leaf=place(blade(k*(34+7*Math.sin(i*1.3)),k*(12+i%5),.16+i*.048),
+          const leaf=place(blade(k*spread*(34+7*Math.sin(i*1.3)),k*(palm?7:12+i%5),.16+i*.048),
             green,x,y+h+k*(5+i*2.36),z);
-          leaf.rotation.y=i*2.4;
+          leaf.rotation.y=angle+i*2.4;
         }
         continue;
       }
@@ -448,10 +507,10 @@ export function createRenderer(canvas, redraw) {
         const bed=detail==="pillow";
         const face=bed?1:-Math.sign(z);
         const pillow=place(cushion(w,bed?d:h,bed?h:d),finish(color,"cloth"),
-          x,y+(bed?18:16),bed?z-10:z);
+          x,y+(bed?18:16),bed?z-10:z+face*16);
         pillow.rotation.set(-.36*face,Math.sign(x)*-.08,Math.sign(x)*-.09);
         const small=place(cushion(bed?w*.72:30,bed?26:28,13),
-          finish(bed?m.accent:s.sofa?m.accent:"#dfc293","cloth"),x*(bed ? .8 : .78),y+13,z+face*(bed?12:10));
+          finish(bed?m.accent:s.sofa?m.accent:m.design.secondary,"rug"),x*(bed ? .8 : .78),y+13,z+face*(bed?12:26));
         small.rotation.set(-.31*face,0,Math.sign(x)*.09);
         continue;
       }
@@ -486,7 +545,7 @@ export function createRenderer(canvas, redraw) {
         continue;
       }
       if(detail==="duvet" || detail==="runner") {
-        const cloth=finish(color,"cloth");
+        const cloth=finish(color,detail==="runner"?"rug":"cloth");
         cloth.side=T.DoubleSide;
         place(bedding(p),cloth,x,y+h,z);
         if(detail==="duvet") block(x,y,z,w-4,h-2,d-4,color,"cloth",3);
@@ -495,31 +554,64 @@ export function createRenderer(canvas, redraw) {
       if(detail==="nightstand") {
         for(const level of [6,27]) {
           block(x,level,z+d/2,w-3,19,3,s.nightstand || "#d9b68e",s.nightstand?"matte":"oak",1);
-          block(x,level+10,z+d/2+2,13,1.5,3,"#d4a366","metal",.7);
+          block(x,level+10,z+d/2+2,13,1.5,3,m.design.metal,"metal",.7);
         }
       }
+      if(detail==="print") {
+        const mat=new T.MeshStandardMaterial({map:artwork,roughness:.89});
+        materials.set(p,mat);
+        const g=new T.PlaneGeometry(w,h);
+        const uv=g.attributes.uv;
+        for(let i=0;i<uv.count;i++) {
+          uv.setXY(i,(Math.round(x/47)+1+uv.getX(i))/3,(y>150? .43 : .03)+uv.getY(i)*.54);
+        }
+        place(g,mat,x,y+h/2,z+d/2);
+        continue;
+      }
+      if(detail==="ottoman") {
+        shadow(x,z,w*1.18,d*1.18,2.05);
+        cylinder(x,y,z,w*.45,w*.41,5,m.design.walnut,"oak");
+        cylinder(x,y+4,z,w*.48,w*.48,h-8,color,"rug");
+        const seat=place(new T.SphereGeometry(w*.5,36,20),finish(color,"rug"),x,y+h-5,z);
+        seat.scale.y=.24;
+        const piping=place(new T.TorusGeometry(w*.486,.65,8,40),finish(m.design.wood,"cloth"),x,y+h-6,z);
+        piping.rotation.x=Math.PI/2;
+        continue;
+      }
       if(detail==="sofa") {
+        shadow(x,z,w*1.13,d*1.33,2.02);
         block(x,0,z,w-15,6,d-10,"#593c2c","oak");
         if(d>w) {
           block(x,y,z,w,h,d,color,"cloth",7);
           continue;
         }
+        const face=-Math.sign(z);
+        if(face>0 && w>=175 && (s.woodCeiling || m.design.edging!=="single")) {
+          const fabric=finish(s.woodCeiling ? "#f7eddf" : m.design.secondary,"rug");
+          fabric.side=T.DoubleSide;
+          place(sofaThrow(Math.min(59,w*.245)),fabric,w*.119,0,z);
+        }
         for(const side of [-1,1]) {
-          const face=-Math.sign(z);
-          const back=place(cushion((w-36)/2,42,14),finish(s.sofa || "#faf3e5","cloth"),
-            x+side*(w-36)/4,64,z-face*19);
+          const back=place(cushion((w-36)/2,48,22),finish(s.sofa || "#faf3e5","cloth"),
+            x+side*(w-36)/4,67,z-face*16);
           back.rotation.x=-.18*face;
         }
       }
-      if(detail==="coffee-table" && s.round) {
-        cylinder(x,y,z,42,42,h,color);
+      if(detail==="pedestal") {
+        cylinder(x,y,z,w*.43,w*.5,h,m.design.wood,"oak");
+        cylinder(x,y,z,w*.51,w*.51,2,m.design.metal,"metal");
+        continue;
+      }
+      if(detail==="book") {
+        block(x,y,z,w,h,d,color,"matte",.45);
+        block(x,y+.6,z+.35,w-1,h-1.2,d,"#e6dabe","matte",.3);
         continue;
       }
       if(detail==="coffee-table") {
         const cx=x+w*.24;
         const profile=[[.1,0],[6,0],[8,5],[7.5,10],[4,15],[3.6,20],[3,20],[3,15],[.1,14]];
         place(new T.LatheGeometry(profile.map(([r,h])=>new T.Vector2(r,h)),28),
-          finish("#dad1bc","stone"),cx,y+h,z+2);
+          finish(m.design.ceramic,"matte"),cx,y+h,z+2);
         for(let i=0;i<7;i++) {
           const tip=new T.Vector3(Math.sin(i*2.4)*12,31+Math.sin(i*4)*6,Math.cos(i*2.4)*12);
           const start=new T.Vector3(0,17,0);
@@ -531,6 +623,10 @@ export function createRenderer(canvas, redraw) {
           leaf.rotation.y=i*2.4;
         }
       }
+      if(detail==="coffee-table" && s.round) {
+        cylinder(x,y,z,42,42,h,color,"oak");
+        continue;
+      }
       if(detail==="cabinet") {
         if(color==="#293339") {
           block(x,17,z+1,w-11,47,2,"#182029","shine",1);
@@ -540,7 +636,7 @@ export function createRenderer(canvas, redraw) {
             knob.rotation.x=Math.PI/2;
           }
         } else {
-          if(!s.flat) block(x,y+6,z+1,w-11,h-12,1.2,s.lower || "#ebd2ae",s.lower?"matte":"oak",.5);
+          if(!s.flat) block(x,y+6,z+1,w-11,h-12,1.2,s.lower || m.design.cabinetry,s.lower || color===m.design.accent?"matte":"oak",.5);
         }
       }
       if(detail==="stool") {
@@ -554,8 +650,13 @@ export function createRenderer(canvas, redraw) {
       }
       if(detail==="shelf") {
         const tint=x<0?s.cookware:"#ede1ce";
-        cylinder(x,y+4,z,12,10,12,tint);
-        cylinder(x,y+16,z,9,12,2,tint);
+        if((x<0)===(y>175)) {
+          for(let i=0;i<5;i++) cylinder(x,y+4+i*2,z,12,9,2,i%2===0?"#fef9ed":m.design.ceramic);
+        } else {
+          cylinder(x,y+4,z,12,10,12,tint);
+          cylinder(x,y+16,z,9,12,2,tint);
+          cylinder(x,y+18,z,2,2,2,m.design.metal,"metal");
+        }
       }
       if(detail==="glass" && s.vanity) {
         const mirror=cylinder(x,y,z,Math.min(36,w*.47),Math.min(36,w*.47),d,color,"shine");
@@ -595,14 +696,18 @@ export function createRenderer(canvas, redraw) {
       if (detail==="art") {
         const mat=type==="theater" || type==="office"
           ? new T.MeshBasicMaterial({map:wallArt,toneMapped:false})
-          : new T.MeshStandardMaterial({map:wallArt,roughness:.86,envMapIntensity:.15});
+          : new T.MeshStandardMaterial({map:artwork,roughness:.86,envMapIntensity:.15});
         materials.set(p,mat);
         place(new T.PlaneGeometry(w,h),mat,x,y+h/2,z+d/2);
         continue;
       }
-      const brass=color==="#caa466";
+      const brass=color==="#caa466" || color===m.design.metal;
       if (color==="#fff1bf") {
-        cylinder(x,y,z,10,15,h,color,"glow");
+        const base=place(new T.SphereGeometry(10,24,16),finish(m.design.ceramic,"matte"),x,y-15,z);
+        base.scale.y=1.27;
+        cylinder(x,y,z,12,15,h,"#fff1d6","cloth");
+        cylinder(x,y-.4,z,14.5,14.5,1,color,"glow");
+        cylinder(x,y+h,z,12,12.3,.7,m.design.metal,"metal");
         const bulb=new T.PointLight(0xffbd77,1250,110,2);
         bulb.position.set(x,y+h/2,z);
         lights.bulbs.push(bulb);
@@ -610,7 +715,7 @@ export function createRenderer(canvas, redraw) {
         continue;
       }
       if (brass && w===d) {
-        cylinder(x,y,z,w/2,w/2,h,color,"metal");
+        cylinder(x,y,z,w/2,w/2,h,m.design.metal,"metal");
         continue;
       }
       // Table and chair legs can be just as narrow as a bottle neck.
@@ -620,12 +725,12 @@ export function createRenderer(canvas, redraw) {
         bottle.position.y=y+h/2;
         continue;
       }
-      const wood=["#915b3f","#674636","#805537","#76503a","#53342c"].includes(color);
+      const wood=[m.design.wood,m.design.walnut,"#53342c"].includes(color);
       const fabric=(soft && !wood && y<116 && w>9 && d>=10 && h<=60);
       const counter=detail==="counter" || (type==="kitchen" || m.wet) && w>48 && h<=7 && d>32 && color==="#fbf9ef";
       const appliance=brass||["#9ea8ae","#939fa4","#293339"].includes(color);
       const material=detail==="screen" || detail==="glass"?"shine":appliance?"metal":counter?"stone":fabric?"cloth":wood?"oak":"matte";
-      block(x,y,z,w,h,d,color,material,fabric?Math.min(8,h*.41):m.wet?4:1.1);
+      block(x,y,z,w,h,d,color==="#caa466"?m.design.metal:color,material,fabric?Math.min(8,h*.41):m.wet?4:1.1);
       if(type==="kitchen" && h===89) {
         block(x,94,z-29,w,56,3,s.splash || "#ece7dc",s.splash?"matte":"stone");
         if(s.tile) for(let dy=1;dy<6;dy++) block(x,94+dy*9,z-27,w,.55,1,"#bfb8b2");
@@ -652,7 +757,7 @@ export function createRenderer(canvas, redraw) {
       }
       if(type==="kitchen" && h===68 && !s.flat) {
         block(x,y+6,z+d/2+1,w-9,h-12,2,color,"matte",1);
-        block(x,y+3,z+d/2+2,16,1.5,2,"#b68e60","metal");
+        block(x,y+3,z+d/2+2,16,1.5,2,m.design.metal,"metal");
       }
       if(type==="theater" && h===112) {
         for(const dy of [21,54,87]) {
@@ -684,6 +789,10 @@ export function createRenderer(canvas, redraw) {
     lights={model:m,type,bulbs:[],accents:[]};
     photo=null;
     door=plan.doors[index];
+    printArt(print,m.design);
+    artwork.needsUpdate=true;
+    weaveTile(clothTile,m.design);
+    pattern.needsUpdate=true;
     hall=buildHall(plan,index,{oak,pattern,wallArt,materials});
     room.add(hall.group);
     architecture(m,type);

@@ -129,7 +129,7 @@
           get("backup").hidden=get("resume").hidden=false;
         }
       },12000);
-      import("./walk.js?v=map1").then(module=>module.start()).catch(()=>{
+      import("./walk.js?v=decor1").then(module=>module.start()).catch(()=>{
         get("loading").textContent="The walkthrough couldn’t load. Check your connection or open the room model.";
         get("backup").hidden=get("resume").hidden=false;
       }).finally(()=>clearTimeout(delayed));

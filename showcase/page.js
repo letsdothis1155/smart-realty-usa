@@ -1,5 +1,5 @@
-import { renderModel } from "/js/home-tour.js?v=map1";
-import { modelFor } from "/js/room-model.js?v=map1";
+import { renderModel } from "/js/home-tour.js?v=decor1";
+import { modelFor } from "/js/room-model.js?v=decor1";
 
 const $ = id => document.getElementById(id);
 const catalog = window.SRU_PROPERTIES || [];
