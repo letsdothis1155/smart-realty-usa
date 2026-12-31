@@ -13,7 +13,7 @@ test("service pages, generated emails and invoice templates keep checkout privat
       .map(dir => dir + "/index.html")]) {
     assert.doesNotMatch(read(file), /buy\.stripe\.com|charged now|charges \$150 now/i, file);
   }
-  assert.match(read("js/copy-tool.js"), /Listing copy pack \| starting quote USD 150 \| \/hire\/ \| Source: workshop/);
+  assert.match(read("js/copy-tool.js"), /Listing copy pack \| starting quote USD 89 \| \/hire\/ \| Source: workshop/);
 });
 
 test("the storefront has valid local resources and links, including service preselection", () => {
@@ -91,8 +91,9 @@ test("post-checkout facts stay within the server limit and require manual paymen
 test("customer inquiries provide a phone backup and avoid unverified email destinations", () => {
   for (const file of ["index.html", "hire/index.html", "paid/index.html", "copy/index.html", "invoice/index.html", "services/index.html"]) {
     assert.match(read(file), /tel:\+15025391090/, file);
-    assert.doesNotMatch(read(file), /(?:mailto:|cc=)andrewiredale@/i, file);
+    if (file !== "index.html") assert.doesNotMatch(read(file), /(?:mailto:|cc=)andrewiredale@/i, file);
   }
+  assert.match(read("index.html"), /mailto:andrewiredale@smartrealty\.us/);
   for (const file of ["js/copy-tool.js", "js/hire-request.js", "js/advertiser-inquiry.js", "js/quote-request.js"]) {
     assert.doesNotMatch(read(file), /mailto:/, file);
   }

@@ -62,7 +62,7 @@
         note: "Smart Realty Android access request | " + (value("contactMsg") || "Please contact me.") };
     }
     const prefix = intent === "services"
-      ? "Listing copy pack | starting quote USD 150 | /hire/ | Source: support | "
+      ? "Listing copy pack | starting quote USD 89 | /hire/ | Source: support | "
       : "Support | " + intent + " | ";
     return { name: value("contactName"), email: value("contactEmail"), intent, note: prefix + (value("contactMsg") || "Please contact me.") };
   });

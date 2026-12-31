@@ -3,6 +3,7 @@
   const $ = id => document.getElementById(id);
   const homes = window.SRU_PROPERTIES;
   const search = window.SRUSearch;
+  const asset = path => !path || /^(?:https?:|\/|data:)/.test(path) ? path : "/" + path;
   const slides = ["sr-003","sr-001","sr-009","sr-011"].map(id => homes.find(p=>p.id===id)).filter(Boolean);
   // Demo saves stay separate from account favorites and live provider inventory.
   const storageKey = "sru_demo_shortlist_v1";
@@ -94,10 +95,10 @@
       const label = (chosen || coverRoom)?.label || "Cover";
       image.onerror = () => {
         image.onerror = null;
-        image.src = photo && photo!==home.image ? home.image : "/images/photo-unavailable.svg";
+        image.src = photo && photo!==home.image ? asset(home.image) : "/images/photo-unavailable.svg";
         caption.textContent = "Photo unavailable";
       };
-      image.src = photo || home.image;
+      image.src = asset(photo || home.image);
       caption.textContent = photo ? label+(overview ? " · "+(index+1)+" / "+gallery.length : "") : "Cover · No room photo";
     }
     function choose(room) {
@@ -180,7 +181,7 @@
     slide = (slide+step+slides.length)%slides.length;
     const p = slides[slide];
     bindSave($("saveFeatured"),p);
-    $("heroPanelImg").src = p.image;
+    $("heroPanelImg").src = asset(p.image);
     $("heroPanelImg").alt = $("heroPanelTitle").textContent = p.title;
     $("heroPanelLoc").textContent = p.location+" · "+p.beds+" bd · "+p.baths+" ba";
     $("heroPanelView").href = "/showcase/?listing="+p.id;

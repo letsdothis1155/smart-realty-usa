@@ -19,7 +19,7 @@ test("agents see the configured price and the quote preserves the requested serv
     assert.equal(quote.service,service);
     assert.equal(quote.intent,service==="copy" ? "services" : "other");
     assert.equal(quote.campaign,"services_tour");
-    if(service==="copy") assert.ok(quote.note.startsWith("Listing copy pack | starting quote USD 150 | /hire/ | "));
+    if(service==="copy") assert.ok(quote.note.startsWith("Listing copy pack | starting quote USD 89 | /hire/ | "));
     else assert.ok(quote.note.includes(price));
     assert.equal(quote.note.includes("Quote 3D"),service==="page");
     assert.ok(emailText(quote).includes(options.note));
@@ -29,8 +29,11 @@ test("agents see the configured price and the quote preserves the requested serv
 
 test("homepage quote links preselect the service and retain the source without saved listing data", () => {
   const html = fs.readFileSync(path.join(__dirname, "../../index.html"), "utf8");
+  const demo = fs.readFileSync(path.join(__dirname, "../../demo-homes/index.html"), "utf8");
+  assert.ok(html.includes("/services/?service=copy&amp;via=sample#quote"));
+  assert.ok(demo.includes("/services/?service=page&amp;via=saved#quote"));
   for (const [via,service] of [["sample","copy"],["saved","page"]]) {
-    assert.ok(html.includes(`/services/?service=${service}&amp;via=${via}#quote`));
+    assert.ok((via === "saved" ? demo : html).includes(`/services/?service=${service}&amp;via=${via}#quote`));
     const quote = prepare({...options,service},config,via);
     assert.equal(quote.campaign,"services_"+via);
     assert.equal(quote.service,service);

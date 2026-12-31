@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Explore US demo homes, 3D tours &amp; listing services | Smart Realty</title>
-  <meta name="description" content="Explore demo homes in every US state and D.C. Walk through estimated 3D rooms or request listing copy and property pages.">
+  <title>Listing descriptions for Louisville and Southern Indiana | Smart Realty</title>
+  <meta name="description" content="Listing copy for Louisville and Southern Indiana agents, ready in 48 hours. Listing descriptions from $89. Andrew replies with a quote by email, then sends a payment link.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0c1016">
   <meta name="color-scheme" content="dark">
   <link rel="canonical" href="https://smartrealty.us/">
-  <meta property="og:title" content="Explore US demo homes, 3D tours &amp; listing services | Smart Realty">
-  <meta property="og:description" content="Explore demo homes in every US state and D.C. Walk through estimated 3D rooms or request listing copy and property pages.">
+  <meta property="og:title" content="Listing descriptions for Louisville and Southern Indiana | Smart Realty">
+  <meta property="og:description" content="Listing copy for Louisville and Southern Indiana agents, ready in 48 hours.">
   <meta property="og:url" content="https://smartrealty.us/">
-  <meta property="og:image" content="https://smartrealty.us/images/mansion-3.jpg">
+  <meta property="og:image" content="https://smartrealty.us/images/gallery/g-14.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.svg">
   <script>
@@ -21,53 +21,41 @@
     if (/^#(bluebook|bitcoin|tools|room-sim|rentals|support|markets|business|security|waitlist|partners|featured|recent-homes)$/.test(location.hash) ||
         ["home","q","min","max","beds","baths","type","sort","rent","style"].some(key => filters.has(key))) {
       location.replace("/demo.html" + location.search + (location.hash || "#listings"));
-    }
-    if (location.hash === "#hire") location.replace("/hire/" + location.search);
+    } else if (location.hash === "#hire") location.replace("/hire/" + location.search);
+    else if (location.hash === "#listings") location.replace("/demo-homes/" + location.search + "#listings");
   </script>
   <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Service","name":"Listing copy pack",
-     "serviceType":"Real estate copywriting","url":"https://smartrealty.us/hire/",
+    {"@context":"https://schema.org","@type":"Service","name":"Listing description",
+     "serviceType":"Real estate copywriting","url":"https://smartrealty.us/",
      "provider":{"@type":"Organization","name":"SMART REALTY.US LLC","url":"https://smartrealty.us/"},
-     "description":"Three headline options and one edited description for a single property.",
-     "offers":{"@type":"Offer","price":"150","priceCurrency":"USD","url":"https://smartrealty.us/hire/"}}
+     "description":"Three headline options and one edited listing description for a single property in Louisville or Southern Indiana.",
+     "areaServed":["Louisville, KY","Jeffersonville, IN","New Albany, IN","Clarksville, IN"],
+     "offers":{"@type":"Offer","price":"89","priceCurrency":"USD","url":"https://smartrealty.us/#packages"}}
   </script>
   <link rel="stylesheet" href="/night.css?v=1218d">
-  <link rel="stylesheet" href="/studio.css?v=1219m">
-  <link rel="stylesheet" href="/discovery.css?v=roomcards1">
-  <script defer src="/js/listings.js"></script>
-  <script defer src="/js/demo-homes.js"></script>
-  <script defer src="/js/demo-search.js"></script>
-  <script defer src="/js/discover.js?v=roomcards1"></script>
+  <link rel="stylesheet" href="/studio.css?v=home-preview">
+  <script defer src="/turnover-prices/config.js"></script>
   <script defer src="/js/analytics.js?v=1218"></script>
-  <script defer src="/js/studio.js?v=1218d"></script>
+  <script defer src="/js/studio.js?v=home-preview"></script>
+  <script defer src="/js/home-brief.js?v=home-preview"></script>
 </head>
-<body class="discovery">
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
-    <symbol id="heart" viewBox="0 0 24 24"><path d="M12 21C-7 9 7 -2 12 6c5-8 19 3 0 15Z"/></symbol>
-    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="filters" viewBox="0 0 24 24"><path d="M3 7h8m4 0h6M3 17h3m4 0h11"/><circle cx="13" cy="7" r="2.3"/><circle cx="8" cy="17" r="2.3"/></symbol>
-  </svg>
-
+<body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-head">
     <div class="wrap bar">
       <a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a>
       <nav aria-label="Main" id="menu">
-        <a href="#listings">Find homes</a>
+        <a href="#packages">Packages</a>
         <a href="/services/">For agents</a>
         <a href="/#sample">Sample work</a>
-        <a href="/room-builder/studio/?sample=room-copy">Room planner</a>
+        <a href="#brief">Send a brief</a>
         <details><summary>Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
           <div class="subnav">
             <a href="/new-listings/">Property search</a>
             <a href="#services">Listing services</a>
-            <a href="/demo.html#listings">Demo homes</a>
+            <a href="/demo-homes/">Demo homes</a>
             <a href="/copy/">Free draft tool</a>
             <a href="/room-builder/">Room builder</a>
-            <a href="/turnover-prices/">Rental turnover costs</a>
             <a href="/advertise/">Advertise with us</a>
             <a href="/apps/#smart-realty">Smart Realty app</a>
             <a href="/apps/">All apps</a>
@@ -76,177 +64,27 @@
           </div>
         </details>
       </nav>
-      <button id="savedButton" aria-haspopup="dialog" aria-controls="savedHomes" aria-label="Saved homes">
-        <svg class="line-icon" aria-hidden="true"><use href="#heart"/></svg><span>Saved</span><b id="savedCount" hidden>0</b>
-      </button>
-      <a class="btn small" href="/services/?via=nav#quote">Free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <a class="btn small" href="#brief">Send a brief <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       <button class="toggle" type="button" aria-label="Toggle menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
     </div>
   </header>
   <main id="main">
-    <section class="showcase" id="home" aria-labelledby="homeTitle">
-      <img class="showcase-image" id="heroPanelImg" src="images/mansion-3.jpg" fetchpriority="high" alt="Mediterranean Hillside Villa" />
-      <div class="container showcase-inner">
-        <div class="showcase-copy">
-          <p class="overline"><i></i> Nationwide demo <span>·</span> 50 states + D.C.</p>
-          <h1 id="homeTitle">Find a home.<br /><em>Tour it in 3D.</em></h1>
-          <p class="subheading">Search by location or room, then walk through a home at your own pace.</p>
-          <form id="heroSearchForm" action="/#listings" role="search" aria-label="Search demo homes">
-            <div class="location-bar">
-              <svg class="line-icon" aria-hidden="true"><use href="#pin"/></svg>
-              <input maxlength="110" type="search" id="heroLocation" name="find" placeholder="City, state, ZIP or room" aria-label="City, state, ZIP or room" list="demoMarkets" autocomplete="off" />
-              <datalist id="demoMarkets"></datalist>
-              <button type="button" id="heroFilterButton" aria-expanded="false" aria-controls="heroFilters" aria-label="Search filters" title="Search filters"><svg class="line-icon" aria-hidden="true"><use href="#filters"/></svg></button>
-              <button class="search-go" type="submit" aria-label="Search homes"><svg class="line-icon" aria-hidden="true"><use href="#lens"/></svg><span>Search</span></button>
-            </div>
-            <div class="market-search-filters" id="heroFilters" hidden>
-            <label>
-              Price
-              <select id="heroPrice" name="maxPrice">
-                <option value="0">Any price</option>
-                <option value="150000">Up to $150k</option>
-                <option value="250000">Up to $250k</option>
-                <option value="500000">Up to $500k</option>
-                <option value="1000000">Up to $1M</option>
-                <option value="5000000">Up to $5M</option>
-              </select>
-            </label>
-            <label>
-              Type
-              <select id="heroType" name="propertyType">
-                <option value="">Any type</option>
-                <option value="house">House</option>
-                <option value="condo">Condo / loft</option>
-                <option value="town">Townhome</option>
-                <option value="estate">Estate</option>
-              </select>
-            </label>
-            <label>
-              Beds
-              <select id="heroBeds" name="beds">
-                <option value="0">Any</option>
-                <option value="1">1+</option>
-                <option value="2">2+</option>
-                <option value="3">3+</option>
-                <option value="4">4+</option>
-              </select>
-            </label>
-            <label>
-              Baths
-              <select id="heroBaths" name="baths">
-                <option value="0">Any</option>
-                <option value="1">1+</option>
-                <option value="2">2+</option>
-                <option value="3">3+</option>
-              </select>
-            </label>
-            </div>
-          </form>
-          <div class="suggested"><span>Try</span><button type="button">Louisville</button><button type="button">Home theater</button><button type="button">Wine cellar</button></div>
-        </div>
-        <a id="heroPanel3d" class="tour-link tour-point" href="/walk/?listing=sr-003">
-          <span class="beacon"></span><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg>Start 3D tour
-        </a>
-        <div class="spotlight" aria-label="Featured homes">
-          <div class="spotlight-facts" aria-live="polite">
-            <a id="heroPanelView" href="/showcase/?listing=sr-003"><span id="heroPanelTitle">Mediterranean Hillside Villa</span> ↗</a>
-            <span id="heroPanelLoc">Beverly Hills Adjacent, CA</span>
-          </div>
-          <button id="saveFeatured" class="save-home" type="button" aria-label="Save featured home"><svg class="line-icon" aria-hidden="true"><use href="#heart"/></svg></button>
-          <div class="spotlight-skip">
-            <button type="button" id="prevSpotlight" aria-label="Previous featured home"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
-            <span id="slideNumber">01 / 04</span>
-            <button type="button" id="nextSpotlight" aria-label="Next featured home"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="container" id="listings" aria-labelledby="listTitle">
-      <div class="search-head">
-        <h2 id="listTitle" tabindex="-1">Explore homes</h2>
-        <div class="result-actions">
-          <select id="statePicker" aria-label="Filter by state"><option value="">All states</option></select>
-          <select id="sortHomes" aria-label="Sort results">
-            <option value="">Featured first</option><option value="low">Price ↑</option><option value="high">Price ↓</option>
-            <option value="space">Most space</option>
-          </select>
-          <a href="#home" class="tour-link" id="editSearch"><svg class="line-icon" aria-hidden="true"><use href="#filters"/></svg>Filters</a>
-        </div>
-      </div>
-      <div class="results-info"><p class="result-status"><span id="resultCount" role="status"></span> <button id="resetSearch" hidden>Clear filters</button></p>
-      <p class="demo-note">Stock photos and estimated layouts. Demo only.</p></div>
-      <noscript>Turn on JavaScript to search the sample listings.</noscript>
-      <div id="resultsGrid"></div>
-      <div class="pagination"><button id="pageBack" aria-label="Previous results">← Previous</button>
-        <span id="pageInfo"></span><button id="pageNext" aria-label="Next results">Next →</button></div>
-    </section>
-    <template id="homeCard">
-      <article class="home-card">
-        <button class="save-home" type="button" aria-label="Save home"><svg class="line-icon" aria-hidden="true"><use href="#heart"/></svg></button>
-        <a class="overview"><svg class="line-icon" aria-hidden="true"><use href="#cube"/></svg>3D model</a>
-        <a class="details-link">
-          <span class="card-photo"><img loading="lazy" alt=""><span class="photo-caption" aria-live="polite"></span></span>
-          <div><span class="value"></span><h3></h3><p class="place"></p><p class="facts"></p></div>
-        </a>
-        <div class="photo-nav">
-          <button class="prev-photo" type="button" aria-label="Previous photo"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
-          <button class="next-photo" type="button" aria-label="Next photo"><svg class="line-icon" aria-hidden="true"><use href="#next"/></svg></button>
-        </div>
-        <div class="options">
-          <select class="start-room" aria-label="Starting room"></select>
-          <a class="walk">Start tour ↗</a>
-        </div>
-      </article>
-    </template>
-
-    <template id="compareCard">
-      <article class="compare-home">
-        <a class="details-link">
-          <span class="card-photo"><img loading="lazy" alt=""><span class="photo-caption" aria-live="polite"></span></span>
-          <h3></h3><p class="place"></p>
-        </a>
-        <dl>
-          <div><dt>Price</dt><dd></dd></div>
-          <div><dt>Beds</dt><dd></dd></div>
-          <div><dt>Baths</dt><dd></dd></div>
-          <div><dt>Size</dt><dd></dd></div>
-          <div><dt>Extra rooms</dt><dd></dd></div>
-        </dl>
-        <select class="start-room" aria-label="Starting room"></select>
-        <a class="walk">Start tour ↗</a>
-        <button type="button" class="remove-home">Remove</button>
-      </article>
-    </template>
-    <dialog id="savedHomes" aria-labelledby="savedTitle" aria-describedby="savedNote">
-      <div class="saved-head">
-        <div><h2 id="savedTitle">Saved homes</h2><p id="savedNote"></p></div>
-        <form method="dialog"><button aria-label="Close saved homes" autofocus>×</button></form>
-      </div>
-      <div id="comparison" role="region" aria-label="Compare saved demo homes" tabindex="0"></div>
-      <form method="dialog" class="saved-actions">
-        <button class="btn small" type="button" id="keepBrowsing">Explore homes</button>
-        <a href="/services/?service=page&amp;via=saved#quote">Get a page for your property ↗</a>
-      </form>
-    </dialog>
-    <div id="saveNotice" role="status"></div>
-
     <section class="wrap hero" aria-labelledby="headline">
       <div class="intro">
         <p class="overline">Louisville &amp; Southern Indiana</p>
-        <h2 id="headline">Your listing, <em>in the right words.</em></h2>
-        <p class="lead">Turn your property notes into three headlines and a polished listing description. <strong>$150 per property.</strong></p>
+        <h1 id="headline">Listing copy for Louisville and Southern Indiana agents, <em>ready in 48 hours.</em></h1>
+        <p class="lead">Turn your property notes into three headlines and a finished listing description. <strong>$89 per property.</strong> No account or card required.</p>
         <div class="actions">
-          <a class="btn" href="/hire/?utm_source=home">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
-          <a class="textlink" href="#sample">Read a sample <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
+          <a class="btn" href="#brief">Send a brief <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="tel:+15025391090">Call Andrew</a>
         </div>
-        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Pay only after you approve the scope and delivery date.</p>
+        <p class="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg> Andrew replies with a quote by email, then sends a payment link.</p>
       </div>
       <figure class="gallery" aria-label="Sample listing headlines">
-        <img src="/images/listing-09.jpg" width="1200" height="800" alt="Warm light spilling from a gabled home surrounded by trees at dusk" loading="lazy">
+        <img src="/images/gallery/g-14.jpg" width="1200" height="800" alt="Covered porch with a blue floor and white railing" fetchpriority="high">
         <figcaption>
           <div aria-live="polite" aria-atomic="true"><span class="kicker">Sample headline &nbsp; / &nbsp; <span id="count">01 of 04</span></span>
-            <p id="caption">A woodland home with soaring windows</p>
+            <p id="caption">A blue porch and a garden out back</p>
           </div>
           <div class="slide-buttons">
             <button type="button" aria-label="Previous headline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M20 12H4m6-6-6 6 6 6"/></svg></button>
@@ -255,22 +93,7 @@
         </figcaption>
       </figure>
     </section>
-    <section id="services" class="service-band" aria-label="Services">
-      <div class="wrap offerings">
-        <a href="/hire/?utm_source=copy-pack">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3H4v18h15V11M8 8h3M8 17h7M8 13h3l10-10-2-2L9 11z"/></svg>
-          <div><h2>Listing copy</h2><p>One property · $150</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
-        </a>
-        <a href="/hire/?offer=room-and-copy&amp;utm_source=home-layout">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>
-          <div><h2>Copy + room layout</h2><p>One furnished room · Custom quote</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
-        </a>
-        <a href="/hire/?offer=monthly-copy&amp;utm_source=home-monthly#request-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 21V8l7-5 7 5v13H2Zm14-11 3-2 3 2v11h-6M7 21v-7h4v7M7 9h4"/></svg>
-          <div><h2>Monthly listing copy</h2><p>For agents and teams · Estimate cost</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
-        </a>
-      </div>
-    </section>
+
     <section class="wrap section sample" id="sample" aria-labelledby="sample-title">
       <img src="/images/gallery/g-14.jpg" loading="lazy" width="900" height="620" alt="Covered porch with a blue floor and white railing">
       <div>
@@ -287,12 +110,99 @@
           <details><summary>See two more headlines</summary><ul><li>Original oak floors and built-ins in a Louisville bungalow</li><li>From the kitchen door to a fenced garden</li></ul></details>
         </div>
         <div class="sample-links">
-          <a class="btn small" href="/services/?service=copy&amp;via=sample#quote">Get listing copy for $150 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
+          <a class="btn small" href="/services/?service=copy&amp;via=sample#quote">Get a listing description for $89 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a>
           <a class="textlink" href="/copy/">Draft yours free</a>
           <a class="textlink" href="/showcase/?listing=sr-019&amp;room=parlor">View a sample 3D property page ↗</a>
         </div>
       </div>
     </section>
+
+    <section id="services" class="service-band" aria-label="Services">
+      <div class="wrap offerings" id="packages">
+        <a href="#brief">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M14 3H4v18h15V11M8 8h3M8 17h7M8 13h3l10-10-2-2L9 11z"/></svg>
+          <div><h2>Listing description</h2><p>One property · $89</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+        <a href="#brief">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v14H4zM8 9h8M8 13h5"/></svg>
+          <div><h2>Listing Marketing Kit</h2><p>Listing description, 3 social posts, an email blast and a room layout image · $299 · 48 hours</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+        <a href="#brief">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M5 8h14M7 16h10"/></svg>
+          <div><h2>Founding-agent offer</h2><p>Marketing Kit · $199 for the first 10 agents, in exchange for a testimonial</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+        <a href="/hire/?offer=monthly-copy&amp;utm_source=home-monthly#request-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 21V8l7-5 7 5v13H2Zm14-11 3-2 3 2v11h-6M7 21v-7h4v7M7 9h4"/></svg>
+          <div><h2>Monthly agent plan</h2><p>Custom quote</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+        <a href="/hire/?offer=room-and-copy&amp;utm_source=home-layout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m2 7 10-5 10 5v10l-10 5-10-5zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>
+          <div><h2>Copy + room layout</h2><p>One furnished room · Custom quote</p></div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg>
+        </a>
+      </div>
+      <p class="wrap local-line">Written by a local who knows Louisville and Southern Indiana. Not a template.</p>
+    </section>
+
+    <section class="wrap section brief-layout" id="brief" aria-labelledby="brief-title">
+      <div>
+        <p class="overline">No account or card required</p>
+        <h2 id="brief-title">Send a short brief</h2>
+        <p class="lead">Share the property address, type, key features and deadline. Andrew replies with a quote by email, then sends a payment link.</p>
+        <p class="note">Pay only after you approve the scope and delivery date.</p>
+      </div>
+      <form class="request" id="briefForm" method="post" novalidate>
+        <h2>Property brief</h2>
+        <p>Andrew replies with a quote by email, then sends a payment link.</p>
+        <input type="checkbox" name="botcheck" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="briefAddress">Property address<input id="briefAddress" name="address" type="text" autocomplete="street-address" required minlength="4" maxlength="160"></label>
+        <label for="briefType">Property type
+          <select id="briefType" name="propertyType" required>
+            <option value="">Choose a type</option>
+            <option value="house">House</option>
+            <option value="condo">Condo</option>
+            <option value="townhome">Townhome</option>
+            <option value="multi">Multi-family</option>
+            <option value="land">Land</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label for="briefFeatures">Key features<textarea id="briefFeatures" name="features" required minlength="8" maxlength="800" rows="4" placeholder="Beds, baths, standout rooms, and anything a buyer should notice."></textarea></label>
+        <label for="briefDeadline">Deadline<input id="briefDeadline" name="deadline" type="text" required minlength="2" maxlength="80" placeholder="This Friday, or a date"></label>
+        <div class="pair">
+          <label for="briefName">Your name<input id="briefName" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80"></label>
+          <label for="briefEmail">Email<input id="briefEmail" name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        </div>
+        <p class="fine-print">See the <a href="/privacy.html">privacy policy</a>.</p>
+        <button class="btn" type="submit" disabled>Send brief</button>
+        <p id="briefStatus" class="offer-status" role="status" aria-live="polite"></p>
+        <p class="fallback">If the form cannot send, email <a href="mailto:andrewiredale@smartrealty.us?subject=Listing%20brief">andrewiredale@smartrealty.us</a> or <a href="tel:+15025391090">call Andrew at 502-539-1090</a>.</p>
+      </form>
+    </section>
+
+    <section class="wrap section local" id="local" aria-labelledby="local-title">
+      <div>
+        <p class="overline">Kentuckiana</p>
+        <h2 id="local-title">Louisville, Jeffersonville, New Albany and Clarksville</h2>
+        <p>Listing descriptions and marketing for agents and landlords on both sides of the river. Tell Andrew the city in your brief.</p>
+        <ul class="city-links">
+          <li><a href="/new-listings/?q=Louisville+KY">Louisville, KY</a></li>
+          <li><a href="/homes/jeffersonville-in/">Jeffersonville, IN</a></li>
+          <li><a href="/new-listings/?q=New+Albany+IN">New Albany, IN</a></li>
+          <li><a href="/new-listings/?q=Clarksville+IN">Clarksville, IN</a></li>
+        </ul>
+        <!-- Hidden until Andrew approves the turnover-prices launch. -->
+        <p hidden><a href="/turnover-prices/">Rental turnover costs</a></p>
+      </div>
+      <img src="/images/listing-09.jpg" loading="lazy" width="900" height="620" alt="Warm light spilling from a gabled home surrounded by trees at dusk">
+    </section>
+
+    <section class="testimonials" id="testimonials" hidden>
+      <div class="wrap">
+        <h2>What agents say</h2>
+        <div id="testimonialList"></div>
+      </div>
+    </section>
+
     <section class="dark">
       <div class="wrap section layout">
         <div>
@@ -305,13 +215,14 @@
       </div>
     </section>
     <section class="wrap section process">
-      <div><p class="overline">Working with Andrew</p><h2>How it works</h2><a class="btn" href="/hire/?utm_source=process">Get a free quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+      <div><p class="overline">Working with Andrew</p><h2>How it works</h2><a class="btn" href="#brief">Send a brief <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
       <ol>
         <li><h3>Send a short brief</h3><p>Share the property type, a few features and your deadline. No account or card needed.</p></li>
-        <li><h3>Review your quote</h3><p>Andrew confirms the scope, price and delivery date by email. Once you agree, use the payment link he sends for your job.</p></li>
+        <li><h3>Review your quote</h3><p>Andrew replies with a quote by email, then sends a payment link. Once you agree, use that link for your job.</p></li>
         <li><h3>Check the finished copy</h3><p>After payment, <a href="/paid/">send your confirmed property facts</a>. Your headline options and description arrive by email for you to review before publishing.</p></li>
       </ol>
     </section>
+    <p class="wrap demo-aside"><a href="/demo-homes/">Nationwide 3D demo homes</a> — sample tours only, not listings for sale.</p>
     <section class="app-promo" aria-label="Smart Realty mobile">
       <div class="wrap">
         <img src="/apps/smart-realty.svg" alt="" width="84" height="84" loading="lazy">
@@ -324,15 +235,14 @@
     <div class="wrap">
       <div class="foot-top">
         <div><a class="wordmark" href="/" aria-label="Smart Realty home"><svg width="45" height="40" viewBox="0 0 46 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 21 20 3l19 18M6 16v20h28V16M15 36V20L30 6l15 14M24 36V23h-4v13M40 15v21h-6"/></svg>Smart Realty</a><p>Louisville, KY &amp; Southern Indiana</p><a href="tel:+15025391090">Call Andrew at 502-539-1090</a></div>
-        <div><b>Services</b><a href="/hire/">Request a quote</a><a href="/hire/?offer=multi-property&amp;utm_source=home-batch#request-title">Multiple properties</a><a href="/paid/">Already paid? Send facts</a><a href="/services/">All services</a><a href="/advertise/">Advertising</a></div>
+        <div><b>Services</b><a href="#brief">Send a brief</a><a href="/hire/">Request a quote</a><a href="/hire/?offer=multi-property&amp;utm_source=home-batch#request-title">Multiple properties</a><a href="/paid/">Already paid? Send facts</a><a href="/services/">All services</a><a href="/advertise/">Advertising</a></div>
         <div><b>Property tools</b><a href="/room-builder/">3D room builder</a><a href="/copy/">Free copy workshop</a><a href="/new-listings/">Property search</a>
-            <a href="#services">Listing services</a><a href="/demo.html#tools">All demo tools</a></div>
+            <a href="#services">Listing services</a><a href="/demo-homes/">Demo homes</a><a href="/demo.html#tools">All demo tools</a></div>
         <div><b>More</b><a href="/apps/#smart-realty">Smart Realty app</a>
             <a href="/apps/">All apps</a><a href="/speedparts/">Parts store</a><a href="/account.html">Account</a><a href="/demo.html#support">Support</a></div>
       </div>
       <div class="fine"><span>© 2026 SMART REALTY.US LLC. Copywriting and visualization only. No brokerage or appraisal services.</span><a href="/terms.html">Terms</a><a href="/privacy.html">Privacy</a></div>
     </div>
   </footer>
-
 </body>
 </html>

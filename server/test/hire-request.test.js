@@ -39,7 +39,7 @@ test("service inquiry uses the live signup contract and does not treat a request
   assert.equal(h.calls[0].url, "/api/signup");
   const body = JSON.parse(h.calls[0].options.body);
   assert.equal(body.intent, "services");
-  assert.match(body.note, /USD 150/);
+  assert.match(body.note, /USD 89/);
   assert.match(body.note, /Three bedrooms/);
   assert.doesNotMatch(body.note, /Source:/);
   assert.ok(body.note.length <= 500);
@@ -156,7 +156,7 @@ test("multi-property referrals keep the entire batch brief and use the copy quot
   await h.submit();
   const body = JSON.parse(h.calls[0].options.body);
   assert.equal(body.intent, "services");
-  assert.ok(body.note.startsWith("Listing copy pack | starting quote USD 150 | /hire/ | "));
+  assert.ok(body.note.startsWith("Listing copy pack | starting quote USD 89 | /hire/ | "));
   assert.ok(body.note.endsWith("Source: " + sourceTag + " | Batch job: " + h.elements.hireBrief.value));
   assert.ok(body.note.length <= 500);
   assert.match(h.elements.hireStatus.textContent, /batch price and delivery schedule/);
@@ -171,7 +171,7 @@ test("monthly estimates use the per-property rate and the complete brief reaches
   assert.equal(el.monthlyVolume.required, true);
   assert.equal(h.calls.length, 0);
   el.hireBrief.value = "x".repeat(400);
-  for (const [count, price] of [["2","$300"], ["8","$1,200"], ["4","$600"]]) {
+  for (const [count, price] of [["2","$178"], ["8","$712"], ["4","$356"]]) {
     el.monthlyVolume.value = count;
     h.events.input();
     assert.ok(el.monthlyCost.textContent.includes(price));
