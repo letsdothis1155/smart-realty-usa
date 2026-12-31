@@ -142,7 +142,7 @@ const INTENTS: Record<string, string> = {
   buy: "Buy",
   sell: "Sell / list",
   rent: "Rent / stay",
-  services: "Listing copy — $150",
+  services: "Listing copy — $89",
   dcw: "Daily Cache Wiper",
   advertise: "Website ad",
   bitcoin: "Bitcoin / node",

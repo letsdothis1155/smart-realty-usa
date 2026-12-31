@@ -30,7 +30,7 @@
     const price = priceFor(config, service);
     const note = [
       // Keep the public signup worker's listing-copy routing prefix intact.
-      service === "copy" ? "Listing copy pack | starting quote USD 150 | /hire/ |" : title + " quote from " + price + ".",
+      service === "copy" ? "Listing copy pack | starting quote USD 89 | /hire/ |" : title + " quote from " + price + ".",
       "Source: " + campaign + ".",
       service === "page" && values.tour ? "Quote 3D room preview separately." : "",
       "Contact consent given.",

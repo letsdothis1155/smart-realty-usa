@@ -6,7 +6,7 @@
  * @param {unknown} service
  */
 export function quoteServiceFor(intent, note, service) {
-  if (intent === "services" && note.startsWith("Listing copy pack | starting quote USD 150 | /hire/ | ")) {
+  if (intent === "services" && note.startsWith("Listing copy pack | starting quote USD 89 | /hire/ | ")) {
     return "Listing copy";
   }
   if (intent !== "other") return "";

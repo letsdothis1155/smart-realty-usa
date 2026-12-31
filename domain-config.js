@@ -130,12 +130,12 @@ window.SRU_CONFIG = {
    */
   // Starting prices for quote requests. Checkout remains private.
   serviceSkus: {
-    listing_copy: {cents: 15000},
+    listing_copy: {cents: 8900},
     property_site: {cents: 90000},
     seo_starter: {cents: 25000},
   },
   payments: {
-    copyPriceUsd: 150,
+    copyPriceUsd: 89,
     advertiseFromUsd: 100,
   },
 

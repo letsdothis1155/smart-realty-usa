@@ -20,9 +20,9 @@
     detail: "Three headlines and an edited description for one property.",
     title: "Listing copy pack",
     intent: "services",
-    note: "Listing copy pack | starting quote USD 150 | /hire/ | ",
+    note: "Listing copy pack | starting quote USD 89 | /hire/ | ",
     placeholder: "Property type, confirmed features, and where you plan to use the copy.",
-    nextStep: "Andrew will confirm the scope, $150 price and delivery date by email before sending a payment link.",
+    nextStep: "Andrew will confirm the scope, $89 price and delivery date by email before sending a payment link.",
   };
   const roomQuote = {
     detail: "Listing copy and a furnished layout image for one room. Andrew will quote both together.",
@@ -106,7 +106,7 @@
     volume.required = monthly;
     if (monthly) {
       const count = monthlyCount();
-      const message = count ? "Estimated monthly cost of $" + (count * 150).toLocaleString("en-US") :
+      const message = count ? "Estimated monthly cost of $" + (count * 89).toLocaleString("en-US") :
         volume.value === "custom" ? "Include your typical monthly range in the brief." : "";
       if (estimate.textContent !== message) estimate.textContent = message;
     }

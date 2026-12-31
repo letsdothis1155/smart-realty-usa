@@ -13,7 +13,7 @@
   const send = byId("copyHire");
   const status = byId("quoteMsg");
   const budget = byId("noteBudget");
-  const prefix = "Listing copy pack | starting quote USD 150 | /hire/ | Source: workshop";
+  const prefix = "Listing copy pack | starting quote USD 89 | /hire/ | Source: workshop";
   let edited = false;
   let pending = false;
   let saved = false;
