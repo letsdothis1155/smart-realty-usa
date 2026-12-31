@@ -9,11 +9,11 @@
   <meta name="theme-color" content="#080f17">
   <link rel="stylesheet" href="/services/offer.css?v=1">
   <link rel="stylesheet" href="/tour/tour.css?v=2">
-  <link rel="stylesheet" href="/showcase/page.css?v=1">
+  <link rel="stylesheet" href="/showcase/page.css?v=map1">
   <script src="/domain-config.js"></script>
   <script src="/js/listings.js"></script>
   <script src="/js/demo-homes.js?v=1"></script>
-  <script type="module" src="/showcase/page.js?v=1"></script>
+  <script type="module" src="/showcase/page.js?v=map1"></script>
 </head>
 <body>
   <header>
@@ -38,6 +38,7 @@
         <div class="photos">
           <div class="photo">
             <button id="openPhoto" aria-label="Enlarge photo"><img id="cover" fetchpriority="high" alt=""></button>
+            <a id="photoWalk" hidden></a>
             <span id="photoCount" aria-live="polite"></span>
             <button class="round prev" id="previous" aria-label="Previous photo">‹</button>
             <button class="round next" id="next" aria-label="Next photo">›</button>

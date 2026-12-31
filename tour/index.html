@@ -177,13 +177,13 @@
     async function boot() {
       if (!home?.rooms) return location.replace("/#listings");
       if (home?.rooms && params.get("stage") !== "1") {
-        const {startTour} = await import("/js/home-tour.js?v=2");
+        const {startTour} = await import("/js/home-tour.js?v=map1");
         startTour(home, params);
         return;
       }
       document.querySelector(".sim-root").hidden = false;
       document.getElementById("simLoading").hidden = false;
-      const {bootRoomSim} = await import("/tour/editor.js");
+      const {bootRoomSim} = await import("/tour/editor.js?v=map1");
       await bootRoomSim();
       document.getElementById("simLoading").hidden = true;
     }

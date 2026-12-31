@@ -1,7 +1,8 @@
+import {createMap} from "./floor-map.js?v=map1";
 import "/js/listings.js";
 import "/js/demo-homes.js";
-import {modelFor} from "/js/room-model.js?v=doors1";
-import {startingView,floorPlan,routeTo,walk,advance} from "./motion.mjs?v=doors1";
+import {modelFor} from "/js/room-model.js?v=map1";
+import {startingView,floorPlan,routeTo,walk,advance} from "./motion.mjs?v=map1";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -14,9 +15,10 @@ const canvas = $("view");
 const keys = new Set();
 let engine, index, model, view, last, frame, dragging, panorama, source;
 const clamp = angle => Math.min(1.43,Math.max(-1.43,angle));
-let plan,route,goal,back;
+let plan,route,goal,back,floorMap;
 function destinations() {
   const inHall=view.x>plan.doors[index].edge;
+  floorMap.setRoom(home.rooms[index],false,!inHall);
   $("photo").hidden=inHall || !source;
   $("hint").hidden=Boolean(route);
   $("mode").textContent=inHall?"Hallway":"Illustrative 3D";
@@ -39,7 +41,10 @@ function destinations() {
 }
 function stop() {
   route=null;
-  if(!panorama && view && $("fallback").hidden) destinations();
+  if(!panorama && view && $("fallback").hidden) {
+    destinations();
+    schedule();
+  }
 }
 function guide(target) {
   if(route) return stop();
@@ -82,6 +87,7 @@ function draw(time) {
   if(!$("fallback").hidden) return;
   try { engine.draw(view); $("status").hidden=true; }
   catch { fallback(); return; }
+  if(!panorama) floorMap.update(index,view,route,goal);
   if(keys.size || route) schedule();
 }
 function fallback() {
@@ -90,6 +96,7 @@ function fallback() {
   keys.clear();
   route=null;
   $("passages").hidden=true;
+  $("mapDock").hidden=true;
   canvas.setAttribute("inert","");
   $("hint").hidden=true;
   document.querySelector(".top").hidden=true;
@@ -105,7 +112,10 @@ function reset(keepPosition=false) {
     keys.clear();
     view=panorama?{x:0,eye:0,z:0,pitch:-.03,yaw:0}:startingView(model);
   }
-  if(panorama) $("passages").hidden=true;
+  if(panorama) {
+    $("passages").hidden=true;
+    floorMap.setRoom(home.rooms[index],true,false);
+  }
   else destinations();
   schedule();
 }
@@ -207,6 +217,7 @@ function controls() {
     button.oncontextmenu=e=>e.preventDefault();
   }
   addEventListener("keydown",e=>{
+    if(!e.ctrlKey && !e.metaKey && !e.altKey && e.target.tagName!=="SELECT" && floorMap.key(e)) return;
     if(e.key==="Escape" && route) return stop();
     if(!$("fallback").hidden || e.target.tagName==="SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
     if(!["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) return;
@@ -233,9 +244,13 @@ export async function start() {
   $("title").textContent=home.title;
   $("market").textContent=home.location+" · Demo home";
   plan=floorPlan(home.rooms.map(r=>({...modelFor(home,r),label:r.label})));
+  floorMap=createMap(plan,target=>{
+    if(route) stop();
+    if(target!==null && (target!==index || view.x>plan.doors[index].edge)) guide(target);
+  });
   for (const room of home.rooms) $("room").add(new Option(room.label,room.id));
   try {
-    const {createRenderer}=await import("./scene.js?v=doors1");
+    const {createRenderer}=await import("./scene.js?v=map1");
     engine=createRenderer(canvas,schedule);
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));

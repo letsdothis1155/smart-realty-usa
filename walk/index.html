@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07121b">
   <meta name="robots" content="noindex,follow">
   <title>Walk inside · Smart Realty</title>
-  <link rel="stylesheet" href="./walk.css?v=doors1">
+  <link rel="stylesheet" href="./walk.css?v=map1">
 </head>
 <body>
   <header inert>
@@ -35,6 +35,38 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
         </button>
       </div>
+    </div>
+    <div id="mapDock" hidden>
+      <button type="button" id="mapToggle" aria-controls="floorMap" aria-expanded="false" aria-keyshortcuts="M">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></svg>
+        Floor map
+      </button>
+      <button type="button" id="referenceToggle" hidden aria-controls="referenceCard" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>
+        Listing photo
+      </button>
+      <figure id="referenceCard" hidden>
+        <img id="referenceImage" alt="">
+        <figcaption><span id="referenceLabel"></span> · 3D approximation</figcaption>
+      </figure>
+      <section id="floorMap" aria-label="Interactive floor map" hidden>
+        <div class="mapHead">
+          <div><strong>Floor map</strong><span id="mapHere" aria-live="polite"></span></div>
+          <button type="button" id="mapLocate" aria-label="Center on my position" title="Center on my position">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/></svg>
+          </button>
+          <button type="button" id="mapClose" aria-label="Close floor map" title="Close floor map">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+          </button>
+        </div>
+        <div id="mapScroll" role="group" aria-label="Choose a room to walk there">
+          <div id="mapPlan"></div>
+        </div>
+        <div class="mapFoot">
+          <span id="mapNote">Tap a room to walk there</span>
+          <button type="button" id="mapStop" hidden>Stop</button>
+        </div>
+      </section>
     </div>
     <div class="guide">
       <p id="hint" hidden>Drag to look around · WASD or arrows to move</p>
@@ -97,7 +129,7 @@
           get("backup").hidden=get("resume").hidden=false;
         }
       },12000);
-      import("./walk.js?v=doors1").then(module=>module.start()).catch(()=>{
+      import("./walk.js?v=map1").then(module=>module.start()).catch(()=>{
         get("loading").textContent="The walkthrough couldn’t load. Check your connection or open the room model.";
         get("backup").hidden=get("resume").hidden=false;
       }).finally(()=>clearTimeout(delayed));
