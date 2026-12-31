@@ -1,5 +1,5 @@
-import { renderModel } from "/js/home-tour.js?v=decor1";
-import { modelFor } from "/js/room-model.js?v=decor1";
+import { renderModel } from "/js/home-tour.js?v=roommatch2";
+import { modelFor } from "/js/room-model.js?v=roommatch2";
 
 const $ = id => document.getElementById(id);
 const catalog = window.SRU_PROPERTIES || [];
@@ -7,7 +7,7 @@ const query = new URLSearchParams(location.search);
 const home = catalog.find(item => item.id === (query.get("listing") || "sr-019"));
 const money = value => value.toLocaleString("en-US", {style:"currency", currency:"USD", minimumFractionDigits:0});
 
-function startGallery() {
+function startGallery(selectRoom) {
   const photos = [...new Set([home.image, ...home.images].filter(Boolean))];
   const dialog = $("photoDialog");
   let index = 0;
@@ -22,7 +22,7 @@ function startGallery() {
     $("thumbnails").append(button);
     return button;
   });
-  function show(n) {
+  function show(n,sync=true) {
     index = (n+photos.length) % photos.length;
     const number = (index+1) + " / " + photos.length;
     $("photoCount").textContent = number;
@@ -30,6 +30,7 @@ function startGallery() {
     const walk=$("photoWalk");
     walk.hidden=!match;
     if(match) {
+      if(sync) selectRoom(match);
       walk.href="/walk/?"+new URLSearchParams({listing:home.id,room:match.id});
       walk.textContent="Walk in 3D · "+match.label+" ↗";
     } else walk.removeAttribute("href");
@@ -53,10 +54,19 @@ function startGallery() {
     };
   }
   const room = home.rooms.find(r=>r.id===query.get("room"));
-  show(Math.max(0,photos.indexOf(room?.photo)));
+  function showRoom(selected) {
+    show(Math.max(0,photos.indexOf(selected.photo)),false);
+    if (!selected.photo) {
+      $("photoWalk").hidden=true;
+      $("photoCount").textContent="Cover · No photo for "+selected.label;
+    }
+  }
+  if(room) showRoom(room);
+  else show(0);
+  return showRoom;
 }
 
-function startPreview() {
+function startPreview(selectPhoto) {
   const stage = $("roomStage");
   const scene = $("roomScene");
   const rooms = home.rooms;
@@ -74,10 +84,11 @@ function startPreview() {
     tilt = 32;
     draw();
   }
-  function show(n) {
+  function show(n,sync=true) {
     index = (n+rooms.length) % rooms.length;
     const room = rooms[index];
     $("space").value=room.id;
+    if(sync) selectPhoto(room);
     const url = new URL(location.href);
     url.searchParams.set("listing",home.id);
     url.searchParams.set("room",room.id);
@@ -119,8 +130,9 @@ function startPreview() {
   $("prevRoom").onclick = () => show(index-1);
   $("nextRoom").onclick = () => show(index+1);
   $("resetView").onclick = reset;
-  show(index);
+  show(index,false);
   new ResizeObserver(draw).observe(stage);
+  return room => show(rooms.indexOf(room),false);
 }
 
 function setup() {
@@ -147,9 +159,9 @@ function setup() {
   $("copy").onclick = async () => {
     const url = new URL("/showcase/",location.origin);
     url.searchParams.set("listing",home.id);
-    if (location.hash === "#rooms") {
+    if (!$("photoWalk").hidden || location.hash === "#rooms") {
       url.searchParams.set("room",$("space").value);
-      url.hash = "rooms";
+      url.hash = location.hash;
     }
     try {
       await navigator.clipboard.writeText(url.href);
@@ -162,7 +174,7 @@ function setup() {
     }
   };
   $("property").hidden=false;
-  startGallery();
-  startPreview();
+  const selectRoom = startPreview(room=>selectPhoto(room));
+  const selectPhoto = startGallery(selectRoom);
 }
 setup();

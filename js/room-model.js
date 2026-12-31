@@ -1,5 +1,5 @@
 import {designFor} from "./interior-design.js?v=decor1";
-import {finishFor} from "./room-finishes.js?v=map1";
+import {finishFor} from "./room-finishes.js?v=roommatch2";
 
 // Dimensions are design estimates in centimeters, never measured from an exterior.
 // Allocate an area budget to the entire room list, reserving space for circulation.
@@ -44,6 +44,10 @@ export function modelFor(home, room) {
   }
   function table(x,z,w,d,h,color,detail) {
     box(x,h-6,z,w,6,d,color,detail);
+    if(detail==="coffee-table" && style.bookcases) {
+      for(const dx of [-1,1]) for(const dz of [-1,1]) box(x+dx*25,0,z+dz*25,3,h-6,3,iron);
+      return;
+    }
     if(detail==="coffee-table" && (style.round || design.table==="drum")) {
       box(x,0,z,47,h-6,47,walnut,"pedestal");
       return;
@@ -93,11 +97,10 @@ export function modelFor(home, room) {
     box(x,h+28,z,27,21,27,"#fff1bf");
   }
   if (type==="living" || type==="parlor" || type==="lounge") {
-    const wide = Math.min(268,width*.51);
+    const wide = style.compact ? 169 : Math.min(style.woodCeiling ? 340 : 279,width*.55);
     rug(0,2,width*.71,depth*.6);
-    if(style.feature==="hearth") {
-      // Opposing seating leaves the hearth and the hall approach open.
-      for(const side of [-1,1]) {
+    if(style.feature==="hearth" || style.sideSofa) {
+      for(const side of (style.sideSofa ? [style.sideSofa] : [-1,1])) {
         const x=side*width*.245;
         box(x,4,0,84,29,194,style.sofa,"sofa");
         box(x+side*32,28,0,18,55,194,style.sofa);
@@ -107,8 +110,19 @@ export function modelFor(home, room) {
           box(x+side*9,47,end*54,16,33,37,accent,"cushion");
         }
       }
+      if(style.bookcases) {
+        sofa(-width*.1,back+54,Math.min(width*.36,234),-1);
+      } else if(style.sideSofa) {
+        const side=-style.sideSofa;
+        const x=side*width*.235;
+        for(const z of [-73,73]) {
+          box(x,7,z,73,36,72,style.prints?white:style.rug,"armchair");
+          box(x+side*31,40,z,12,45,72,style.prints?white:style.rug);
+          for(const end of [-1,1]) box(x,42,z+end*34,72,17,5,style.prints?iron:style.sofa);
+        }
+      }
     } else sofa(0,back+62,wide,-1);
-    if(style.chaise) {
+    if(style.chaise && !style.sideSofa) {
       const cx=-wide/2+47;
       box(cx,5,back+139,92,28,74,style.sofa,"chaise");
       box(cx,33,back+139,92,12,74,style.sofa);
@@ -120,16 +134,25 @@ export function modelFor(home, room) {
       box(x,112,back+24,132,10,47,"#faf5eb");
       box(x,144,back+5,85,62,7,"#a48e77");
     } else if(style.feature==="media") {
-      const x=width*.307;
-      box(x,0,back+20,137,52,40,style.cabinet || "#343434");
+      const x=style.bookcases ? right-116 : width*.33;
+      box(x,0,back+20,137,52,40,style.cabinet || "#343434","media-base");
       box(x,67,back+5,130,76,7,"#171c22","screen");
+    } else if(style.prints) {
+      box(0,0,back+23,184,73,42,"#ece2d3","console");
+      box(0,73,back+23,190,4,46,walnut);
+      for(let row=0;row<4;row++) for(let col=0;col<4;col++) {
+        const x=(col-1.5)*39, y=88+row*39;
+        box(x,y,back+3,37,37,4,iron);
+        box(x,y+2,back+6,33,33,2,white);
+        box(x,y+10,back+8,17,17,1,iron,"print");
+      }
     } else if(style.feature==="gallery") {
       for(const row of [0,1]) for(const col of [-1,0,1]) {
         box(col*47,112+row*47,back+3,40,40,5,"#4c413a");
         box(col*47,115+row*47,back+6,34,34,2,white);
         box(col*47,122+row*47,back+8,24,24,1,row?accent:"#93897d","print");
       }
-    } else if(style.feature!=="corner" && style.feature!=="tufted") {
+    } else if(!style.clerestory && !style.bay && style.feature!=="corner" && style.feature!=="tufted") {
       artwork(0,124,Math.min(style.feature==="panorama"?236:156,wide*.92));
     }
     if(style.woodCeiling && width>=490) {
@@ -151,14 +174,14 @@ export function modelFor(home, room) {
         for(const end of [-1,1]) box(side*(span/2-3),0,end*28,2,35,2,iron);
         box(side*(span/2-3),0,0,2,2,58,iron);
       }
-    } else if(style.round) table(0,0,66,66,38,walnut,"coffee-table");
+    } else if(style.round) table(0,0,82,82,38,style.table || (style.prints ? "#d8b587" : walnut),"coffee-table");
     else table(0,0,wide*.52,62,38,style.table || (design.table==="plinth"?white:walnut),"coffee-table");
     box(-16,38,0,29,4,19,design.secondary,"book");
     box(-14,42,0,25,3,18,white,"book");
     if(!(style.woodCeiling && width>=490) && style.feature!=="fireplace" && style.feature!=="hearth" && style.feature!=="media") plant(right-44,back+47);
     if(style.feature==="plants" || style.feature==="gallery") plant(left+92,back+56,0,1.32);
-    if (type==="parlor" || type==="lounge") sofa(0,front-58,wide,1);
-    else if(style.feature!=="hearth") {
+    if(!style.reference && (type==="parlor" || type==="lounge")) sofa(0,front-58,wide,1);
+    else if(!style.reference && style.feature!=="hearth") {
       for (const side of [-1,1]) {
         const x = side*width*.27;
         box(x,8,front-76,72,33,70,accent);
@@ -166,13 +189,21 @@ export function modelFor(home, room) {
         box(x,44,front-60,45,24,11,linen);
       }
     }
-    if(!["corner","hearth"].includes(style.feature)) {
+    if(!style.sideSofa && !["corner","hearth","paired-lamps"].includes(style.feature)) {
       table(left+47,back+64,48,48,51,walnut);
       lamp(left+47,back+64,51);
     }
+    if(style.clerestory) {
+      for(const side of [-1,1]) box(side*29,0,68,48,42,44,style.accent,"pouf");
+    }
     if(style.feature==="paired-lamps") {
-      table(right-97,back+64,48,48,51,walnut);
-      lamp(right-97,back+64,51);
+      for(const side of [-1,1]) {
+        const x=side*(wide/2+39);
+        box(x,0,back+50,36,3,36,iron,"lamp-base");
+        box(x,3,back+50,3,125,3,iron);
+        box(x,128,back+50,39,28,39,"#fff1bf");
+        box(x,0,back+157,48,45,48,white,"ottoman");
+      }
     }
   } else if (type==="bedroom") {
     const bedW = Math.min(width*.54,room.index===1 ? 188 : room.index%2 === 0 ? 137 : 112);
@@ -191,36 +222,50 @@ export function modelFor(home, room) {
       lamp(x,back+36,49);
     }
     if(!style.bed) artwork(0,138,Math.min(width*.48,bedW*1.05));
-    if (depth>315) {
+    if (depth>315 && style.feature!=="panel") {
       if(style.bench || (!style.reference && design.table==="trestle" && depth>355)) {
         const benchZ=z+length/2+33;
         table(0,benchZ,bedW*.86,44,36,style.bed || walnut);
         box(0,36,benchZ,bedW*.86,10,44,style.bed || design.accent,"bench");
       } else box(0,0,front-31,bedW*.86,52,46,walnut);
     }
-    plant(left+34,front-40,0,.74);
+    if(!style.bed) plant(left+34,front-40,0,.74);
   } else if (type==="kitchen") {
-    const run = width-92, start=left+(style.fridgeLeft?80:12);
+    const run = width-92, start=left+(style.fridgeLeft || style.oakTower?80:12);
     const fridge=style.fridgeLeft ? left+42 : right-42;
-    box(fridge,0,back+39,73,197,74,"#9ea8ae");
-    box(fridge,68,back+77,72,3,2,iron);
-    box(fridge-27,98,back+79,3,61,4,iron);
+    if(style.oakTower || style.wallOven) {
+      const tower=style.oakTower?left+41:right-41;
+      box(tower,0,back+36,72,224,70,style.oakTower?cabinetry:white,"tower");
+      for(const y of (style.wallOven?[32,104]:[92])) {
+        box(tower,y,back+72,65,59,3,"#9ea8ae","appliance");
+        box(tower,y+6,back+74,54,38,2,iron,"screen");
+        box(tower,y+45,back+77,51,3,4,"#939fa4");
+      }
+    } else {
+      box(fridge,0,back+39,73,197,74,"#9ea8ae");
+      box(fridge,68,back+77,72,3,2,iron);
+      box(fridge-27,98,back+79,3,61,4,iron);
+    }
     box(start+run/2,0,back+34,run,89,65,cabinetry);
     box(start+run/2,89,back+36,run+4,5,71,style.counter || white,"counter");
     for(let i=0;i<5;i++) {
       const x=start+(i+.5)*run/5;
       box(x,8,back+67,run/5-2,79,2,i===3 ? iron : cabinetry,"cabinet");
       box(x,73,back+69,18,3,3,brass);
-      if(style.shelves && i!==3) {
+      if(style.shelves) {
         for(const y of [152,191]) box(x,y,back+18,run/5,4,34,"#f2e6d6","shelf");
       } else box(x,150,back+21,run/5-2,68,39,i===3 ? "#939fa4" : style.upper || pale);
     }
-    box(start+run*.7,94,back+39,run*.18,2,47,iron,"cooktop");
+    if(!style.tile && !style.shelves) box(start+run*.7,94,back+39,run*.18,2,47,iron,"cooktop");
     box(start+run*.25,94,back+39,run*.21,2,41,"#79929a");
     box(start+run*.25,94,back+14,4,32,4,iron);
     box(start+run*.25,122,back+23,4,4,22,iron);
-    const island = Math.min(214,width*.52);
-    const z = front-119;
+    if(style.microwave) {
+      box(start+run*.7,150,back+42,run*.18,40,6,iron,"screen");
+      box(start+run*.76,154,back+47,3,31,4,"#9ea8ae");
+    }
+    const island = style.oakTower ? width*.54 : Math.min(214,width*.52);
+    const z = style.oakTower ? -55 : front-(style.reference ? Math.min(164,depth-175) : 119);
     box(0,0,z,island,88,66,style.island || cabinetry);
     box(0,88,z+5,island+8,6,86,style.counter || white,"counter");
     if(style.stool) {
@@ -231,7 +276,8 @@ export function modelFor(home, room) {
         box(x,63,z+72,37,6,37,style.stool,"seat");
       }
     } else for(const dx of [-1,1]) chair(dx*island*.26,z+72,1);
-    plant(-island*.32,z,94,.34);
+    if(style.shelves || style.tile) box(0,94,z+5,81,2,49,iron,"cooktop");
+    else if(!style.oakTower) plant(-island*.32,z,94,.34);
   } else if (wet) {
     const vanity = Math.min(122,width*.48);
     const x = left+vanity/2+7;
@@ -284,7 +330,7 @@ export function modelFor(home, room) {
     const office=type==="office";
     const z=office ? back+68 : 0;
     rug(0,10,width*.72,depth*.65);
-    table(0,z,width*.55,90,76,walnut);
+    table(0,z,width*.55,90,76,style.table || walnut);
     if(office) {
       chair(0,z+76,1);
       box(0,76,z,7,24,6,iron);
@@ -294,7 +340,7 @@ export function modelFor(home, room) {
       lamp(-width*.205,z,76);
     } else {
       for(const dx of [-1,0,1]) for(const side of [-1,1]) chair(dx*width*.18,side*72,side);
-      artwork(0,112,139);
+      if(!style.reference) artwork(0,112,139);
       plant(0,0,76,.34);
     }
     plant(right-37,back+38);

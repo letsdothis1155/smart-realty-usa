@@ -7,15 +7,37 @@ export function canStand(model, x, z, radius = 14) {
 
 export function startingView(model) {
   const {width,depth,wet} = model;
-  // Frame the photo's main furniture group when the matching viewpoint
-  // leaves a clear step ahead. Small layouts use the general search below.
-  if(model.style?.reference) {
-    const {feature,woodCeiling,lower,bed}=model.style;
-    const x=width*(wet ? .39 : feature==="hearth" ? 0 : lower ? .30 : bed ? .21 : .17);
-    const z=depth*(wet ? 0 : lower ? .43 : woodCeiling ? .32 : .41);
-    const yaw=wet ? Math.PI/2 : Math.atan2(x,z+depth*.29);
-    if(canStand(model,x,z) && canStand(model,x-28*Math.sin(yaw),z-28*Math.cos(yaw))) {
-      return {x,z,yaw,pitch:wet ? -.28 : -.19,eye:wet?141:147,radius:14};
+  // Match the angle and height of the listing photo without spawning
+  // inside furniture. Distances are in centimetres from the back wall.
+  const s=model.style;
+  if(s?.reference) {
+    const rear=-depth/2, front=depth/2;
+    const views=[];
+    function frame(x,z,tx,tz,eye=128,pitch=-.14,fov=49) {
+      views.push({x,z,yaw:Math.atan2(x-tx,z-tz),pitch,eye,fov,radius:14});
+    }
+    if(wet) frame(width*.4,0,-width*.39,0,134,-.14,58);
+    else if(s.bed) {
+      if(s.bench) frame(98,rear+Math.min(424,depth-20),0,rear+94,133,-.22,48);
+      else frame(-width*.355,rear+Math.min(depth-20,352),5,rear+92,113,-.105,50);
+    } else if(s.lower) {
+      const x=s.oakTower ? 0 : s.globe ? -width*.31 : s.microwave ? -width*.23 : 0;
+      frame(x,front-17,0,rear+68,s.oakTower?124:146,s.oakTower?-.015:-.073,s.oakTower?61:49);
+      frame(width*.32,front-22,0,rear+85,145,-.12,51);
+    } else if(s.sideSofa || s.feature==="hearth") {
+      frame(s.prints ? -34 : 0,Math.min(250,front-20),0,-55,117,-.095,56);
+    } else if(s.feature?.includes("dining")) {
+      frame(width*.235,front-20,0,0,126,-.16,58);
+    } else {
+      const offset=s.woodCeiling ? -.21 : s.feature==="landscape" ? -.23 : s.feature==="plants" ? .22 : 0;
+      const distance=s.compact || s.feature==="tufted" ? 314 : s.woodCeiling ? 421 : 417;
+      frame(width*offset,rear+Math.min(depth-20,distance),0,rear+87,115,-.11,50);
+      frame(0,front-20,0,rear+88,119,-.13,46);
+    }
+    for(const view of views) {
+      const {x,z,yaw}=view;
+      if(canStand(model,x,z) && (canStand(model,x-24*Math.sin(yaw),z-24*Math.cos(yaw)) ||
+        canStand(model,x+24,z) || canStand(model,x-24,z))) return view;
     }
   }
   // Prefer a diagonal view with some walking space in front of the camera.

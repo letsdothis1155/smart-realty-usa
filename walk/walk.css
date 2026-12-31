@@ -155,3 +155,43 @@ select {min-height:30px;border:0;margin-left:-4px;padding:0 5px 0 0;background:#
   #floorMap,#floorMap.following {max-height:calc(100dvh - 86px)}
   #mapDock:has(#referenceCard:not([hidden])) #referenceCard {max-height:calc(100dvh - 138px)}
 }
+#listingPhoto {width:fit-content;max-width:96vw;max-height:96dvh;margin:auto;background:var(--glass);border:1px solid var(--aqua);border-radius:18px;padding:0;color:inherit;box-shadow:0 0 32px #45f4d333}
+#listingPhoto::backdrop {background:#020810e8;backdrop-filter:blur(6px)}
+#listingPhoto form {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px}
+#listingPhoto button {color:var(--aqua);font-size:.9rem}
+#fullPhoto {display:block;width:auto;max-width:95vw;max-height:calc(95dvh - 80px);object-fit:contain;margin:auto}
+/* Compare the actual listing photo with the live, rotatable model. */
+#referenceToggle[aria-expanded=false] span:last-child,
+#referenceToggle[aria-expanded=true] span:first-of-type {display:none}
+main:has(#referenceCard:not([hidden])) {
+  --bar:78px;
+  --pane:calc(100% - var(--bar));
+}
+main:has(#referenceCard:not([hidden])) :is(.guide,.pad,.label,#mapToggle) {display:none}
+main:has(#referenceCard:not([hidden])) .top {justify-content:flex-end}
+#mapDock:has(#referenceCard:not([hidden])) {inset:0;width:100%;max-height:none}
+#mapDock:has(#referenceCard:not([hidden])) #referenceToggle {position:absolute;top:16px;left:3vw;min-height:44px;display:flex}
+#mapDock:has(#referenceCard:not([hidden])) #referenceCard,
+main:has(#referenceCard:not([hidden])) #view {
+  position:absolute;top:var(--bar);width:50%;height:var(--pane);max-height:none;border-radius:0;border:none;
+}
+#mapDock:has(#referenceCard:not([hidden])) #referenceCard {left:0;border-right:2px solid var(--aqua);box-shadow:none}
+main:has(#referenceCard:not([hidden])) #view {right:0}
+#referenceCard #referenceImage {height:100%;width:100%;object-fit:contain}
+#referenceCard figcaption {position:absolute;bottom:10px;left:12px;background:var(--glass);border-radius:10px;color:white}
+main:has(#referenceCard:not([hidden]))::after {content:"3D estimate · Drag to look";position:absolute;bottom:10px;left:calc(50% + 12px);font-size:.78rem;background:var(--glass);padding:9px 12px;border-radius:10px;pointer-events:none}
+@media(max-aspect-ratio: 5/4) {
+  main:has(#referenceCard:not([hidden])) {--bar:68px}
+  #mapDock:has(#referenceCard:not([hidden])) #referenceCard,
+  main:has(#referenceCard:not([hidden])) #view {width:100%;height:calc(var(--pane)/2)}
+  #mapDock:has(#referenceCard:not([hidden])) #referenceCard {border-right:0;border-bottom:2px solid var(--aqua)}
+  main:has(#referenceCard:not([hidden])) #view {top:auto;bottom:0}
+  main:has(#referenceCard:not([hidden]))::after {left:12px}
+}
+@media(max-width:680px),(max-height:500px) {
+  #mapDock:has(#referenceCard:not([hidden])) #referenceToggle {top:10px;padding:0 10px}
+  main:has(#referenceCard:not([hidden])) .top {top:10px;flex-direction:row}
+  main:has(#referenceCard:not([hidden])) {--bar:64px}
+  main:has(#referenceCard:not([hidden])) #photo {display:none}
+  main:has(#referenceCard:not([hidden]))::after,#referenceCard figcaption {font-size:.7rem;padding:6px 8px;bottom:6px}
+}

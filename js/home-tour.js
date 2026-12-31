@@ -1,4 +1,4 @@
-import { modelFor } from "./room-model.js?v=decor1";
+import { modelFor } from "./room-model.js?v=roommatch2";
 
 // Each face is a plane in the same 3D context. The browser handles depth,
 // occlusion and perspective even when the optional WebGL editor can't load.
@@ -36,6 +36,15 @@ export function renderModel(scene, model) {
     face(w*.48,d*.63,-w*.26,.25,0,"rotateX(90deg)","transparent","daylight");
   }
   const style=model.style;
+  if(style?.bay || style?.twinWindows || style?.clerestory || style?.feature?.includes("dining")) {
+    const low=style.clerestory?143:62,top=style.clerestory?198:h-29;
+    const span=w*(style.clerestory ? .93 : style.twinWindows ? .18 : .54);
+    for(const x of (style.twinWindows ? [-w*.23,w*.06] : [style.bay ? -w*.06 : 0])) {
+      const pane=face(span,top-low,x,(top+low)/2,-d/2+3,"","#c6eaff","window-pane");
+      pane.innerHTML="<i></i><i></i><i></i>";
+      pane.style.borderColor=style.frame;
+    }
+  }
   if(style?.feature==="corner" || style?.feature==="hearth" || style?.bench) {
     const corner=style.feature==="corner";
     for(const side of (corner?[0]:[-1,1])) {

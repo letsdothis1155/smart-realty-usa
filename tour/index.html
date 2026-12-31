@@ -10,7 +10,7 @@
   <script src="/domain-config.js"></script>
   <script src="/js/analytics.js"></script>
   <script src="/js/listings.js"></script>
-  <script src="/js/demo-homes.js?v=1"></script>
+  <script src="/js/demo-homes.js?v=roommatch2"></script>
 </head>
 <body class="room-sim">
   <main id="homeTour" hidden>
@@ -177,13 +177,13 @@
     async function boot() {
       if (!home?.rooms) return location.replace("/#listings");
       if (home?.rooms && params.get("stage") !== "1") {
-        const {startTour} = await import("/js/home-tour.js?v=decor1");
+        const {startTour} = await import("/js/home-tour.js?v=roommatch2");
         startTour(home, params);
         return;
       }
       document.querySelector(".sim-root").hidden = false;
       document.getElementById("simLoading").hidden = false;
-      const {bootRoomSim} = await import("/tour/editor.js?v=decor1");
+      const {bootRoomSim} = await import("/tour/editor.js?v=roommatch2");
       await bootRoomSim();
       document.getElementById("simLoading").hidden = true;
     }
