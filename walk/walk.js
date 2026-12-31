@@ -1,3 +1,5 @@
+import "/js/listings.js";
+import "/js/demo-homes.js";
 import {modelFor} from "/js/room-model.js?v=twilight1";
 import {startingView,move} from "./motion.mjs";
 
@@ -34,6 +36,10 @@ function draw(time) {
 function fallback() {
   $("status").hidden=true;
   $("fallback").hidden=false;
+  keys.clear();
+  canvas.setAttribute("inert","");
+  $("hint").hidden=true;
+  document.querySelector(".top").hidden=true;
   pad.hidden=true;
   document.querySelector(".tools").hidden=true;
   const stock=home.rooms[index].photo;
@@ -105,7 +111,7 @@ function controls() {
   }
   canvas.addEventListener("webglcontextlost",fallback);
   canvas.onpointerdown=e=>{
-    if (dragging) return;
+    if (dragging || !view || !$("fallback").hidden) return;
     dragging={id:e.pointerId,x:e.clientX,y:e.clientY};
     canvas.setPointerCapture(e.pointerId);
   };
@@ -136,7 +142,7 @@ function controls() {
     button.oncontextmenu=e=>e.preventDefault();
   }
   addEventListener("keydown",e=>{
-    if(e.target.tagName==="SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
+    if(!$("fallback").hidden || e.target.tagName==="SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
     if(!["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) return;
     e.preventDefault();
     keys.add(e.code);
@@ -145,8 +151,9 @@ function controls() {
   addEventListener("keyup",e=>keys.delete(e.code));
   addEventListener("blur",()=>keys.clear());
 }
-async function start() {
+export async function start() {
   if(!home?.rooms?.length) {
+    document.querySelector("header").removeAttribute("inert");
     $("title").textContent="Sample home unavailable";
     $("status").hidden=true;
     $("fallback").hidden=false;
@@ -165,5 +172,11 @@ async function start() {
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));
   controls();
+  if($("fallback").hidden) {
+    canvas.removeAttribute("inert");
+    document.querySelector(".top").hidden=$("hint").hidden=false;
+  }
+  for(const element of document.querySelectorAll("header,footer")) element.removeAttribute("inert");
+  $("loading").textContent="Preparing your room…";
+  $("backup").hidden=$("resume").hidden=true;
 }
-start();

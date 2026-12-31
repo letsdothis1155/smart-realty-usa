@@ -178,3 +178,27 @@ test("each bed has fitted bedding and each sofa has its own cushions", async () 
     mesh.dispose();
   }
 });
+
+test("opening the walkthrough file launches the live room without forwarding local paths", () => {
+  const html=fs.readFileSync(path.join(root,"walk/index.html"),"utf8");
+  const boot=html.match(/<script id="boot">([\s\S]*?)<\/script>/)[1];
+  const script=new vm.Script(boot);
+  function launch(search) {
+    let target;
+    const elements={loading:{},resume:{}};
+    const location={protocol:"file:",pathname:"/private/local/walk/index.html",search,
+      replace(url){ target=url; }};
+    script.runInNewContext({location,URLSearchParams,document:{getElementById:id=>elements[id]}});
+    assert.equal(elements.resume.href,target);
+    assert.equal(elements.resume.hidden,false);
+    return target;
+  }
+  const base="https://smartrealty.us/walk/?listing=";
+  assert.equal(launch(""),base+"sr-001");
+  assert.equal(launch("?listing=bad/path&room=//elsewhere"),base+"sr-001");
+  for(const home of homes) {
+    const room=home.rooms.at(-1).id;
+    const search="listing="+home.id+"&room="+room;
+    assert.equal(launch("?"+search+"&from=private&extra=unused"),"https://smartrealty.us/walk/?"+search);
+  }
+});
