@@ -149,9 +149,11 @@ export function modelFor(home, room) {
     box(x,86,back+9,4,26,4,brass);
     box(x,109,back+16,4,3,16,brass);
     box(x,124,back+3,vanity-8,78,4,"#a0b8be","glass");
-    box(right-35,0,back+20,42,77,32,pale);
-    box(right-35,0,back+49,39,44,49,white);
-    box(right-35,44,back+49,38,4,43,"#ebede8");
+    // Leave a clear door approach in the shortest bathrooms.
+    const fixtureX=right-(type==="bathroom" && depth<246 ? 87 : 35);
+    box(fixtureX,0,back+20,42,77,32,pale);
+    box(fixtureX,0,back+49,39,44,49,white);
+    box(fixtureX,44,back+49,38,4,43,"#ebede8");
     if (type==="bathroom") {
       const tub = Math.min(width-24,173);
       box(0,0,front-46,tub,54,80,white);

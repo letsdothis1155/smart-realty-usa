@@ -19,7 +19,7 @@ main {position:relative;isolation:isolate;overflow:hidden;background:radial-grad
 canvas,#fallback,#fallbackImage {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas:active {cursor:grabbing}
 canvas:focus-visible {outline-offset:-3px}
-#status,#hint,.top,.pad,#fallback {position:absolute}
+#status,.guide,.top,.pad,#fallback {position:absolute}
 #status,.notice {top:50%;left:50%;transform:translate(-50%,-50%);padding:18px;border-radius:18px;background:var(--glass);text-align:center;max-width:90%}
 header[inert] a,footer[inert] {visibility:hidden}
 #status {width:max-content;z-index:3}
@@ -31,7 +31,13 @@ header[inert] a,footer[inert] {visibility:hidden}
 .label,#hint {background:var(--glass);padding:10px 16px;border-radius:13px;backdrop-filter:blur(12px);font-size:.83rem;pointer-events:none}
 .label b,#count {display:block;font-size:.69rem;letter-spacing:.12em;text-transform:uppercase;color:var(--aqua)}
 .label span {display:block;margin-top:3px}
-#hint {left:3vw;bottom:22px}
+.guide {left:3vw;bottom:22px;display:grid;gap:8px;justify-items:start;pointer-events:none}
+#passages {display:flex;gap:6px;pointer-events:auto}
+#walkTo,#backDoor {gap:8px;padding:0 14px;color:var(--aqua);border-color:#70ffe0ad;background:#081824f2;box-shadow:0 0 16px #44dcbc30;font-weight:600;font-size:.86rem}
+#backDoor {font-size:1.35rem;width:44px}
+#walkTo svg {width:19px;flex-shrink:0}
+#walkTo span {overflow:hidden;text-overflow:ellipsis}
+#walkTo:hover,#backDoor:hover {background:var(--aqua);color:#07121b}
 .pad {display:grid;grid-template-columns:repeat(3,1fr);bottom:20px;right:3vw;gap:5px}
 .pad button,.room-group button,#full,#reset {width:46px;height:46px;font-size:1.3rem;user-select:none;-webkit-user-select:none;touch-action:none;padding:0}
 #full svg,#evening svg {width:19px}
@@ -57,7 +63,9 @@ select {min-height:30px;border:0;margin-left:-4px;padding:0 5px 0 0;background:#
   #home {font-size:1.2rem}
   h1 {font-size:.94rem}
   header p {font-size:.74rem}
-  #hint {bottom:130px;font-size:.72rem;padding:7px 11px}
+  .guide {bottom:126px;gap:5px}
+  #hint {font-size:.72rem;padding:7px 11px}
+  #walkTo {font-size:.8rem;padding:0 10px;max-width:calc(94vw - 52px)}
   .top {top:10px;gap:4px}
   .label {padding:8px 9px;font-size:.72rem;max-width:49%}
   .label b,#count {font-size:.59rem}
@@ -86,5 +94,7 @@ select {min-height:30px;border:0;margin-left:-4px;padding:0 5px 0 0;background:#
   header {display:none}
   body {grid-template-rows:minmax(0,1fr) auto}
   #hint {display:none}
+  .guide {bottom:14px;max-width:calc(94vw - 156px)}
+  #walkTo {max-width:calc(94vw - 210px)}
   footer {padding-block:6px}
 }

@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#07121b">
   <meta name="robots" content="noindex,follow">
   <title>Walk inside · Smart Realty</title>
-  <link rel="stylesheet" href="./walk.css?v=access1">
+  <link rel="stylesheet" href="./walk.css?v=doors1">
 </head>
 <body>
   <header inert>
@@ -36,7 +36,16 @@
         </button>
       </div>
     </div>
-    <p id="hint" hidden>Drag to look around · WASD or arrows to move</p>
+    <div class="guide">
+      <p id="hint" hidden>Drag to look around · WASD or arrows to move</p>
+      <div id="passages" hidden>
+        <button type="button" id="backDoor" hidden>↶</button>
+        <button type="button" id="walkTo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 21V4l11-2v20L4 21Zm11-17h5v17h-5M11 12h1"/></svg>
+          <span id="destination"></span>
+        </button>
+      </div>
+    </div>
     <div class="pad" hidden aria-label="Movement controls">
       <button aria-label="Move forward" data-key="KeyW">↑</button>
       <button aria-label="Move left" data-key="KeyA">←</button>
@@ -54,7 +63,7 @@
   <footer inert>
     <div class="room-group">
       <button id="prev" aria-label="Previous room">‹</button>
-      <div><label id="count" for="room">Choose a room</label><select id="room" aria-label="Choose room"></select></div>
+      <div><label id="count" aria-live="polite" for="room">Choose a room</label><select id="room" aria-label="Choose room"></select></div>
       <button id="next" aria-label="Next room">›</button>
     </div>
     <a id="model" href="/#listings"><span>View </span>3D model ↗</a>
@@ -88,7 +97,7 @@
           get("backup").hidden=get("resume").hidden=false;
         }
       },12000);
-      import("./walk.js?v=access1").then(module=>module.start()).catch(()=>{
+      import("./walk.js?v=doors1").then(module=>module.start()).catch(()=>{
         get("loading").textContent="The walkthrough couldn’t load. Check your connection or open the room model.";
         get("backup").hidden=get("resume").hidden=false;
       }).finally(()=>clearTimeout(delayed));

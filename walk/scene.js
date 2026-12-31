@@ -1,3 +1,4 @@
+import { buildHall } from "./hall.js?v=doors1";
 import { bedding, blade, cushion } from "./fabrics.js?v=twilight1";
 import { lightingFor } from "./lighting.mjs?v=twilight1";
 import * as T from "./three/three.module.min.js";
@@ -12,10 +13,10 @@ export function createRenderer(canvas, redraw) {
   renderer.shadowMap.autoUpdate=false;
   renderer.toneMapping=T.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.06;
-  const camera=new T.PerspectiveCamera(69,1,2,6000);
+  const camera=new T.PerspectiveCamera(69,1,2,9000);
   const loader=new T.TextureLoader();
   const textures=new Map();
-  let scene, photo, room, materials, geometries, lights;
+  let scene, photo, room, materials, geometries, lights, hall, door;
   let evening=false;
   let pending=[];
   const skyColor=new T.Color();
@@ -155,6 +156,7 @@ export function createRenderer(canvas, redraw) {
   }
   function setEvening(enabled) {
     evening=enabled;
+    hall.setEvening(enabled);
     const {model,type,ambient,sun,fill,lamp,accents,bulbs}=lights;
     const level=lightingFor(model,type,evening);
     ambient.intensity=level.ambient;
@@ -207,10 +209,15 @@ export function createRenderer(canvas, redraw) {
       surface(0,0,dir*(dz+4),w+16,h,8,paint,wet?"stone":"wall");
       block(0,0,dir*(dz-1),w,10,2,trim);
       block(0,h-7,dir*(dz-2),w,7,4,trim);
-      block(dir*(wx-1),0,0,2,10,d,trim);
+      if(dir<0) block(dir*(wx-1),0,0,2,10,d,trim);
       block(dir*(wx-2),h-7,0,4,7,d,trim);
     }
-    surface(wx+4,0,0,8,h,d,paint,"wall");
+    // The shared hall supplies this wall up to its ceiling, including the opening.
+    surface(wx+4,260,0,8,h-260,d,paint,"wall");
+    for(const side of [-1,1]) {
+      const edge=door.z+side*door.span/2;
+      block(wx-1,0,(edge+side*dz)/2,2,10,Math.abs(side*dz-edge),trim);
+    }
     if (windows) {
       const opening=d*.57, sill=wet?158:35, top=h-28;
       const frame="#433f39";
@@ -239,12 +246,6 @@ export function createRenderer(canvas, redraw) {
         }
       }
     } else surface(-wx-4,0,0,8,h,d,paint,"wall");
-    // The closed door is a visual reference. Navigation is via the room picker.
-    const door=Math.min(92,w*.5);
-    block(0,0,dz-2,door+12,221,4,trim);
-    block(0,0,dz-4,door,214,4,"#eadbc7","oak");
-    for (let i=0;i<4;i++) block(0,12+50*i,dz-6,door-17,42,2,"#e3d5bf","oak",1);
-    block(door*.36,98,dz-11,13,3,6,"#ac8553","metal",1);
     for(const x of [-w*.28,w*.28]) for(const z of [-d*.29,d*.29]) {
       cylinder(x,h-2,z,8,8,2,"#b9aa92","metal");
       cylinder(x,h-2.3,z,6,6,1,"#fff1d0","glow");
@@ -305,6 +306,7 @@ export function createRenderer(canvas, redraw) {
           lights.accents.push(sconce);
           scene.add(sconce);
           for (const z of [-.32,0,.32]) {
+            if(side===1 && Math.abs(z*m.depth-door.z)<m.depth*.12+door.span/2+6) continue;
             block(side*(m.width/2-3),48,z*m.depth,5,m.height-92,m.depth*.24,"#39333d","cloth",2.4);
             block(side*(m.width/2-6),100,z*m.depth,2,72,4,"#ffd29f","glow");
           }
@@ -503,6 +505,7 @@ export function createRenderer(canvas, redraw) {
   function clear() {
     if (!scene) return;
     photo?.dispose();
+    hall?.dispose();
     scene.traverse(obj=>obj.shadow?.dispose());
     for (const item of geometries) item.dispose();
     for (const mat of materials.values()) {
@@ -510,7 +513,7 @@ export function createRenderer(canvas, redraw) {
     }
     scene.clear();
   }
-  function build(m,type) {
+  function build(m,type,plan,index) {
     clear();
     scene=new T.Scene();
     room=new T.Group();
@@ -520,6 +523,9 @@ export function createRenderer(canvas, redraw) {
     scene.backgroundBlurriness=.008;
     lights={model:m,type,bulbs:[],accents:[]};
     photo=null;
+    door=plan.doors[index];
+    hall=buildHall(plan,index,{oak,pattern,wallArt,materials});
+    room.add(hall.group);
     architecture(m,type);
     furnish(m,type);
     prepareMaps();

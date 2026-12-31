@@ -1,7 +1,7 @@
 import "/js/listings.js";
 import "/js/demo-homes.js";
-import {modelFor} from "/js/room-model.js?v=twilight1";
-import {startingView,move} from "./motion.mjs";
+import {modelFor} from "/js/room-model.js?v=doors1";
+import {startingView,floorPlan,routeTo,walk,advance} from "./motion.mjs?v=doors1";
 
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -14,6 +14,56 @@ const canvas = $("view");
 const keys = new Set();
 let engine, index, model, view, last, frame, dragging, panorama, source;
 const clamp = angle => Math.min(1.43,Math.max(-1.43,angle));
+let plan,route,goal,back;
+function destinations() {
+  const inHall=view.x>plan.doors[index].edge;
+  $("photo").hidden=inHall || !source;
+  $("hint").hidden=Boolean(route);
+  $("mode").textContent=inHall?"Hallway":"Illustrative 3D";
+  $("size").textContent=inHall?"Walk through a door":
+    "Est. "+Math.round(model.width/30.48)+" × "+Math.round(model.depth/30.48)+" ft";
+  $("passages").hidden=false;
+  if(route) {
+    $("backDoor").hidden=true;
+    $("destination").textContent="Stop · "+home.rooms[goal].label;
+    return;
+  }
+  goal=index+1<home.rooms.length ? index+1 : index-1;
+  $("destination").textContent="Walk to "+home.rooms[goal].label;
+  const previous=inHall?index:back ?? index-1;
+  $("backDoor").hidden=previous<0 || previous===goal;
+  if(!$("backDoor").hidden) {
+    $("backDoor").title="Walk back to "+home.rooms[previous].label;
+    $("backDoor").setAttribute("aria-label",$("backDoor").title);
+  }
+}
+function stop() {
+  route=null;
+  if(!panorama && view && $("fallback").hidden) destinations();
+}
+function guide(target) {
+  if(route) return stop();
+  keys.clear();
+  goal=target;
+  route=routeTo(plan,index,view,target);
+  if(!route) {
+    $("hint").textContent="Path blocked. Reset your view to try again.";
+    return;
+  }
+  destinations();
+  last=0;
+  schedule();
+}
+function step(forward,right,elapsed) {
+  const inHall=view.x>plan.doors[index].edge;
+  const next=route?advance(plan,index,view,route,elapsed):walk(plan,index,view,forward,right,elapsed);
+  if(next!==index) {
+    back=index;
+    select(next,true);
+  }
+  if(route && route.length===0) stop();
+  else if(inHall!==(view.x>plan.doors[index].edge)) destinations();
+}
 function schedule() {
   if (!frame) frame=requestAnimationFrame(draw);
 }
@@ -28,15 +78,18 @@ function draw(time) {
   if(panorama) {
     view.yaw-=right*elapsed*1.3;
     view.pitch=clamp(view.pitch+forward*elapsed);
-  } else move(model,view,forward,right,elapsed);
+  } else step(forward,right,elapsed);
+  if(!$("fallback").hidden) return;
   try { engine.draw(view); $("status").hidden=true; }
   catch { fallback(); return; }
-  if(keys.size) schedule();
+  if(keys.size || route) schedule();
 }
 function fallback() {
   $("status").hidden=true;
   $("fallback").hidden=false;
   keys.clear();
+  route=null;
+  $("passages").hidden=true;
   canvas.setAttribute("inert","");
   $("hint").hidden=true;
   document.querySelector(".top").hidden=true;
@@ -46,17 +99,24 @@ function fallback() {
   $("fallbackImage").style.backgroundImage=stock?'url("/'+stock+'")':"none";
   $("fallbackMessage").textContent=(stock?"Sample photo. ":"")+"Explore this room in the interactive model.";
 }
-function reset() {
-  view=panorama?{x:0,eye:0,z:0,pitch:-.03,yaw:0}:startingView(model);
+function reset(keepPosition=false) {
+  if(!keepPosition) {
+    route=null;
+    keys.clear();
+    view=panorama?{x:0,eye:0,z:0,pitch:-.03,yaw:0}:startingView(model);
+  }
+  if(panorama) $("passages").hidden=true;
+  else destinations();
   schedule();
 }
-function changePhoto(enabled) {
+function changePhoto(enabled,keepPosition=false) {
   panorama=enabled;
   $("mode").textContent=enabled?"360° inspiration":"Illustrative 3D";
   $("size").textContent=enabled?"Stock photo · Separate space":
     "Est. "+Math.round(model.width/30.48)+" × "+Math.round(model.depth/30.48)+" ft";
   $("photo").textContent=enabled?"Walk in 3D":"360° photo";
   $("photo").hidden=!source;
+  $("hint").hidden=false;
   $("hint").textContent=enabled?"Drag or use arrows to look around":matchMedia("(pointer:coarse), (max-width:680px)").matches?"Drag to look · Hold arrows to walk":label;
   $("evening").hidden=enabled;
   pad.hidden=enabled;
@@ -67,9 +127,10 @@ function changePhoto(enabled) {
       $("hint").textContent="Photo unavailable. You can still walk through the room.";
     }
   });
-  reset();
+  reset(keepPosition);
 }
-function select(n) {
+function select(n,crossing=false) {
+  if(!crossing) back=null;
   index=(n+home.rooms.length)%home.rooms.length;
   const room=home.rooms[index];
   $("room").value=room.id;
@@ -80,12 +141,11 @@ function select(n) {
   $("home").href="/showcase/?"+link+"#rooms";
   $("model").href=$("retry").href="/tour/?"+link+"&from="+encodeURIComponent(location.pathname+location.search);
   source=photos[room.type]?"./panoramas/"+photos[room.type]+".jpg":null;
-  model=modelFor(home,room);
+  model=plan.doors[index].model;
   if (!engine || !$("fallback").hidden) return fallback();
-  keys.clear();
   try {
-    engine.build(model,room.type);
-    changePhoto(false);
+    engine.build(model,room.type,plan,index);
+    changePhoto(false,crossing);
   } catch { fallback(); }
 }
 function controls() {
@@ -100,7 +160,9 @@ function controls() {
     button.title=enabled?"Restore daytime lighting":"Switch to evening light";
     engine.setEvening(enabled);
   };
-  $("reset").onclick=reset;
+  $("reset").onclick=()=>reset();
+  $("walkTo").onclick=()=>guide(goal);
+  $("backDoor").onclick=()=>guide(view.x>plan.doors[index].edge?index:back ?? index-1);
   if (document.fullscreenEnabled) {
     $("full").hidden=false;
     $("full").onclick=async()=>{
@@ -112,6 +174,7 @@ function controls() {
   canvas.addEventListener("webglcontextlost",fallback);
   canvas.onpointerdown=e=>{
     if (dragging || !view || !$("fallback").hidden) return;
+    if(route) stop();
     dragging={id:e.pointerId,x:e.clientX,y:e.clientY};
     canvas.setPointerCapture(e.pointerId);
   };
@@ -128,6 +191,7 @@ function controls() {
   for (const button of pad.children) {
     const code=button.dataset.key;
     button.onpointerdown=e=>{
+      if(route) stop();
       button.setPointerCapture(e.pointerId);
       keys.add(code);
       schedule();
@@ -135,21 +199,24 @@ function controls() {
     button.onlostpointercapture=()=>keys.delete(code);
     button.onclick=e=>{
       if(e.detail===0 || !keys.has(code)) {
-        move(model,view,Number(code==="KeyW")-Number(code==="KeyS"),Number(code==="KeyD")-Number(code==="KeyA"),.05);
+        if(route) stop();
+        step(Number(code==="KeyW")-Number(code==="KeyS"),Number(code==="KeyD")-Number(code==="KeyA"),.05);
         schedule();
       }
     };
     button.oncontextmenu=e=>e.preventDefault();
   }
   addEventListener("keydown",e=>{
+    if(e.key==="Escape" && route) return stop();
     if(!$("fallback").hidden || e.target.tagName==="SELECT" || e.metaKey || e.ctrlKey || e.altKey) return;
     if(!["KeyW","KeyA","KeyS","KeyD","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code)) return;
     e.preventDefault();
+    if(route) stop();
     keys.add(e.code);
     schedule();
   });
   addEventListener("keyup",e=>keys.delete(e.code));
-  addEventListener("blur",()=>keys.clear());
+  addEventListener("blur",()=>{keys.clear();if(route) stop();});
 }
 export async function start() {
   if(!home?.rooms?.length) {
@@ -165,9 +232,10 @@ export async function start() {
   }
   $("title").textContent=home.title;
   $("market").textContent=home.location+" · Demo home";
+  plan=floorPlan(home.rooms.map(r=>({...modelFor(home,r),label:r.label})));
   for (const room of home.rooms) $("room").add(new Option(room.label,room.id));
   try {
-    const {createRenderer}=await import("./scene.js?v=twilight2");
+    const {createRenderer}=await import("./scene.js?v=doors1");
     engine=createRenderer(canvas,schedule);
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));
