@@ -10,8 +10,13 @@ The interactive scenes use estimated dimensions from the sample catalog. The opt
 - [Marble 01](https://polyhaven.com/a/marble_01) — marble diffuse and OpenGL normal
 - [Fabric Pattern 07](https://polyhaven.com/a/fabric_pattern_07) — weave normal
 - [Plastered Wall 02](https://polyhaven.com/a/plastered_wall_02) — plaster normal
-- [Kiara 1 Dawn](https://polyhaven.com/a/kiara_1_dawn) — exterior and framed landscape
+- [Kiara 1 Dawn](https://polyhaven.com/a/kiara_1_dawn) — ridge scenery and lighting
+- [Meadow 2](https://polyhaven.com/a/meadow_2) and [Forest Grove](https://polyhaven.com/a/forest_grove) — garden and woodland scenery
+- [Hotel Rooftop Balcony](https://polyhaven.com/a/hotel_rooftop_balcony) and [Coastal Dusk (Aerial)](https://polyhaven.com/a/coastal_dusk_aerial) — city and ocean scenery
+
 - [Kiara Interior](https://polyhaven.com/a/kiara_interior), [Lythwood Room](https://polyhaven.com/a/lythwood_room), [Modern Bathroom](https://polyhaven.com/a/modern_bathroom), [Wooden Lounge](https://polyhaven.com/a/wooden_lounge), [Reading Room](https://polyhaven.com/a/reading_room) and [Lythwood Lounge](https://polyhaven.com/a/lythwood_lounge) — inspiration views
+
+The window views use stock panoramas. Actual views will vary by property.
 
 ## Rendering
 

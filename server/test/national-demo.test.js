@@ -303,3 +303,41 @@ test("room finishes follow the listing's own photos and never label an unpicture
   assert.equal(gallery(24).feature,"panel");
   assert.equal(new Set(Array.from(seen.values(),style=>JSON.stringify({...style,reference:null}))).size,seen.size);
 });
+
+test("the demo homes have distinct, repeatable interiors and coordinated rooms",async()=>{
+  const {modelFor}=await import("../../js/room-model.js");
+  const details=new Set(), furniture=new Set(), landscapes=new Set();
+  for(const home of homes) {
+    const living=home.rooms.find(r=>r.type==="living");
+    const {design:d,pieces}=modelFor(home,living);
+    // Compare visible choices, excluding identifiers, orientation and dimensions.
+    const key=[d.scheme,d.metal,d.lamp,d.table,d.textile,d.edging,d.ceramic,d.curtain].join("|");
+    assert.ok(!details.has(key),home.id);
+    details.add(key);
+    furniture.add(JSON.stringify(pieces));
+    landscapes.add(d.landscape);
+    assert.deepEqual(modelFor(home,living).design,d);
+    for(const room of home.rooms) {
+      const m=modelFor(home,room);
+      assert.equal(m.design.landscape,d.landscape);
+      assert.equal(m.design.scheme,d.scheme);
+      assert.equal(m.design.metal,d.metal);
+      assert.equal(m.design.rotation,d.rotation);
+      for(const p of m.pieces) assert.match(p.color,/^#[0-9a-f]{6}$/i,home.id+" "+room.id);
+    }
+  }
+  assert.equal(furniture.size,homes.length);
+  assert.equal(landscapes.size,5);
+  for(const file of landscapes) assert.ok(fs.existsSync(path.join(root,"walk","panoramas",file+".jpg")));
+});
+
+test("sofa throws reach from the seat over the leading edge without hitting the floor",async()=>{
+  const {sofaThrow}=await import("../../walk/fabrics.js");
+  for(const w of [43,51,59]) {
+    const mesh=sofaThrow(w);
+    mesh.computeBoundingBox();
+    const {min,max}=mesh.boundingBox;
+    assert.ok(max.y>=45 && min.y>0 && min.y<14 && max.z>42);
+    for(const key of ["position","normal","uv"]) assert.ok(mesh.attributes[key].array.every(Number.isFinite));
+  }
+});

@@ -1,3 +1,4 @@
+import {designFor} from "./interior-design.js?v=decor1";
 import {finishFor} from "./room-finishes.js?v=map1";
 
 // Dimensions are design estimates in centimeters, never measured from an exterior.
@@ -7,12 +8,6 @@ const sizes = {
   bathroom:[6,1.1], powder:[3,0.84], office:[12,1.17], theater:[29,1.15],
   garage:[38,1.12], cellar:[15,1.2], lounge:[23,1.3], parlor:[17,1.18], ballroom:[63,1.38],
 };
-const palettes = [
-  ["#f1e8dc","#bf9269","#915b3f","#49797a","#d4ba9b"],
-  ["#e8edef","#bdab93","#674636","#42637e","#a4b6bf"],
-  ["#eee6dc","#b59977","#805537","#a95839","#e3b471"],
-  ["#e4e7da","#c0a37a","#76503a","#426456","#c4b49b"],
-];
 function weight(home,r) {
   if (r.type === "bedroom" && (r.index === 1 || (home.id === "sr-002" && r.index === 2))) return 18;
   if (r.type === "bathroom" && r.index === 1) return 8;
@@ -31,13 +26,15 @@ export function modelFor(home, room) {
   const depth = Math.round(100 * Math.sqrt(area / aspect));
   const height = home.sqft > 4200 ? 315 : home.style === "loft" ? 300 : 263;
   const style=finishFor(home,room);
-  const [baseWall,wood,walnut,baseAccent,baseLinen] = palettes[seed % palettes.length];
-  const wall=style.wall || baseWall,accent=style.accent || baseAccent;
+  const design=designFor(home,room);
+  const {wall:baseWall,wood,walnut,accent:baseAccent,linen:baseLinen}=design;
+  const wall=style.wall || baseWall,accent=style.reference && style.accent || baseAccent;
   const linen=style.linen || style.rug || baseLinen;
   const wet = type === "bathroom" || type === "powder";
   const dark = type === "theater" || type === "cellar" || type === "lounge";
-  const floor = style.floor || (wet ? "#c1c6c4" : type === "garage" ? "#a6abae" : dark ? "#795340" : wood);
+  const floor = (wet && !style.vanity ? null : style.floor) || (wet ? "#c1c6c4" : type === "garage" ? "#a6abae" : dark ? "#795340" : wood);
   const paint = dark ? "#3d414d" : wall;
+  const cabinetry=style.lower || design.cabinetry;
   const pieces = [];
   const left = -width/2, back = -depth/2, right = -left, front = -back;
   const white = "#fbf9ef", iron = "#293339", brass = "#caa466", pale = "#dfdbd1";
@@ -47,6 +44,18 @@ export function modelFor(home, room) {
   }
   function table(x,z,w,d,h,color,detail) {
     box(x,h-6,z,w,6,d,color,detail);
+    if(detail==="coffee-table" && (style.round || design.table==="drum")) {
+      box(x,0,z,47,h-6,47,walnut,"pedestal");
+      return;
+    }
+    if(detail==="coffee-table" && design.table==="plinth") {
+      box(x,0,z,w-16,h-6,d-14,walnut,"plinth");
+      return;
+    }
+    if(detail==="coffee-table" && design.table==="trestle") {
+      for(const sign of [-1,1]) box(x+sign*w*.32,0,z,6,h-6,d-10,walnut);
+      return;
+    }
     for (const dx of [-1,1]) for (const dz of [-1,1]) box(x+dx*(w/2-7),0,z+dz*(d/2-7),6,h-6,6,walnut);
   }
   function chair(x,z,face) {
@@ -55,7 +64,7 @@ export function modelFor(home, room) {
   }
   function rug(x,z,w,d) {
     box(x,0,z,w,1.6,d,linen,"woven");
-    for (const side of [-1,1]) box(x+side*(w/2-9),1.6,z,3,.4,d-10,accent);
+    for (const side of [-1,1]) box(x+side*(w/2-9),1.6,z,design.edging==="wide"?5:2,.4,d-10,accent);
   }
   function sofa(x,z,w,face) {
     box(x,5,z,w,28,83,style.sofa || linen,"sofa");
@@ -63,7 +72,7 @@ export function modelFor(home, room) {
     for (const side of [-1,1]) {
       box(x+side*(w/2-9),24,z,18,38,83,style.sofa || pale);
       box(x+side*(w-36)/4,33,z-face*8,(w-40)/2,12,61,style.sofa || white);
-      box(x+side*(w/2-42),45,z+face*16,37,33,16,side===1 || style.sofa ? accent : linen,"cushion");
+      box(x+side*(w/2-42),45,z+face*16,37,33,16,side===1 || style.reference ? accent : design.secondary,"cushion");
     }
   }
   function plant(x,z,y=0,k=1) {
@@ -118,10 +127,22 @@ export function modelFor(home, room) {
       for(const row of [0,1]) for(const col of [-1,0,1]) {
         box(col*47,112+row*47,back+3,40,40,5,"#4c413a");
         box(col*47,115+row*47,back+6,34,34,2,white);
-        box(col*47,122+row*47,back+8,20,20,1,row?accent:"#93897d");
+        box(col*47,122+row*47,back+8,24,24,1,row?accent:"#93897d","print");
       }
     } else if(style.feature!=="corner" && style.feature!=="tufted") {
       artwork(0,124,Math.min(style.feature==="panorama"?236:156,wide*.92));
+    }
+    if(style.woodCeiling && width>=490) {
+      // Match the low built-in and dark display beside the corner glazing.
+      const span=width*.24;
+      const x=right-span/2-9;
+      box(x,0,back+20,span,58,38,"#43464b","console");
+      box(x,58,back+20,span+2,3,40,white,"counter");
+      box(x,126,back+6,span*.82,span*.46,7,"#181d23","screen");
+      for(let i=-1;i<=1;i++) box(x+i*span/3,4,back+40,span/3-1,53,2,"#343941","door");
+      for(let i=0;i<3;i++) box(x-span*.28,61+i*4,back+23,24-i*2,4,17,i===1?design.accent:white,"book");
+      plant(x+span*.27,back+23,61,.36);
+      if(depth>400) box(wide/2+30,0,back+147,57,43,57,linen,"ottoman");
     }
     if(style.woodCeiling) {
       const span=wide*.52;
@@ -131,10 +152,10 @@ export function modelFor(home, room) {
         box(side*(span/2-3),0,0,2,2,58,iron);
       }
     } else if(style.round) table(0,0,66,66,38,walnut,"coffee-table");
-    else table(0,0,wide*.52,62,38,style.table || walnut,"coffee-table");
-    box(-16,38,0,29,4,19,accent);
-    box(-14,42,0,25,3,18,white);
-    if(style.feature!=="fireplace" && style.feature!=="hearth" && style.feature!=="media") plant(right-44,back+47);
+    else table(0,0,wide*.52,62,38,style.table || (design.table==="plinth"?white:walnut),"coffee-table");
+    box(-16,38,0,29,4,19,design.secondary,"book");
+    box(-14,42,0,25,3,18,white,"book");
+    if(!(style.woodCeiling && width>=490) && style.feature!=="fireplace" && style.feature!=="hearth" && style.feature!=="media") plant(right-44,back+47);
     if(style.feature==="plants" || style.feature==="gallery") plant(left+92,back+56,0,1.32);
     if (type==="parlor" || type==="lounge") sofa(0,front-58,wide,1);
     else if(style.feature!=="hearth") {
@@ -169,12 +190,12 @@ export function modelFor(home, room) {
       box(x,0,back+36,40,49,42,style.nightstand || walnut,"nightstand");
       lamp(x,back+36,49);
     }
-    if(!style.bed) artwork(0,138,bedW*.75);
+    if(!style.bed) artwork(0,138,Math.min(width*.48,bedW*1.05));
     if (depth>315) {
-      if(style.bench) {
+      if(style.bench || (!style.reference && design.table==="trestle" && depth>355)) {
         const benchZ=z+length/2+33;
-        table(0,benchZ,bedW*.86,44,36,style.bed);
-        box(0,36,benchZ,bedW*.86,10,44,style.bed,"bench");
+        table(0,benchZ,bedW*.86,44,36,style.bed || walnut);
+        box(0,36,benchZ,bedW*.86,10,44,style.bed || design.accent,"bench");
       } else box(0,0,front-31,bedW*.86,52,46,walnut);
     }
     plant(left+34,front-40,0,.74);
@@ -184,11 +205,11 @@ export function modelFor(home, room) {
     box(fridge,0,back+39,73,197,74,"#9ea8ae");
     box(fridge,68,back+77,72,3,2,iron);
     box(fridge-27,98,back+79,3,61,4,iron);
-    box(start+run/2,0,back+34,run,89,65,style.lower || walnut);
+    box(start+run/2,0,back+34,run,89,65,cabinetry);
     box(start+run/2,89,back+36,run+4,5,71,style.counter || white,"counter");
     for(let i=0;i<5;i++) {
       const x=start+(i+.5)*run/5;
-      box(x,8,back+67,run/5-2,79,2,i===3 ? iron : style.lower || wood,"cabinet");
+      box(x,8,back+67,run/5-2,79,2,i===3 ? iron : cabinetry,"cabinet");
       box(x,73,back+69,18,3,3,brass);
       if(style.shelves && i!==3) {
         for(const y of [152,191]) box(x,y,back+18,run/5,4,34,"#f2e6d6","shelf");
@@ -200,7 +221,7 @@ export function modelFor(home, room) {
     box(start+run*.25,122,back+23,4,4,22,iron);
     const island = Math.min(214,width*.52);
     const z = front-119;
-    box(0,0,z,island,88,66,style.island || accent);
+    box(0,0,z,island,88,66,style.island || cabinetry);
     box(0,88,z+5,island+8,6,86,style.counter || white,"counter");
     if(style.stool) {
       const count=style.stools || 2;
@@ -214,10 +235,10 @@ export function modelFor(home, room) {
   } else if (wet) {
     const vanity = Math.min(122,width*.48);
     const x = left+vanity/2+7;
-    box(x,0,back+29,vanity,80,54,style.vanity || walnut);
+    box(x,0,back+29,vanity,80,54,style.vanity || design.cabinetry);
     box(x,80,back+30,vanity+4,6,58,white);
     box(x,86,back+33,Math.min(45,vanity-6),6,30,"#ccdadd");
-    box(x,86,back+9,4,26,4,style.metal || brass);
+    box(x,86,back+9,4,26,4,style.metal || design.metal);
     box(x,109,back+16,4,3,16,style.metal || brass);
     box(x,124,back+3,vanity-8,78,4,"#a0b8be","glass");
     // Leave a clear door approach in the shortest bathrooms.
@@ -294,5 +315,5 @@ export function modelFor(home, room) {
     }
     rug(0,40,width*.77,depth*.55);
   }
-  return {width,depth,height,paint,floor,accent,style,wet,windows:!(dark || type==="garage"),pieces};
+  return {width,depth,height,paint,floor,accent,style,design,wet,windows:!(dark || type==="garage"),pieces};
 }

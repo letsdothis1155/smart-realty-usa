@@ -1,7 +1,7 @@
 import {createMap} from "./floor-map.js?v=map1";
 import "/js/listings.js";
 import "/js/demo-homes.js";
-import {modelFor} from "/js/room-model.js?v=map1";
+import {modelFor} from "/js/room-model.js?v=decor1";
 import {startingView,floorPlan,routeTo,walk,advance} from "./motion.mjs?v=map1";
 
 const $ = id => document.getElementById(id);
@@ -250,7 +250,7 @@ export async function start() {
   });
   for (const room of home.rooms) $("room").add(new Option(room.label,room.id));
   try {
-    const {createRenderer}=await import("./scene.js?v=map1");
+    const {createRenderer}=await import("./scene.js?v=decor1");
     engine=createRenderer(canvas,schedule);
   } catch { engine=null; }
   select(Math.max(0,home.rooms.findIndex(r=>r.id===params.get("room"))));

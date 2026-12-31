@@ -1,4 +1,4 @@
-import { modelFor } from "./room-model.js?v=map1";
+import { modelFor } from "./room-model.js?v=decor1";
 
 // Each face is a plane in the same 3D context. The browser handles depth,
 // occlusion and perspective even when the optional WebGL editor can't load.
