@@ -1,4 +1,4 @@
-import { modelFor } from "./room-model.js?v=1";
+import { modelFor } from "./room-model.js?v=map1";
 
 // Each face is a plane in the same 3D context. The browser handles depth,
 // occlusion and perspective even when the optional WebGL editor can't load.
@@ -34,6 +34,15 @@ export function renderModel(scene, model) {
     const pane=face(d*(wet ? .36 : .63),wh,-w/2+2,center,0,"rotateY(90deg)","#c6eaff","window-pane");
     pane.innerHTML="<i></i><i></i><i></i>";
     face(w*.48,d*.63,-w*.26,.25,0,"rotateX(90deg)","transparent","daylight");
+  }
+  const style=model.style;
+  if(style?.feature==="corner" || style?.feature==="hearth" || style?.bench) {
+    const corner=style.feature==="corner";
+    for(const side of (corner?[0]:[-1,1])) {
+      const pane=face(corner?w*.71:w*.196,h*.72,corner?-w*.145:side*w*.305,h*.53,-d/2+3,"","#c6eaff","window-pane");
+      pane.innerHTML="<i></i><i></i><i></i>";
+      pane.style.borderColor=style.frame || "#4f4943";
+    }
   }
   for (const p of pieces) block(p);
   scene.replaceChildren(nodes);

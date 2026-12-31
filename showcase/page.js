@@ -1,5 +1,5 @@
-import { renderModel } from "/js/home-tour.js?v=2";
-import { modelFor } from "/js/room-model.js?v=1";
+import { renderModel } from "/js/home-tour.js?v=map1";
+import { modelFor } from "/js/room-model.js?v=map1";
 
 const $ = id => document.getElementById(id);
 const catalog = window.SRU_PROPERTIES || [];
@@ -26,6 +26,13 @@ function startGallery() {
     index = (n+photos.length) % photos.length;
     const number = (index+1) + " / " + photos.length;
     $("photoCount").textContent = number;
+    const match=home.rooms.find(room=>room.photo===photos[index]);
+    const walk=$("photoWalk");
+    walk.hidden=!match;
+    if(match) {
+      walk.href="/walk/?"+new URLSearchParams({listing:home.id,room:match.id});
+      walk.textContent="Walk in 3D · "+match.label+" ↗";
+    } else walk.removeAttribute("href");
     for (const image of [$("cover"),$("large")]) {
       image.src = "/" + photos[index];
       image.alt = home.title + " · stock photo " + number;

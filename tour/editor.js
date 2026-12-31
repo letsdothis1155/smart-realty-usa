@@ -1,4 +1,4 @@
-import { modelFor } from "/js/room-model.js?v=1";
+import { modelFor } from "/js/room-model.js?v=map1";
 import { initRoomBuilder } from "./builder.js";
 import { reconstructRoom } from "/js/room-pipeline.js?v=20260824j";
 import { CATALOG_TREE, SAMPLE_PRODUCTS, VENDOR_OPTIONS, productsInGroup, money } from "/js/room-catalog.js?v=20260824j";

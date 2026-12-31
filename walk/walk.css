@@ -98,3 +98,56 @@ select {min-height:30px;border:0;margin-left:-4px;padding:0 5px 0 0;background:#
   #walkTo {max-width:calc(94vw - 210px)}
   footer {padding-block:6px}
 }
+
+/* The plan shares the walkthrough's left rail. Keep the movement pad free. */
+#mapDock {position:absolute;left:3vw;top:86px;z-index:1;width:min(344px,94vw);max-height:calc(100% - 218px);display:flex;gap:6px;flex-wrap:wrap;align-content:flex-start;pointer-events:none}
+#mapDock>* {pointer-events:auto}
+#mapDock button {white-space:normal;gap:7px;font-size:.83rem;font-weight:600}
+#mapDock button svg {width:19px;color:var(--aqua)}
+#mapDock button[aria-expanded=true] {color:var(--aqua);border-color:var(--aqua)}
+#floorMap,#referenceCard {border-radius:16px;background:#091925f7;border:1px solid #70ffe082;box-shadow:0 8px 35px #02081155,0 0 18px #4cf4d41a;overflow:hidden;margin:0;width:100%}
+#floorMap {display:flex;flex-direction:column;max-height:min(470px,calc(100dvh - 424px));min-height:164px}
+#referenceCard {max-height:calc(100dvh - 420px);display:flex;flex-direction:column}
+#referenceImage {width:100%;min-height:0;object-fit:contain;background:#04101a}
+#referenceCard figcaption {padding:9px 12px;color:#cee2eb;font-size:.78rem}
+.mapHead,.mapFoot {display:flex;align-items:center;gap:4px;padding:5px 7px 5px 15px;flex-shrink:0}
+.mapHead>div {margin-right:auto;min-width:0}
+.mapHead strong {font-size:.93rem}
+#mapHere {display:block;color:var(--aqua);font-size:.77rem}
+#mapHere:before {content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:currentColor;margin-right:6px}
+.mapHead button {width:42px;padding:0;background:transparent;border-color:transparent}
+.mapFoot {justify-content:space-between;min-height:36px;font-size:.8rem;color:#c1d4e2}
+#mapStop {min-height:34px;color:#ffd080}
+#mapScroll {overflow:auto;overscroll-behavior:contain;scrollbar-color:#488479 #0c1a28;scrollbar-width:thin;background-color:#07131e;background-image:radial-gradient(#94dcff1c 1px,transparent 1px);background-size:14px 14px;border-block:1px solid var(--line)}
+#mapPlan {position:relative;width:100%}
+#mapPlan svg {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mapRoom rect:first-child {fill:#233949;stroke:#9db6bf;stroke-width:1.4}
+.mapRoom.here rect:first-child {fill:#154d4a;stroke:var(--aqua);stroke-width:2}
+.mapRoom.target rect:first-child {stroke:#ffd080;stroke-width:2}
+#mapPlan .roomTarget {position:absolute;width:42%;min-height:0;background:none;border:0;padding:0;white-space:normal;line-height:1.2;font-size:.76rem}
+.roomTarget span {background:#0a1824df;border:1px solid transparent;border-radius:7px;padding:4px 7px}
+.roomTarget[aria-current] span {color:var(--aqua)}
+.roomTarget.target span {color:#ffd080;border-color:currentColor}
+.roomTarget:is(:hover,:focus-visible) span {color:var(--aqua);border-color:currentColor}
+#mapMarker {filter:drop-shadow(0 1px 3px #051920)}
+@media(max-width:680px){
+  #mapDock {top:72px}
+  #floorMap {max-height:min(420px,calc(100dvh - 468px))}
+  #floorMap.following {max-height:min(240px,calc(100dvh - 410px))}
+  #referenceCard {max-height:calc(100dvh - 465px)}
+  #mapDock>button {font-size:.8rem;padding:0 11px}
+  #mapPlan .roomTarget {font-size:.71rem}
+}
+@media(max-width:346px){#mapDock {top:112px}}
+@media(max-height:610px) {
+  #mapDock {top:74px;width:min(300px,94vw)}
+  #mapDock:has(#floorMap:not([hidden]),#referenceCard:not([hidden])) {top:6px;max-height:100%}
+  #mapDock:has(#floorMap:not([hidden]),#referenceCard:not([hidden]))>button {display:none}
+  #floorMap,#floorMap.following,#referenceCard {max-height:calc(100dvh - 222px)}
+  #mapDock:has(#referenceCard:not([hidden])) #referenceToggle {display:flex}
+  #mapDock:has(#referenceCard:not([hidden])) #referenceCard {max-height:calc(100dvh - 270px)}
+}
+@media(max-height:480px) {
+  #floorMap,#floorMap.following {max-height:calc(100dvh - 86px)}
+  #mapDock:has(#referenceCard:not([hidden])) #referenceCard {max-height:calc(100dvh - 138px)}
+}

@@ -259,3 +259,47 @@ test("manual movement crosses a doorway in both directions but stops at solid wa
     }
   }
 });
+
+test("the live map places each visitor inside the correct room and keeps hallway bearings", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const {floorPlan,startingView,fromHall}=await import("../../walk/motion.mjs");
+  const {mapLayout}=await import("../../walk/floor-map.js");
+  for(const home of homes) {
+    const plan=floorPlan(home.rooms.map(r=>modelFor(home,r)));
+    const layout=mapLayout(plan);
+    for(const [i,door] of plan.doors.entries()) {
+      const room=layout.rooms[i];
+      const pos=layout.position(i,startingView(door.model));
+      assert.ok(pos.x>=room.x && pos.x<=room.x+room.w && pos.y>=room.y && pos.y<=room.y+room.h);
+      assert.ok(room.x>=0 && room.x+room.w<=320 && room.y+room.h<=layout.height);
+      assert.ok(room.door>room.y && room.door<room.y+room.h);
+      const point=fromHall(plan,i,{x:0,z:door.center});
+      const atDoor=layout.position(i,{...point,yaw:door.dir>0?0:Math.PI});
+      assert.ok(Math.abs(atDoor.x-160)<.01 && Math.abs(atDoor.y-room.door)<.01);
+      assert.ok(Math.abs(atDoor.angle)<.01);
+      if(i>1) assert.ok(room.y>=layout.rooms[i-2].y+layout.rooms[i-2].h);
+    }
+  }
+});
+
+test("room finishes follow the listing's own photos and never label an unpictured room as photographed", async () => {
+  const {modelFor}=await import("../../js/room-model.js");
+  const seen=new Map();
+  for(const home of homes) for(const room of home.rooms) {
+    const {style}=modelFor(home,room);
+    assert.equal(style.reference || "",room.photo,home.id+" "+room.id);
+    if(!room.photo) continue;
+    assert.ok(home.images.includes(style.reference));
+    if(seen.has(room.photo)) assert.deepEqual(style,seen.get(room.photo));
+    seen.set(room.photo,style);
+  }
+  const gallery=n=>seen.get("images/gallery/g-"+String(n).padStart(2,"0")+".jpg");
+  assert.equal(gallery(1).chaise,true);
+  assert.equal(gallery(6).feature,"hearth");
+  assert.equal(gallery(9).feature,"slate");
+  assert.equal(gallery(17).shelves,true);
+  assert.equal(gallery(19).bench,true);
+  assert.equal(gallery(21).fridgeLeft,true);
+  assert.equal(gallery(24).feature,"panel");
+  assert.equal(new Set(Array.from(seen.values(),style=>JSON.stringify({...style,reference:null}))).size,seen.size);
+});

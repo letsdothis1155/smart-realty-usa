@@ -7,6 +7,17 @@ export function canStand(model, x, z, radius = 14) {
 
 export function startingView(model) {
   const {width,depth,wet} = model;
+  // Frame the photo's main furniture group when the matching viewpoint
+  // leaves a clear step ahead. Small layouts use the general search below.
+  if(model.style?.reference) {
+    const {feature,woodCeiling,lower,bed}=model.style;
+    const x=width*(wet ? .39 : feature==="hearth" ? 0 : lower ? .30 : bed ? .21 : .17);
+    const z=depth*(wet ? 0 : lower ? .43 : woodCeiling ? .32 : .41);
+    const yaw=wet ? Math.PI/2 : Math.atan2(x,z+depth*.29);
+    if(canStand(model,x,z) && canStand(model,x-28*Math.sin(yaw),z-28*Math.cos(yaw))) {
+      return {x,z,yaw,pitch:wet ? -.28 : -.19,eye:wet?141:147,radius:14};
+    }
+  }
   // Prefer a diagonal view with some walking space in front of the camera.
   for (const radius of [14,10,7]) {
     let best;
@@ -113,9 +124,26 @@ function approachDoor(model,start,goal) {
   const valid=p=>canStand(model,p.x,p.z,start.radius);
   const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
   function clear(a,b) {
-    const steps=Math.ceil(dist(a,b)/3);
-    for(let i=1;i<=steps;i++) if(!valid({x:a.x+(b.x-a.x)*i/steps,z:a.z+(b.z-a.z)*i/steps})) return false;
-    return true;
+    // Intersect the entire segment with each expanded footprint. Sampling
+    // misses corners on diagonal approaches at some walking speeds.
+    if(!valid(b)) return false;
+    return !model.pieces.some(p=>{
+      if(p.y+p.h<=4 || p.y>=180) return false;
+      let enter=0,exit=1;
+      for(const axis of ["x","z"]) {
+        const margin=(axis==="x"?p.w:p.d)/2+start.radius+.01;
+        const delta=b[axis]-a[axis], offset=p[axis]-a[axis];
+        if(!delta) {
+          if(Math.abs(offset)>=margin) return false;
+          continue;
+        }
+        const t0=(offset-margin)/delta,t1=(offset+margin)/delta;
+        enter=Math.max(enter,Math.min(t0,t1));
+        exit=Math.min(exit,Math.max(t0,t1));
+        if(exit<=enter) return false;
+      }
+      return true;
+    });
   }
   if(clear(start,goal)) return [goal];
   const queue=[start],seen=new Set();
