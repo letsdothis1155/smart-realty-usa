@@ -136,6 +136,15 @@ html:has(.discovery) { scroll-padding-top: 76px; }
 .results-info {display:flex; align-items:baseline; gap:0 16px; flex-wrap:wrap; margin-top:7px; font-size:.94rem}
 .demo-note {font-size:.82rem; color:#a8bccb}
 .home-card {position:relative}
+.home-card .save-home,.home-card .overview {z-index:2}
+.card-photo {position:relative;display:block;overflow:hidden}
+.photo-caption,.photo-nav button {background:#07131ee6;color:#fff;border:1px solid #ffffff45;border-radius:25px;backdrop-filter:blur(10px)}
+.photo-caption {position:absolute;left:14px;bottom:12px;padding:5px 11px;font-size:.78rem;font-weight:550;line-height:1.4;font-variant-numeric:tabular-nums}
+.photo-nav {position:absolute;inset:0 0 auto;aspect-ratio:1.68;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.photo-nav button {display:grid;place-items:center;width:40px;height:40px;margin-inline:12px;padding:0;pointer-events:auto;touch-action:manipulation;cursor:pointer}
+.prev-photo svg {transform:rotate(180deg)}
+.photo-nav button:is(:hover,:focus-visible) {color:var(--accent);border-color:var(--accent);box-shadow:0 0 16px #30efdb52}
+.compare-home .photo-caption {left:6px;bottom:6px;padding:3px 7px;font-size:.72rem;max-width:calc(100% - 12px)}
 .home-card .save-home {position:absolute; top:14px; right:14px}
 .overview {position:absolute; top:15px; left:15px; font-size:.78rem; padding:8px 12px; border-color:#ffffff38}
 .overview svg {color:var(--accent); width:17px; height:17px}
@@ -162,7 +171,8 @@ body:has(#savedHomes[open]) {overflow:hidden}
 #comparison:focus-visible {outline-offset:-3px}
 .compare-home {grid-row:span 7; min-width:0; scroll-snap-align:start; background:var(--panel); border:1px solid var(--edge); border-radius:16px; overflow:hidden; display:grid; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); padding:0 16px 4px; font-size:.92rem}
 .compare-home .details-link {display:grid; grid-row:span 3; grid-template-rows:subgrid; grid-template-columns:minmax(0,1fr); text-decoration:none}
-.compare-home img {width:calc(100% + 32px); margin:0 -16px 14px; height:clamp(100px,18vh,176px)}
+.compare-home .card-photo {margin:0 -16px 14px}
+.compare-home img {height:clamp(100px,18vh,176px)}
 .compare-home h3 {min-height:2.5em}
 .compare-home .place {min-height:3em}
 .compare-home dl {margin:10px 0 auto; padding-bottom:12px}
@@ -231,6 +241,7 @@ body:has(#savedHomes[open]) {overflow:hidden}
   #comparison {grid-auto-columns:minmax(max(152px,calc(50% - 4px)),1fr); padding-inline:14px; scroll-padding:14px; column-gap:8px}
   .compare-home {padding-inline:10px; font-size:.81rem}
   .compare-home h3 {font-size:.94rem; min-height:2.5em}
+  .compare-home .card-photo {margin-inline:-10px}
   .compare-home img {height:105px}
   .compare-home .place,#savedNote {font-size:.76rem}
   .compare-home .place {min-height:3.1em}

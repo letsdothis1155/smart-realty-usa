@@ -6,10 +6,11 @@
   <meta name="theme-color" content="#07121b">
   <meta name="robots" content="noindex,follow">
   <title>Walk inside · Smart Realty</title>
-  <link rel="stylesheet" href="./walk.css?v=map1">
+  <link rel="stylesheet" href="./walk.css?v=roomcards1">
 </head>
 <body>
   <header inert>
+    <a id="results" hidden>← Results</a>
     <a id="home" href="/#listings" aria-label="View property">← <span>Property</span></a>
     <div><h1 id="title">Smart Realty</h1><p id="market"></p></div>
     <a class="quote" href="/services/?service=page&amp;via=tour#quote">Get a page <span>like this</span> ↗</a>
@@ -129,7 +130,7 @@
           get("backup").hidden=get("resume").hidden=false;
         }
       },12000);
-      import("./walk.js?v=decor1").then(module=>module.start()).catch(()=>{
+      import("./walk.js?v=roomcards1").then(module=>module.start()).catch(()=>{
         get("loading").textContent="The walkthrough couldn’t load. Check your connection or open the room model.";
         get("backup").hidden=get("resume").hidden=false;
       }).finally(()=>clearTimeout(delayed));
